@@ -1,81 +1,56 @@
 using Gtk 4.0;
 
 ShortcutsWindow help_overlay {
+  modal: true;
+
   ShortcutsSection {
     ShortcutsGroup {
-      title: "Application";
+      title: _("Application");
 
       ShortcutsShortcut {
-        accelerator: "<Control>1";
-        title: "Go to Feed";
+        accelerator: '<Control>d';
+        title: _("Bookmark Video or Subscribe to Channel");
       }
 
       ShortcutsShortcut {
-        accelerator: "<Control>2";
-        title: "Go to Watch Later List";
+        accelerator: '<Control>r';
+        title: _("Reload Video Feed or Channel Page");
       }
 
-      ShortcutsShortcut {
-        accelerator: "<Control>3";
-        title: "Go to Filters";
-      }
-
-      ShortcutsShortcut {
-        accelerator: "<Control>4";
-        title: "Go to Subscriptions";
-      }
     }
 
     ShortcutsGroup {
-      title: "Videos";
+      title: _("General");
+
 
       ShortcutsShortcut {
-        accelerator: "<Control>s";
-        title: "Download Video";
+        accelerator: '<Ctrl>F';
+        title: _("Search");
       }
 
       ShortcutsShortcut {
-        accelerator: "<Control>w";
-        title: "Toggle Watch Later of Video";
+        accelerator: '<Alt>Left';
+        title: _("Go Back");
       }
 
       ShortcutsShortcut {
-        accelerator: "<Control>i";
-        title: "Show Video Information";
+        accelerator: '<Control>q <Control>w';
+        title: _("Quit");
       }
 
       ShortcutsShortcut {
-        accelerator: "<Control>b";
-        title: "Open Video URL in Browser";
+        accelerator: '<Control>question';
+        title: _("Show Shortcuts");
       }
 
       ShortcutsShortcut {
-        accelerator: "<Control>c";
-        title: "Copy Video URL to Clipboard";
-      }
-    }
-
-    ShortcutsGroup {
-      title: "General";
-
-      ShortcutsShortcut {
-        accelerator: "F1";
-        title: "Show About Dialog";
+        accelerator: '<Control>comma';
+        title: _("Show Preferences");
       }
 
       ShortcutsShortcut {
-        accelerator: "<Control>q";
-        title: "Quit";
-      }
-
-      ShortcutsShortcut {
-        accelerator: "<Control>question";
-        title: "Show Shortcuts";
-      }
-
-      ShortcutsShortcut {
-        accelerator: "<Control>comma";
-        title: "Show Preferences";
+        accelerator: 'F10';
+        title: _("Open Menu");
       }
     }
   }

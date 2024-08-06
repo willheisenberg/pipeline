@@ -1,24 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
   <gresource prefix="/">
-    <file preprocess="xml-stripblanks">ui/error_label.ui</file>
+    <file preprocess="xml-stripblanks">ui/video_list.ui</file>
+    <file preprocess="xml-stripblanks">ui/video_item.ui</file>
     <file preprocess="xml-stripblanks">ui/window.ui</file>
-    <file preprocess="xml-stripblanks">ui/feed_list.ui</file>
-    <file preprocess="xml-stripblanks">ui/feed_page.ui</file>
-    <file preprocess="xml-stripblanks">ui/feed_item.ui</file>
-    <file preprocess="xml-stripblanks">ui/filter_list.ui</file>
-    <file preprocess="xml-stripblanks">ui/filter_page.ui</file>
-    <file preprocess="xml-stripblanks">ui/filter_item.ui</file>
-    <file preprocess="xml-stripblanks">ui/subscription_list.ui</file>
-    <file preprocess="xml-stripblanks">ui/subscription_item.ui</file>
-    <file preprocess="xml-stripblanks">ui/subscription_page.ui</file>
-    <file preprocess="xml-stripblanks">ui/thumbnail.ui</file>
-    <file preprocess="xml-stripblanks">ui/watch_later.ui</file>
-    <file preprocess="xml-stripblanks">ui/preferences_window.ui</file>
-    <file preprocess="xml-stripblanks">ui/import_window.ui</file>
-    <file preprocess="xml-stripblanks">ui/video_information_window.ui</file>
-    <file preprocess="xml-stripblanks">ui/about.ui</file>
+    <file preprocess="xml-stripblanks">ui/video_page.ui</file>
+    <file preprocess="xml-stripblanks">ui/watch_later_list.ui</file>
+    <file preprocess="xml-stripblanks">ui/subscriptions_list.ui</file>
+    <file preprocess="xml-stripblanks">ui/channel_item.ui</file>
+    <file preprocess="xml-stripblanks">ui/channel_page.ui</file>
+    <file preprocess="xml-stripblanks">ui/preferences_dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/filter_dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/search_list.ui</file>
+    <file preprocess="xml-stripblanks">ui/search_list_item.ui</file>
     <file preprocess="xml-stripblanks">ui/shortcuts.ui</file>
+    <file preprocess="xml-stripblanks">ui/error_dialog.ui</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/">
     <file alias="icon.svg">../icons/de.schmidhuberj.tubefeeder.svg</file>
@@ -27,8 +23,16 @@
     <file preprocess="xml-stripblanks" alias="scalable/actions/eye-open-symbolic.svg">../icons/eye-open-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/thumbs-up-symbolic.svg">../icons/thumbs-up-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/thumbs-down-symbolic.svg">../icons/thumbs-down-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="scalable/actions/bookmark-toggled-symbolic.svg">../icons/bookmark-toggled-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="scalable/actions/bookmark-untoggled-symbolic.svg">../icons/bookmark-untoggled-symbolic.svg</file>
+  </gresource>
+  <gresource prefix="/de/schmidhuberj/tubefeeder/icons/platforms">
+    <file preprocess="xml-stripblanks" alias="peertube.svg">../icons/platforms/peertube.svg</file>
+    <file preprocess="xml-stripblanks" alias="piped.svg">../icons/platforms/piped.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/">
     <file compressed="true">style.css</file>
+
+    <file preprocess="xml-stripblanks" alias="de.schmidhuberj.tubefeeder.metainfo.xml">de.schmidhuberj.tubefeeder.metainfo.xml</file>
   </gresource>
 </gresources>

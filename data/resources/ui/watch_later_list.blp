@@ -1,0 +1,25 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFWatchLaterList: Adw.Bin {
+  ScrolledWindow {
+    hscrollbar-policy: never;
+    valign: start;
+    propagate-natural-height: true;
+
+
+    GridView list {
+      styles [
+        "separators",
+        "navigation-sidebar",
+      ]
+
+      vexpand: true;
+      valign: fill;
+      hexpand: true;
+      halign: fill;
+      tab-behavior: item;
+      model: bind template.model;
+    }
+  }
+}

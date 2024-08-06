@@ -1,0 +1,40 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFErrorDialog: Adw.Dialog {
+    content-width: 460;
+    content-height: 460;
+
+    child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+            title-widget: Adw.WindowTitle {
+                title: _("Errors");
+            };
+        }
+
+        [bottom]
+        Gtk.Box {
+            styles [
+                "toolbar"
+            ]
+
+            Gtk.Button {
+                label: _("Clear Errors");
+                halign: end;
+                hexpand: true;
+                clicked => $clear_errors() swapped;
+            }
+        }
+
+        Adw.PreferencesPage {
+            Adw.PreferencesGroup {
+                ListBox error_box {
+                    styles [
+                        "boxed-list"
+                    ]
+                }
+            }
+        }
+    };
+}

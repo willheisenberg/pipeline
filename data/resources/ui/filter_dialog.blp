@@ -1,0 +1,69 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFFilterDialog: Adw.PreferencesDialog {
+    Adw.PreferencesPage {
+        title: _("General");
+        icon-name: 'preferences-system-symbolic';
+
+        Adw.PreferencesGroup {
+            Gtk.Label label_filters_disabled {
+                wrap: true;
+                wrap-mode: word_char;
+                label: _("Filters are currently disabled. Those settings will not have an effect until you enable filters again.");
+            }
+        }
+
+        Adw.PreferencesGroup {
+            title: _("General Filters");
+
+            Adw.SwitchRow switch_hide_shorts {
+                title: _("Hide Short Videos");
+                subtitle: _("Hide videos shorter than one minute.");
+            }
+
+            Adw.SwitchRow switch_hide_today {
+                title: _("Hide Videos from Today");
+                subtitle: _("Hide videos which came out today");
+            }
+        }
+
+        Adw.PreferencesGroup {
+            title: _("Custom Filters");
+            description: _("Filter out videos that contain a given title and were uploaded by a given channel name");
+            ListBox custom_filter_box {
+                styles [
+                    "boxed-list"
+                ]
+
+                selection-mode: none;
+                margin-bottom: 12;
+            }
+
+            ListBox {
+                styles [
+                    "boxed-list"
+                ]
+
+                selection-mode: none;
+
+                Adw.EntryRow entry_title {
+                  title: _("Video Title");
+                }
+
+                Adw.EntryRow entry_channel {
+                  title: _("Channel Name");
+                }
+
+                // TODO: ButtonRow
+                Gtk.Button {
+                    styles [
+                        "flat"
+                    ]
+                    label: _("Add Filter");
+                    clicked => $add_filter() swapped;
+                }
+            }
+        }
+    }
+}

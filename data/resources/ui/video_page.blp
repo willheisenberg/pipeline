@@ -1,0 +1,222 @@
+using Gtk 4.0;
+using Adw 1;
+using ClapperGtk 0.0;
+using Gdk 4.0;
+
+template $TFVideoPage: Adw.Bin {
+    Gtk.Box {
+        orientation: vertical;
+        valign: start;
+
+        // The player for playing internally.
+        ClapperGtk.Video clapper {
+            visible: bind template.external inverted;
+
+            [fading-overlay]
+            ClapperGtk.TitleHeader {
+                valign: start;
+            }
+
+            [fading-overlay]
+            ClapperGtk.SimpleControls {
+                valign: end;
+            }
+
+            [overlay]
+            ClapperGtk.Billboard billboard {}
+
+            toggle-fullscreen => $toggle_fullscreen() swapped;
+        }
+
+        // The image for playing externally
+        Overlay {
+            visible: bind template.external;
+            valign: start;
+
+            [overlay]
+            Label {
+                styles [
+                    "osd",
+                    "title-1"
+                ]
+
+                label: _("Video is Playing Externally");
+                valign: fill;
+                halign: fill;
+            }
+
+            Picture thumbnail {
+                halign: fill;
+                valign: start;
+                hexpand: true;
+                vexpand: true;
+
+                paintable: bind $pixbuf_to_paintable(template.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
+            }
+        }
+
+        ScrolledWindow scrolled_window {
+            hscrollbar-policy: never;
+            valign: start;
+            propagate-natural-height: true;
+            visible: bind template.fullscreened inverted;
+
+            Viewport {
+                vscroll-policy: natural;
+
+                Box {
+                    orientation: vertical;
+                    hexpand: true;
+                    halign: fill;
+                    vexpand: true;
+                    margin-start: 5;
+                    margin-end: 5;
+                    margin-top: 5;
+                    margin-bottom: 5;
+
+                    Label label_title {
+                        styles [
+                            "title-1"
+                        ]
+
+                        label: bind template.video as <$TFVideo>.title;
+                        ellipsize: end;
+                        wrap: true;
+                        wrap-mode: word;
+                        lines: 2;
+                        justify: left;
+                        valign: start;
+                        xalign: 0;
+                        margin-start: 6;
+                        margin-end: 6;
+                        margin-top: 6;
+                    }
+
+                    Box {
+                        margin-start: 6;
+                        margin-end: 6;
+                        visible: bind template.fullscreened inverted;
+
+                        Label label_uploaded {
+                            label: bind $format_uploaded(template.video as <$TFVideo>.uploaded-label) as <string>;
+                            single-line-mode: true;
+                            justify: left;
+                            valign: start;
+                            halign: start;
+                            hexpand: true;
+                        }
+
+                        Box box_views {
+                            visible: bind template.video as <$TFVideo>.has-views;
+                            margin-start: 6;
+
+                            Image {
+                                icon-name: "eye-open-symbolic";
+                            }
+
+                            Label label_views {
+                                label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
+                            }
+                        }
+
+                        Box box_likes {
+                            visible: bind template.video as <$TFVideo>.has-likes;
+                            margin-start: 6;
+
+                            Image {
+                                icon-name: "thumbs-up-symbolic";
+                            }
+
+                            Label label_likes {
+                                label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
+                            }
+                        }
+
+                        Box box_dislikes {
+                            visible: bind template.video as <$TFVideo>.has-dislikes;
+                            margin-start: 6;
+
+                            Image {
+                                icon-name: "thumbs-down-symbolic";
+                            }
+
+                            Label label_dislikes {
+                                label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
+                            }
+                        }
+                    }
+
+                    Gtk.Button {
+                        styles [
+                            "circular"
+                        ]
+
+                        halign: start;
+                        clicked => $display_channel() swapped;
+
+                        Box {
+                            margin-top: 6;
+                            margin-bottom: 6;
+                            margin-start: 6;
+                            margin-end: 12;
+
+                            Adw.Avatar {
+                                custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
+                                text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                                size: 32;
+                            }
+
+                            Box {
+                                orientation: vertical;
+                                margin-start: 6;
+
+                                Label label_author {
+                                    label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                                    single-line-mode: true;
+                                    justify: left;
+                                    valign: start;
+                                    halign: start;
+                                }
+
+                                Box {
+                                    orientation: horizontal;
+
+                                    Gtk.Image {
+                                        resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
+                                        height-request: 12;
+                                        width-request: 12;
+                                        valign: center;
+                                    }
+
+                                    Label label_subscribers {
+                                        styles [
+                                            "caption"
+                                        ]
+
+                                        visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
+                                        label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
+                                        single-line-mode: true;
+                                        justify: left;
+                                        valign: start;
+                                        halign: start;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Label label_description {
+                        use-markup: true;
+                        label: bind $escape_description(template.video as <$TFVideo>.description) as <string>;
+                        wrap: true;
+                        wrap-mode: word_char;
+                        halign: start;
+                        margin-start: 6;
+                        justify: left;
+                        valign: start;
+                    }
+                }
+            }
+        }
+    }
+}

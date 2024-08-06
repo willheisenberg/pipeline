@@ -1,0 +1,64 @@
+using Gtk 4.0;
+using Adw 1;
+using Gdk 4.0;
+
+template $TFChannelItem: Box {
+    width-request: 300;
+    orientation: horizontal;
+    spacing: 8;
+    hexpand: true;
+    halign: fill;
+    margin-start: 5;
+    margin-end: 5;
+    margin-top: 5;
+    margin-bottom: 5;
+    tooltip-text: bind template.channel as <$TFChannel>.name;
+
+    GestureClick {
+        button: 3;
+        exclusive: true;
+        pressed => $handle_right_clicked() swapped;
+    }
+
+    GestureLongPress {
+        touch-only: true;
+        exclusive: true;
+        pressed => $handle_right_clicked() swapped;
+    }
+
+    Adw.Avatar {
+        custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
+        text: bind template.channel as <$TFChannel>.name;
+        size: 32;
+    }
+
+    Box {
+        orientation: vertical;
+
+        Label label_author {
+            styles [
+                "caption",
+            ]
+
+            label: bind template.channel as <$TFChannel>.name;
+            ellipsize: end;
+            wrap: true;
+            wrap-mode: word;
+            lines: 2;
+            justify: left;
+            halign: start;
+            valign: center;
+            hexpand: true;
+        }
+
+        Gtk.Image {
+            resource: bind $resource_for_platform(template.channel as <$TFChannel>.platform) as <string>;
+            height-request: 12;
+            width-request: 12;
+            valign: center;
+            halign: start;
+        }
+    }
+
+    PopoverMenu popover_menu {}
+}

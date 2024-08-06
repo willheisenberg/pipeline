@@ -1,10 +1,12 @@
-.osd {
+.duration-osd {
   border-radius: 6pt;
 }
-.feed-list {
-  background-color: @card_bg_color;
-  color: @card_fg_color;
+
+/* Don't have a pressed-in look for bookmark icons as they already have a "filled" icon */
+.bookmark-button:checked {
+  background-color: transparent;
 }
-.feed-list row {
-  transition: background-color .2s cubic-bezier(.25, .46, .45, .94);
+
+.bookmark-button:checked:hover {
+  background-color: alpha(@view_fg_color, 0.07);
 }
