@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-04-17 17:19+0200\n"
-"PO-Revision-Date: 2024-02-24 21:02+0000\n"
+"PO-Revision-Date: 2024-08-19 21:09+0000\n"
 "Last-Translator: Filipe Motta <luiz_filipe_motta@hotmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/pt_BR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 5.7\n"
 
 #: data/resources/ui/about.blp:13 data/resources/ui/about.blp.in:13
 msgid "translator-credits"
@@ -25,57 +25,53 @@ msgstr "Filipe Motta <luizfilipemotta@gmail.com>"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6 src/gui/window.rs:58
-#, fuzzy
 msgid "Pipeline"
-msgstr "Sobre o Pipeline"
+msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:7
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "Siga criadores de vídeos"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;video;vídeo;vídeos;"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:253
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites."
 msgstr ""
+"Com o Pipeline você pode assistir e baixar vídeos do YouTube e do PeerTube, "
+"sem precisar navegar por diferentes páginas da web."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:257
 msgid "Pipeline comes with several features:"
-msgstr ""
+msgstr "O Pipeline vem com diversas funções:"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:261
-#, fuzzy
 msgid "Subscribe to channels"
-msgstr "Inscreva-se em um canal…"
+msgstr "Inscreva-se em canais"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:262
 msgid "Play videos with any video player"
-msgstr ""
+msgstr "Reproduza vídeos com qualquer reprodutor de vídeo"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:263
 msgid "Filter out unwanted videos in the feed"
-msgstr ""
+msgstr "Filtre vídeos indesejados para fora do feed"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:264
-#, fuzzy
 msgid "Import subscriptions from NewPipe or YouTube"
-msgstr ""
-"Isso importará suas inscrições a partir dos seus dados exportados do NewPipe "
-"ou do YouTube."
+msgstr "Importe inscrições do NewPipe ou do YouTube"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:265
 msgid "Multiple platforms"
-msgstr ""
+msgstr "Múltiplas plataformas"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
-#, fuzzy
 msgid "Feed List"
-msgstr "Feed"
+msgstr "Lista de feeds"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:275
 #: data/resources/ui/feed_item.blp:119 data/resources/ui/watch_later.blp:5
@@ -84,9 +80,8 @@ msgid "Watch Later"
 msgstr "Assistir mais tarde"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
-#, fuzzy
 msgid "Filter List"
-msgstr "Filtros"
+msgstr "Lista de filtros"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
 #: data/resources/ui/subscription_page.blp:5 data/resources/ui/window.blp:77
@@ -96,41 +91,39 @@ msgstr "Inscrições"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "Largura da janela"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "Altura da janela"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr ""
+msgstr "Estado maximizado da janela"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr ""
+msgstr "O reprodutor a ser utilizado"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
-msgstr ""
+msgstr "O baixador a ser utilizado"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The piped api url"
-msgstr ""
+msgstr "A URL da API Piped"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
-#, fuzzy
 msgid "Only show videos of yesterday."
-msgstr "Mostrar somente vídeos de ontem"
+msgstr "Mostrar somente vídeos de ontem."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
-#, fuzzy
 msgid "Remove short videos."
-msgstr "Remover vídeos curtos"
+msgstr "Remover vídeos curtos."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The type of platform for which the last subscription was added."
-msgstr ""
+msgstr "O tipo de plataforma para a qual a última inscrição foi adicionada."
 
 #: data/resources/ui/feed_item.blp:124
 msgid "Download"
@@ -138,7 +131,7 @@ msgstr "Baixar"
 
 #: data/resources/ui/feed_item.blp:129
 msgid "Open in Browser"
-msgstr ""
+msgstr "Abrir no navegador"
 
 #: data/resources/ui/feed_item.blp:134
 msgid "Copy to Clipboard"
@@ -149,12 +142,10 @@ msgid "More Information"
 msgstr "Mais informações"
 
 #: data/resources/ui/feed_item.blp:146
-#, fuzzy
 msgid "Failed to Download Video"
 msgstr "Falha ao baixar vídeo"
 
 #: data/resources/ui/feed_item.blp:147
-#, fuzzy
 msgid "Please check your downloader in the preferences."
 msgstr "Por favor, verifique o seu baixador nas Preferências."
 
@@ -164,14 +155,12 @@ msgid "Close"
 msgstr "Fechar"
 
 #: data/resources/ui/feed_list.blp:32
-#, fuzzy
 msgid "Failed to Play Video"
 msgstr "Falha ao reproduzir vídeo"
 
 #: data/resources/ui/feed_list.blp:33
-#, fuzzy
 msgid "Please check your player in the preferences."
-msgstr "Por favor, verifique o seu player nas Preferências."
+msgstr "Por favor, verifique o seu reprodutor nas Preferências."
 
 #: data/resources/ui/feed_page.blp:9 data/resources/ui/window.blp:53
 #: data/resources/ui/window.blp:54
@@ -281,7 +270,7 @@ msgstr "Programas"
 #: data/resources/ui/preferences_window.ui:19
 #: data/resources/ui/preferences_window.ui:32
 msgid "Player"
-msgstr "Player"
+msgstr "Reprodutor"
 
 #: data/resources/ui/preferences_window.ui:37
 msgid "Downloader"
@@ -408,7 +397,6 @@ msgid "Keyboard Shortcuts"
 msgstr "Atalhos de teclado"
 
 #: data/resources/ui/window.blp:110
-#, fuzzy
 msgid "About Pipeline"
 msgstr "Sobre o Pipeline"
 
@@ -428,7 +416,6 @@ msgstr "Um erro ocorreu"
 
 #. Translators: How to display the uploaded date. This is a date format corresponding to <https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers>. E.g. ``%F %T` can expand to "2024-07-08 12:34:30".
 #: src/gui/feed/feed_item_object.rs:108
-#, fuzzy
 msgid "%F %T"
 msgstr "%F %T"
 
@@ -450,8 +437,8 @@ msgid ""
 "external to the Flatpak. For more information, please consult the wiki."
 msgstr ""
 "Note que, ao usar o Flatpak, alguns passos adicionais são necessários para "
-"usar um player externo ao Flatpak. Para mais informações, favor consultar a "
-"página wiki."
+"usar um reprodutor externo ao Flatpak. Para mais informações, favor "
+"consultar a página wiki."
 
 #: src/gui/window.rs:210
 msgid "Donate"
