@@ -8,20 +8,20 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-04-17 17:19+0200\n"
-"PO-Revision-Date: 2024-05-27 05:09+0000\n"
-"Last-Translator: Gnuey56 <gnuey56@proton.me>\n"
-"Language-Team: Japanese <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/ja/>\n"
+"PO-Revision-Date: 2024-08-27 09:30+0000\n"
+"Last-Translator: maboroshin <maboroshin@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.6-dev\n"
+"X-Generator: Weblate 5.7.1-dev\n"
 
 #: data/resources/ui/about.blp:13 data/resources/ui/about.blp.in:13
 msgid "translator-credits"
-msgstr ""
+msgstr "Niek Nooijens, maboroshin, gnuey56"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6 src/gui/window.rs:58
@@ -31,7 +31,7 @@ msgstr "Pipeline"
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:7
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
-msgstr "動画クリエイターをフォロー"
+msgstr "動画クリエイターをチャンネル登録"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
@@ -41,25 +41,24 @@ msgstr "youtube;peertube;video;動画;"
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites."
-msgstr ""
-"Pipeline を使えば、違うウェブサイトを行き来することなく、YouTube と PeerTube "
-"の動画を視聴・ダウンロードすることができます。"
+msgstr "Pipeline で、各サイトを行き来せず YouTube と PeerTube "
+"の動画を視聴したりダウンロード。"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:257
 msgid "Pipeline comes with several features:"
-msgstr "Pipeline はいくつかの機能を搭載しています:"
+msgstr "Pipeline にはこんな機能があります:"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:261
 msgid "Subscribe to channels"
-msgstr "チャンネルを登録"
+msgstr "チャンネル登録"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:262
 msgid "Play videos with any video player"
-msgstr "任意のプレイヤーで動画を再生"
+msgstr "好きなプレイヤーで動画を再生"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:263
 msgid "Filter out unwanted videos in the feed"
-msgstr "除きたい動画をフィードから除外"
+msgstr "新着一覧から不要な動画を除外"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:264
 msgid "Import subscriptions from NewPipe or YouTube"
@@ -71,7 +70,7 @@ msgstr "複数のプラットフォームに対応"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
 msgid "Feed List"
-msgstr "フィードリスト"
+msgstr "新着一覧"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:275
 #: data/resources/ui/feed_item.blp:119 data/resources/ui/watch_later.blp:5
@@ -81,7 +80,7 @@ msgstr "後で見る"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
 msgid "Filter List"
-msgstr "絞り込みリスト"
+msgstr "一覧から除外"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
 #: data/resources/ui/subscription_page.blp:5 data/resources/ui/window.blp:77
@@ -152,7 +151,7 @@ msgstr "設定でダウンローダーを確認してください。"
 #: data/resources/ui/feed_item.blp:152 data/resources/ui/feed_list.blp:38
 #: data/resources/ui/subscription_page.blp:120
 msgid "Close"
-msgstr "終了"
+msgstr "閉じる"
 
 #: data/resources/ui/feed_list.blp:32
 msgid "Failed to Play Video"
@@ -165,7 +164,7 @@ msgstr "設定でプレイヤーを確認してください。"
 #: data/resources/ui/feed_page.blp:9 data/resources/ui/window.blp:53
 #: data/resources/ui/window.blp:54
 msgid "Feed"
-msgstr "フィード"
+msgstr "新着"
 
 #: data/resources/ui/feed_page.blp:18
 msgctxt "accessibility"
@@ -179,11 +178,11 @@ msgstr "再読み込み"
 
 #: data/resources/ui/feed_page.blp:47
 msgid "No Videos Found"
-msgstr "動画が見つかりませんでした"
+msgstr "新着動画なし"
 
 #: data/resources/ui/feed_page.blp:48
 msgid "Your feed will appear once you've added subscriptions"
-msgstr "チャンネル登録後にフィードを表示可能です"
+msgstr "チャンネル登録すると新着動画を表示します"
 
 #: data/resources/ui/feed_page.blp:59
 msgid "Manage Subscriptions…"
@@ -197,29 +196,29 @@ msgstr "除去"
 #: data/resources/ui/filter_page.blp:5 data/resources/ui/window.blp:69
 #: data/resources/ui/window.blp:70
 msgid "Filters"
-msgstr "絞り込み"
+msgstr "除外"
 
 #: data/resources/ui/filter_page.blp:13
 msgctxt "accessibility"
 msgid "Add Filter…"
-msgstr "絞り込みを追加…"
+msgstr "除外条件を追加…"
 
 #: data/resources/ui/filter_page.blp:16
 msgctxt "tooltip"
 msgid "Add Filter…"
-msgstr "絞り込みを追加…"
+msgstr "除外条件を追加…"
 
 #: data/resources/ui/filter_page.blp:38
 msgid "No Filters"
-msgstr "フィルターなし"
+msgstr "除外条件なし"
 
 #: data/resources/ui/filter_page.blp:49
 msgid "Add Filter…"
-msgstr "絞り込みを追加…"
+msgstr "除外条件を追加…"
 
 #: data/resources/ui/filter_page.blp:56
 msgid "Add Filter"
-msgstr "絞り込みを追加"
+msgstr "除外条件を追加"
 
 #: data/resources/ui/filter_page.blp:65
 msgid "Title"
@@ -247,9 +246,8 @@ msgstr "登録チャンネルをインポート"
 msgid ""
 "This will import your subscriptions from exported data from NewPipe or "
 "YouTube."
-msgstr ""
-"これはNewPipeや YouTube からエクスポートしたデータから登録チャンネルをイン"
-"ポートします。"
+msgstr "NewPipeや YouTube "
+"からエクスポートしたデータから登録チャンネルをインポートします。"
 
 #: data/resources/ui/import_window.blp:11
 msgid "NewPipe"
@@ -318,7 +316,7 @@ msgstr "登録チャンネルなし"
 
 #: data/resources/ui/subscription_page.blp:37
 msgid "Subscribe to a Channel…"
-msgstr "チャネル登録する…"
+msgstr "チャンネルを登録…"
 
 #: data/resources/ui/subscription_page.blp:52
 msgid "Add Subscription"
@@ -330,7 +328,7 @@ msgstr "ベースURL"
 
 #: data/resources/ui/subscription_page.blp:70
 msgid "Channel ID or Name"
-msgstr "チャネル ID か名前"
+msgstr "チャンネル ID か名前"
 
 #: data/resources/ui/subscription_page.blp:88
 msgctxt "accessibility"
@@ -354,7 +352,7 @@ msgstr "戻る"
 
 #: data/resources/ui/subscription_page.blp:114
 msgid "Failed to add subscription"
-msgstr "登録チャンネルを追加に失敗しました"
+msgstr "登録チャンネルの追加に失敗しました"
 
 #: data/resources/ui/subscription_page.blp:115
 msgid "Please check your input, internet connection and API URL."
@@ -403,10 +401,9 @@ msgid "Error connecting to the network"
 msgstr "ネットワーク接続のエラー"
 
 #: src/gui/feed/error_label.rs:102
-#, fuzzy
 msgid "Error parsing one subscription"
 msgid_plural "Error parsing {} subscriptions"
-msgstr[0] "{} 登録チャンネルの解析エラー"
+msgstr[0] "{} 個の登録チャンネルに解析エラー"
 
 #: src/gui/feed/error_label.rs:105
 msgid "Some error occured"
@@ -414,7 +411,6 @@ msgstr "エラーが発生しました"
 
 #. Translators: How to display the uploaded date. This is a date format corresponding to <https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers>. E.g. ``%F %T` can expand to "2024-07-08 12:34:30".
 #: src/gui/feed/feed_item_object.rs:108
-#, fuzzy
 msgid "%F %T"
 msgstr "%F %T"
 
@@ -434,10 +430,9 @@ msgstr "YouTubeの登録チャンネル用ファイルを選択"
 msgid ""
 "Note that on Flatpak, there are some more steps required when using a player "
 "external to the Flatpak. For more information, please consult the wiki."
-msgstr ""
-"Flatpak では、Flatpak の外部のプレーヤーを使用する場合、さらにいくつかの手順"
-"が必要になることに注意してください。 詳細については、wiki を参照してくださ"
-"い。"
+msgstr "注・Flatpak では、Flatpak "
+"の外部のプレーヤーを使用する際に、追加の手順が必要です。 詳細は Wiki "
+"をご覧ください。"
 
 #: src/gui/window.rs:210
 msgid "Donate"
