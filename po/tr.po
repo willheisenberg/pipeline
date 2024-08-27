@@ -8,11 +8,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de.schmidhuberj.tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-17 17:19+0200\n"
+"POT-Creation-Date: 2024-08-26 15:57+0200\n"
 "PO-Revision-Date: 2024-06-27 21:09+0000\n"
 "Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
-"Language-Team: Turkish <https://hosted.weblate.org/projects/"
-"schmiddi-on-mobile/pipeline/tr/>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/tr/>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,12 +20,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.7-dev\n"
 
-#: data/resources/ui/about.blp:13 data/resources/ui/about.blp.in:13
-msgid "translator-credits"
-msgstr "Sabri Ünal <yakushabb@gmail.com>"
-
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6 src/gui/window.rs:58
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
+#: data/resources/ui/window.blp:9
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -38,7 +35,7 @@ msgstr "Video oluşturucuları takip edin"
 msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;vidyo;"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:253
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:265
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites."
@@ -46,47 +43,45 @@ msgstr ""
 "Pipeline, farklı web sitelerinde gezinmenize gerek kalmadan YouTube ve "
 "PeerTube videolarını izlemenizi ve indirmenizi sağlar."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:257
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:269
 msgid "Pipeline comes with several features:"
 msgstr "Pipeline çeşitli özelliklerle birlikte gelir:"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:261
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:273
 msgid "Subscribe to channels"
 msgstr "Kanallara abone ol"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:262
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:274
 msgid "Play videos with any video player"
 msgstr "Videoları herhangi bir video oynatıcı ile oynat"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:263
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:275
 msgid "Filter out unwanted videos in the feed"
 msgstr "Akıştaki istenmeyen videoları süz"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:264
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:276
 msgid "Import subscriptions from NewPipe or YouTube"
 msgstr "Abonelikleri YouTube'dan içe aktarma"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:265
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
 msgid "Multiple platforms"
 msgstr "Çoklu platform"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
 msgid "Feed List"
 msgstr "Besleme Listesi"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:275
-#: data/resources/ui/feed_item.blp:119 data/resources/ui/watch_later.blp:5
-#: data/resources/ui/window.blp:61 data/resources/ui/window.blp:62
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
+#: data/resources/ui/window.blp:244 src/gui/video_item.rs:104
 msgid "Watch Later"
 msgstr "Sonra İzle"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:291
 msgid "Filter List"
 msgstr "Listeyi Süz"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
-#: data/resources/ui/subscription_page.blp:5 data/resources/ui/window.blp:77
-#: data/resources/ui/window.blp:78
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:295
+#: data/resources/ui/window.blp:268
 msgid "Subscriptions"
 msgstr "Abonelikler"
 
@@ -115,332 +110,609 @@ msgid "The piped api url"
 msgstr "piped API URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+#, fuzzy
+#| msgid "The piped api url"
+msgid "The piped api urls"
+msgstr "piped API URL"
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+msgid "The peertube api used for searches"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Only show videos of yesterday."
 msgstr "Sadece dünün videolarını göster."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Remove short videos."
 msgstr "Kısa videoları kaldır."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+msgid "Whether the filter is enabled."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
 msgstr "Son aboneliğin eklendiği platform türü."
 
-#: data/resources/ui/feed_item.blp:124
-msgid "Download"
-msgstr "İndir"
-
-#: data/resources/ui/feed_item.blp:129
-msgid "Open in Browser"
-msgstr "Tarayıcıda Aç"
-
-#: data/resources/ui/feed_item.blp:134
-msgid "Copy to Clipboard"
-msgstr "Panoya Kopyala"
-
-#: data/resources/ui/feed_item.blp:139
-msgid "More Information"
-msgstr "Daha Çok Bilgi"
-
-#: data/resources/ui/feed_item.blp:146
-msgid "Failed to Download Video"
-msgstr "Video İndirilemedi"
-
-#: data/resources/ui/feed_item.blp:147
-msgid "Please check your downloader in the preferences."
-msgstr "Lütfen tercihlerden indiricinizi denetleyin."
-
-#: data/resources/ui/feed_item.blp:152 data/resources/ui/feed_list.blp:38
-#: data/resources/ui/subscription_page.blp:120
-msgid "Close"
-msgstr "Kapat"
-
-#: data/resources/ui/feed_list.blp:32
-msgid "Failed to Play Video"
-msgstr "Video Oynatılamadı"
-
-#: data/resources/ui/feed_list.blp:33
-msgid "Please check your player in the preferences."
-msgstr "Lütfen tercihlerden oynatıcınızı denetleyin."
-
-#: data/resources/ui/feed_page.blp:9 data/resources/ui/window.blp:53
-#: data/resources/ui/window.blp:54
-msgid "Feed"
-msgstr "Besleme"
-
-#: data/resources/ui/feed_page.blp:18
-msgctxt "accessibility"
-msgid "Reload"
-msgstr "Yeniden Yükle"
-
-#: data/resources/ui/feed_page.blp:22
-msgctxt "tooltip"
-msgid "Reload"
-msgstr "Yeniden Yükle"
-
-#: data/resources/ui/feed_page.blp:47
-msgid "No Videos Found"
-msgstr "Video Bulunamadı"
-
-#: data/resources/ui/feed_page.blp:48
-msgid "Your feed will appear once you've added subscriptions"
-msgstr "Abonelikler ekledikten sonra akış görünecek"
-
-#: data/resources/ui/feed_page.blp:59
-msgid "Manage Subscriptions…"
-msgstr "Abonelikleri Yönet…"
-
-#: data/resources/ui/filter_item.blp:69
-#: data/resources/ui/subscription_item.blp:74
-msgid "Remove"
-msgstr "Kaldır"
-
-#: data/resources/ui/filter_page.blp:5 data/resources/ui/window.blp:69
-#: data/resources/ui/window.blp:70
-msgid "Filters"
-msgstr "Süzgeçler"
-
-#: data/resources/ui/filter_page.blp:13
-msgctxt "accessibility"
-msgid "Add Filter…"
-msgstr "Süzgeç Ekle…"
-
-#: data/resources/ui/filter_page.blp:16
-msgctxt "tooltip"
-msgid "Add Filter…"
-msgstr "Süzgeç Ekle…"
-
-#: data/resources/ui/filter_page.blp:38
-msgid "No Filters"
-msgstr "Süzgeç Yok"
-
-#: data/resources/ui/filter_page.blp:49
-msgid "Add Filter…"
-msgstr "Süzgeç Ekle…"
-
-#: data/resources/ui/filter_page.blp:56
-msgid "Add Filter"
-msgstr "Süzgeç Ekle"
-
-#: data/resources/ui/filter_page.blp:65
-msgid "Title"
-msgstr "Başlık"
-
-#: data/resources/ui/filter_page.blp:69
-msgid "Channel Name"
-msgstr "Kanal Adı"
-
-#: data/resources/ui/filter_page.blp:76 data/resources/ui/import_window.blp:13
-#: data/resources/ui/subscription_page.blp:77
-msgid "Cancel"
-msgstr "İptal"
-
-#: data/resources/ui/filter_page.blp:77
-#: data/resources/ui/subscription_page.blp:78
-msgid "Add"
-msgstr "Ekle"
-
-#: data/resources/ui/import_window.blp:5
-msgid "Import Subscriptions"
-msgstr "Abonelikleri İçe Aktar"
-
-#: data/resources/ui/import_window.blp:6
-msgid ""
-"This will import your subscriptions from exported data from NewPipe or "
-"YouTube."
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+msgid "Whether to reload when starting the application."
 msgstr ""
-"Abonelikleriniz NewPipe ya da YouTube'dan dışa aktarılan verilerden içe "
-"aktaracak."
 
-#: data/resources/ui/import_window.blp:11
-msgid "NewPipe"
-msgstr "NewPipe"
+#: data/resources/ui/error_dialog.blp:12
+msgid "Errors"
+msgstr ""
 
-#: data/resources/ui/import_window.blp:12
-msgid "YouTube"
-msgstr "YouTube"
+#: data/resources/ui/error_dialog.blp:23
+msgid "Clear Errors"
+msgstr ""
 
-#: data/resources/ui/preferences_window.ui:11
+#: data/resources/ui/filter_dialog.blp:6
+#: data/resources/ui/preferences_dialog.blp:6
+#: data/resources/ui/preferences_dialog.blp:10
+#: data/resources/ui/shortcuts.blp:23
 msgid "General"
 msgstr "Genel"
 
-#: data/resources/ui/preferences_window.ui:15
-msgid "Programs"
-msgstr "Programlar"
-
-#: data/resources/ui/preferences_window.ui:19
-#: data/resources/ui/preferences_window.ui:32
-msgid "Player"
-msgstr "Oynatıcı"
-
-#: data/resources/ui/preferences_window.ui:37
-msgid "Downloader"
-msgstr "İndirici"
-
-#: data/resources/ui/preferences_window.ui:44
-msgid "APIs"
-msgstr "API'ler"
-
-#: data/resources/ui/preferences_window.ui:45
+#: data/resources/ui/filter_dialog.blp:13
 msgid ""
-"For a complete list of public APIs, see the <a href=\"https://github.com/"
-"TeamPiped/Piped/wiki/Instances\">Instances page</a>."
+"Filters are currently disabled. Those settings will not have an effect until "
+"you enable filters again."
 msgstr ""
-"Genel API'lerin tam listesi için <a href=\"https://github.com/TeamPiped/"
-"Piped/wiki/Instances\">Örnekler sayfasına</a> bakın."
 
-#: data/resources/ui/preferences_window.ui:48
-msgid "Piped API"
-msgstr "Borulu API"
+#: data/resources/ui/filter_dialog.blp:18
+#, fuzzy
+#| msgid "No Filters"
+msgid "General Filters"
+msgstr "Süzgeç Yok"
 
-#: data/resources/ui/preferences_window.ui:60
-msgid "Custom Piped API"
-msgstr "Özel Borulu API"
-
-#: data/resources/ui/preferences_window.ui:67
-msgid "Other"
-msgstr "Diğer"
-
-#: data/resources/ui/preferences_window.ui:70
-msgid "Show only Videos from Yesterday"
-msgstr "Yalnızca Dünkü Videoları Göster"
-
-#: data/resources/ui/preferences_window.ui:81
-msgid "Remove Short Videos"
+#: data/resources/ui/filter_dialog.blp:21
+#, fuzzy
+#| msgid "Remove Short Videos"
+msgid "Hide Short Videos"
 msgstr "Kısa Videoları Kaldır"
 
-#: data/resources/ui/preferences_window.ui:82
-msgid "Removes all videos shorter than 1 minute"
+#: data/resources/ui/filter_dialog.blp:22
+#, fuzzy
+#| msgid "Removes all videos shorter than 1 minute"
+msgid "Hide videos shorter than one minute."
 msgstr "Bir dakikadan kısa tüm videoları kaldırır"
 
-#: data/resources/ui/subscription_page.blp:26
-msgid "No Subscriptions"
-msgstr "Abonelik Yok"
+#: data/resources/ui/filter_dialog.blp:26
+#, fuzzy
+#| msgid "Show only Videos from Yesterday"
+msgid "Hide Videos from Today"
+msgstr "Yalnızca Dünkü Videoları Göster"
 
-#: data/resources/ui/subscription_page.blp:37
-msgid "Subscribe to a Channel…"
-msgstr "Bir Kanala Abone Ol…"
+#: data/resources/ui/filter_dialog.blp:27
+msgid "Hide videos which came out today"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:52
-msgid "Add Subscription"
-msgstr "Abonelik Ekle"
+#: data/resources/ui/filter_dialog.blp:32
+#, fuzzy
+#| msgid "No Filters"
+msgid "Custom Filters"
+msgstr "Süzgeç Yok"
 
-#: data/resources/ui/subscription_page.blp:64
-msgid "Base URL"
-msgstr "Temel URL"
+#: data/resources/ui/filter_dialog.blp:33
+msgid ""
+"Filter out videos that contain a given title and were uploaded by a given "
+"channel name"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:70
-msgid "Channel ID or Name"
-msgstr "Kanal Kimliği ya da Adı"
+#: data/resources/ui/filter_dialog.blp:51
+#, fuzzy
+#| msgid "Title"
+msgid "Video Title"
+msgstr "Başlık"
 
-#: data/resources/ui/subscription_page.blp:88
-msgctxt "accessibility"
-msgid "Add Subscription…"
-msgstr "Abonelik Ekle…"
+#: data/resources/ui/filter_dialog.blp:55
+msgid "Channel Name"
+msgstr "Kanal Adı"
 
-#: data/resources/ui/subscription_page.blp:91
-msgctxt "tooltip"
-msgid "Add Subscription…"
-msgstr "Abonelik Ekle…"
+#: data/resources/ui/filter_dialog.blp:63
+msgid "Add Filter"
+msgstr "Süzgeç Ekle"
 
-#: data/resources/ui/subscription_page.blp:101
-msgctxt "accessibility"
-msgid "Go back to subscription list"
-msgstr "Abonelik listesine geri dön"
+#: data/resources/ui/preferences_dialog.blp:13
+msgid "Reload on Startup"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:104
-msgctxt "tooltip"
-msgid "Go back"
-msgstr "Geri git"
+#: data/resources/ui/preferences_dialog.blp:18
+#, fuzzy
+#| msgid "Programs"
+msgid "External Programs"
+msgstr "Programlar"
 
-#: data/resources/ui/subscription_page.blp:114
-msgid "Failed to add subscription"
-msgstr "Abonelik eklenemedi"
+#: data/resources/ui/preferences_dialog.blp:21
+msgid "External Video Player"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:115
-msgid "Please check your input, internet connection and API URL."
-msgstr "Lütfen girdinizi, internet bağlantınızı ve API URL'nizi denetleyin."
+#: data/resources/ui/preferences_dialog.blp:29
+#, fuzzy
+#| msgid "Piped API"
+msgid "Piped APIs"
+msgstr "Borulu API"
 
-#: data/resources/ui/video_information_window.blp:19
-msgid "Video Information"
-msgstr "Video Bilgileri"
+#: data/resources/ui/preferences_dialog.blp:30
+msgid ""
+"The Piped instances Pipeline will use to fetch YouTube videos from. The "
+"first instance will be primarily used, while the other instances are "
+"fallbacks in case the previous instances all failed. For a complete list of "
+"public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
+"Instances\">Instances page</a>."
+msgstr ""
 
-#: data/resources/ui/watch_later.blp:20
-msgid "Everything Watched"
-msgstr "Her Şey İzlendi"
+#: data/resources/ui/preferences_dialog.blp:42
+#, fuzzy
+#| msgid "Preferences"
+msgid "Peertube Preferences"
+msgstr "Tercihler"
 
-#: data/resources/ui/watch_later.blp:21
-msgid "How about going outside?"
-msgstr "Dışarı çıkmaya ne dersin?"
+#: data/resources/ui/preferences_dialog.blp:45
+msgid "Search Instance"
+msgstr ""
 
-#: data/resources/ui/window.blp:42
-msgctxt "accessibility"
-msgid "Primary menu"
-msgstr "Ana menü"
+#: data/resources/ui/shortcuts.blp:8
+msgid "Application"
+msgstr ""
 
-#: data/resources/ui/window.blp:45
-msgctxt "tooltip"
-msgid "Primary menu"
-msgstr "Ana menü"
+#: data/resources/ui/shortcuts.blp:12
+#, fuzzy
+#| msgid "Subscribe to channels"
+msgid "Bookmark Video or Subscribe to Channel"
+msgstr "Kanallara abone ol"
+
+#: data/resources/ui/shortcuts.blp:17
+msgid "Reload Video Feed or Channel Page"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:28 data/resources/ui/window.blp:142
+#: data/resources/ui/window.blp:292
+msgid "Search"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:33
+msgid "Go Back"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:38
+msgid "Quit"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:43
+#, fuzzy
+#| msgid "Keyboard Shortcuts"
+msgid "Show Shortcuts"
+msgstr "Klavye Kısayolları"
+
+#: data/resources/ui/shortcuts.blp:48
+#, fuzzy
+#| msgid "Preferences"
+msgid "Show Preferences"
+msgstr "Tercihler"
+
+#: data/resources/ui/shortcuts.blp:53
+msgid "Open Menu"
+msgstr ""
+
+#: data/resources/ui/video_page.blp:43
+msgid "Video is Playing Externally"
+msgstr ""
+
+#. I don't think this will ever be shown.
+#: data/resources/ui/window.blp:30
+msgid "Main Page"
+msgstr ""
+
+#: data/resources/ui/window.blp:51 data/resources/ui/window.blp:130
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Reload"
+msgid "Reload"
+msgstr "Yeniden Yükle"
 
 #: data/resources/ui/window.blp:95
-msgid "Import…"
-msgstr "İçe Aktar…"
+msgid "Video"
+msgstr ""
 
-#: data/resources/ui/window.blp:100
+#: data/resources/ui/window.blp:105
+#, fuzzy
+#| msgid "Channel Name"
+msgid "Channel"
+msgstr "Kanal Adı"
+
+#. I don't think this will ever be shown.
+#: data/resources/ui/window.blp:118
+msgid "Sidebar"
+msgstr ""
+
+#: data/resources/ui/window.blp:149
+msgctxt "accessibility"
+msgid "Primary menu"
+msgstr "Ana menü"
+
+#: data/resources/ui/window.blp:153
+msgctxt "tooltip"
+msgid "Primary menu"
+msgstr "Ana menü"
+
+#: data/resources/ui/window.blp:178
+msgid "Search for Videos and Channels"
+msgstr ""
+
+#: data/resources/ui/window.blp:193
+msgid "Feed"
+msgstr "Besleme"
+
+#: data/resources/ui/window.blp:218 data/resources/ui/window.blp:275
+#, fuzzy
+#| msgid "No Subscriptions"
+msgid "No Subscriptions Yet"
+msgstr "Abonelik Yok"
+
+#: data/resources/ui/window.blp:219 data/resources/ui/window.blp:276
+#, fuzzy
+#| msgid "Subscribe to channels"
+msgid "Subscribe to channels first"
+msgstr "Kanallara abone ol"
+
+#: data/resources/ui/window.blp:226
+msgid "Loading Videos"
+msgstr ""
+
+#: data/resources/ui/window.blp:234 data/resources/ui/window.blp:259
+#, fuzzy
+#| msgid "No Videos Found"
+msgid "No Videos"
+msgstr "Video Bulunamadı"
+
+#: data/resources/ui/window.blp:235
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Reload"
+msgid "Try Reloading"
+msgstr "Yeniden Yükle"
+
+#: data/resources/ui/window.blp:260
+msgid "Add videos to your watch later list to display them here"
+msgstr ""
+
+#: data/resources/ui/window.blp:318
+msgid "Searching"
+msgstr ""
+
+#: data/resources/ui/window.blp:329
+msgid "Show"
+msgstr ""
+
+#: data/resources/ui/window.blp:336
+#, fuzzy
+#| msgid "No Filters"
+msgid "Manage Filters"
+msgstr "Süzgeç Yok"
+
+#: data/resources/ui/window.blp:342
+#, fuzzy
+#| msgid "No Filters"
+msgid "Toggle Filters"
+msgstr "Süzgeç Yok"
+
+#: data/resources/ui/window.blp:354
 msgid "Preferences"
 msgstr "Tercihler"
 
-#: data/resources/ui/window.blp:105
+#: data/resources/ui/window.blp:359
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
-#: data/resources/ui/window.blp:110
+#: data/resources/ui/window.blp:363
 msgid "About Pipeline"
 msgstr "Pipeline Hakkında"
 
-#: src/gui/feed/error_label.rs:100
-msgid "Error connecting to the network"
-msgstr "Ağa bağlanırken hata"
+#: src/backend/search_stream.rs:96
+#, fuzzy
+#| msgid "Error parsing one subscription"
+#| msgid_plural "Error parsing {} subscriptions"
+msgid "Error searching one platform"
+msgstr "Abonelik ayrıştırılırken hata"
 
-#: src/gui/feed/error_label.rs:102
-msgid "Error parsing one subscription"
-msgid_plural "Error parsing {} subscriptions"
+#: src/backend/video_fetcher_stream.rs:130
+#, fuzzy
+#| msgid "Error parsing one subscription"
+#| msgid_plural "Error parsing {} subscriptions"
+msgid "Error loading one channel"
+msgid_plural "Error loading {} channels"
 msgstr[0] "Abonelik ayrıştırılırken hata"
 msgstr[1] "{} abonelik ayrıştırılırken hata"
 
-#: src/gui/feed/error_label.rs:105
-msgid "Some error occured"
-msgstr "Hata oluştu"
-
-#. Translators: How to display the uploaded date. This is a date format corresponding to <https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers>. E.g. ``%F %T` can expand to "2024-07-08 12:34:30".
-#: src/gui/feed/feed_item_object.rs:108
-msgid "%F %T"
-msgstr "%F %T"
-
-#: src/gui/import_window.rs:34
-msgid "Select NewPipe subscriptions file"
-msgstr "NewPipe abonelik dosyası seç"
-
-#: src/gui/import_window.rs:46 src/gui/import_window.rs:74
-msgid "Failure to import subscriptions"
-msgstr "Abonelikler içe aktarılamadı"
-
-#: src/gui/import_window.rs:62
-msgid "Select YouTube subscription file"
-msgstr "YouTube abonelik dosyası seç"
-
-#: src/gui/preferences_window.rs:135
-msgid ""
-"Note that on Flatpak, there are some more steps required when using a player "
-"external to the Flatpak. For more information, please consult the wiki."
+#: src/gui/channel_item.rs:86 src/gui/window.rs:236
+msgid "Unsubscribe"
 msgstr ""
-"Flatpak ile Flatpak dışından oynatıcı kullanıldığında kimi ek adımların "
-"gerekli olduğunu unutmayın. Daha çok bilgi için wiki'ye bakın."
 
-#: src/gui/window.rs:210
-msgid "Donate"
-msgstr "Bağış Yap"
+#: src/gui/channel_item.rs:91 src/gui/window.rs:238
+#, fuzzy
+#| msgid "Subscriptions"
+msgid "Subscribe"
+msgstr "Abonelikler"
+
+#: src/gui/channel_page.rs:34
+#, fuzzy
+#| msgid "Failed to Download Video"
+msgid "Failed to load channel data"
+msgstr "Video İndirilemedi"
+
+#: src/gui/channel_page.rs:219 src/gui/video_page.rs:264
+msgid "one subscriber"
+msgid_plural "{} subscribers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/preferences_dialog.rs:238
+#, fuzzy
+#| msgid "Piped API"
+msgid "New Piped API"
+msgstr "Borulu API"
+
+#. Note to translators: Format numbers compactly. For numbers at least one billion.
+#: src/gui/utility.rs:51
+msgctxt "number-formatting"
+msgid "{}B"
+msgstr ""
+
+#. Note to translators: Format numbers compactly. For numbers at least one million.
+#: src/gui/utility.rs:55
+msgctxt "number-formatting"
+msgid "{}M"
+msgstr ""
+
+#. Note to translators: Format numbers compactly. For numbers at least one thousand.
+#: src/gui/utility.rs:59
+msgctxt "number-formatting"
+msgid "{}K"
+msgstr ""
+
+#. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+#: src/gui/utility.rs:83
+msgid "%H:%M"
+msgstr ""
+
+#: src/gui/utility.rs:85
+msgid "Tomorrow"
+msgstr ""
+
+#: src/gui/utility.rs:87
+msgid "Yesterday"
+msgstr ""
+
+#. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+#: src/gui/utility.rs:90
+msgid "%a, %d. %B"
+msgstr ""
+
+#. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+#: src/gui/utility.rs:93
+msgid "%Y-%m-%d"
+msgstr ""
+
+#: src/gui/video_item.rs:99
+#, fuzzy
+#| msgid "Watch Later"
+msgid "Remove from Watch Later"
+msgstr "Sonra İzle"
+
+#: src/gui/video_item.rs:110
+msgid "Play with External Player"
+msgstr ""
+
+#: src/gui/video_page.rs:115
+#, fuzzy
+#| msgid "Play videos with any video player"
+msgid "Failed to spawn video player"
+msgstr "Videoları herhangi bir video oynatıcı ile oynat"
+
+#: src/gui/video_page.rs:238
+#, fuzzy
+#| msgid "Failed to Play Video"
+msgid "Failed to populate video information"
+msgstr "Video Oynatılamadı"
+
+#: src/gui/video_page.rs:249
+#, fuzzy
+#| msgid "Failed to add subscription"
+msgid "Failed to channel information"
+msgstr "Abonelik eklenemedi"
+
+#: src/gui/video_page.rs:273
+msgid "Uploaded {}"
+msgstr ""
+
+#: src/gui/window.rs:69
+msgid "One Error"
+msgid_plural "{} Errors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/window.rs:213
+msgid "Remove this video from the watch-later list"
+msgstr ""
+
+#: src/gui/window.rs:215
+msgid "Add this video to the watch-later list"
+msgstr ""
+
+#: src/gui/window.rs:548
+#, fuzzy
+#| msgid "Failed to add subscription"
+msgid "Failed to set up application"
+msgstr "Abonelik eklenemedi"
+
+#~ msgid "translator-credits"
+#~ msgstr "Sabri Ünal <yakushabb@gmail.com>"
+
+#~ msgid "Download"
+#~ msgstr "İndir"
+
+#~ msgid "Open in Browser"
+#~ msgstr "Tarayıcıda Aç"
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "Panoya Kopyala"
+
+#~ msgid "More Information"
+#~ msgstr "Daha Çok Bilgi"
+
+#~ msgid "Please check your downloader in the preferences."
+#~ msgstr "Lütfen tercihlerden indiricinizi denetleyin."
+
+#~ msgid "Close"
+#~ msgstr "Kapat"
+
+#~ msgid "Please check your player in the preferences."
+#~ msgstr "Lütfen tercihlerden oynatıcınızı denetleyin."
+
+#~ msgctxt "tooltip"
+#~ msgid "Reload"
+#~ msgstr "Yeniden Yükle"
+
+#~ msgid "Your feed will appear once you've added subscriptions"
+#~ msgstr "Abonelikler ekledikten sonra akış görünecek"
+
+#~ msgid "Manage Subscriptions…"
+#~ msgstr "Abonelikleri Yönet…"
+
+#~ msgid "Remove"
+#~ msgstr "Kaldır"
+
+#~ msgid "Filters"
+#~ msgstr "Süzgeçler"
+
+#~ msgctxt "accessibility"
+#~ msgid "Add Filter…"
+#~ msgstr "Süzgeç Ekle…"
+
+#~ msgctxt "tooltip"
+#~ msgid "Add Filter…"
+#~ msgstr "Süzgeç Ekle…"
+
+#~ msgid "Add Filter…"
+#~ msgstr "Süzgeç Ekle…"
+
+#~ msgid "Cancel"
+#~ msgstr "İptal"
+
+#~ msgid "Add"
+#~ msgstr "Ekle"
+
+#~ msgid "Import Subscriptions"
+#~ msgstr "Abonelikleri İçe Aktar"
+
+#~ msgid ""
+#~ "This will import your subscriptions from exported data from NewPipe or "
+#~ "YouTube."
+#~ msgstr ""
+#~ "Abonelikleriniz NewPipe ya da YouTube'dan dışa aktarılan verilerden içe "
+#~ "aktaracak."
+
+#~ msgid "NewPipe"
+#~ msgstr "NewPipe"
+
+#~ msgid "YouTube"
+#~ msgstr "YouTube"
+
+#~ msgid "Player"
+#~ msgstr "Oynatıcı"
+
+#~ msgid "Downloader"
+#~ msgstr "İndirici"
+
+#~ msgid "APIs"
+#~ msgstr "API'ler"
+
+#~ msgid ""
+#~ "For a complete list of public APIs, see the <a href=\"https://github.com/"
+#~ "TeamPiped/Piped/wiki/Instances\">Instances page</a>."
+#~ msgstr ""
+#~ "Genel API'lerin tam listesi için <a href=\"https://github.com/TeamPiped/"
+#~ "Piped/wiki/Instances\">Örnekler sayfasına</a> bakın."
+
+#~ msgid "Custom Piped API"
+#~ msgstr "Özel Borulu API"
+
+#~ msgid "Other"
+#~ msgstr "Diğer"
+
+#~ msgid "Subscribe to a Channel…"
+#~ msgstr "Bir Kanala Abone Ol…"
+
+#~ msgid "Add Subscription"
+#~ msgstr "Abonelik Ekle"
+
+#~ msgid "Base URL"
+#~ msgstr "Temel URL"
+
+#~ msgid "Channel ID or Name"
+#~ msgstr "Kanal Kimliği ya da Adı"
+
+#~ msgctxt "accessibility"
+#~ msgid "Add Subscription…"
+#~ msgstr "Abonelik Ekle…"
+
+#~ msgctxt "tooltip"
+#~ msgid "Add Subscription…"
+#~ msgstr "Abonelik Ekle…"
+
+#~ msgctxt "accessibility"
+#~ msgid "Go back to subscription list"
+#~ msgstr "Abonelik listesine geri dön"
+
+#~ msgctxt "tooltip"
+#~ msgid "Go back"
+#~ msgstr "Geri git"
+
+#~ msgid "Please check your input, internet connection and API URL."
+#~ msgstr "Lütfen girdinizi, internet bağlantınızı ve API URL'nizi denetleyin."
+
+#~ msgid "Video Information"
+#~ msgstr "Video Bilgileri"
+
+#~ msgid "Everything Watched"
+#~ msgstr "Her Şey İzlendi"
+
+#~ msgid "How about going outside?"
+#~ msgstr "Dışarı çıkmaya ne dersin?"
+
+#~ msgid "Import…"
+#~ msgstr "İçe Aktar…"
+
+#~ msgid "Error connecting to the network"
+#~ msgstr "Ağa bağlanırken hata"
+
+#~ msgid "Some error occured"
+#~ msgstr "Hata oluştu"
+
+#~ msgid "%F %T"
+#~ msgstr "%F %T"
+
+#~ msgid "Select NewPipe subscriptions file"
+#~ msgstr "NewPipe abonelik dosyası seç"
+
+#~ msgid "Failure to import subscriptions"
+#~ msgstr "Abonelikler içe aktarılamadı"
+
+#~ msgid "Select YouTube subscription file"
+#~ msgstr "YouTube abonelik dosyası seç"
+
+#~ msgid ""
+#~ "Note that on Flatpak, there are some more steps required when using a "
+#~ "player external to the Flatpak. For more information, please consult the "
+#~ "wiki."
+#~ msgstr ""
+#~ "Flatpak ile Flatpak dışından oynatıcı kullanıldığında kimi ek adımların "
+#~ "gerekli olduğunu unutmayın. Daha çok bilgi için wiki'ye bakın."
+
+#~ msgid "Donate"
+#~ msgstr "Bağış Yap"
 
 #~ msgid "Julian Schmidhuber"
 #~ msgstr "Julian Schmidhuber"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-17 17:19+0200\n"
+"POT-Creation-Date: 2024-08-26 15:57+0200\n"
 "PO-Revision-Date: 2024-01-14 12:30+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -19,12 +19,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.4-dev\n"
 
-#: data/resources/ui/about.blp:13 data/resources/ui/about.blp.in:13
-msgid "translator-credits"
-msgstr "دانیال بهزادی <dani.behzi@ubuntu.com>"
-
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6 src/gui/window.rs:58
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
+#: data/resources/ui/window.blp:9
 #, fuzzy
 msgid "Pipeline"
 msgstr "دربارهٔ خط لوله"
@@ -38,57 +35,55 @@ msgstr ""
 msgid "youtube;peertube;video;"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:253
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:265
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:257
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:269
 msgid "Pipeline comes with several features:"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:261
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:273
 #, fuzzy
 msgid "Subscribe to channels"
 msgstr "اشتراک یک کانال…"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:262
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:274
 msgid "Play videos with any video player"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:263
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:275
 msgid "Filter out unwanted videos in the feed"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:264
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:276
 #, fuzzy
 msgid "Import subscriptions from NewPipe or YouTube"
 msgstr "اشتراک‌هایتان را از نیوپایپ یا یوتوب وارد می‌کند."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:265
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
 msgid "Multiple platforms"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
 #, fuzzy
 msgid "Feed List"
 msgstr "خوراک"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:275
-#: data/resources/ui/feed_item.blp:119 data/resources/ui/watch_later.blp:5
-#: data/resources/ui/window.blp:61 data/resources/ui/window.blp:62
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
+#: data/resources/ui/window.blp:244 src/gui/video_item.rs:104
 msgid "Watch Later"
 msgstr "بعداً"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:291
 #, fuzzy
 msgid "Filter List"
 msgstr "پالایه‌ها"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
-#: data/resources/ui/subscription_page.blp:5 data/resources/ui/window.blp:77
-#: data/resources/ui/window.blp:78
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:295
+#: data/resources/ui/window.blp:268
 msgid "Subscriptions"
 msgstr "اشتراک‌ها"
 
@@ -117,334 +112,596 @@ msgid "The piped api url"
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+msgid "The piped api urls"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+msgid "The peertube api used for searches"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 #, fuzzy
 msgid "Only show videos of yesterday."
 msgstr "فقط نمایش ویدیوها از دیروز"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 #, fuzzy
 msgid "Remove short videos."
 msgstr "برداشتن ویدیوهای کوتاه"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+msgid "Whether the filter is enabled."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
 msgstr ""
 
-#: data/resources/ui/feed_item.blp:124
-msgid "Download"
-msgstr "بارگیری"
-
-#: data/resources/ui/feed_item.blp:129
-msgid "Open in Browser"
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+msgid "Whether to reload when starting the application."
 msgstr ""
 
-#: data/resources/ui/feed_item.blp:134
-msgid "Copy to Clipboard"
-msgstr "رونوشت در تخته‌گیره"
+#: data/resources/ui/error_dialog.blp:12
+msgid "Errors"
+msgstr ""
 
-#: data/resources/ui/feed_item.blp:139
-msgid "More Information"
-msgstr "اطّلاعات بیش‌تر"
+#: data/resources/ui/error_dialog.blp:23
+msgid "Clear Errors"
+msgstr ""
 
-#: data/resources/ui/feed_item.blp:146
-#, fuzzy
-msgid "Failed to Download Video"
-msgstr "شکست در بارگیری ویدیو"
-
-#: data/resources/ui/feed_item.blp:147
-#, fuzzy
-msgid "Please check your downloader in the preferences."
-msgstr "لطفاً بارگیرتان را در تنظیمات بررسی کنید."
-
-#: data/resources/ui/feed_item.blp:152 data/resources/ui/feed_list.blp:38
-#: data/resources/ui/subscription_page.blp:120
-msgid "Close"
-msgstr "بستن"
-
-#: data/resources/ui/feed_list.blp:32
-#, fuzzy
-msgid "Failed to Play Video"
-msgstr "شکست در پخش ویدیو"
-
-#: data/resources/ui/feed_list.blp:33
-#, fuzzy
-msgid "Please check your player in the preferences."
-msgstr "لطفاً پخش‌کننده‌تان را در تنظیمات بررسی کنید."
-
-#: data/resources/ui/feed_page.blp:9 data/resources/ui/window.blp:53
-#: data/resources/ui/window.blp:54
-msgid "Feed"
-msgstr "خوراک"
-
-#: data/resources/ui/feed_page.blp:18
-msgctxt "accessibility"
-msgid "Reload"
-msgstr "بازخوانی"
-
-#: data/resources/ui/feed_page.blp:22
-msgctxt "tooltip"
-msgid "Reload"
-msgstr "بازخوانی"
-
-#: data/resources/ui/feed_page.blp:47
-msgid "No Videos Found"
-msgstr "هیچ ویدیویی پیدا نشد"
-
-#: data/resources/ui/feed_page.blp:48
-msgid "Your feed will appear once you've added subscriptions"
-msgstr "خوراکتان پس از افزودن اشتراک‌هایتان ظاهر خواهد شد"
-
-#: data/resources/ui/feed_page.blp:59
-msgid "Manage Subscriptions…"
-msgstr "مدیریت اشتراک‌ها…"
-
-#: data/resources/ui/filter_item.blp:69
-#: data/resources/ui/subscription_item.blp:74
-msgid "Remove"
-msgstr "برداشتن"
-
-#: data/resources/ui/filter_page.blp:5 data/resources/ui/window.blp:69
-#: data/resources/ui/window.blp:70
-msgid "Filters"
-msgstr "پالایه‌ها"
-
-#: data/resources/ui/filter_page.blp:13
-msgctxt "accessibility"
-msgid "Add Filter…"
-msgstr "افزودن پالایه…"
-
-#: data/resources/ui/filter_page.blp:16
-msgctxt "tooltip"
-msgid "Add Filter…"
-msgstr "افزودن پالایه…"
-
-#: data/resources/ui/filter_page.blp:38
-msgid "No Filters"
-msgstr "بدون پالایه"
-
-#: data/resources/ui/filter_page.blp:49
-msgid "Add Filter…"
-msgstr "افزودن پالایه…"
-
-#: data/resources/ui/filter_page.blp:56
-msgid "Add Filter"
-msgstr "افزودن پالایه"
-
-#: data/resources/ui/filter_page.blp:65
-msgid "Title"
-msgstr "عنوان"
-
-#: data/resources/ui/filter_page.blp:69
-msgid "Channel Name"
-msgstr "نام کانال"
-
-#: data/resources/ui/filter_page.blp:76 data/resources/ui/import_window.blp:13
-#: data/resources/ui/subscription_page.blp:77
-msgid "Cancel"
-msgstr "لغو"
-
-#: data/resources/ui/filter_page.blp:77
-#: data/resources/ui/subscription_page.blp:78
-msgid "Add"
-msgstr "افزودن"
-
-#: data/resources/ui/import_window.blp:5
-msgid "Import Subscriptions"
-msgstr "درون‌ریزی اشتراک‌ها"
-
-#: data/resources/ui/import_window.blp:6
-msgid ""
-"This will import your subscriptions from exported data from NewPipe or "
-"YouTube."
-msgstr "اشتراک‌هایتان را از نیوپایپ یا یوتوب وارد می‌کند."
-
-#: data/resources/ui/import_window.blp:11
-msgid "NewPipe"
-msgstr "نیوپایپ"
-
-#: data/resources/ui/import_window.blp:12
-msgid "YouTube"
-msgstr "یوتوب"
-
-#: data/resources/ui/preferences_window.ui:11
+#: data/resources/ui/filter_dialog.blp:6
+#: data/resources/ui/preferences_dialog.blp:6
+#: data/resources/ui/preferences_dialog.blp:10
+#: data/resources/ui/shortcuts.blp:23
 msgid "General"
 msgstr "عمومی"
 
-#: data/resources/ui/preferences_window.ui:15
-msgid "Programs"
-msgstr "برنامه‌ها"
-
-#: data/resources/ui/preferences_window.ui:19
-#: data/resources/ui/preferences_window.ui:32
-msgid "Player"
-msgstr "پخش‌کننده"
-
-#: data/resources/ui/preferences_window.ui:37
-msgid "Downloader"
-msgstr "بارگیر"
-
-#: data/resources/ui/preferences_window.ui:44
-msgid "APIs"
-msgstr "APIها"
-
-#: data/resources/ui/preferences_window.ui:45
+#: data/resources/ui/filter_dialog.blp:13
 msgid ""
-"For a complete list of public APIs, see the <a href=\"https://github.com/"
-"TeamPiped/Piped/wiki/Instances\">Instances page</a>."
+"Filters are currently disabled. Those settings will not have an effect until "
+"you enable filters again."
 msgstr ""
-"برای سیاهه‌ای کامل از APIهای همگانی <a href=\"https://github.com/TeamPiped/"
-"Piped/wiki/Instances\">صفحهٔ نمونه‌ها</a> را ببینید."
 
-#: data/resources/ui/preferences_window.ui:48
-msgid "Piped API"
-msgstr "API پایپد"
+#: data/resources/ui/filter_dialog.blp:18
+#, fuzzy
+#| msgid "No Filters"
+msgid "General Filters"
+msgstr "بدون پالایه"
 
-#: data/resources/ui/preferences_window.ui:60
-msgid "Custom Piped API"
-msgstr "API سفارشی پایپد"
-
-#: data/resources/ui/preferences_window.ui:67
-msgid "Other"
-msgstr "دیگر"
-
-#: data/resources/ui/preferences_window.ui:70
-msgid "Show only Videos from Yesterday"
-msgstr "فقط نمایش ویدیوها از دیروز"
-
-#: data/resources/ui/preferences_window.ui:81
-msgid "Remove Short Videos"
+#: data/resources/ui/filter_dialog.blp:21
+#, fuzzy
+#| msgid "Remove Short Videos"
+msgid "Hide Short Videos"
 msgstr "برداشتن ویدیوهای کوتاه"
 
-#: data/resources/ui/preferences_window.ui:82
-msgid "Removes all videos shorter than 1 minute"
+#: data/resources/ui/filter_dialog.blp:22
+#, fuzzy
+#| msgid "Removes all videos shorter than 1 minute"
+msgid "Hide videos shorter than one minute."
 msgstr "برداشتن همهٔ ویدیوهای کوتاه‌تر از ۱ دقیقه"
 
-#: data/resources/ui/subscription_page.blp:26
-msgid "No Subscriptions"
-msgstr "بدون اشتراک"
+#: data/resources/ui/filter_dialog.blp:26
+#, fuzzy
+#| msgid "Show only Videos from Yesterday"
+msgid "Hide Videos from Today"
+msgstr "فقط نمایش ویدیوها از دیروز"
 
-#: data/resources/ui/subscription_page.blp:37
-msgid "Subscribe to a Channel…"
+#: data/resources/ui/filter_dialog.blp:27
+msgid "Hide videos which came out today"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:32
+#, fuzzy
+#| msgid "No Filters"
+msgid "Custom Filters"
+msgstr "بدون پالایه"
+
+#: data/resources/ui/filter_dialog.blp:33
+msgid ""
+"Filter out videos that contain a given title and were uploaded by a given "
+"channel name"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:51
+#, fuzzy
+#| msgid "Title"
+msgid "Video Title"
+msgstr "عنوان"
+
+#: data/resources/ui/filter_dialog.blp:55
+msgid "Channel Name"
+msgstr "نام کانال"
+
+#: data/resources/ui/filter_dialog.blp:63
+msgid "Add Filter"
+msgstr "افزودن پالایه"
+
+#: data/resources/ui/preferences_dialog.blp:13
+msgid "Reload on Startup"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:18
+#, fuzzy
+#| msgid "Programs"
+msgid "External Programs"
+msgstr "برنامه‌ها"
+
+#: data/resources/ui/preferences_dialog.blp:21
+msgid "External Video Player"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:29
+#, fuzzy
+#| msgid "Piped API"
+msgid "Piped APIs"
+msgstr "API پایپد"
+
+#: data/resources/ui/preferences_dialog.blp:30
+msgid ""
+"The Piped instances Pipeline will use to fetch YouTube videos from. The "
+"first instance will be primarily used, while the other instances are "
+"fallbacks in case the previous instances all failed. For a complete list of "
+"public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
+"Instances\">Instances page</a>."
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:42
+#, fuzzy
+#| msgid "Preferences"
+msgid "Peertube Preferences"
+msgstr "ترجیحات"
+
+#: data/resources/ui/preferences_dialog.blp:45
+msgid "Search Instance"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:8
+msgid "Application"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:12
+#, fuzzy
+msgid "Bookmark Video or Subscribe to Channel"
 msgstr "اشتراک یک کانال…"
 
-#: data/resources/ui/subscription_page.blp:52
-msgid "Add Subscription"
-msgstr "افزودن اشتراک"
+#: data/resources/ui/shortcuts.blp:17
+msgid "Reload Video Feed or Channel Page"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:64
-msgid "Base URL"
-msgstr "نشانی پایه"
+#: data/resources/ui/shortcuts.blp:28 data/resources/ui/window.blp:142
+#: data/resources/ui/window.blp:292
+msgid "Search"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:70
-msgid "Channel ID or Name"
-msgstr "شناسه یا نام کانال"
+#: data/resources/ui/shortcuts.blp:33
+msgid "Go Back"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:88
-msgctxt "accessibility"
-msgid "Add Subscription…"
-msgstr "افزودن اشتراک…"
+#: data/resources/ui/shortcuts.blp:38
+msgid "Quit"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:91
-msgctxt "tooltip"
-msgid "Add Subscription…"
-msgstr "افزودن اشتراک…"
+#: data/resources/ui/shortcuts.blp:43
+#, fuzzy
+#| msgid "Keyboard Shortcuts"
+msgid "Show Shortcuts"
+msgstr "میان‌برهای صفحه‌کلید"
 
-#: data/resources/ui/subscription_page.blp:101
-msgctxt "accessibility"
-msgid "Go back to subscription list"
-msgstr "بازگشت به سیاههٔ اشتراک"
+#: data/resources/ui/shortcuts.blp:48
+#, fuzzy
+#| msgid "Preferences"
+msgid "Show Preferences"
+msgstr "ترجیحات"
 
-#: data/resources/ui/subscription_page.blp:104
-msgctxt "tooltip"
-msgid "Go back"
-msgstr "بازگشت"
+#: data/resources/ui/shortcuts.blp:53
+msgid "Open Menu"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:114
-msgid "Failed to add subscription"
-msgstr "شکست در افزودن اشتراک"
+#: data/resources/ui/video_page.blp:43
+msgid "Video is Playing Externally"
+msgstr ""
 
-#: data/resources/ui/subscription_page.blp:115
-msgid "Please check your input, internet connection and API URL."
-msgstr "لطفاً ورودی، اینترنت و نشانی API را بررسی کنید."
+#. I don't think this will ever be shown.
+#: data/resources/ui/window.blp:30
+msgid "Main Page"
+msgstr ""
 
-#: data/resources/ui/video_information_window.blp:19
-msgid "Video Information"
-msgstr "اطّلاعات ویدیو"
-
-#: data/resources/ui/watch_later.blp:20
-msgid "Everything Watched"
-msgstr "همه‌چیز دیده شده"
-
-#: data/resources/ui/watch_later.blp:21
-msgid "How about going outside?"
-msgstr "چه‌طور است بیرون بروید؟"
-
-#: data/resources/ui/window.blp:42
-msgctxt "accessibility"
-msgid "Primary menu"
-msgstr "فهرست اصلی"
-
-#: data/resources/ui/window.blp:45
-msgctxt "tooltip"
-msgid "Primary menu"
-msgstr "فهرست اصلی"
+#: data/resources/ui/window.blp:51 data/resources/ui/window.blp:130
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Reload"
+msgid "Reload"
+msgstr "بازخوانی"
 
 #: data/resources/ui/window.blp:95
-msgid "Import…"
-msgstr "درون‌ریزی…"
+msgid "Video"
+msgstr ""
 
-#: data/resources/ui/window.blp:100
+#: data/resources/ui/window.blp:105
+#, fuzzy
+#| msgid "Channel Name"
+msgid "Channel"
+msgstr "نام کانال"
+
+#. I don't think this will ever be shown.
+#: data/resources/ui/window.blp:118
+msgid "Sidebar"
+msgstr ""
+
+#: data/resources/ui/window.blp:149
+msgctxt "accessibility"
+msgid "Primary menu"
+msgstr "فهرست اصلی"
+
+#: data/resources/ui/window.blp:153
+msgctxt "tooltip"
+msgid "Primary menu"
+msgstr "فهرست اصلی"
+
+#: data/resources/ui/window.blp:178
+msgid "Search for Videos and Channels"
+msgstr ""
+
+#: data/resources/ui/window.blp:193
+msgid "Feed"
+msgstr "خوراک"
+
+#: data/resources/ui/window.blp:218 data/resources/ui/window.blp:275
+#, fuzzy
+#| msgid "No Subscriptions"
+msgid "No Subscriptions Yet"
+msgstr "بدون اشتراک"
+
+#: data/resources/ui/window.blp:219 data/resources/ui/window.blp:276
+#, fuzzy
+msgid "Subscribe to channels first"
+msgstr "اشتراک یک کانال…"
+
+#: data/resources/ui/window.blp:226
+msgid "Loading Videos"
+msgstr ""
+
+#: data/resources/ui/window.blp:234 data/resources/ui/window.blp:259
+#, fuzzy
+#| msgid "No Videos Found"
+msgid "No Videos"
+msgstr "هیچ ویدیویی پیدا نشد"
+
+#: data/resources/ui/window.blp:235
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Reload"
+msgid "Try Reloading"
+msgstr "بازخوانی"
+
+#: data/resources/ui/window.blp:260
+msgid "Add videos to your watch later list to display them here"
+msgstr ""
+
+#: data/resources/ui/window.blp:318
+msgid "Searching"
+msgstr ""
+
+#: data/resources/ui/window.blp:329
+msgid "Show"
+msgstr ""
+
+#: data/resources/ui/window.blp:336
+#, fuzzy
+#| msgid "No Filters"
+msgid "Manage Filters"
+msgstr "بدون پالایه"
+
+#: data/resources/ui/window.blp:342
+#, fuzzy
+#| msgid "No Filters"
+msgid "Toggle Filters"
+msgstr "بدون پالایه"
+
+#: data/resources/ui/window.blp:354
 msgid "Preferences"
 msgstr "ترجیحات"
 
-#: data/resources/ui/window.blp:105
+#: data/resources/ui/window.blp:359
 msgid "Keyboard Shortcuts"
 msgstr "میان‌برهای صفحه‌کلید"
 
-#: data/resources/ui/window.blp:110
+#: data/resources/ui/window.blp:363
 #, fuzzy
 msgid "About Pipeline"
 msgstr "دربارهٔ خط لوله"
 
-#: src/gui/feed/error_label.rs:100
-msgid "Error connecting to the network"
-msgstr "خطای وصل شدن به شبکه"
+#: src/backend/search_stream.rs:96
+#, fuzzy
+#| msgid "Error parsing one subscription"
+#| msgid_plural "Error parsing {} subscriptions"
+msgid "Error searching one platform"
+msgstr "خطای تجزیهٔ یک اشتراک"
 
-#: src/gui/feed/error_label.rs:102
-msgid "Error parsing one subscription"
-msgid_plural "Error parsing {} subscriptions"
+#: src/backend/video_fetcher_stream.rs:130
+#, fuzzy
+#| msgid "Error parsing one subscription"
+#| msgid_plural "Error parsing {} subscriptions"
+msgid "Error loading one channel"
+msgid_plural "Error loading {} channels"
 msgstr[0] "خطای تجزیهٔ یک اشتراک"
 msgstr[1] "خطای تجزیهٔ {} اشتراک"
 
-#: src/gui/feed/error_label.rs:105
-msgid "Some error occured"
-msgstr "خطاهایی رخ داد"
-
-#. Translators: How to display the uploaded date. This is a date format corresponding to <https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers>. E.g. ``%F %T` can expand to "2024-07-08 12:34:30".
-#: src/gui/feed/feed_item_object.rs:108
-msgid "%F %T"
+#: src/gui/channel_item.rs:86 src/gui/window.rs:236
+msgid "Unsubscribe"
 msgstr ""
 
-#: src/gui/import_window.rs:34
-msgid "Select NewPipe subscriptions file"
-msgstr "گزینش پروندهٔ اشتراک‌های نیوپایپ"
+#: src/gui/channel_item.rs:91 src/gui/window.rs:238
+#, fuzzy
+#| msgid "Subscriptions"
+msgid "Subscribe"
+msgstr "اشتراک‌ها"
 
-#: src/gui/import_window.rs:46 src/gui/import_window.rs:74
-msgid "Failure to import subscriptions"
-msgstr "شکست در درون ریزی اشتراک‌ها"
+#: src/gui/channel_page.rs:34
+#, fuzzy
+msgid "Failed to load channel data"
+msgstr "شکست در بارگیری ویدیو"
 
-#: src/gui/import_window.rs:62
-msgid "Select YouTube subscription file"
-msgstr "گزینش پروندهٔ اشتراک یوتوب"
+#: src/gui/channel_page.rs:219 src/gui/video_page.rs:264
+msgid "one subscriber"
+msgid_plural "{} subscribers"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/gui/preferences_window.rs:135
-msgid ""
-"Note that on Flatpak, there are some more steps required when using a player "
-"external to the Flatpak. For more information, please consult the wiki."
+#: src/gui/preferences_dialog.rs:238
+#, fuzzy
+#| msgid "Piped API"
+msgid "New Piped API"
+msgstr "API پایپد"
+
+#. Note to translators: Format numbers compactly. For numbers at least one billion.
+#: src/gui/utility.rs:51
+msgctxt "number-formatting"
+msgid "{}B"
 msgstr ""
-"توجّه داشته باشید هنگام استفاده از پخش‌کننده‌ای خارجی روی فلت‌پک، گام‌های بیش‌تری "
-"وحود دارد. برای اطّلاعات بیش‌تر لطفاً از ویکی کمک بگیرید."
 
-#: src/gui/window.rs:210
-msgid "Donate"
-msgstr "اعانه"
+#. Note to translators: Format numbers compactly. For numbers at least one million.
+#: src/gui/utility.rs:55
+msgctxt "number-formatting"
+msgid "{}M"
+msgstr ""
+
+#. Note to translators: Format numbers compactly. For numbers at least one thousand.
+#: src/gui/utility.rs:59
+msgctxt "number-formatting"
+msgid "{}K"
+msgstr ""
+
+#. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+#: src/gui/utility.rs:83
+msgid "%H:%M"
+msgstr ""
+
+#: src/gui/utility.rs:85
+msgid "Tomorrow"
+msgstr ""
+
+#: src/gui/utility.rs:87
+msgid "Yesterday"
+msgstr ""
+
+#. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+#: src/gui/utility.rs:90
+msgid "%a, %d. %B"
+msgstr ""
+
+#. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+#: src/gui/utility.rs:93
+msgid "%Y-%m-%d"
+msgstr ""
+
+#: src/gui/video_item.rs:99
+#, fuzzy
+#| msgid "Watch Later"
+msgid "Remove from Watch Later"
+msgstr "بعداً"
+
+#: src/gui/video_item.rs:110
+msgid "Play with External Player"
+msgstr ""
+
+#: src/gui/video_page.rs:115
+#, fuzzy
+msgid "Failed to spawn video player"
+msgstr "شکست در پخش ویدیو"
+
+#: src/gui/video_page.rs:238
+#, fuzzy
+msgid "Failed to populate video information"
+msgstr "شکست در پخش ویدیو"
+
+#: src/gui/video_page.rs:249
+#, fuzzy
+#| msgid "Failed to add subscription"
+msgid "Failed to channel information"
+msgstr "شکست در افزودن اشتراک"
+
+#: src/gui/video_page.rs:273
+msgid "Uploaded {}"
+msgstr ""
+
+#: src/gui/window.rs:69
+msgid "One Error"
+msgid_plural "{} Errors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/gui/window.rs:213
+msgid "Remove this video from the watch-later list"
+msgstr ""
+
+#: src/gui/window.rs:215
+msgid "Add this video to the watch-later list"
+msgstr ""
+
+#: src/gui/window.rs:548
+#, fuzzy
+#| msgid "Failed to add subscription"
+msgid "Failed to set up application"
+msgstr "شکست در افزودن اشتراک"
+
+#~ msgid "translator-credits"
+#~ msgstr "دانیال بهزادی <dani.behzi@ubuntu.com>"
+
+#~ msgid "Download"
+#~ msgstr "بارگیری"
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "رونوشت در تخته‌گیره"
+
+#~ msgid "More Information"
+#~ msgstr "اطّلاعات بیش‌تر"
+
+#, fuzzy
+#~ msgid "Please check your downloader in the preferences."
+#~ msgstr "لطفاً بارگیرتان را در تنظیمات بررسی کنید."
+
+#~ msgid "Close"
+#~ msgstr "بستن"
+
+#, fuzzy
+#~ msgid "Please check your player in the preferences."
+#~ msgstr "لطفاً پخش‌کننده‌تان را در تنظیمات بررسی کنید."
+
+#~ msgctxt "tooltip"
+#~ msgid "Reload"
+#~ msgstr "بازخوانی"
+
+#~ msgid "Your feed will appear once you've added subscriptions"
+#~ msgstr "خوراکتان پس از افزودن اشتراک‌هایتان ظاهر خواهد شد"
+
+#~ msgid "Manage Subscriptions…"
+#~ msgstr "مدیریت اشتراک‌ها…"
+
+#~ msgid "Remove"
+#~ msgstr "برداشتن"
+
+#~ msgid "Filters"
+#~ msgstr "پالایه‌ها"
+
+#~ msgctxt "accessibility"
+#~ msgid "Add Filter…"
+#~ msgstr "افزودن پالایه…"
+
+#~ msgctxt "tooltip"
+#~ msgid "Add Filter…"
+#~ msgstr "افزودن پالایه…"
+
+#~ msgid "Add Filter…"
+#~ msgstr "افزودن پالایه…"
+
+#~ msgid "Cancel"
+#~ msgstr "لغو"
+
+#~ msgid "Add"
+#~ msgstr "افزودن"
+
+#~ msgid "Import Subscriptions"
+#~ msgstr "درون‌ریزی اشتراک‌ها"
+
+#~ msgid ""
+#~ "This will import your subscriptions from exported data from NewPipe or "
+#~ "YouTube."
+#~ msgstr "اشتراک‌هایتان را از نیوپایپ یا یوتوب وارد می‌کند."
+
+#~ msgid "NewPipe"
+#~ msgstr "نیوپایپ"
+
+#~ msgid "YouTube"
+#~ msgstr "یوتوب"
+
+#~ msgid "Player"
+#~ msgstr "پخش‌کننده"
+
+#~ msgid "Downloader"
+#~ msgstr "بارگیر"
+
+#~ msgid "APIs"
+#~ msgstr "APIها"
+
+#~ msgid ""
+#~ "For a complete list of public APIs, see the <a href=\"https://github.com/"
+#~ "TeamPiped/Piped/wiki/Instances\">Instances page</a>."
+#~ msgstr ""
+#~ "برای سیاهه‌ای کامل از APIهای همگانی <a href=\"https://github.com/TeamPiped/"
+#~ "Piped/wiki/Instances\">صفحهٔ نمونه‌ها</a> را ببینید."
+
+#~ msgid "Custom Piped API"
+#~ msgstr "API سفارشی پایپد"
+
+#~ msgid "Other"
+#~ msgstr "دیگر"
+
+#~ msgid "Subscribe to a Channel…"
+#~ msgstr "اشتراک یک کانال…"
+
+#~ msgid "Add Subscription"
+#~ msgstr "افزودن اشتراک"
+
+#~ msgid "Base URL"
+#~ msgstr "نشانی پایه"
+
+#~ msgid "Channel ID or Name"
+#~ msgstr "شناسه یا نام کانال"
+
+#~ msgctxt "accessibility"
+#~ msgid "Add Subscription…"
+#~ msgstr "افزودن اشتراک…"
+
+#~ msgctxt "tooltip"
+#~ msgid "Add Subscription…"
+#~ msgstr "افزودن اشتراک…"
+
+#~ msgctxt "accessibility"
+#~ msgid "Go back to subscription list"
+#~ msgstr "بازگشت به سیاههٔ اشتراک"
+
+#~ msgctxt "tooltip"
+#~ msgid "Go back"
+#~ msgstr "بازگشت"
+
+#~ msgid "Please check your input, internet connection and API URL."
+#~ msgstr "لطفاً ورودی، اینترنت و نشانی API را بررسی کنید."
+
+#~ msgid "Video Information"
+#~ msgstr "اطّلاعات ویدیو"
+
+#~ msgid "Everything Watched"
+#~ msgstr "همه‌چیز دیده شده"
+
+#~ msgid "How about going outside?"
+#~ msgstr "چه‌طور است بیرون بروید؟"
+
+#~ msgid "Import…"
+#~ msgstr "درون‌ریزی…"
+
+#~ msgid "Error connecting to the network"
+#~ msgstr "خطای وصل شدن به شبکه"
+
+#~ msgid "Some error occured"
+#~ msgstr "خطاهایی رخ داد"
+
+#~ msgid "Select NewPipe subscriptions file"
+#~ msgstr "گزینش پروندهٔ اشتراک‌های نیوپایپ"
+
+#~ msgid "Failure to import subscriptions"
+#~ msgstr "شکست در درون ریزی اشتراک‌ها"
+
+#~ msgid "Select YouTube subscription file"
+#~ msgstr "گزینش پروندهٔ اشتراک یوتوب"
+
+#~ msgid ""
+#~ "Note that on Flatpak, there are some more steps required when using a "
+#~ "player external to the Flatpak. For more information, please consult the "
+#~ "wiki."
+#~ msgstr ""
+#~ "توجّه داشته باشید هنگام استفاده از پخش‌کننده‌ای خارجی روی فلت‌پک، گام‌های "
+#~ "بیش‌تری وحود دارد. برای اطّلاعات بیش‌تر لطفاً از ویکی کمک بگیرید."
+
+#~ msgid "Donate"
+#~ msgstr "اعانه"
