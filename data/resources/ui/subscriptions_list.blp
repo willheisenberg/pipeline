@@ -1,0 +1,27 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFSubscriptionsList: Adw.Bin {
+  vexpand: true;
+  valign: fill;
+  hexpand: true;
+  halign: fill;
+
+  ScrolledWindow {
+    hscrollbar-policy: never;
+
+    GridView list {
+      styles [
+        "separators",
+        "navigation-sidebar",
+      ]
+
+      vexpand: true;
+      valign: fill;
+      hexpand: true;
+      halign: fill;
+      tab-behavior: item;
+      model: bind template.model;
+    }
+  }
+}

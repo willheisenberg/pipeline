@@ -1,0 +1,439 @@
+use chrono::TimeDelta;
+use pcore::{Channel, ChannelId, Video, VideoId};
+use rusqlite::Connection;
+use rusqlite_migration::{Migrations, M};
+
+use crate::{backend::Filter, store::Error};
+
+use std::path::Path;
+
+pub struct Store {
+    connection: Connection,
+}
+
+impl Store {
+    pub fn new<P: AsRef<Path>>(path: P) -> Result<Self, Error> {
+        Self::from_connection(Connection::open(path)?)
+    }
+
+    #[cfg(test)]
+    fn in_memory() -> Result<Self, Error> {
+        Self::from_connection(Connection::open_in_memory()?)
+    }
+
+    fn from_connection(mut connection: Connection) -> Result<Self, Error> {
+        connection.pragma_update(None, "foreign_keys", "ON")?;
+        Self::migrations().to_latest(&mut connection)?;
+        Ok(Self { connection })
+    }
+
+    fn migrations() -> Migrations<'static> {
+        Migrations::new(vec![
+            M::up(
+                "CREATE TABLE channels (
+                    platform TEXT NOT NULL,
+                    id TEXT NOT NULL,
+                    name TEXT NOT NULL,
+                    avatar TEXT,
+                    banner TEXT,
+                    description TEXT,
+                    subscribers INTEGER
+                );
+                CREATE UNIQUE INDEX idx_channels ON channels (platform, id);",
+            )
+            .down("DROP TABLE channels; DROP INDEX idx_channels;")
+            .comment("Channel Information Table"),
+            M::up(
+                "CREATE TABLE videos (
+                    platform TEXT NOT NULL,
+                    id TEXT NOT NULL,
+                    playable_url TEXT NOT NULL,
+                    uploader_id TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    uploaded TEXT NOT NULL,
+                    duration INTEGER,
+                    thumbnail TEXT NOT NULL,
+                    description TEXT,
+                    views INTEGER,
+                    likes INTEGER,
+                    dislikes INTEGER,
+                    is_live BOOLEAN,
+                    FOREIGN KEY (platform, uploader_id) REFERENCES channels (platform, id)
+                );
+                CREATE UNIQUE INDEX idx_videos ON videos (platform, id);",
+            )
+            .down("DROP TABLE videos; DROP INDEX idx_videos;")
+            .comment("Video Information Table"),
+            M::up(
+                "CREATE TABLE subscriptions (
+                    platform TEXT NOT NULL,
+                    channel_id TEXT NOT NULL,
+                    FOREIGN KEY (platform, channel_id) REFERENCES channels (platform, id)
+                );
+                CREATE UNIQUE INDEX idx_subscriptions ON subscriptions (platform, channel_id);",
+            )
+            .down("DROP TABLE subscriptions; DROP INDEX idx_subscriptions;")
+            .comment("Subscription List"),
+            M::up(
+                "CREATE TABLE watch_later (
+                    platform TEXT NOT NULL,
+                    video_id TEXT NOT NULL,
+                    FOREIGN KEY (platform, video_id) REFERENCES videos (platform, id)
+                );
+                CREATE UNIQUE INDEX idx_watch_later ON watch_later (platform, video_id);",
+            )
+            .down("DROP TABLE watch_later; DROP INDEX idx_watch_later;")
+            .comment("Watch Later List"),
+            M::up(
+                "CREATE TABLE filters (
+                    platform TEXT,
+                    title TEXT,
+                    channel TEXT
+                ); CREATE UNIQUE INDEX idx_filters ON filters (platform, title, channel);",
+            )
+            .down("DROP TABLE filters")
+            .comment("Filters"),
+        ])
+    }
+
+    pub fn update_channel_if_exists(&mut self, channel: &Channel) -> Result<(), Error> {
+        self.connection.execute("UPDATE OR IGNORE channels SET platform = ?1, id = ?2, name = ?3, avatar = ?4, banner = ?5, description = ?6, subscribers = ?7 WHERE platform = ?1 AND id = ?2;", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
+        Ok(())
+    }
+
+    pub fn update_video_if_exists(&mut self, video: &Video) -> Result<(), Error> {
+        let transaction = self.connection.transaction()?;
+        let channel = &video.uploader;
+        transaction.execute("UPDATE OR IGNORE channels SET platform = ?1, id = ?2, name = ?3, avatar = ?4, banner = ?5, description = ?6, subscribers = ?7 WHERE platform = ?1 AND id = ?2;", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
+        transaction.execute("UPDATE OR IGNORE videos SET platform = ?1, id = ?2, playable_url = ?3, uploader_id = ?4, title = ?5, uploaded = ?6, duration = ?7, thumbnail = ?8, description = ?9, views = ?10, likes = ?11, dislikes = ?12, is_live = ?13) WHERE platform = ?1 AND id = ?2);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live))?;
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn subscribe(&mut self, channel: &Channel) -> Result<(), Error> {
+        let transaction = self.connection.transaction()?;
+        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
+        transaction.execute(
+            "INSERT OR IGNORE INTO subscriptions (platform, channel_id) VALUES (?1, ?2)",
+            (&channel.id.platform, &channel.id.id),
+        )?;
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn unsubscribe(&mut self, channel: &Channel) -> Result<(), Error> {
+        self.connection.execute(
+            "DELETE FROM subscriptions WHERE platform = ? AND channel_id = ?;",
+            (&channel.id.platform, &channel.id.id),
+        )?;
+        Ok(())
+    }
+
+    pub fn subscriptions(&self) -> Result<Vec<Channel>, Error> {
+        let mut statement = self.connection.prepare("SELECT channels.platform, id, name, avatar, banner, description, subscribers FROM channels JOIN subscriptions ON channels.platform = subscriptions.platform AND channels.id = subscriptions.channel_id;")?;
+        let channels = statement.query_map([], |row| {
+            Ok(Channel {
+                id: ChannelId {
+                    id: row.get(1)?,
+                    platform: std::borrow::Cow::Owned(row.get(0)?),
+                },
+                name: row.get(2)?,
+                avatar: row.get(3)?,
+                banner: row.get(4)?,
+                description: row.get(5)?,
+                subscribers: row.get(6)?,
+            })
+        })?;
+
+        Ok(channels.collect::<Result<_, _>>()?)
+    }
+
+    pub fn watch_later(&mut self, video: &Video) -> Result<(), Error> {
+        let transaction = self.connection.transaction()?;
+        let channel = &video.uploader;
+        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
+        transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live))?;
+        transaction.execute(
+            "INSERT OR IGNORE INTO watch_later (platform, video_id) VALUES (?1, ?2)",
+            (&video.id.platform, &video.id.id),
+        )?;
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn remove_watch_later(&mut self, video: &Video) -> Result<(), Error> {
+        self.connection.execute(
+            "DELETE FROM watch_later WHERE platform = ? AND video_id = ?;",
+            (&video.id.platform, &video.id.id),
+        )?;
+        Ok(())
+    }
+
+    pub fn watch_later_list(&self) -> Result<Vec<Video>, Error> {
+        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, channels.id, channels.name, avatar, banner, channels.description, subscribers FROM videos JOIN watch_later ON videos.platform = watch_later.platform AND videos.id = watch_later.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id;")?;
+        let videos = statement.query_map([], |row| {
+            Ok(Video {
+                id: VideoId {
+                    id: row.get(1)?,
+                    platform: std::borrow::Cow::Owned(row.get(0)?),
+                },
+                playable_url: row.get(2)?,
+                uploader: Channel {
+                    id: ChannelId {
+                        id: row.get(12)?,
+                        platform: std::borrow::Cow::Owned(row.get(0)?),
+                    },
+                    name: row.get(13)?,
+                    avatar: row.get(14)?,
+                    banner: row.get(15)?,
+                    description: row.get(16)?,
+                    subscribers: row.get(17)?,
+                },
+                title: row.get(3)?,
+                uploaded: row.get(4)?,
+                duration: row.get::<usize, Option<i64>>(5)?.map(TimeDelta::seconds),
+                thumbnail: row.get(6)?,
+                description: row.get(7)?,
+                views: row.get(8)?,
+                likes: row.get(9)?,
+                dislikes: row.get(10)?,
+                is_live: row.get(11)?,
+            })
+        })?;
+
+        Ok(videos.collect::<Result<_, _>>()?)
+    }
+
+    pub fn add_filter(&mut self, filter: &Filter) -> Result<(), Error> {
+        self.connection.execute(
+            "INSERT OR REPLACE INTO filters (platform, title, channel) VALUES (?1, ?2, ?3);",
+            (filter.platform(), filter.title(), filter.channel()),
+        )?;
+        Ok(())
+    }
+
+    pub fn remove_filter(&mut self, filter: &Filter) -> Result<(), Error> {
+        self.connection.execute(
+            "DELETE FROM filters WHERE platform = ?1, title = ?2, channel = ?3;",
+            (filter.platform(), filter.title(), filter.channel()),
+        )?;
+        Ok(())
+    }
+
+    pub fn filters(&self) -> Result<Vec<Filter>, Error> {
+        let mut statement = self
+            .connection
+            .prepare("SELECT platform, title, channel FROM filters;")?;
+        let channels = statement.query_map([], |row| {
+            Ok(Filter::new(
+                &row.get::<usize, String>(0)?,
+                &row.get::<usize, String>(1)?,
+                &row.get::<usize, String>(2)?,
+            ))
+        })?;
+
+        Ok(channels.collect::<Result<_, _>>()?)
+    }
+
+    pub fn trim_unused(&mut self) -> Result<(), Error> {
+        let transaction = self.connection.transaction()?;
+        transaction.execute(
+            "DELETE FROM videos WHERE (platform, id) NOT IN (SELECT platform, video_id AS id FROM watch_later);",
+            [],
+        )?;
+        transaction.execute("DELETE FROM channels WHERE (platform, id) NOT IN (SELECT platform, channel_id AS id FROM subscriptions UNION SELECT platform, uploader_id AS id FROM videos);", [])?;
+        transaction.commit()?;
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use chrono::{DateTime, Utc};
+    use url::Url;
+
+    use super::*;
+
+    #[test]
+    fn migrations_test() -> Result<(), rusqlite_migration::Error> {
+        Store::migrations().validate()
+    }
+
+    fn dummy_channel(n: u64) -> Channel {
+        Channel {
+            id: ChannelId {
+                id: format!("id{}", n),
+                platform: std::borrow::Cow::Owned(format!("platform{}", n)),
+            },
+            name: format!("name{}", n),
+            avatar: Some(Url::parse(&format!("https://avatar{}.com", n)).unwrap()),
+            banner: Some(Url::parse(&format!("https://banner{}.com", n)).unwrap()),
+            description: Some(format!("description{}", n)),
+            subscribers: Some(n),
+        }
+    }
+
+    fn dummy_video(n: u64, uploader: Channel) -> Video {
+        Video {
+            id: VideoId {
+                id: format!("id{}", n),
+                platform: std::borrow::Cow::Owned(format!("platform{}", n)),
+            },
+            playable_url: Url::parse(&format!("https://playable{}.com", n)).unwrap(),
+            uploader,
+            title: format!("title{}", n),
+            uploaded: DateTime::<Utc>::from_timestamp(n as i64, 0).unwrap(),
+            duration: Some(TimeDelta::seconds(n as i64)),
+            thumbnail: Some(Url::parse(&format!("https://thumbnail{}.com", n)).unwrap()),
+            description: Some(format!("description{}", n)),
+            views: Some(n),
+            likes: Some(n),
+            dislikes: Some(n),
+            is_live: Some(false),
+        }
+    }
+
+    #[test]
+    fn subscribe_round_trip() -> Result<(), Box<dyn std::error::Error>> {
+        let channel1 = dummy_channel(1);
+        let channel2 = dummy_channel(2);
+
+        let mut store = Store::in_memory()?;
+
+        store.subscribe(&channel1)?;
+        assert_eq!(vec![channel1.clone()], store.subscriptions()?);
+
+        store.subscribe(&channel2)?;
+        assert_eq!(
+            vec![channel1.clone(), channel2.clone()],
+            store.subscriptions()?
+        );
+
+        store.unsubscribe(&channel2)?;
+        assert_eq!(vec![channel1.clone()], store.subscriptions()?);
+
+        store.unsubscribe(&channel1)?;
+        assert!(store.subscriptions()?.is_empty());
+
+        Ok(())
+    }
+
+    #[test]
+    fn subscribe_update() -> Result<(), Box<dyn std::error::Error>> {
+        let channel1 = dummy_channel(1);
+        let channel1_updated = {
+            let mut c = channel1.clone();
+            c.name = "UPDATED".to_string();
+            c
+        };
+
+        let mut store = Store::in_memory()?;
+
+        store.subscribe(&channel1)?;
+        store.subscribe(&channel1_updated)?;
+        assert_eq!(vec![channel1_updated.clone()], store.subscriptions()?);
+
+        Ok(())
+    }
+
+    #[test]
+    fn watch_later_round_trip() -> Result<(), Box<dyn std::error::Error>> {
+        let channel1 = dummy_channel(1);
+        let channel2 = dummy_channel(2);
+        let video1 = dummy_video(1, channel1.clone());
+        let video2 = dummy_video(2, channel2.clone());
+
+        let mut store = Store::in_memory()?;
+
+        store.watch_later(&video1)?;
+        assert_eq!(vec![video1.clone()], store.watch_later_list()?);
+
+        store.watch_later(&video2)?;
+        assert_eq!(
+            vec![video1.clone(), video2.clone()],
+            store.watch_later_list()?
+        );
+
+        store.remove_watch_later(&video2)?;
+        assert_eq!(vec![video1.clone()], store.watch_later_list()?);
+
+        store.remove_watch_later(&video1)?;
+        assert!(store.watch_later_list()?.is_empty());
+
+        Ok(())
+    }
+
+    #[test]
+    fn watch_later_update() -> Result<(), Box<dyn std::error::Error>> {
+        let channel1 = dummy_channel(1);
+        let video1 = dummy_video(1, channel1.clone());
+        let video1_updated = {
+            let mut v = video1.clone();
+            v.title = "UPDATED".to_owned();
+            v
+        };
+
+        let mut store = Store::in_memory()?;
+
+        store.watch_later(&video1)?;
+        store.watch_later(&video1_updated)?;
+        assert_eq!(vec![video1_updated.clone()], store.watch_later_list()?);
+
+        Ok(())
+    }
+
+    #[test]
+    fn trim() -> Result<(), Box<dyn std::error::Error>> {
+        let channel1 = dummy_channel(1);
+        let channel2 = dummy_channel(2);
+        let channel3 = dummy_channel(3);
+        let video1 = dummy_video(1, channel1.clone());
+        let video2 = dummy_video(2, channel2.clone());
+
+        let mut store = Store::in_memory()?;
+
+        store.subscribe(&channel1)?;
+        store.subscribe(&channel3)?;
+        store.watch_later(&video1)?;
+        store.watch_later(&video2)?;
+
+        assert_eq!(
+            store
+                .connection
+                .query_row("SELECT COUNT(*) FROM videos;", [], |row| row
+                    .get::<usize, i32>(0))?,
+            2
+        );
+        assert_eq!(
+            store
+                .connection
+                .query_row("SELECT COUNT(*) FROM channels;", [], |row| row
+                    .get::<usize, i32>(0))?,
+            3
+        );
+
+        store.remove_watch_later(&video2)?;
+        store.remove_watch_later(&video1)?;
+        store.unsubscribe(&channel1)?;
+        store.unsubscribe(&channel3)?;
+
+        store.trim_unused()?;
+
+        assert_eq!(
+            store
+                .connection
+                .query_row("SELECT COUNT(*) FROM videos;", [], |row| row
+                    .get::<usize, i32>(0))?,
+            0
+        );
+        assert_eq!(
+            store
+                .connection
+                .query_row("SELECT COUNT(*) FROM channels;", [], |row| row
+                    .get::<usize, i32>(0))?,
+            0
+        );
+
+        Ok(())
+    }
+}

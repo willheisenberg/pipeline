@@ -1,10 +1,24 @@
+use chrono::{Datelike, Days, Local, TimeDelta, Utc};
+use glib::Object;
+
 pub struct Utility {}
 
 #[gtk::template_callbacks(functions)]
 impl Utility {
     #[template_callback]
-    fn or(b1: bool, b2: bool) -> bool {
-        b1 || b2
+    fn or(#[rest] values: &[gtk::glib::Value]) -> bool {
+        values
+            .iter()
+            .map(|v| v.get::<bool>().expect("Expected boolean for argument"))
+            .any(|v| v)
+    }
+
+    #[template_callback]
+    fn and(#[rest] values: &[gtk::glib::Value]) -> bool {
+        values
+            .iter()
+            .map(|v| v.get::<bool>().expect("Expected boolean for argument"))
+            .all(|v| v)
     }
 
     #[template_callback]
@@ -15,10 +29,85 @@ impl Utility {
     }
 
     #[template_callback]
-    fn is_empty(#[rest] values: &[gtk::glib::Value]) -> bool {
-        let value = values[0]
-            .get::<Option<String>>()
-            .expect("Expected string for argument");
-        value.is_none() || value.unwrap().is_empty()
+    fn is_none(value: Option<Object>) -> bool {
+        value.is_none()
+    }
+
+    #[template_callback]
+    fn is_some(value: Option<Object>) -> bool {
+        value.is_some()
+    }
+
+    #[template_callback]
+    fn escape_description(description: Option<String>) -> Option<String> {
+        // YouTube allows some tags in the description, which are not supported by GTK by default.
+        description.map(|d| d.replace("<br>", "\n").replace("&nbsp;", "\u{00A0}"))
+    }
+
+    #[template_callback]
+    pub fn format_number_compact(number: u64) -> String {
+        if number > 1_000_000_000 {
+            // Note to translators: Format numbers compactly. For numbers at least one billion.
+            gettextrs::pgettext("number-formatting", "{}B")
+                .replace("{}", &format!("{:.2}", (number as f64) / 1e9))
+        } else if number > 1_000_000 {
+            // Note to translators: Format numbers compactly. For numbers at least one million.
+            gettextrs::pgettext("number-formatting", "{}M")
+                .replace("{}", &format!("{:.2}", (number as f64) / 1e6))
+        } else if number > 1_000 {
+            // Note to translators: Format numbers compactly. For numbers at least one thousand.
+            gettextrs::pgettext("number-formatting", "{}K")
+                .replace("{}", &format!("{:.2}", (number as f64) / 1e3))
+        } else {
+            number.to_string()
+        }
+    }
+
+    #[template_callback]
+    fn pixbuf_to_paintable(pixbuf: Option<gtk::gdk_pixbuf::Pixbuf>) -> Option<gdk::Texture> {
+        pixbuf.as_ref().map(gdk::Texture::for_pixbuf)
+    }
+
+    #[template_callback]
+    fn resource_for_platform(platform: Option<String>) -> Option<String> {
+        platform.map(|p| format!("/de/schmidhuberj/tubefeeder/icons/platforms/{}.svg", p))
+    }
+
+    pub fn format_date_human(time: &chrono::DateTime<Utc>) -> String {
+        let time = time.with_timezone(&Local);
+        let date = time.date_naive();
+        let today = Utc::now().date_naive();
+
+        if today == date {
+            // Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+            time.format(&gettextrs::gettext("%H:%M")).to_string()
+        } else if today + Days::new(1) == date {
+            gettextrs::gettext("Tomorrow")
+        } else if today - Days::new(1) == date {
+            gettextrs::gettext("Yesterday")
+        } else if today.year() == date.year() {
+            // Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+            date.format(&gettextrs::gettext("%a, %d. %B")).to_string()
+        } else {
+            // Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+            date.format(&gettextrs::gettext("%Y-%m-%d")).to_string()
+        }
+    }
+
+    pub fn format_duration_human(d: TimeDelta) -> String {
+        if d.num_hours() > 0 {
+            format!(
+                "{}:{:0>2}:{:0>2}",
+                d.num_hours(),
+                (d - TimeDelta::try_hours(d.num_hours()).unwrap_or_default()).num_minutes(),
+                (d - TimeDelta::try_minutes(d.num_minutes()).unwrap_or_default()).num_seconds()
+            )
+        } else {
+            format!(
+                "{:0>2}:{:0>2}",
+                d.num_minutes(),
+                (d - TimeDelta::try_minutes(d.num_minutes()).unwrap_or_default()).num_seconds()
+            )
+        }
     }
 }

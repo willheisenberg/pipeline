@@ -25,6 +25,14 @@
       <default>"https://pipedapi.kavin.rocks"</default>
       <summary>The piped api url</summary>
     </key>
+    <key name="piped-api-urls" type="as">
+      <default>["https://pipedapi.kavin.rocks", "https://pipedapi-libre.kavin.rocks"]</default>
+      <summary>The piped api urls</summary>
+    </key>
+    <key name="peertube-search-api" type="s">
+      <default>"https://sepiasearch.org/"</default>
+      <summary>The peertube api used for searches</summary>
+    </key>
     <key name="only-videos-yesterday" type="b">
       <default>false</default>
       <summary>Only show videos of yesterday.</summary>
@@ -33,9 +41,17 @@
       <default>false</default>
       <summary>Remove short videos.</summary>
     </key>
+    <key name="filter-enabled" type="b">
+      <default>true</default>
+      <summary>Whether the filter is enabled.</summary>
+    </key>
     <key name="last-added-platform" type="s">
       <default>"youtube"</default>
       <summary>The type of platform for which the last subscription was added.</summary>
+    </key>
+    <key name="reload-on-startup" type="b">
+      <default>true</default>
+      <summary>Whether to reload when starting the application.</summary>
     </key>
   </schema>
 </schemalist>

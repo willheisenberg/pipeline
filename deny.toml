@@ -5,11 +5,10 @@ allow = [
     "Apache-2.0 WITH LLVM-exception",
     "ISC",
     "Unicode-DFS-2016",
-    "OpenSSL",
     "BSD-3-Clause",
     "BSD-2-Clause",
-    "MPL-2.0",
-    "GPL-3.0"
+    "GPL-3.0",
+    "LGPL-2.1"
 ]
 
 [[licenses.clarify]]
@@ -19,8 +18,35 @@ license-files = [
     { path = "LICENSE", hash = 0xbd0eed23 },
 ]
 
+# See https://github.com/Rafostar/clapper/blob/master/README.md
+[[licenses.clarify]]
+name = "clapper"
+expression = "LGPL-2.1-or-later"
+license-files = []
+
+# See https://github.com/Rafostar/clapper/blob/master/README.md
+[[licenses.clarify]]
+name = "clapper-gtk"
+expression = "LGPL-2.1-or-later"
+license-files = []
+
+# See https://github.com/Rafostar/clapper/blob/master/README.md
+[[licenses.clarify]]
+name = "clapper-sys"
+expression = "LGPL-2.1-or-later"
+license-files = []
+
+# See https://github.com/Rafostar/clapper/blob/master/README.md
+[[licenses.clarify]]
+name = "clapper-gtk-sys"
+expression = "LGPL-2.1-or-later"
+license-files = []
+
 [bans]
 multiple-versions = "allow"
+
+[sources]
+allow-git = ["https://gitlab.gnome.org/JanGernert/clapper-rs.git"]
 
 [sources.allow-org]
 gitlab = ["schmiddi-on-mobile"]

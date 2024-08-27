@@ -1,0 +1,99 @@
+use std::cell::RefCell;
+
+use gdk::glib::Object;
+use gdk::subclass::prelude::ObjectSubclassIsExt;
+use pcore::ChannelId;
+use url::Url;
+
+gtk::glib::wrapper! {
+    pub struct Channel(ObjectSubclass<imp::Channel>);
+}
+
+impl Channel {
+    pub fn new(channel: pcore::Channel) -> Self {
+        let s: Self = Object::builder::<Self>().build();
+        s.imp().channel.swap(&RefCell::new(channel));
+        s
+    }
+
+    pub fn avatar_url(&self) -> Option<Url> {
+        self.imp().channel.borrow().avatar.clone()
+    }
+
+    pub fn id(&self) -> ChannelId {
+        self.imp().channel.borrow().id.clone()
+    }
+
+    pub fn update(&self, channel: pcore::Channel) {
+        self.imp()
+            .channel
+            .replace_with(|c| c.clone().merge(channel));
+
+        self.notify_name();
+        self.notify_description();
+        self.notify_subscribers();
+        self.notify_has_subscribers();
+        self.notify_platform()
+    }
+
+    pub fn channel(&self) -> pcore::Channel {
+        self.imp().channel.borrow().clone()
+    }
+}
+
+mod imp {
+    use gdk::gdk_pixbuf::Pixbuf;
+    use glib::Properties;
+    use gtk::glib;
+    use std::cell::{Cell, RefCell};
+
+    use gdk::prelude::ObjectExt;
+    use gdk::subclass::prelude::{DerivedObjectProperties, ObjectImpl, ObjectSubclass};
+
+    #[derive(Properties)]
+    #[properties(wrapper_type = super::Channel)]
+    pub struct Channel {
+        #[property(name = "name", member = name, type = String, get)]
+        #[property(name = "description", type = Option<String>, get = |d: &Self| d.channel.borrow().description.clone())]
+        #[property(name = "subscribers", type = u64, get = |d: &Self| d.channel.borrow().subscribers.unwrap_or_default())]
+        #[property(name = "has-subscribers", type = bool, get = |d: &Self| d.channel.borrow().subscribers.is_some())]
+        #[property(name = "platform", type = String, get = |d: &Self| d.channel.borrow().id.platform.to_string())]
+        pub(super) channel: RefCell<pcore::Channel>,
+
+        #[property(get, set)]
+        avatar: RefCell<Option<Pixbuf>>,
+
+        #[property(get, set)]
+        subscribed: Cell<bool>,
+    }
+
+    // Does not matter anyways, will get overwritten by the constructor.
+    impl Default for Channel {
+        fn default() -> Self {
+            Self {
+                channel: RefCell::new(pcore::Channel {
+                    id: pcore::ChannelId {
+                        id: Default::default(),
+                        platform: std::borrow::Cow::Borrowed(""),
+                    },
+                    name: Default::default(),
+                    avatar: Default::default(),
+                    banner: Default::default(),
+                    description: Default::default(),
+                    subscribers: Default::default(),
+                }),
+                avatar: Default::default(),
+                subscribed: Default::default(),
+            }
+        }
+    }
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for Channel {
+        const NAME: &'static str = "TFChannel";
+        type Type = super::Channel;
+    }
+
+    #[glib::derived_properties]
+    impl ObjectImpl for Channel {}
+}

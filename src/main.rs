@@ -2,17 +2,18 @@ use gdk::{
     prelude::{ApplicationExt, ApplicationExtManual},
     Display,
 };
-use gdk_pixbuf::{gio::Settings, prelude::SettingsExt};
 use gtk::{prelude::GtkWindowExt, CssProvider};
+use once_cell::sync::Lazy;
 
 mod config;
 use self::config::{APP_ID, GETTEXT_PACKAGE, LOCALEDIR, RESOURCES_BYTES};
 
-mod csv_file_manager;
-mod downloader;
+mod backend;
 mod gui;
-mod import;
-mod player;
+mod store;
+
+pub static TOKIO_RUNTIME: Lazy<tokio::runtime::Runtime> =
+    Lazy::new(|| tokio::runtime::Runtime::new().unwrap());
 
 #[macro_export]
 macro_rules! gspawn {
@@ -29,17 +30,11 @@ macro_rules! gspawn_global {
     };
 }
 
-fn init_setting(env: &'static str, value: &str) {
-    if std::env::var_os(env).is_none() {
-        std::env::set_var(env, value);
-    }
-}
-
-fn init_settings() {
-    let settings = Settings::new(APP_ID);
-    init_setting("PLAYER", &settings.string("player"));
-    init_setting("DOWNLOADER", &settings.string("downloader"));
-    init_setting("PIPED_API_URL", &settings.string("piped-url"));
+#[macro_export]
+macro_rules! tspawn {
+    ($future:expr) => {
+        $crate::TOKIO_RUNTIME.spawn($future)
+    };
 }
 
 fn init_resources() {
@@ -84,13 +79,13 @@ fn init_css() {
     );
 }
 
-#[tokio::main]
-async fn main() {
+fn main() {
     env_logger::init();
     init_internationalization().expect("Failed to initialize internationalization");
 
     gtk::init().expect("Failed to initialize gtk");
     adw::init().expect("Failed to initialize adw");
+    clapper::init().expect("Failed to initialize clapper");
     let app = gtk::Application::builder().application_id(APP_ID).build();
 
     app.connect_activate(build_ui);
@@ -100,7 +95,6 @@ async fn main() {
 fn build_ui(app: &gtk::Application) {
     init_resources();
     init_folders();
-    init_settings();
     init_css();
     // Create new window and present it
     let window = crate::gui::window::Window::new(app);

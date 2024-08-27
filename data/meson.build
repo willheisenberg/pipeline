@@ -1,5 +1,4 @@
 subdir('icons')
-subdir('resources')
 
 # Desktop file
 desktop_conf = configuration_data()
@@ -47,3 +46,5 @@ if glib_compile_schemas.found()
     args: ['--strict', '--dry-run', meson.current_source_dir()]
   )
 endif
+
+subdir('resources')

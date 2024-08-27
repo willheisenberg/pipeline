@@ -1,0 +1,25 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFVideoList: Adw.Bin {
+  ScrolledWindow scrolled_window {
+    hscrollbar-policy: never;
+    valign: start;
+    propagate-natural-height: true;
+    edge-reached => $edge_reached() swapped;
+
+
+    GridView feed_list {
+      styles [
+        "separators",
+        "navigation-sidebar",
+      ]
+
+      vexpand: true;
+      valign: fill;
+      hexpand: true;
+      halign: fill;
+      tab-behavior: item;
+    }
+  }
+}

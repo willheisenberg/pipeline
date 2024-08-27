@@ -1,12 +1,8 @@
 use adw::prelude::GtkApplicationExt;
 use gdk::subclass::prelude::ObjectSubclassIsExt;
-use gdk_pixbuf::prelude::SettingsExt;
+use gtk::glib::Object;
 use gtk::prelude::GtkWindowExt;
-use gtk::{glib::Object, prelude::WidgetExt};
-
-fn setup_joiner() -> tf_join::Joiner {
-    tf_join::Joiner::new()
-}
+use gtk::prelude::SettingsExt;
 
 gtk::glib::wrapper! {
     pub struct Window(ObjectSubclass<imp::Window>)
@@ -20,27 +16,16 @@ impl Window {
         app.set_accels_for_action("win.settings", &["<Control>comma"]);
         app.set_accels_for_action("win.about", &["F1"]);
         app.set_accels_for_action("win.show-help-overlay", &["<Control>question"]);
-        app.set_accels_for_action("window.close", &["<Control>q"]);
+        app.set_accels_for_action("win.go-back", &["<Alt>Left"]);
+        app.set_accels_for_action("win.search", &["<Ctrl>f"]);
+        app.set_accels_for_action("win.subscribe-or-watch-later", &["<Ctrl>d"]);
+        app.set_accels_for_action("window.close", &["<Control>q", "<Control>w"]);
 
-        app.set_accels_for_action("feed.watch-later", &["<Control>w"]);
-        app.set_accels_for_action("feed.download", &["<Control>s"]);
-        app.set_accels_for_action("feed.open_in_browser", &["<Control>b"]);
-        app.set_accels_for_action("feed.clipboard", &["<Control>c"]);
-        app.set_accels_for_action("feed.information", &["<Control>i"]);
-
-        app.set_accels_for_action("win.feed", &["<Control>1"]);
-        app.set_accels_for_action("win.watch-later", &["<Control>2"]);
-        app.set_accels_for_action("win.filters", &["<Control>3"]);
-        app.set_accels_for_action("win.subscriptions", &["<Control>4"]);
+        app.set_accels_for_action("win.reload", &["<Control>r"]);
 
         Object::builder::<Self>()
-            .property("title", gettextrs::gettext("Pipeline"))
             .property("application", app)
             .build()
-    }
-
-    pub fn reload(&self) {
-        let _ = self.activate_action("win.reload", None);
     }
 
     fn save_window_size(&self) -> Result<(), gtk::glib::BoolError> {
@@ -70,124 +55,319 @@ impl Window {
             self.maximize();
         }
     }
+
+    pub fn display_error(&self, text: String, error: Box<dyn std::error::Error>) {
+        let imp = self.imp();
+        let mut errors = imp.errors.borrow_mut();
+        errors.push((text.clone(), error));
+
+        let num_errors = errors.len();
+
+        let toast_title = if num_errors == 1 {
+            text
+        } else {
+            gettextrs::ngettext("One Error", "{} Errors", num_errors as u32)
+                .replace("{}", &num_errors.to_string())
+        };
+
+        imp.toast_error.set_title(&toast_title);
+
+        imp.error_toast_overlay.add_toast(imp.toast_error.get());
+    }
 }
 
 pub mod imp {
-    use crate::config::{APP_ID, PROFILE};
-    use crate::gui::predefined_player::PredefinedPlayer;
-    use crate::gui::preferences_window::PreferencesWindow;
-    use crate::gui::{import_window, BoxedObserver};
+    use std::cell::{Cell, RefCell};
 
-    use std::cell::RefCell;
-    use std::sync::Arc;
-    use std::sync::Mutex;
+    use crate::backend::{
+        Channel, Client, PlayType, SearchStream, SubscriptionsStore, Video, VideoFetcherStream,
+    };
+    use crate::config::{self, APP_ID, PROFILE};
+    use crate::gspawn;
+    use crate::gui::channel_page::ChannelPage;
+    use crate::gui::error_dialog::ErrorDialog;
+    use crate::gui::filter_dialog::FilterDialog;
+    use crate::gui::preferences_dialog::PreferencesDialog;
+    use crate::gui::search_list::SearchList;
+    use crate::gui::subscriptions_list::SubscriptionsList;
+    use crate::gui::utility::Utility;
+    use crate::gui::video_list::VideoList;
+    use crate::gui::video_page::VideoPage;
+    use crate::gui::watch_later_list::WatchLaterList;
 
     use adw::prelude::AdwDialogExt;
-    use gdk_pixbuf::gio::{SimpleAction, SimpleActionGroup};
-    use gdk_pixbuf::glib::clone;
+    use adw::{NavigationSplitView, Toast, ToastOverlay, ViewStack, ViewStackPage, WindowTitle};
+    use gdk::gio::{SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
+    use glib::{clone, Properties, Variant};
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
-    use gtk::{glib, Builder};
-    use gtk::{prelude::*, ShortcutsWindow};
+    use gtk::{glib, Builder, SearchEntry, ShortcutsWindow};
+    use gtk::{prelude::*, SearchBar};
 
     use adw::subclass::prelude::AdwApplicationWindowImpl;
     use adw::subclass::prelude::AdwWindowImpl;
-    use adw::AboutDialog;
     use gtk::CompositeTemplate;
 
-    use tf_filter::FilterEvent;
-    use tf_join::AnySubscriptionList;
-    use tf_join::AnyVideo;
-    use tf_join::AnyVideoFilter;
-    use tf_join::Joiner;
-    use tf_join::SubscriptionEvent;
-    use tf_observer::Observable;
-    use tf_observer::Observer;
-    use tf_playlist::PlaylistEvent;
-    use tf_playlist::PlaylistManager;
-
-    use crate::csv_file_manager::CsvFileManager;
-    use crate::gui::feed::feed_page::FeedPage;
-    use crate::gui::filter::filter_page::FilterPage;
-    use crate::gui::subscription::subscription_page::SubscriptionPage;
-    use crate::gui::watch_later::WatchLaterPage;
-
-    use super::setup_joiner;
-
-    #[derive(CompositeTemplate)]
+    #[derive(CompositeTemplate, Properties)]
+    #[properties(wrapper_type = super::Window)]
     #[template(resource = "/ui/window.ui")]
     pub struct Window {
         #[template_child]
-        pub(in crate::gui) application_stack: TemplateChild<adw::ViewStack>,
+        main_stack: TemplateChild<ViewStack>,
+        #[template_child]
+        sidebar_stack: TemplateChild<ViewStack>,
 
         #[template_child]
-        pub(in crate::gui) switcher_bar: TemplateChild<adw::ViewSwitcherBar>,
+        main_title: TemplateChild<WindowTitle>,
+        #[template_child]
+        sidebar_title: TemplateChild<WindowTitle>,
+
+        #[template_child]
+        split_view: TemplateChild<NavigationSplitView>,
+        #[template_child]
+        video_list: TemplateChild<VideoList>,
+
+        #[template_child]
+        video_page: TemplateChild<VideoPage>,
+        #[template_child]
+        channel_page: TemplateChild<ChannelPage>,
+
+        #[template_child]
+        search_entry: TemplateChild<SearchEntry>,
+        #[template_child]
+        search_bar: TemplateChild<SearchBar>,
+        #[template_child]
+        search_list: TemplateChild<SearchList>,
+        #[template_child]
+        search_page: TemplateChild<ViewStackPage>,
+
+        #[template_child]
+        pub(super) error_toast_overlay: TemplateChild<ToastOverlay>,
+        #[template_child]
+        pub(super) toast_error: TemplateChild<Toast>,
+
+        pub(super) errors: RefCell<Vec<(String, Box<dyn std::error::Error>)>>,
+
+        #[property(get)]
+        client: RefCell<Client>,
+
+        #[property(get, set)]
+        breakpoint_collapsed: Cell<bool>,
 
         pub settings: gtk::gio::Settings,
-
-        #[template_child]
-        pub(super) feed_page: TemplateChild<FeedPage>,
-        #[template_child]
-        pub(super) watchlater_page: TemplateChild<WatchLaterPage>,
-        #[template_child]
-        pub(super) filter_page: TemplateChild<FilterPage>,
-        #[template_child]
-        pub(super) subscription_page: TemplateChild<SubscriptionPage>,
-
-        pub(in crate::gui) joiner: RefCell<Option<Joiner>>,
-        playlist_manager: RefCell<Option<PlaylistManager<String, AnyVideo>>>,
-        any_subscription_list: RefCell<Option<AnySubscriptionList>>,
-        _watchlater_file_manager: BoxedObserver<PlaylistEvent<AnyVideo>>,
-        _subscription_file_manager: BoxedObserver<SubscriptionEvent>,
-        _filter_file_manager: BoxedObserver<FilterEvent<AnyVideoFilter>>,
     }
 
     impl Default for Window {
         fn default() -> Self {
             Self {
+                main_stack: Default::default(),
+                sidebar_stack: Default::default(),
+                main_title: Default::default(),
+                sidebar_title: Default::default(),
+                split_view: Default::default(),
+                video_list: Default::default(),
+                video_page: Default::default(),
+                channel_page: Default::default(),
+                search_page: Default::default(),
+                search_entry: Default::default(),
+                search_bar: Default::default(),
+                search_list: Default::default(),
+                error_toast_overlay: Default::default(),
+                toast_error: Default::default(),
+
+                errors: Default::default(),
+
                 settings: gtk::gio::Settings::new(APP_ID),
-                application_stack: Default::default(),
-                switcher_bar: Default::default(),
-                feed_page: Default::default(),
-                watchlater_page: Default::default(),
-                filter_page: Default::default(),
-                subscription_page: Default::default(),
-                joiner: Default::default(),
-                playlist_manager: Default::default(),
-                any_subscription_list: Default::default(),
-                _watchlater_file_manager: Default::default(),
-                _subscription_file_manager: Default::default(),
-                _filter_file_manager: Default::default(),
+
+                breakpoint_collapsed: Default::default(),
+                client: Default::default(),
             }
         }
     }
 
+    #[gtk::template_callbacks]
     impl Window {
+        #[template_callback(function)]
+        fn reload_button_visible(page: Option<&str>) -> bool {
+            page == Some("feed")
+        }
+
+        #[template_callback(function)]
+        fn is_video_visible(page: Option<&str>) -> bool {
+            page == Some("video-page")
+        }
+
+        #[template_callback(function)]
+        fn watch_later_icon_name(is_watch_later: bool) -> &'static str {
+            if is_watch_later {
+                "bookmark-toggled-symbolic"
+            } else {
+                "bookmark-untoggled-symbolic"
+            }
+        }
+
+        #[template_callback(function)]
+        fn watch_later_tooltip_text(is_watch_later: bool) -> String {
+            if is_watch_later {
+                gettextrs::gettext("Remove this video from the watch-later list")
+            } else {
+                gettextrs::gettext("Add this video to the watch-later list")
+            }
+        }
+
+        #[template_callback(function)]
+        fn is_channel_visible(page: Option<&str>) -> bool {
+            page == Some("channel-page")
+        }
+
+        #[template_callback(function)]
+        fn subscribe_icon_name(is_subscribed: bool) -> &'static str {
+            if is_subscribed {
+                "bookmark-toggled-symbolic"
+            } else {
+                "bookmark-untoggled-symbolic"
+            }
+        }
+
+        #[template_callback(function)]
+        fn subscribe_tooltip_text(is_subscribed: bool) -> String {
+            if is_subscribed {
+                gettextrs::gettext("Unsubscribe")
+            } else {
+                gettextrs::gettext("Subscribe")
+            }
+        }
+
+        #[template_callback]
+        fn go_back(&self) {
+            let has_video = self.video_page.video().is_some();
+            let has_channel = self.channel_page.channel().is_some();
+            let currently_displaying_video =
+                self.main_stack.visible_child_name() == Some("video-page".into());
+            let currently_displaying_channel =
+                self.main_stack.visible_child_name() == Some("channel-page".into());
+
+            if !(has_video && has_channel) {
+                // Only one thing displayed, going back closes the main dialog.
+                self.video_page.set_video(None::<Video>);
+                self.channel_page.set_channel(None::<Channel>);
+                self.split_view.set_show_content(false);
+            } else if currently_displaying_channel {
+                // Went from a video to a channel, go back to only displaying the video.
+                self.channel_page.set_channel(None::<Channel>);
+                self.main_stack.set_visible_child_name("video-page");
+            } else if currently_displaying_video {
+                // Went from a channel to a video, go back to only displaying the channel.
+                self.video_page.set_video(None::<Video>);
+                self.main_stack.set_visible_child_name("channel-page");
+            } else {
+                log::warn!("Not sure how to go back; closing the main dialog");
+                self.video_page.set_video(None::<Video>);
+                self.channel_page.set_channel(None::<Channel>);
+                self.split_view.set_show_content(false);
+            }
+        }
+
+        #[template_callback]
+        fn play_video(&self, video: Video, play_type: PlayType) {
+            self.channel_page.set_channel(None::<Channel>);
+            self.play_video_from_channel(video, play_type);
+        }
+
+        #[template_callback]
+        fn play_video_from_channel(&self, video: Video, play_type: PlayType) {
+            self.video_page.set_video(Some(video));
+            self.split_view.set_show_content(true);
+            self.main_stack.set_visible_child_name("video-page");
+
+            match play_type {
+                PlayType::InApp => self.video_page.play(),
+                PlayType::External => self.video_page.play_external(),
+            }
+        }
+
+        #[template_callback]
+        fn display_channel(&self, channel: Channel) {
+            self.channel_page.set_channel(Some(channel));
+            self.video_page.set_video(None::<Video>);
+            self.split_view.set_show_content(true);
+            self.main_stack.set_visible_child_name("channel-page");
+        }
+
+        #[template_callback]
+        fn display_channel_from_video(&self, channel: Channel) {
+            self.channel_page.set_channel(Some(channel));
+            self.video_page.pause();
+            self.split_view.set_show_content(true);
+            self.main_stack.set_visible_child_name("channel-page");
+        }
+
+        #[template_callback]
+        fn search(&self) {
+            gspawn!(clone!(
+                #[strong(rename_to = obj)]
+                self.obj(),
+                async move {
+                    let s = obj.imp();
+                    let text = s.search_entry.text();
+                    s.sidebar_stack.set_visible_child_name("search");
+                    s.search_list.set_model(obj.client().search(&text).await);
+                }
+            ));
+        }
+
+        #[template_callback]
+        fn sidebar_child_changed(&self) {
+            let is_search_page = self.sidebar_stack.visible_child_name() == Some("search".into());
+            let is_feed_page = self.sidebar_stack.visible_child_name() == Some("feed".into());
+            self.search_page.set_visible(is_search_page);
+            self.search_bar.set_search_mode(is_search_page);
+
+            self.sidebar_title.set_title(
+                &self
+                    .sidebar_stack
+                    .page(&self.sidebar_stack.visible_child().unwrap())
+                    .title()
+                    .unwrap(),
+            );
+
+            let obj = self.obj();
+            obj.action_set_enabled("win.filter-enabled", is_feed_page);
+            obj.action_set_enabled("win.filter-dialog", is_feed_page);
+        }
+
+        #[template_callback]
+        fn main_child_changed(&self) {
+            self.main_title.set_title(
+                &self
+                    .main_stack
+                    .page(&self.main_stack.visible_child().unwrap())
+                    .title()
+                    .unwrap(),
+            );
+        }
+
         fn setup_actions(&self, obj: &super::Window) {
             let action_settings = SimpleAction::new("settings", None);
             action_settings.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    let settings = PreferencesWindow::new();
+                    let settings = PreferencesDialog::new();
                     settings.present(Some(&obj));
                 }
             ));
-            let action_import = SimpleAction::new("import", None);
-            action_import.connect_activate(clone!(
+
+            let action_toggle_filter = self.settings.create_action("filter-enabled");
+
+            let action_filter_dialog = SimpleAction::new("filter-dialog", None);
+            action_filter_dialog.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    let import = import_window::import_window(
-                        obj.imp()
-                            .joiner
-                            .borrow()
-                            .clone()
-                            .expect("Joiner to be set up"),
-                        &obj,
-                    );
-                    import.present(Some(&obj));
+                    let filter_dialog = FilterDialog::new(obj.client());
+                    filter_dialog.present(Some(&obj));
                 }
             ));
 
@@ -196,314 +376,181 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    let builder = Builder::from_resource("/ui/about.ui");
-                    let about: AboutDialog = builder
-                        .object("about")
-                        .expect("about.ui to have at least one object about");
-                    about.add_link(
-                        &gettextrs::gettext("Donate"),
-                        "https://gitlab.com/schmiddi-on-mobile/pipeline#donate",
+                    let about_dialog = adw::AboutDialog::from_appdata(
+                        &(config::RESOURCES_PATH.to_owned() + config::APP_ID + ".metainfo.xml"),
+                        Some(env!("CARGO_PKG_VERSION")),
                     );
-                    about.set_developers(&["Julian Schmidhuber  <schmidhuberj2@protonmail.com>"]);
-                    about.set_artists(&["David Lapshin <ddaudix@gmail.com>"]);
-                    about.present(Some(&obj));
+
+                    about_dialog.set_comments(env!("CARGO_PKG_DESCRIPTION"));
+
+                    about_dialog.set_developers(
+                        &(env!("CARGO_PKG_AUTHORS").split(':').collect::<Vec<&str>>()),
+                    );
+                    about_dialog.set_artists(&["David Lapshin <ddaudix@gmail.com>"]);
+                    about_dialog.present(Some(&obj));
                 }
             ));
-            let action_show_help_overlay = SimpleAction::new("show-help-overlay", None);
-            action_show_help_overlay.connect_activate(|_, _| {
-                let builder = Builder::from_resource("/ui/shortcuts.ui");
-                let shortcuts_window: ShortcutsWindow = builder
-                    .object("help_overlay")
-                    .expect("shortcuts.ui to have at least one object help_overlay");
-                shortcuts_window.present();
-            });
 
-            let action_feed = SimpleAction::new("feed", None);
-            action_feed.connect_activate(clone!(
+            let action_show_errors = SimpleAction::new("show-errors", None);
+            action_show_errors.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp()
-                        .application_stack
-                        .set_visible_child(&obj.imp().feed_page.get());
+                    let dialog = ErrorDialog::new(&obj.imp().errors.borrow());
+                    dialog.present(Some(&obj));
                 }
             ));
+            let action_clear_errors = SimpleAction::new("clear-errors", None);
+            action_clear_errors.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.imp().errors.borrow_mut().clear();
+                }
+            ));
+
+            let action_show_help_overlay = SimpleAction::new("show-help-overlay", None);
+            action_show_help_overlay.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    let builder = Builder::from_resource("/ui/shortcuts.ui");
+                    let shortcuts_window: ShortcutsWindow = builder
+                        .object("help_overlay")
+                        .expect("shortcuts.ui to have at least one object help_overlay");
+                    shortcuts_window.set_transient_for(Some(&obj));
+                    shortcuts_window.present();
+                }
+            ));
+
             let action_watch_later = SimpleAction::new("watch-later", None);
             action_watch_later.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp()
-                        .application_stack
-                        .set_visible_child(&obj.imp().watchlater_page.get());
+                    if let Some(video) = obj.imp().video_page.video() {
+                        obj.client().toggle_watch_later(video);
+                    }
                 }
             ));
-            let action_filters = SimpleAction::new("filters", None);
-            action_filters.connect_activate(clone!(
+            let action_subscribe = SimpleAction::new("subscribe", None);
+            action_subscribe.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp()
-                        .application_stack
-                        .set_visible_child(&obj.imp().filter_page.get());
+                    if let Some(channel) = obj.imp().channel_page.channel() {
+                        obj.client().toggle_subscription(channel);
+                    }
                 }
             ));
-            let action_subscriptions = SimpleAction::new("subscriptions", None);
-            action_subscriptions.connect_activate(clone!(
+            let action_subscribe_or_watch_later =
+                SimpleAction::new("subscribe-or-watch-later", None);
+            action_subscribe_or_watch_later.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp()
-                        .application_stack
-                        .set_visible_child(&obj.imp().subscription_page.get());
+                    let s = obj.imp();
+                    let current_page = s.main_stack.visible_child_name();
+                    if self::Window::is_channel_visible(current_page.as_deref()) {
+                        let _ = WidgetExt::activate_action(&obj, "win.subscribe", None::<&Variant>);
+                    } else if self::Window::is_video_visible(current_page.as_deref()) {
+                        let _ =
+                            WidgetExt::activate_action(&obj, "win.watch-later", None::<&Variant>);
+                    }
+                }
+            ));
+
+            let action_go_back = SimpleAction::new("go-back", None);
+            action_go_back.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.imp().go_back();
+                }
+            ));
+            let action_search = SimpleAction::new("search", None);
+            action_search.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.imp().search_bar.set_search_mode(true);
+                }
+            ));
+            let action_reload = SimpleAction::new("reload", None);
+            action_reload.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    let s = obj.imp();
+                    let current_page = s.main_stack.visible_child_name();
+                    if self::Window::is_channel_visible(current_page.as_deref()) {
+                        let _ = WidgetExt::activate_action(
+                            &obj,
+                            "channel-page.reload",
+                            None::<&Variant>,
+                        );
+                    } else {
+                        let _ = WidgetExt::activate_action(&obj, "feed.reload", None::<&Variant>);
+                    }
                 }
             ));
 
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("win", Some(&actions));
-            actions.add_action(&action_import);
             actions.add_action(&action_settings);
+            actions.add_action(&action_toggle_filter);
+            actions.add_action(&action_filter_dialog);
             actions.add_action(&action_show_help_overlay);
             actions.add_action(&action_about);
-            actions.add_action(&action_feed);
+            actions.add_action(&action_show_errors);
+            actions.add_action(&action_clear_errors);
             actions.add_action(&action_watch_later);
-            actions.add_action(&action_filters);
-            actions.add_action(&action_subscriptions);
+            actions.add_action(&action_subscribe);
+            actions.add_action(&action_subscribe_or_watch_later);
+            actions.add_action(&action_go_back);
+            actions.add_action(&action_search);
+            actions.add_action(&action_reload);
 
-            let action_feed_watch_later = SimpleAction::new("watch-later", None);
-            action_feed_watch_later.connect_activate(clone!(
+            let action_feed_reload = SimpleAction::new("reload", None);
+            action_feed_reload.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    let stack = &obj.imp().application_stack;
-                    let child = stack.visible_child();
-
-                    if let Some(page) = child.and_dynamic_cast_ref::<FeedPage>() {
-                        page.emit_watch_later();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<WatchLaterPage>() {
-                        page.emit_watch_later();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<SubscriptionPage>() {
-                        page.emit_watch_later();
-                    }
+                    obj.imp().video_list.reload();
                 }
             ));
-            let action_feed_download = SimpleAction::new("download", None);
-            action_feed_download.connect_activate(clone!(
+
+            let action_channel_page_reload = SimpleAction::new("reload", None);
+            action_channel_page_reload.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    let stack = &obj.imp().application_stack;
-                    let child = stack.visible_child();
-
-                    if let Some(page) = child.and_dynamic_cast_ref::<FeedPage>() {
-                        page.emit_download();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<WatchLaterPage>() {
-                        page.emit_download();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<SubscriptionPage>() {
-                        page.emit_download();
-                    }
-                }
-            ));
-            let action_feed_copy_to_clipboard = SimpleAction::new("clipboard", None);
-            action_feed_copy_to_clipboard.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |_, _| {
-                    let stack = &obj.imp().application_stack;
-                    let child = stack.visible_child();
-
-                    if let Some(page) = child.and_dynamic_cast_ref::<FeedPage>() {
-                        page.emit_copy_to_clipboard();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<WatchLaterPage>() {
-                        page.emit_copy_to_clipboard();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<SubscriptionPage>() {
-                        page.emit_copy_to_clipboard();
-                    }
-                }
-            ));
-            let action_feed_open_in_browser = SimpleAction::new("open_in_browser", None);
-            action_feed_open_in_browser.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |_, _| {
-                    let stack = &obj.imp().application_stack;
-                    let child = stack.visible_child();
-
-                    if let Some(page) = child.and_dynamic_cast_ref::<FeedPage>() {
-                        page.emit_open_in_browser();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<WatchLaterPage>() {
-                        page.emit_open_in_browser();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<SubscriptionPage>() {
-                        page.emit_open_in_browser();
-                    }
-                }
-            ));
-            let action_feed_information = SimpleAction::new("information", None);
-            action_feed_information.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |_, _| {
-                    let stack = &obj.imp().application_stack;
-                    let child = stack.visible_child();
-
-                    if let Some(page) = child.and_dynamic_cast_ref::<FeedPage>() {
-                        page.emit_information();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<WatchLaterPage>() {
-                        page.emit_information();
-                    } else if let Some(page) = child.and_dynamic_cast_ref::<SubscriptionPage>() {
-                        page.emit_information();
-                    }
+                    obj.imp().channel_page.reload();
                 }
             ));
 
             let actions_feed = SimpleActionGroup::new();
             obj.insert_action_group("feed", Some(&actions_feed));
-            actions_feed.add_action(&action_feed_watch_later);
-            actions_feed.add_action(&action_feed_download);
-            actions_feed.add_action(&action_feed_open_in_browser);
-            actions_feed.add_action(&action_feed_copy_to_clipboard);
-            actions_feed.add_action(&action_feed_information);
+            actions_feed.add_action(&action_feed_reload);
+
+            let actions_channel_page = SimpleActionGroup::new();
+            obj.insert_action_group("channel-page", Some(&actions_channel_page));
+            actions_channel_page.add_action(&action_channel_page_reload);
         }
 
-        fn setup_feed(&self) {
-            self.feed_page.connect_local(
-                "go-to-subscriptions",
-                true,
-                clone!(
-                    #[strong(rename_to = stack)]
-                    self.application_stack,
-                    #[strong(rename_to = s)]
-                    self.subscription_page,
-                    move |_| {
-                        stack.set_visible_child(&s);
-                        None
-                    }
-                ),
-            );
-        }
-        fn setup_watch_later(&self) {
-            let joiner = setup_joiner();
-            self.joiner.replace(Some(joiner.clone()));
+        fn setup_client(&self) {
+            let obj = self.obj();
+            let client = obj.client();
 
-            let mut watchlater_file_path = glib::user_data_dir();
-            watchlater_file_path.push("tubefeeder");
-            watchlater_file_path.push("playlist_watch_later.csv");
+            let res = client.setup();
+            if let Err(e) = res {
+                log::error!("Error setting up the client: {}", e);
+                obj.display_error(gettextrs::gettext("Failed to set up application"), e);
+            }
 
-            let mut playlist_manager = PlaylistManager::new();
-            let mut playlist_manager_clone = playlist_manager.clone();
-
-            let _watchlater_file_manager = Arc::new(Mutex::new(Box::new(CsvFileManager::new(
-                &watchlater_file_path,
-                &mut move |v| {
-                    let join_video = joiner.upgrade_video(&v);
-                    playlist_manager_clone.toggle(&"WATCHLATER".to_string(), &join_video);
-                },
-            ))
-                as Box<dyn Observer<PlaylistEvent<AnyVideo>> + Send>));
-
-            playlist_manager.attach_at(
-                Arc::downgrade(&_watchlater_file_manager),
-                &"WATCHLATER".to_string(),
-            );
-
-            self.playlist_manager
-                .replace(Some(playlist_manager.clone()));
-            self._watchlater_file_manager
-                .replace(Some(_watchlater_file_manager));
-            self.watchlater_page
-                .get()
-                .set_playlist_manager(playlist_manager);
-        }
-
-        fn setup_subscriptions(&self) {
-            let joiner = self
-                .joiner
-                .borrow()
-                .clone()
-                .expect("Joiner should be set up");
-
-            let mut subscription_list = joiner.subscription_list();
-
-            let mut user_data_dir = gtk::glib::user_data_dir();
-            user_data_dir.push("tubefeeder");
-
-            let mut subscriptions_file_path = user_data_dir.clone();
-            subscriptions_file_path.push("subscriptions.csv");
-
-            let _subscription_file_manager = Arc::new(Mutex::new(Box::new(CsvFileManager::new(
-                &subscriptions_file_path,
-                &mut |sub| subscription_list.add(sub),
-            ))
-                as Box<dyn Observer<SubscriptionEvent> + Send>));
-
-            subscription_list.attach(Arc::downgrade(&_subscription_file_manager));
-
-            self.any_subscription_list
-                .replace(Some(subscription_list.clone()));
-            self._subscription_file_manager
-                .replace(Some(_subscription_file_manager));
-            self.subscription_page.get().set_subscription_list(
-                subscription_list.clone(),
-                self.playlist_manager
-                    .borrow()
-                    .clone()
-                    .expect("PlaylistManager should be set up"),
-            );
-            self.feed_page.get().setup(
-                self.playlist_manager
-                    .borrow()
-                    .clone()
-                    .expect("PlaylistManager should be set up"),
-                joiner,
-            );
-
-            self.subscription_page.connect_local(
-                "subscription-added",
-                true,
-                clone!(
-                    #[strong(rename_to = f)]
-                    self.feed_page,
-                    move |_| {
-                        f.reload();
-                        None
-                    }
-                ),
-            );
-        }
-
-        fn setup_filter(&self) {
-            let joiner = self
-                .joiner
-                .borrow()
-                .clone()
-                .expect("Joiner should be set up");
-            let filters = joiner.filters();
-
-            let mut user_data_dir = gtk::glib::user_data_dir();
-            user_data_dir.push("tubefeeder");
-
-            let mut filters_file_path = user_data_dir.clone();
-            filters_file_path.push("filters.csv");
-
-            let _filter_file_manager = Arc::new(Mutex::new(Box::new(CsvFileManager::new(
-                &filters_file_path,
-                &mut |filter| {
-                    filters
-                        .lock()
-                        .expect("Filter Group to be lockable")
-                        .add(filter)
-                },
-            ))
-                as Box<dyn Observer<FilterEvent<AnyVideoFilter>> + Send>));
-
-            filters
-                .lock()
-                .expect("Filter Group to be lockable")
-                .attach(Arc::downgrade(&_filter_file_manager));
-
-            self._filter_file_manager
-                .replace(Some(_filter_file_manager));
-            self.filter_page.get().set_filter_group(filters);
+            if self.settings.boolean("reload-on-startup") {
+                self.video_list.reload();
+            }
         }
     }
 
@@ -514,9 +561,16 @@ pub mod imp {
         type ParentType = adw::ApplicationWindow;
 
         fn class_init(klass: &mut Self::Class) {
-            crate::gui::stack_page::StackPage::ensure_type();
-            PredefinedPlayer::ensure_type();
+            VideoList::ensure_type();
+            WatchLaterList::ensure_type();
+            SubscriptionsList::ensure_type();
+            VideoFetcherStream::ensure_type();
+            SubscriptionsStore::ensure_type();
+            SearchList::ensure_type();
+            SearchStream::ensure_type();
             Self::bind_template(klass);
+            Self::bind_template_callbacks(klass);
+            Utility::bind_template_callbacks(klass);
         }
 
         fn instance_init(obj: &InitializingObject<Self>) {
@@ -524,14 +578,15 @@ pub mod imp {
         }
     }
 
+    #[glib::derived_properties]
     impl ObjectImpl for Window {
         fn constructed(&self) {
             self.parent_constructed();
             self.setup_actions(&self.obj());
-            self.setup_feed();
-            self.setup_watch_later();
-            self.setup_subscriptions();
-            self.setup_filter();
+
+            self.setup_client();
+            self.main_child_changed();
+            self.sidebar_child_changed();
 
             let obj = self.obj();
             if PROFILE == "Devel" {
@@ -544,17 +599,12 @@ pub mod imp {
     impl WidgetImpl for Window {}
     impl WindowImpl for Window {
         fn close_request(&self) -> Propagation {
-            let mut user_cache_dir = glib::user_cache_dir();
-            user_cache_dir.push("tubefeeder");
-
-            if user_cache_dir.exists() {
-                std::fs::remove_dir_all(user_cache_dir).unwrap_or(());
-            }
-
             let obj = self.obj();
             if let Err(err) = obj.save_window_size() {
                 log::warn!("Failed to save window state, {}", &err);
             }
+
+            let _ = obj.client().cleanup();
 
             self.parent_close_request()
         }
