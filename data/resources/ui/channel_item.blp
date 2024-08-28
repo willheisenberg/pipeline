@@ -36,10 +36,6 @@ template $TFChannelItem: Box {
         orientation: vertical;
 
         Label label_author {
-            styles [
-                "caption",
-            ]
-
             label: bind template.channel as <$TFChannel>.name;
             ellipsize: end;
             wrap: true;
