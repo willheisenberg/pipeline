@@ -28,7 +28,7 @@
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/platforms">
     <file preprocess="xml-stripblanks" alias="peertube.svg">../icons/platforms/peertube.svg</file>
-    <file preprocess="xml-stripblanks" alias="piped.svg">../icons/platforms/piped.svg</file>
+    <file preprocess="xml-stripblanks" alias="youtube.svg">../icons/platforms/youtube.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/">
     <file compressed="true">style.css</file>
