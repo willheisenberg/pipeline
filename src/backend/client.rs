@@ -115,16 +115,16 @@ impl Client {
 
         let mut subscriptions = store.subscriptions()?;
         if subscriptions.is_empty() {
-            subscriptions = legacy::load_subscriptions()?;
+            subscriptions = legacy::load_subscriptions().unwrap_or_default();
         }
 
         let mut watch_later = store.watch_later_list()?;
         if watch_later.is_empty() {
-            watch_later = legacy::load_watch_later()?;
+            watch_later = legacy::load_watch_later().unwrap_or_default();
         }
         let mut filters = store.filters()?;
         if filters.is_empty() {
-            filters = legacy::load_filters()?;
+            filters = legacy::load_filters().unwrap_or_default();
         }
 
         drop(binding);

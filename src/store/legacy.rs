@@ -27,6 +27,16 @@ pub fn load_subscriptions() -> Result<Vec<Channel>, Box<dyn std::error::Error>> 
         let record = record?;
         let platform = &record[0];
         let id = &record[1];
+        let host = record
+            .get(2)
+            .and_then(|u| Url::parse(u).ok())
+            .and_then(|u| u.host_str().map(|s| s.to_owned()));
+
+        let id = if let Some(host) = host {
+            format!("{}@{}", id, host)
+        } else {
+            id.to_owned()
+        };
 
         let platform = match platform {
             "youtube" => ppiped::PipedProvider::platform_id(),
@@ -75,8 +85,29 @@ pub fn load_watch_later() -> Result<Vec<Video>, Box<dyn std::error::Error>> {
         let uploaded: DateTime<Utc> = NaiveDateTime::parse_from_str(&record[3], "%FT%T")?.and_utc();
         let channel_name = &record[4];
         let channel_id = &record[5];
-        let thumbnail_url = Url::parse(&record[record.len() - 2])?;
-        let duration = TimeDelta::seconds(record[record.len() - 1].parse()?);
+        let (host, thumbnail_url, duration) = match platform {
+            "youtube" => {
+                let thumbnail_url = Url::parse(&record[6])?;
+                let duration = Some(TimeDelta::seconds(record[7].parse()?));
+                (None, thumbnail_url, duration)
+            }
+            "peertube" => {
+                let host = Url::parse(&record[6])?.host_str().map(|s| s.to_owned());
+                let thumbnail_url = Url::parse(&record[7])?;
+                let duration = record
+                    .get(8)
+                    .and_then(|s| s.parse().ok())
+                    .map(TimeDelta::seconds);
+                (host, thumbnail_url, duration)
+            }
+            _ => continue,
+        };
+
+        let channel_id = if let Some(host) = &host {
+            format!("{}@{}", channel_id, host)
+        } else {
+            channel_id.to_owned()
+        };
 
         let id = match platform {
             "youtube" => url
@@ -91,6 +122,12 @@ pub fn load_watch_later() -> Result<Vec<Video>, Box<dyn std::error::Error>> {
                 .to_owned(),
             _ => continue,
         };
+        let id = if let Some(host) = &host {
+            format!("{}@{}", id, host)
+        } else {
+            id
+        };
+
         let platform = match platform {
             "youtube" => ppiped::PipedProvider::platform_id(),
             "peertube" => ppeertube::PeertubeProvider::platform_id(),
@@ -115,7 +152,7 @@ pub fn load_watch_later() -> Result<Vec<Video>, Box<dyn std::error::Error>> {
             uploader: channel,
             title,
             uploaded,
-            duration: Some(duration),
+            duration,
             thumbnail: Some(thumbnail_url),
             description: Default::default(),
             views: Default::default(),
