@@ -13,10 +13,28 @@ ShortcutsWindow help_overlay {
       }
 
       ShortcutsShortcut {
-        accelerator: '<Control>r';
+        accelerator: '<Control>r F5';
         title: _("Reload Video Feed or Channel Page");
       }
+    }
 
+    ShortcutsGroup {
+      title: _("Pages");
+
+      ShortcutsShortcut {
+        accelerator: '<Control>1';
+        title: _("Switch to Feed Page");
+      }
+
+      ShortcutsShortcut {
+        accelerator: '<Control>2';
+        title: _("Switch to Watch-Later Page");
+      }
+
+      ShortcutsShortcut {
+        accelerator: '<Control>3';
+        title: _("Switch to Subscriptions Page");
+      }
     }
 
     ShortcutsGroup {
@@ -24,7 +42,7 @@ ShortcutsWindow help_overlay {
 
 
       ShortcutsShortcut {
-        accelerator: '<Ctrl>F';
+        accelerator: '<Ctrl>F F3';
         title: _("Search");
       }
 
