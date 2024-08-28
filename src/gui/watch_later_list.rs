@@ -8,9 +8,11 @@ gtk::glib::wrapper! {
 pub mod imp {
     use adw::subclass::bin::BinImpl;
     use glib::clone;
+    use glib::closure;
     use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
+    use glib::Object;
     use glib::Properties;
     use gtk::glib;
     use gtk::prelude::*;
@@ -27,6 +29,7 @@ pub mod imp {
     use crate::backend::PlayType;
     use crate::backend::Video;
     use crate::backend::WatchLaterStore;
+    use crate::gui::utility::Utility;
     use crate::gui::video_item::VideoItem;
 
     #[derive(CompositeTemplate, Properties, Default)]
@@ -70,6 +73,14 @@ pub mod imp {
                         .bind(&video_item, "video", Widget::NONE);
                     obj.property_expression("client")
                         .bind(&video_item, "client", Widget::NONE);
+                    video_item
+                        .property_expression("video")
+                        .chain_closure::<Option<String>>(closure!(
+                            |_: Option<Object>, video: Option<Video>| {
+                                video.map(Utility::accessible_description_for_video)
+                            }
+                        ))
+                        .bind(list_item, "accessible-label", Widget::NONE);
                     video_item.connect_closure(
                         "play-video",
                         false,
