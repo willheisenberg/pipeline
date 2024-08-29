@@ -18,7 +18,8 @@
         "--filesystem=xdg-config/mpv:ro",
         "--filesystem=xdg-download",
         "--talk-name=org.freedesktop.portal.FileChooser",
-        "--talk-name=org.freedesktop.Flatpak"
+        "--talk-name=org.freedesktop.Flatpak",
+        "--own-name=org.mpris.MediaPlayer2.tubefeeder"
     ],
     "build-options": {
         "append-path": "/usr/lib/sdk/rust-stable/bin",
