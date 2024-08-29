@@ -83,6 +83,7 @@ template $TFVideoItem: Box {
                 custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
                 text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
                 size: 24;
+                margin-end: 6;
             }
 
             Label label_author {
@@ -109,6 +110,7 @@ template $TFVideoItem: Box {
                 height-request: 12;
                 width-request: 12;
                 valign: center;
+                margin-end: 6;
             }
 
             Label label_date {

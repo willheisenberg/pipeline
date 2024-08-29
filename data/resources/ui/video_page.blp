@@ -108,10 +108,11 @@ template $TFVideoPage: Adw.Bin {
 
                         Box box_views {
                             visible: bind template.video as <$TFVideo>.has-views;
-                            margin-start: 6;
+                            margin-end: 12;
 
                             Image {
                                 icon-name: "eye-open-symbolic";
+                                margin-end: 6;
                             }
 
                             Label label_views {
@@ -121,10 +122,11 @@ template $TFVideoPage: Adw.Bin {
 
                         Box box_likes {
                             visible: bind template.video as <$TFVideo>.has-likes;
-                            margin-start: 6;
+                            margin-end: 12;
 
                             Image {
                                 icon-name: "thumbs-up-symbolic";
+                                margin-end: 6;
                             }
 
                             Label label_likes {
@@ -134,10 +136,10 @@ template $TFVideoPage: Adw.Bin {
 
                         Box box_dislikes {
                             visible: bind template.video as <$TFVideo>.has-dislikes;
-                            margin-start: 6;
 
                             Image {
                                 icon-name: "thumbs-down-symbolic";
+                                margin-end: 6;
                             }
 
                             Label label_dislikes {
@@ -168,7 +170,7 @@ template $TFVideoPage: Adw.Bin {
 
                             Box {
                                 orientation: vertical;
-                                margin-start: 6;
+                                margin-start: 12;
 
                                 Label label_author {
                                     label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
@@ -186,6 +188,7 @@ template $TFVideoPage: Adw.Bin {
                                         height-request: 12;
                                         width-request: 12;
                                         valign: center;
+                                        margin-end: 6;
                                     }
 
                                     Label label_subscribers {
