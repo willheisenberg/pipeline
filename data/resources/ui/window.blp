@@ -36,6 +36,7 @@ Adw.NavigationPage main_page {
 
             [start]
             Gtk.Button {
+                tooltip-text: _("Go Back");
                 icon-name: "go-previous-symbolic";
                 clicked => $go_back() swapped;
             }
