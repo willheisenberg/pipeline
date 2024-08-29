@@ -156,6 +156,7 @@ pub mod imp {
     use std::cell::RefCell;
 
     use adw::subclass::bin::BinImpl;
+    use clapper::Mpris;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
@@ -313,6 +314,16 @@ pub mod imp {
             let shortcut_controller = ShortcutController::new();
             shortcut_controller.add_shortcut(shortcut_escape);
             obj.add_controller(shortcut_controller);
+
+            // Set up MPRIS
+            let player = self.clapper.player().expect("Clapper to have a Player");
+            let mpris = Mpris::new(
+                "org.mpris.MediaPlayer2.tubefeeder",
+                &gettextrs::gettext("Pipeline"),
+                Some("de.schmidhuberj.tubefeeder"),
+            );
+
+            player.add_feature(&mpris);
         }
     }
 
@@ -351,6 +362,10 @@ pub mod imp {
         }
     }
 
-    impl WidgetImpl for VideoPage {}
+    impl WidgetImpl for VideoPage {
+        fn grab_focus(&self) -> bool {
+            self.clapper.grab_focus()
+        }
+    }
     impl BinImpl for VideoPage {}
 }

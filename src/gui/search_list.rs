@@ -79,10 +79,12 @@ impl SearchList {
 pub mod imp {
     use adw::subclass::bin::BinImpl;
     use glib::clone;
+    use glib::closure;
     use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
     use glib::BoxedAnyObject;
+    use glib::Object;
     use glib::Properties;
     use gtk::glib;
     use gtk::prelude::*;
@@ -102,6 +104,7 @@ pub mod imp {
     use crate::backend::SearchStream;
     use crate::backend::Video;
     use crate::gui::search_list_item::SearchListItem;
+    use crate::gui::utility::Utility;
 
     use super::LOAD_COUNT;
 
@@ -173,6 +176,14 @@ pub mod imp {
                         .bind(&item, "item", Widget::NONE);
                     obj.property_expression("client")
                         .bind(&item, "client", Widget::NONE);
+                    item.property_expression("item")
+                        .chain_closure::<Option<String>>(closure!(
+                            |_: Option<Object>, item: Option<SearchItem>| {
+                                item.and_then(|i| i.video())
+                                    .map(Utility::accessible_description_for_video)
+                            }
+                        ))
+                        .bind(list_item, "accessible-label", Widget::NONE);
                     item.connect_closure(
                         "play-video",
                         false,

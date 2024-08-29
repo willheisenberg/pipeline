@@ -17,11 +17,14 @@ impl Window {
         app.set_accels_for_action("win.about", &["F1"]);
         app.set_accels_for_action("win.show-help-overlay", &["<Control>question"]);
         app.set_accels_for_action("win.go-back", &["<Alt>Left"]);
-        app.set_accels_for_action("win.search", &["<Ctrl>f"]);
+        app.set_accels_for_action("win.search", &["<Ctrl>f", "F3"]);
         app.set_accels_for_action("win.subscribe-or-watch-later", &["<Ctrl>d"]);
         app.set_accels_for_action("window.close", &["<Control>q", "<Control>w"]);
+        app.set_accels_for_action("win.reload", &["<Control>r", "F5"]);
 
-        app.set_accels_for_action("win.reload", &["<Control>r"]);
+        app.set_accels_for_action("win.tab-feed", &["<Control>1"]);
+        app.set_accels_for_action("win.tab-watch-later", &["<Control>2"]);
+        app.set_accels_for_action("win.tab-subscriptions", &["<Control>3"]);
 
         Object::builder::<Self>()
             .property("application", app)
@@ -239,6 +242,15 @@ pub mod imp {
             }
         }
 
+        #[template_callback(function)]
+        fn refresh_button_visible_child_name(loading: bool) -> &'static str {
+            if loading {
+                "spinner"
+            } else {
+                "button"
+            }
+        }
+
         #[template_callback]
         fn go_back(&self) {
             let has_video = self.video_page.video().is_some();
@@ -251,6 +263,7 @@ pub mod imp {
             if !(has_video && has_channel) {
                 // Only one thing displayed, going back closes the main dialog.
                 self.video_page.set_video(None::<Video>);
+                self.video_page.pause();
                 self.channel_page.set_channel(None::<Channel>);
                 self.split_view.set_show_content(false);
             } else if currently_displaying_channel {
@@ -260,10 +273,12 @@ pub mod imp {
             } else if currently_displaying_video {
                 // Went from a channel to a video, go back to only displaying the channel.
                 self.video_page.set_video(None::<Video>);
+                self.video_page.pause();
                 self.main_stack.set_visible_child_name("channel-page");
             } else {
                 log::warn!("Not sure how to go back; closing the main dialog");
                 self.video_page.set_video(None::<Video>);
+                self.video_page.pause();
                 self.channel_page.set_channel(None::<Channel>);
                 self.split_view.set_show_content(false);
             }
@@ -280,6 +295,8 @@ pub mod imp {
             self.video_page.set_video(Some(video));
             self.split_view.set_show_content(true);
             self.main_stack.set_visible_child_name("video-page");
+
+            self.video_page.grab_focus();
 
             match play_type {
                 PlayType::InApp => self.video_page.play(),
@@ -495,6 +512,35 @@ pub mod imp {
                 }
             ));
 
+            let action_tab_feed = SimpleAction::new("tab-feed", None);
+            action_tab_feed.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.imp().sidebar_stack.set_visible_child_name("feed");
+                }
+            ));
+            let action_tab_watch_later = SimpleAction::new("tab-watch-later", None);
+            action_tab_watch_later.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.imp()
+                        .sidebar_stack
+                        .set_visible_child_name("watch-later");
+                }
+            ));
+            let action_tab_subscriptions = SimpleAction::new("tab-subscriptions", None);
+            action_tab_subscriptions.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.imp()
+                        .sidebar_stack
+                        .set_visible_child_name("subscriptions");
+                }
+            ));
+
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("win", Some(&actions));
             actions.add_action(&action_settings);
@@ -510,6 +556,9 @@ pub mod imp {
             actions.add_action(&action_go_back);
             actions.add_action(&action_search);
             actions.add_action(&action_reload);
+            actions.add_action(&action_tab_feed);
+            actions.add_action(&action_tab_watch_later);
+            actions.add_action(&action_tab_subscriptions);
 
             let action_feed_reload = SimpleAction::new("reload", None);
             action_feed_reload.connect_activate(clone!(

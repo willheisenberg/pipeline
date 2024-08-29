@@ -36,25 +36,34 @@ Adw.NavigationPage main_page {
 
             [start]
             Gtk.Button {
+                tooltip-text: _("Go Back");
                 icon-name: "go-previous-symbolic";
                 clicked => $go_back() swapped;
             }
 
             [start]
-            Gtk.Box {
-                visible: bind $is_channel_visible(main_stack.visible-child-name) as <bool>;
+            Gtk.Stack {
+                transition-type: crossfade;
 
-                Gtk.Button {
-                    icon-name: "view-refresh-symbolic";
-                    action-name: "channel-page.reload";
-                    visible: bind $not(channel_page.model as <$TFVideoFetcherStream>.loading) as <bool>;
-                    tooltip-text: _("Reload");
+                visible: bind $is_channel_visible(main_stack.visible-child-name) as <bool>;
+                visible-child-name: bind $refresh_button_visible_child_name(channel_page.model as <$TFVideoFetcherStream>.loading) as <string>;
+
+                StackPage {
+                    name: 'button';
+                    child: Gtk.Button {
+                        icon-name: "view-refresh-symbolic";
+                        action-name: "channel-page.reload";
+                        tooltip-text: _("Reload");
+                    };
                 }
 
-                Spinner {
-                    margin-start: 10;
-                    visible: bind channel_page.model as <$TFVideoFetcherStream>.loading;
-                    spinning: bind channel_page.model as <$TFVideoFetcherStream>.loading;
+                StackPage {
+                    name: 'spinner';
+                    child: Spinner {
+                        spinning: true;
+                        halign: center;
+                        valign: center;
+                    };
                 }
             }
 
@@ -120,20 +129,28 @@ Adw.NavigationPage sidebar_page {
         [top]
         Adw.HeaderBar sidebar_headerbar {
             [start]
-            Gtk.Box {
-                visible: bind $reload_button_visible(sidebar_stack.visible-child-name) as <bool>;
+            Gtk.Stack {
+                transition-type: crossfade;
 
-                Gtk.Button {
-                    icon-name: "view-refresh-symbolic";
-                    action-name: "feed.reload";
-                    visible: bind $not(video_list.model as <$TFVideoFetcherStream>.loading) as <bool>;
-                    tooltip-text: _("Reload");
+                visible: bind $reload_button_visible(sidebar_stack.visible-child-name) as <bool>;
+                visible-child-name: bind $refresh_button_visible_child_name(video_list.model as <$TFVideoFetcherStream>.loading) as <string>;
+
+                StackPage {
+                    name: 'button';
+                    child: Gtk.Button {
+                        icon-name: "view-refresh-symbolic";
+                        action-name: "feed.reload";
+                        tooltip-text: _("Reload");
+                    };
                 }
 
-                Spinner {
-                    margin-start: 10;
-                    visible: bind video_list.model as <$TFVideoFetcherStream>.loading;
-                    spinning: bind video_list.model as <$TFVideoFetcherStream>.loading;
+                StackPage {
+                    name: 'spinner';
+                    child: Spinner {
+                        spinning: true;
+                        halign: center;
+                        valign: center;
+                    };
                 }
             }
 

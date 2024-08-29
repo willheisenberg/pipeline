@@ -53,7 +53,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::Channel)]
     pub struct Channel {
-        #[property(name = "name", member = name, type = String, get)]
+        #[property(name = "name", member = name, type = String, get = Self::get_name)]
         #[property(name = "description", type = Option<String>, get = |d: &Self| d.channel.borrow().description.clone())]
         #[property(name = "subscribers", type = u64, get = |d: &Self| d.channel.borrow().subscribers.unwrap_or_default())]
         #[property(name = "has-subscribers", type = bool, get = |d: &Self| d.channel.borrow().subscribers.is_some())]
@@ -65,6 +65,20 @@ mod imp {
 
         #[property(get, set)]
         subscribed: Cell<bool>,
+    }
+
+    impl Channel {
+        /// Get the name of the channel.
+        ///
+        /// If the name is not yet known (when importing from the old store and the has no video in the feed yet), return a fallback.
+        fn get_name(&self) -> String {
+            let name = &self.channel.borrow().name;
+            if name.is_empty() {
+                gettextrs::gettext("Unknown Channel")
+            } else {
+                name.to_owned()
+            }
+        }
     }
 
     // Does not matter anyways, will get overwritten by the constructor.

@@ -22,8 +22,8 @@ impl Store {
     }
 
     fn from_connection(mut connection: Connection) -> Result<Self, Error> {
-        connection.pragma_update(None, "foreign_keys", "ON")?;
         Self::migrations().to_latest(&mut connection)?;
+        connection.pragma_update(None, "foreign_keys", "ON")?;
         Ok(Self { connection })
     }
 
@@ -93,6 +93,35 @@ impl Store {
             )
             .down("DROP TABLE filters")
             .comment("Filters"),
+            M::up(
+                "UPDATE channels
+                SET platform='youtube'
+                WHERE platform='piped';
+                UPDATE videos
+                SET platform='youtube'
+                WHERE platform='piped';
+                UPDATE subscriptions
+                SET platform='youtube'
+                WHERE platform='piped';
+                UPDATE watch_later
+                SET platform='youtube'
+                WHERE platform='piped';",
+            )
+            .down(
+                "UPDATE channels
+                SET platform='piped'
+                WHERE platform='youtube';
+                UPDATE videos
+                SET platform='piped'
+                WHERE platform='youtube';
+                UPDATE subscriptions
+                SET platform='piped'
+                WHERE platform='youtube';
+                UPDATE watch_later
+                SET platform='piped'
+                WHERE platform='youtube';",
+            )
+            .comment("Replace `piped` with `youtube` platform"),
         ])
     }
 

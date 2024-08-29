@@ -1,7 +1,10 @@
+use std::cmp::Ordering;
+
 use gdk::gio;
 use gdk::prelude::{Cast, ListModelExt};
 use gdk::subclass::prelude::ObjectSubclassIsExt;
-use glib::Object;
+use glib::object::ObjectExt;
+use glib::{clone, Object};
 
 use super::Channel;
 
@@ -23,23 +26,47 @@ impl SubscriptionsStore {
     /// Returns `true` if the channel was added to the list, and `false` if it was removed.
     pub fn toggle(&self, channel: Channel) -> bool {
         let mut channels = self.imp().channels.borrow_mut();
+        let mut handlers = self.imp().signal_handlers.borrow_mut();
 
-        let index = channels.binary_search_by(|v| v.id().id.cmp(&channel.id().id));
-        match index {
-            Ok(index) => {
-                channels.remove(index);
-                drop(channels);
-                self.items_changed(index as u32, 1, 0);
-                false
+        if let Some(index) = channels.iter().position(|c| c.id() == channel.id()) {
+            channels.remove(index);
+            if let Some(old_handler) = handlers.remove(&channel.id()) {
+                channel.disconnect(old_handler);
             }
-            Err(index) => {
-                channels.insert(index, channel);
-                drop(channels);
-                self.items_changed(index as u32, 0, 1);
-                self.notify_is_empty();
-                true
-            }
+            drop(channels);
+
+            self.items_changed(index as u32, 1, 0);
+            self.notify_is_empty();
+            return false;
         }
+        if let Err(index) = channels.binary_search_by(|v| Self::compare_channels(v, &channel)) {
+            let handler = channel.connect_name_notify(clone!(
+                #[strong(rename_to = s)]
+                self,
+                move |channel| {
+                    // Reorder by removing and adding the channel again.
+                    s.toggle(channel.clone());
+                    s.toggle(channel.clone());
+                }
+            ));
+            handlers.insert(channel.id(), handler);
+
+            channels.insert(index, channel);
+            drop(channels);
+            self.items_changed(index as u32, 0, 1);
+            self.notify_is_empty();
+            return true;
+        }
+
+        unreachable!("Channel ID not in the channel list, but an equivalent channel was found")
+    }
+
+    fn compare_channels(channel1: &Channel, channel2: &Channel) -> Ordering {
+        channel1
+            .name()
+            .to_lowercase()
+            .cmp(&channel2.name().to_lowercase())
+            .then_with(|| channel1.id().id.cmp(&channel2.id().id))
     }
 
     pub fn channels(&self) -> Vec<Channel> {
@@ -57,10 +84,13 @@ mod imp {
     use gdk::prelude::Cast;
     use glib::subclass::types::ObjectSubclassExt;
     use glib::types::StaticType;
+    use glib::SignalHandlerId;
     use gtk::glib;
     use gtk::prelude::SelectionModelExt;
     use gtk::subclass::selection_model::SelectionModelImpl;
+    use pcore::ChannelId;
     use std::cell::RefCell;
+    use std::collections::HashMap;
 
     use gdk::subclass::prelude::{DerivedObjectProperties, ListModelImpl};
     use gdk::{
@@ -76,6 +106,8 @@ mod imp {
     pub struct SubscriptionsStore {
         #[property(name = "is-empty", type = bool, get = |s: &Self| s.channels.borrow().is_empty())]
         pub(super) channels: RefCell<Vec<Channel>>,
+
+        pub(super) signal_handlers: RefCell<HashMap<ChannelId, SignalHandlerId>>,
 
         #[property(get, set = Self::set_selected, nullable)]
         selected: RefCell<Option<Channel>>,

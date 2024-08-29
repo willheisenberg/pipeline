@@ -1,6 +1,8 @@
 use chrono::{Datelike, Days, Local, TimeDelta, Utc};
 use glib::Object;
 
+use crate::backend::Video;
+
 pub struct Utility {}
 
 #[gtk::template_callbacks(functions)]
@@ -71,6 +73,13 @@ impl Utility {
     #[template_callback]
     fn resource_for_platform(platform: Option<String>) -> Option<String> {
         platform.map(|p| format!("/de/schmidhuberj/tubefeeder/icons/platforms/{}.svg", p))
+    }
+
+    pub fn accessible_description_for_video(video: Video) -> String {
+        gettextrs::gettext("{title} uploaded by {channel} on {date}")
+            .replace("{title}", &video.title())
+            .replace("{channel}", &video.uploader().name())
+            .replace("{date}", &video.uploaded_label())
     }
 
     pub fn format_date_human(time: &chrono::DateTime<Utc>) -> String {
