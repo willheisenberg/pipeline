@@ -10,6 +10,7 @@ template $TFVideoPage: Adw.Bin {
 
         // The player for playing internally.
         ClapperGtk.Video clapper {
+            focusable: true;
             visible: bind template.external inverted;
 
             [fading-overlay]

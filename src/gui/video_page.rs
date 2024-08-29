@@ -362,6 +362,10 @@ pub mod imp {
         }
     }
 
-    impl WidgetImpl for VideoPage {}
+    impl WidgetImpl for VideoPage {
+        fn grab_focus(&self) -> bool {
+            self.clapper.grab_focus()
+        }
+    }
     impl BinImpl for VideoPage {}
 }

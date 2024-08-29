@@ -287,6 +287,8 @@ pub mod imp {
             self.split_view.set_show_content(true);
             self.main_stack.set_visible_child_name("video-page");
 
+            self.video_page.grab_focus();
+
             match play_type {
                 PlayType::InApp => self.video_page.play(),
                 PlayType::External => self.video_page.play_external(),
