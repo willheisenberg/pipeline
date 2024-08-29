@@ -26,37 +26,40 @@ template $TFVideoItem: Box {
         pressed => $handle_right_clicked() swapped;
     }
 
-    Overlay {
-        height-request: 72;
-        width-request: 128;
+    Gtk.Box {
+        orientation: vertical;
+        Overlay {
+            height-request: 72;
+            width-request: 128;
 
-        [overlay]
-        Label {
-            styles [
-                "osd",
-                "duration-osd",
-                "numeric",
-                "caption",
-            ]
+            [overlay]
+            Label {
+                styles [
+                    "osd",
+                    "duration-osd",
+                    "numeric",
+                    "caption",
+                ]
 
-            label: bind template.video as <$TFVideo>.duration-label;
-            valign: end;
-            halign: end;
-            margin-bottom: 5;
-            margin-end: 5;
-        }
+                label: bind template.video as <$TFVideo>.duration-label;
+                valign: end;
+                halign: end;
+                margin-bottom: 5;
+                margin-end: 5;
+            }
 
-        Picture thumbnail {
-            halign: start;
-            valign: start;
-            hexpand: false;
-            vexpand: true;
+            Picture thumbnail {
+                halign: start;
+                valign: start;
+                hexpand: false;
+                vexpand: false;
 
-            styles [
-                "card",
-            ]
+                styles [
+                    "card",
+                ]
 
-            paintable: bind $pixbuf_to_paintable(template.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
+                paintable: bind $pixbuf_to_paintable(template.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
+            }
         }
     }
 
@@ -73,7 +76,9 @@ template $TFVideoItem: Box {
             wrap-mode: word;
             lines: 2;
             justify: left;
-            halign: start;
+            halign: fill;
+            hexpand: true;
+            xalign: 0;
         }
 
         Box {
