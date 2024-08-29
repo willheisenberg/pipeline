@@ -242,6 +242,15 @@ pub mod imp {
             }
         }
 
+        #[template_callback(function)]
+        fn refresh_button_visible_child_name(loading: bool) -> &'static str {
+            if loading {
+                "spinner"
+            } else {
+                "button"
+            }
+        }
+
         #[template_callback]
         fn go_back(&self) {
             let has_video = self.video_page.video().is_some();
