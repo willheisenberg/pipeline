@@ -254,6 +254,7 @@ pub mod imp {
             if !(has_video && has_channel) {
                 // Only one thing displayed, going back closes the main dialog.
                 self.video_page.set_video(None::<Video>);
+                self.video_page.pause();
                 self.channel_page.set_channel(None::<Channel>);
                 self.split_view.set_show_content(false);
             } else if currently_displaying_channel {
@@ -263,10 +264,12 @@ pub mod imp {
             } else if currently_displaying_video {
                 // Went from a channel to a video, go back to only displaying the channel.
                 self.video_page.set_video(None::<Video>);
+                self.video_page.pause();
                 self.main_stack.set_visible_child_name("channel-page");
             } else {
                 log::warn!("Not sure how to go back; closing the main dialog");
                 self.video_page.set_video(None::<Video>);
+                self.video_page.pause();
                 self.channel_page.set_channel(None::<Channel>);
                 self.split_view.set_show_content(false);
             }
