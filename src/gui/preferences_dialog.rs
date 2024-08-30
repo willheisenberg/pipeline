@@ -68,6 +68,8 @@ pub mod imp {
     #[template(resource = "/ui/preferences_dialog.ui")]
     pub struct PreferencesDialog {
         #[template_child]
+        switch_external_default: TemplateChild<SwitchRow>,
+        #[template_child]
         entry_external_player: TemplateChild<EntryRow>,
 
         #[template_child]
@@ -88,6 +90,14 @@ pub mod imp {
                 .bind(
                     "reload-on-startup",
                     &self.switch_reload_on_startup.get(),
+                    "active",
+                )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+            self.settings
+                .bind(
+                    "play-external-default",
+                    &self.switch_external_default.get(),
                     "active",
                 )
                 .flags(SettingsBindFlags::DEFAULT)
@@ -330,6 +340,7 @@ pub mod imp {
 
         fn new() -> Self {
             Self {
+                switch_external_default: Default::default(),
                 entry_external_player: Default::default(),
                 switch_reload_on_startup: Default::default(),
                 piped_api_urls: Default::default(),

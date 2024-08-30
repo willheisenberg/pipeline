@@ -237,8 +237,7 @@ pub mod imp {
                         .downcast::<Video>()
                         .expect("The item has to be an `Video`.");
 
-                    // TODO: Configurable play type.
-                    obj.emit_by_name::<()>("play-video", &[&video, &PlayType::InApp]);
+                    obj.emit_by_name::<()>("play-video", &[&video, &PlayType::Default]);
                 }
             ));
 

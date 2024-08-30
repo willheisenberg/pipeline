@@ -53,6 +53,10 @@
       <default>true</default>
       <summary>Whether to reload when starting the application.</summary>
     </key>
+    <key name="play-external-default" type="b">
+      <default>false</default>
+      <summary>Whether to play with the external player by default.</summary>
+    </key>
 
     <!-- Copied from https://github.com/Rafostar/clapper/blob/master/src/bin/clapper-app/data/glib-2.0/schemas/com.github.rafostar.Clapper.gschema.xml -->
     <key name="player-volume" type="d">

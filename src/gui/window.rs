@@ -298,9 +298,13 @@ pub mod imp {
 
             self.video_page.grab_focus();
 
-            match play_type {
-                PlayType::InApp => self.video_page.play(),
-                PlayType::External => self.video_page.play_external(),
+            let play_is_default = play_type == PlayType::Default;
+            let play_external_default = self.settings.boolean("play-external-default");
+
+            if play_is_default ^ play_external_default {
+                self.video_page.play();
+            } else {
+                self.video_page.play_external();
             }
         }
 

@@ -11,8 +11,8 @@ use super::Channel;
 #[derive(glib::Enum, Clone, Copy, Debug, PartialEq, Eq)]
 #[enum_type(name = "TFPlayType")]
 pub enum PlayType {
-    InApp,
-    External,
+    Default,
+    Inverted,
 }
 
 gtk::glib::wrapper! {

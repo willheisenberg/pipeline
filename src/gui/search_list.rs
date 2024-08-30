@@ -212,8 +212,7 @@ pub mod imp {
                         .expect("The item has to be an `Channel`.");
 
                     if let Some(video) = item.video() {
-                        // TODO: Configurable.
-                        obj.emit_by_name::<()>("play-video", &[&video, &PlayType::InApp]);
+                        obj.emit_by_name::<()>("play-video", &[&video, &PlayType::Default]);
                     } else if let Some(channel) = item.channel() {
                         obj.emit_by_name::<()>("display-channel", &[&channel]);
                     } else {
