@@ -2248,6 +2248,8 @@ dependencies = [
  "reqwest",
  "rusqlite",
  "rusqlite_migration",
+ "serde",
+ "serde_json",
  "tokio",
  "url",
 ]

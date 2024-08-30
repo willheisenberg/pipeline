@@ -90,6 +90,7 @@ pub mod imp {
     use crate::gui::channel_page::ChannelPage;
     use crate::gui::error_dialog::ErrorDialog;
     use crate::gui::filter_dialog::FilterDialog;
+    use crate::gui::import_dialog::ImportDialog;
     use crate::gui::preferences_dialog::PreferencesDialog;
     use crate::gui::search_list::SearchList;
     use crate::gui::subscriptions_list::SubscriptionsList;
@@ -545,6 +546,16 @@ pub mod imp {
                 }
             ));
 
+            let action_import = SimpleAction::new("import", None);
+            action_import.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    let dialog = ImportDialog::new(obj.client());
+                    dialog.present(Some(&obj));
+                }
+            ));
+
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("win", Some(&actions));
             actions.add_action(&action_settings);
@@ -563,6 +574,7 @@ pub mod imp {
             actions.add_action(&action_tab_feed);
             actions.add_action(&action_tab_watch_later);
             actions.add_action(&action_tab_subscriptions);
+            actions.add_action(&action_import);
 
             let action_feed_reload = SimpleAction::new("reload", None);
             action_feed_reload.connect_activate(clone!(

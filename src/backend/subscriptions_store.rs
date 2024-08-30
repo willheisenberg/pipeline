@@ -39,6 +39,16 @@ impl SubscriptionsStore {
             self.notify_is_empty();
             return false;
         }
+
+        drop(channels);
+        drop(handlers);
+        self.add_if_not_exists(channel)
+    }
+
+    pub fn add_if_not_exists(&self, channel: Channel) -> bool {
+        let mut channels = self.imp().channels.borrow_mut();
+        let mut handlers = self.imp().signal_handlers.borrow_mut();
+
         if let Err(index) = channels.binary_search_by(|v| Self::compare_channels(v, &channel)) {
             let handler = channel.connect_name_notify(clone!(
                 #[strong(rename_to = s)]
@@ -57,8 +67,7 @@ impl SubscriptionsStore {
             self.notify_is_empty();
             return true;
         }
-
-        unreachable!("Channel ID not in the channel list, but an equivalent channel was found")
+        false
     }
 
     fn compare_channels(channel1: &Channel, channel2: &Channel) -> Ordering {
