@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-08-26 15:57+0200\n"
-"PO-Revision-Date: 2024-08-30 02:09+0000\n"
+"PO-Revision-Date: 2024-08-31 09:09+0000\n"
 "Last-Translator: maboroshin <maboroshin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/ja/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.7.1-dev\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -160,10 +160,8 @@ msgstr "検索除外は無効になっています。有効にするまで、こ
 "。"
 
 #: data/resources/ui/filter_dialog.blp:18
-#, fuzzy
-#| msgid "No Filters"
 msgid "General Filters"
-msgstr "除外条件全般"
+msgstr "除外設定一般"
 
 #: data/resources/ui/filter_dialog.blp:21
 msgid "Hide Short Videos"
@@ -182,10 +180,8 @@ msgid "Hide videos which came out today"
 msgstr "今日公開された動画を非表示"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "No Filters"
 msgid "Custom Filters"
-msgstr "除外条件を指定"
+msgstr "除外条件の指定"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
@@ -389,8 +385,6 @@ msgid "Unsubscribe"
 msgstr "解除"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:238
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Subscribe"
 msgstr "チャンネル登録"
 
