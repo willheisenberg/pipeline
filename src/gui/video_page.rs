@@ -324,6 +324,11 @@ pub mod imp {
             );
 
             player.add_feature(&mpris);
+
+            // Set up player settings
+            let settings = &self.settings;
+            settings.bind("player-volume", &player, "volume").build();
+            settings.bind("player-speed", &player, "speed").build();
         }
     }
 
