@@ -40,6 +40,19 @@ impl VideoPage {
         }
     }
 
+    fn play_pause(&self) {
+        let player = self
+            .imp()
+            .clapper
+            .player()
+            .expect("Clapper does not have a player");
+        match player.state() {
+            clapper::PlayerState::Paused => player.play(),
+            clapper::PlayerState::Playing => player.pause(),
+            _ => {}
+        }
+    }
+
     pub fn play_external(&self) {
         self.pause();
         self.set_external(true);
@@ -343,6 +356,16 @@ pub mod imp {
             Self::bind_template(klass);
             Self::bind_template_callbacks(klass);
             Utility::bind_template_callbacks(klass);
+
+            klass.add_shortcut(&Shortcut::new(
+                Some(ShortcutTrigger::parse_string("space").expect("Space to be a valid shortcut")),
+                Some(CallbackAction::new(|obj, _| {
+                    let obj: &super::VideoPage =
+                        obj.dynamic_cast_ref().expect("Widget to be a VideoPage");
+                    obj.play_pause();
+                    Propagation::Stop
+                })),
+            ))
         }
 
         fn instance_init(obj: &InitializingObject<Self>) {
