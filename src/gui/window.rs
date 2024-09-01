@@ -75,7 +75,7 @@ impl Window {
 
         imp.toast_error.set_title(&toast_title);
 
-        imp.error_toast_overlay.add_toast(imp.toast_error.get());
+        imp.toast_overlay.add_toast(imp.toast_error.get());
     }
 }
 
@@ -147,7 +147,7 @@ pub mod imp {
         search_page: TemplateChild<ViewStackPage>,
 
         #[template_child]
-        pub(super) error_toast_overlay: TemplateChild<ToastOverlay>,
+        pub(super) toast_overlay: TemplateChild<ToastOverlay>,
         #[template_child]
         pub(super) toast_error: TemplateChild<Toast>,
 
@@ -177,7 +177,7 @@ pub mod imp {
                 search_entry: Default::default(),
                 search_bar: Default::default(),
                 search_list: Default::default(),
-                error_toast_overlay: Default::default(),
+                toast_overlay: Default::default(),
                 toast_error: Default::default(),
 
                 errors: Default::default(),
@@ -368,6 +368,24 @@ pub mod imp {
                     .title()
                     .unwrap(),
             );
+        }
+
+        #[template_callback]
+        fn copy_video_url_from_video_page(&self) {
+            if let Some(video) = self.video_page.video() {
+                self.copy_video_url(video);
+            }
+        }
+
+        #[template_callback]
+        fn copy_video_url(&self, video: Video) {
+            let clipboard = WidgetExt::display(&*self.obj()).clipboard();
+            clipboard.set_text(video.playable_url().as_ref());
+
+            let toast = Toast::builder()
+                .title(gettextrs::gettext("Copied URL"))
+                .build();
+            self.toast_overlay.add_toast(toast);
         }
 
         fn setup_actions(&self, obj: &super::Window) {

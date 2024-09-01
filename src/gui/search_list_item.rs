@@ -56,6 +56,10 @@ pub mod imp {
             self.obj()
                 .emit_by_name::<()>("play-video", &[&video, &play_type]);
         }
+        #[template_callback]
+        fn copy_video_url(&self, video: Video) {
+            self.obj().emit_by_name::<()>("copy-video-url", &[&video]);
+        }
     }
 
     #[glib::object_subclass]
@@ -79,9 +83,14 @@ pub mod imp {
     impl ObjectImpl for SearchListItem {
         fn signals() -> &'static [Signal] {
             static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
-                vec![Signal::builder("play-video")
-                    .param_types([Video::static_type(), PlayType::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("play-video")
+                        .param_types([Video::static_type(), PlayType::static_type()])
+                        .build(),
+                    Signal::builder("copy-video-url")
+                        .param_types([Video::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }

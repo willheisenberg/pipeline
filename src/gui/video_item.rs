@@ -101,10 +101,20 @@ pub mod imp {
                 }
             ));
 
+            let action_copy_video_url = SimpleAction::new("copy-video-url", None);
+            action_copy_video_url.connect_activate(clone!(
+                #[strong]
+                obj,
+                move |_, _| {
+                    obj.emit_by_name::<()>("copy-video-url", &[&obj.video()]);
+                }
+            ));
+
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("video-item", Some(&actions));
             actions.add_action(&action_watch_later);
             actions.add_action(&action_play_external);
+            actions.add_action(&action_copy_video_url);
         }
 
         fn create_menu(&self) -> gio::Menu {
@@ -133,9 +143,13 @@ pub mod imp {
                 );
             }
 
+            menu.append(
+                Some(&gettextrs::gettext("Copy Video URL")),
+                Some("video-item.copy-video-url"),
+            );
+
             // TODO: Download
             // TODO: Open in browser
-            // TODO: Copy to Clipboard
 
             menu
         }
@@ -167,9 +181,14 @@ pub mod imp {
 
         fn signals() -> &'static [Signal] {
             static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
-                vec![Signal::builder("play-video")
-                    .param_types([Video::static_type(), PlayType::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("play-video")
+                        .param_types([Video::static_type(), PlayType::static_type()])
+                        .build(),
+                    Signal::builder("copy-video-url")
+                        .param_types([Video::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }
