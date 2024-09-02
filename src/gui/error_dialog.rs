@@ -1,7 +1,10 @@
 use adw::{prelude::ExpanderRowExt, ExpanderRow};
-use gdk::glib::Object;
-use glib::subclass::types::ObjectSubclassIsExt;
-use gtk::Label;
+use gdk::{glib::Object, prelude::DisplayExt};
+use glib::{clone, subclass::types::ObjectSubclassIsExt};
+use gtk::{
+    prelude::{ButtonExt, WidgetExt},
+    Align, Button, Label,
+};
 
 gtk::glib::wrapper! {
     pub struct ErrorDialog(ObjectSubclass<imp::ErrorDialog>)
@@ -22,18 +25,36 @@ impl ErrorDialog {
     fn add(&self, title: &String, error: &dyn std::error::Error) {
         let error_box = &self.imp().error_box;
 
+        let display = format!("{}", error);
+        let debug = format!("{:#?}", error);
+
         let error_label = Label::builder()
-            .label(format!("{:#?}", error))
+            .label(&debug)
             .wrap(true)
             .wrap_mode(gdk::pango::WrapMode::WordChar)
             .build();
         let expander_row = ExpanderRow::builder()
             .title(title)
-            .subtitle(format!("{}", error))
+            .subtitle(&display)
             .subtitle_lines(2)
             .build();
 
+        let copy_button = Button::from_icon_name("edit-copy-symbolic");
+        copy_button.set_valign(Align::Center);
+        copy_button.add_css_class("flat");
+        copy_button.connect_clicked(clone!(
+            #[weak(rename_to = s)]
+            self,
+            #[strong]
+            title,
+            move |_| {
+                let clipboard = s.display().clipboard();
+                clipboard.set_text(&format!("{}\n\n{}\n\n{}", title, display, debug));
+            }
+        ));
+
         expander_row.add_row(&error_label);
+        expander_row.add_suffix(&copy_button);
 
         error_box.append(&expander_row);
     }

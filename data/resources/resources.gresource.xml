@@ -15,6 +15,7 @@
     <file preprocess="xml-stripblanks">ui/search_list_item.ui</file>
     <file preprocess="xml-stripblanks">ui/shortcuts.ui</file>
     <file preprocess="xml-stripblanks">ui/error_dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/import_dialog.ui</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/">
     <file alias="icon.svg">../icons/de.schmidhuberj.tubefeeder.svg</file>
@@ -29,6 +30,10 @@
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/platforms">
     <file preprocess="xml-stripblanks" alias="peertube.svg">../icons/platforms/peertube.svg</file>
     <file preprocess="xml-stripblanks" alias="youtube.svg">../icons/platforms/youtube.svg</file>
+  </gresource>
+  <gresource prefix="/de/schmidhuberj/tubefeeder/icons/import-applications">
+    <file preprocess="xml-stripblanks" alias="youtube.svg">../icons/platforms/youtube.svg</file>
+    <file preprocess="xml-stripblanks" alias="newpipe.svg">../icons/import-applications/newpipe.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/">
     <file compressed="true">style.css</file>

@@ -221,6 +221,28 @@ pub mod imp {
                             }
                         ),
                     );
+                    video_item.connect_closure(
+                        "copy-video-url",
+                        false,
+                        closure_local!(
+                            #[strong]
+                            obj,
+                            move |_: VideoItem, video: Video| {
+                                obj.emit_by_name::<()>("copy-video-url", &[&video]);
+                            }
+                        ),
+                    );
+                    video_item.connect_closure(
+                        "download",
+                        false,
+                        closure_local!(
+                            #[strong]
+                            obj,
+                            move |_: VideoItem, video: Video| {
+                                obj.emit_by_name::<()>("download", &[&video]);
+                            }
+                        ),
+                    );
                 }
             ));
             self.feed_list.set_factory(Some(&factory));
@@ -237,8 +259,7 @@ pub mod imp {
                         .downcast::<Video>()
                         .expect("The item has to be an `Video`.");
 
-                    // TODO: Configurable play type.
-                    obj.emit_by_name::<()>("play-video", &[&video, &PlayType::InApp]);
+                    obj.emit_by_name::<()>("play-video", &[&video, &PlayType::Default]);
                 }
             ));
 
@@ -288,9 +309,17 @@ pub mod imp {
 
         fn signals() -> &'static [Signal] {
             static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
-                vec![Signal::builder("play-video")
-                    .param_types([Video::static_type(), PlayType::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("play-video")
+                        .param_types([Video::static_type(), PlayType::static_type()])
+                        .build(),
+                    Signal::builder("copy-video-url")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("download")
+                        .param_types([Video::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }

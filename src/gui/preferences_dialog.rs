@@ -68,7 +68,11 @@ pub mod imp {
     #[template(resource = "/ui/preferences_dialog.ui")]
     pub struct PreferencesDialog {
         #[template_child]
+        switch_external_default: TemplateChild<SwitchRow>,
+        #[template_child]
         entry_external_player: TemplateChild<EntryRow>,
+        #[template_child]
+        entry_external_downloader: TemplateChild<EntryRow>,
 
         #[template_child]
         switch_reload_on_startup: TemplateChild<SwitchRow>,
@@ -92,11 +96,21 @@ pub mod imp {
                 )
                 .flags(SettingsBindFlags::DEFAULT)
                 .build();
+            self.settings
+                .bind(
+                    "play-external-default",
+                    &self.switch_external_default.get(),
+                    "active",
+                )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
 
             self.entry_peertube_search_api
                 .set_text(&self.settings.string("peertube-search-api"));
             self.entry_external_player
                 .set_text(&self.settings.string("player"));
+            self.entry_external_downloader
+                .set_text(&self.settings.string("downloader"));
         }
 
         fn create_piped_row(&self, api: Url) -> ActionRow {
@@ -320,6 +334,19 @@ pub mod imp {
                 self.entry_external_player.add_css_class("error");
             }
         }
+
+        #[template_callback]
+        fn apply_external_downloader(&self) {
+            let text = self.entry_external_downloader.text();
+
+            if !text.is_empty() {
+                self.entry_external_downloader.remove_css_class("error");
+
+                let _ = self.settings.set_string("downloader", &text);
+            } else {
+                self.entry_external_downloader.add_css_class("error");
+            }
+        }
     }
 
     #[glib::object_subclass]
@@ -330,7 +357,9 @@ pub mod imp {
 
         fn new() -> Self {
             Self {
+                switch_external_default: Default::default(),
                 entry_external_player: Default::default(),
+                entry_external_downloader: Default::default(),
                 switch_reload_on_startup: Default::default(),
                 piped_api_urls: Default::default(),
                 entry_peertube_search_api: Default::default(),

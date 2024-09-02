@@ -75,7 +75,7 @@ impl Window {
 
         imp.toast_error.set_title(&toast_title);
 
-        imp.error_toast_overlay.add_toast(imp.toast_error.get());
+        imp.toast_overlay.add_toast(imp.toast_error.get());
     }
 }
 
@@ -87,13 +87,16 @@ pub mod imp {
     };
     use crate::config::{self, APP_ID, PROFILE};
     use crate::gspawn;
+    use crate::gui::channel_item::ChannelItem;
     use crate::gui::channel_page::ChannelPage;
     use crate::gui::error_dialog::ErrorDialog;
     use crate::gui::filter_dialog::FilterDialog;
+    use crate::gui::import_dialog::ImportDialog;
     use crate::gui::preferences_dialog::PreferencesDialog;
     use crate::gui::search_list::SearchList;
     use crate::gui::subscriptions_list::SubscriptionsList;
     use crate::gui::utility::Utility;
+    use crate::gui::video_item::VideoItem;
     use crate::gui::video_list::VideoList;
     use crate::gui::video_page::VideoPage;
     use crate::gui::watch_later_list::WatchLaterList;
@@ -146,7 +149,7 @@ pub mod imp {
         search_page: TemplateChild<ViewStackPage>,
 
         #[template_child]
-        pub(super) error_toast_overlay: TemplateChild<ToastOverlay>,
+        pub(super) toast_overlay: TemplateChild<ToastOverlay>,
         #[template_child]
         pub(super) toast_error: TemplateChild<Toast>,
 
@@ -176,7 +179,7 @@ pub mod imp {
                 search_entry: Default::default(),
                 search_bar: Default::default(),
                 search_list: Default::default(),
-                error_toast_overlay: Default::default(),
+                toast_overlay: Default::default(),
                 toast_error: Default::default(),
 
                 errors: Default::default(),
@@ -298,9 +301,13 @@ pub mod imp {
 
             self.video_page.grab_focus();
 
-            match play_type {
-                PlayType::InApp => self.video_page.play(),
-                PlayType::External => self.video_page.play_external(),
+            let play_is_default = play_type == PlayType::Default;
+            let play_external_default = self.settings.boolean("play-external-default");
+
+            if play_is_default ^ play_external_default {
+                self.video_page.play();
+            } else {
+                self.video_page.play_external();
             }
         }
 
@@ -363,6 +370,65 @@ pub mod imp {
                     .title()
                     .unwrap(),
             );
+        }
+
+        #[template_callback]
+        fn copy_video_url_from_video_page(&self) {
+            if let Some(video) = self.video_page.video() {
+                self.copy_video_url(video);
+            }
+        }
+
+        #[template_callback]
+        fn copy_video_url(&self, video: Video) {
+            let clipboard = WidgetExt::display(&*self.obj()).clipboard();
+            clipboard.set_text(video.playable_url().as_ref());
+
+            let toast = Toast::builder()
+                .title(gettextrs::gettext("Copied URL"))
+                .build();
+            self.toast_overlay.add_toast(toast);
+        }
+
+        #[template_callback]
+        fn download_from_video_page(&self) {
+            if let Some(video) = self.video_page.video() {
+                self.download(video);
+            }
+        }
+
+        #[template_callback]
+        fn download(&self, video: Video) {
+            // TODO: Possibly have some UI for that, instead of just displaying toasts.
+            let obj = self.obj();
+            let url = video.playable_url();
+            let downloader = self.settings.string("downloader");
+
+            gspawn!(clone!(
+                #[strong]
+                obj,
+                async move {
+                    let s = obj.imp();
+
+                    let toast = Toast::builder()
+                        .title(gettextrs::gettext("Started Download"))
+                        .build();
+                    s.toast_overlay.add_toast(toast);
+
+                    let res = Utility::run_command_on_url(downloader, url).await;
+                    if let Err(e) = res {
+                        obj.display_error(
+                            gettextrs::gettext("Failed to spawn video downloader"),
+                            e,
+                        );
+                    } else {
+                        let toast = Toast::builder()
+                            .title(gettextrs::gettext("Finished Download"))
+                            .build();
+                        s.toast_overlay.add_toast(toast);
+                    }
+                }
+            ));
         }
 
         fn setup_actions(&self, obj: &super::Window) {
@@ -541,6 +607,16 @@ pub mod imp {
                 }
             ));
 
+            let action_import = SimpleAction::new("import", None);
+            action_import.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    let dialog = ImportDialog::new(obj.client());
+                    dialog.present(Some(&obj));
+                }
+            ));
+
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("win", Some(&actions));
             actions.add_action(&action_settings);
@@ -559,6 +635,7 @@ pub mod imp {
             actions.add_action(&action_tab_feed);
             actions.add_action(&action_tab_watch_later);
             actions.add_action(&action_tab_subscriptions);
+            actions.add_action(&action_import);
 
             let action_feed_reload = SimpleAction::new("reload", None);
             action_feed_reload.connect_activate(clone!(
@@ -610,6 +687,8 @@ pub mod imp {
         type ParentType = adw::ApplicationWindow;
 
         fn class_init(klass: &mut Self::Class) {
+            VideoItem::ensure_type();
+            ChannelItem::ensure_type();
             VideoList::ensure_type();
             WatchLaterList::ensure_type();
             SubscriptionsList::ensure_type();

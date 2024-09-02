@@ -2,7 +2,8 @@ use gdk::{
     prelude::{ApplicationExt, ApplicationExtManual},
     Display,
 };
-use gtk::{prelude::GtkWindowExt, CssProvider};
+use glib::object::IsA;
+use gtk::{prelude::GtkWindowExt, prelude::RootExt, CssProvider};
 use once_cell::sync::Lazy;
 
 mod config;
@@ -67,6 +68,12 @@ fn init_internationalization() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+fn init_icons<P: IsA<gdk::Display>>(display: &P) {
+    let icon_theme = gtk::IconTheme::for_display(display);
+
+    icon_theme.add_resource_path("/de/schmidhuberj/tubefeeder/icons/import-applications/");
+}
+
 fn init_css() {
     let provider = CssProvider::new();
     provider.load_from_resource("/de/schmidhuberj/tubefeeder/style.css");
@@ -98,5 +105,6 @@ fn build_ui(app: &gtk::Application) {
     init_css();
     // Create new window and present it
     let window = crate::gui::window::Window::new(app);
+    init_icons(&window.display());
     window.present();
 }

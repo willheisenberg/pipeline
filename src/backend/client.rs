@@ -1,5 +1,5 @@
 use gdk::gdk_pixbuf::Pixbuf;
-use gdk::gio::{Cancellable, MemoryInputStream, SettingsBindFlags};
+use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
 use gdk::prelude::{SettingsExt, SettingsExtManual};
 use glib::object::ObjectExt;
 use glib::{clone, Bytes};
@@ -8,7 +8,7 @@ use pcore::{ChannelId, Provider, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
-use crate::store::{legacy, Cache, Store};
+use crate::store::{import, legacy, Cache, Store};
 use crate::{gspawn, tspawn};
 
 use super::{Channel, Filter, SearchItem, SearchStream, Video, VideoFetcherStream};
@@ -386,6 +386,33 @@ impl Client {
 
     pub fn subscriptions(&self) -> Vec<Channel> {
         self.subscriptions_store().channels()
+    }
+
+    pub fn import_youtube(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
+        let channels = import::from_youtube_csv(file)?;
+        self.import_channels(channels);
+
+        Ok(())
+    }
+
+    pub fn import_newpipe(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
+        let channels = import::from_newpipe_json(file)?;
+        self.import_channels(channels);
+
+        Ok(())
+    }
+
+    fn import_channels(&self, channels: Vec<pcore::Channel>) {
+        for channel in channels {
+            let channel = self.construct_channel(channel);
+            self.subscriptions_store()
+                .add_if_not_exists(channel.clone());
+            channel.set_subscribed(true);
+
+            let mut binding = self.imp().store.borrow_mut();
+            let store = binding.as_mut().expect("Store to be set up");
+            let _ = store.subscribe(&channel.channel());
+        }
     }
 }
 

@@ -16,7 +16,7 @@ template $TFWindow: Adw.ApplicationWindow {
         }
     }
 
-    content: Adw.ToastOverlay error_toast_overlay {
+    content: Adw.ToastOverlay toast_overlay {
         child: Adw.NavigationSplitView split_view {
             collapsed: bind $or(template.breakpoint_collapsed, $and($is_none(video_page.video) as <bool>, $is_none(channel_page.channel) as <bool>) as <bool>, video_page.fullscreened) as <bool>;
             content: main_page;
@@ -93,6 +93,22 @@ Adw.NavigationPage main_page {
                 visible: bind $and($is_some(channel_page.channel) as <bool>, $is_channel_visible(main_stack.visible-child-name) as <bool>) as <bool>;
             }
 
+            [start]
+            Gtk.Button {
+                tooltip-text: _("Copy URL to Clipboard");
+                icon-name: "edit-copy-symbolic";
+                visible: bind $and($is_some(video_page.video) as <bool>, $is_video_visible(main_stack.visible-child-name) as <bool>) as <bool>;
+                clicked => $copy_video_url_from_video_page() swapped;
+            }
+
+            [start]
+            Gtk.Button {
+                tooltip-text: _("Download Video");
+                icon-name: "folder-download-symbolic";
+                visible: bind $and($is_some(video_page.video) as <bool>, $is_video_visible(main_stack.visible-child-name) as <bool>) as <bool>;
+                clicked => $download_from_video_page() swapped;
+            }
+
             title-widget: Adw.WindowTitle main_title {};
         }
 
@@ -116,6 +132,8 @@ Adw.NavigationPage main_page {
                 child: $TFChannelPage channel_page {
                     client: bind template.client;
                     play-video => $play_video_from_channel() swapped;
+                    copy-video-url => $copy_video_url() swapped;
+                    download => $download() swapped;
                 };
             }
         }
@@ -227,6 +245,8 @@ Adw.NavigationPage sidebar_page {
                             selected: bind video_page.video;
                             visible: bind $not(video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
                             play-video => $play_video() swapped;
+                            copy-video-url => $copy_video_url() swapped;
+                            download => $download() swapped;
                         }
 
                         Adw.StatusPage {
@@ -268,6 +288,8 @@ Adw.NavigationPage sidebar_page {
                         selected: bind video_page.video;
                         model: bind template.client as <$TFClient>.watch-later-store;
                         play-video => $play_video() swapped;
+                        copy-video-url => $copy_video_url() swapped;
+                        download => $download() swapped;
                     }
 
                     Adw.StatusPage {
@@ -326,6 +348,8 @@ Adw.NavigationPage sidebar_page {
                             client: bind template.client;
                             visible: bind $not(search_list.model as <$TFSearchStream>.is-empty) as <bool>;
                             play-video => $play_video() swapped;
+                            copy-video-url => $copy_video_url() swapped;
+                            download => $download() swapped;
                             display-channel => $display_channel() swapped;
                         }
 
@@ -363,10 +387,10 @@ menu menubar {
     }
 
     section {
-        // item {
-        //   label: _("Import…");
-        //   action: 'win.import';
-        // }
+        item {
+            label: _("Import");
+            action: 'win.import';
+        }
         item {
             label: _("Preferences");
             action: 'win.settings';

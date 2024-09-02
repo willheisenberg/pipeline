@@ -24,6 +24,7 @@ pub mod imp {
     use std::cell::RefCell;
 
     use gdk::gio;
+    use gdk::gio::Settings;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
     use glib::clone;
@@ -40,9 +41,10 @@ pub mod imp {
     use crate::backend::Client;
     use crate::backend::PlayType;
     use crate::backend::Video;
+    use crate::config::APP_ID;
     use crate::gui::utility::Utility;
 
-    #[derive(CompositeTemplate, Default, Properties)]
+    #[derive(CompositeTemplate, Properties)]
     #[template(resource = "/ui/video_item.ui")]
     #[properties(wrapper_type = super::VideoItem)]
     pub struct VideoItem {
@@ -54,6 +56,19 @@ pub mod imp {
 
         #[property(get, set)]
         client: RefCell<Client>,
+
+        settings: Settings,
+    }
+
+    impl Default for VideoItem {
+        fn default() -> Self {
+            Self {
+                popover_menu: Default::default(),
+                video: Default::default(),
+                client: Default::default(),
+                settings: gtk::gio::Settings::new(APP_ID),
+            }
+        }
     }
 
     #[gtk::template_callbacks]
@@ -77,12 +92,29 @@ pub mod imp {
                 }
             ));
 
-            let action_play_external = SimpleAction::new("play-external", None);
+            let action_play_external = SimpleAction::new("play-inverted", None);
             action_play_external.connect_activate(clone!(
                 #[strong]
                 obj,
                 move |_, _| {
-                    obj.emit_by_name::<()>("play-video", &[&obj.video(), &PlayType::External]);
+                    obj.emit_by_name::<()>("play-video", &[&obj.video(), &PlayType::Inverted]);
+                }
+            ));
+
+            let action_copy_video_url = SimpleAction::new("copy-video-url", None);
+            action_copy_video_url.connect_activate(clone!(
+                #[strong]
+                obj,
+                move |_, _| {
+                    obj.emit_by_name::<()>("copy-video-url", &[&obj.video()]);
+                }
+            ));
+            let action_download = SimpleAction::new("download", None);
+            action_download.connect_activate(clone!(
+                #[strong]
+                obj,
+                move |_, _| {
+                    obj.emit_by_name::<()>("download", &[&obj.video()]);
                 }
             ));
 
@@ -90,6 +122,8 @@ pub mod imp {
             obj.insert_action_group("video-item", Some(&actions));
             actions.add_action(&action_watch_later);
             actions.add_action(&action_play_external);
+            actions.add_action(&action_copy_video_url);
+            actions.add_action(&action_download);
         }
 
         fn create_menu(&self) -> gio::Menu {
@@ -106,14 +140,30 @@ pub mod imp {
                 );
             }
 
+            if self.settings.boolean("play-external-default") {
+                menu.append(
+                    Some(&gettextrs::gettext("Play with Internal Player")),
+                    Some("video-item.play-inverted"),
+                );
+            } else {
+                menu.append(
+                    Some(&gettextrs::gettext("Play with External Player")),
+                    Some("video-item.play-inverted"),
+                );
+            }
+
             menu.append(
-                Some(&gettextrs::gettext("Play with External Player")),
-                Some("video-item.play-external"),
+                Some(&gettextrs::gettext("Copy Video URL")),
+                Some("video-item.copy-video-url"),
+            );
+
+            menu.append(
+                Some(&gettextrs::gettext("Download")),
+                Some("video-item.download"),
             );
 
             // TODO: Download
             // TODO: Open in browser
-            // TODO: Copy to Clipboard
 
             menu
         }
@@ -145,9 +195,17 @@ pub mod imp {
 
         fn signals() -> &'static [Signal] {
             static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
-                vec![Signal::builder("play-video")
-                    .param_types([Video::static_type(), PlayType::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("play-video")
+                        .param_types([Video::static_type(), PlayType::static_type()])
+                        .build(),
+                    Signal::builder("copy-video-url")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("download")
+                        .param_types([Video::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }

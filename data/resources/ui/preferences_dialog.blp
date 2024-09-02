@@ -17,11 +17,20 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         Adw.PreferencesGroup {
             title: _("External Programs");
 
+            Adw.SwitchRow switch_external_default {
+                title: _("Play with External Player by Default");
+            }
             Adw.EntryRow entry_external_player {
                 title: _("External Video Player");
                 show-apply-button: true;
                 input-hints: no_spellcheck | no_emoji;
                 apply => $apply_external_player() swapped;
+            }
+            Adw.EntryRow entry_external_downloader {
+                title: _("External Video Downloader");
+                show-apply-button: true;
+                input-hints: no_spellcheck | no_emoji;
+                apply => $apply_external_downloader() swapped;
             }
         }
 
