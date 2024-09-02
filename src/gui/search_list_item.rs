@@ -60,6 +60,10 @@ pub mod imp {
         fn copy_video_url(&self, video: Video) {
             self.obj().emit_by_name::<()>("copy-video-url", &[&video]);
         }
+        #[template_callback]
+        fn download(&self, video: Video) {
+            self.obj().emit_by_name::<()>("download", &[&video]);
+        }
     }
 
     #[glib::object_subclass]
@@ -88,6 +92,9 @@ pub mod imp {
                         .param_types([Video::static_type(), PlayType::static_type()])
                         .build(),
                     Signal::builder("copy-video-url")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("download")
                         .param_types([Video::static_type()])
                         .build(),
                 ]

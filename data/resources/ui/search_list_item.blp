@@ -6,6 +6,7 @@ template $TFSearchListItem: Box {
     visible: bind $is_some(template.item as <$TFSearchItem>.video) as <bool>;
     play-video => $play_video() swapped;
     copy-video-url => $copy_video_url() swapped;
+    download => $download() swapped;
   }
 
   $TFChannelItem {

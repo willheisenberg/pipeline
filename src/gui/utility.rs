@@ -1,7 +1,11 @@
+use std::process::Stdio;
+
 use chrono::{Datelike, Days, Local, TimeDelta, Utc};
 use glib::Object;
+use tokio::process::Command;
+use url::Url;
 
-use crate::backend::Video;
+use crate::{backend::Video, tspawn};
 
 pub struct Utility {}
 
@@ -122,5 +126,66 @@ impl Utility {
                 (d - TimeDelta::try_minutes(d.num_minutes()).unwrap_or_default()).num_seconds()
             )
         }
+    }
+
+    pub async fn run_command_on_url<S: AsRef<str>>(
+        command: S,
+        url: Url,
+    ) -> Result<(), Box<dyn std::error::Error + Sync + Send>> {
+        let mut command = command.as_ref().to_string();
+        if crate::config::FLATPAK {
+            command = format!("flatpak-spawn --host {}", command);
+        }
+
+        tspawn!(async move {
+            let mut player_iter = command.split(' ');
+            let program = player_iter.next().expect("Non-empty player to be defined");
+            let args: Vec<_> = player_iter.collect();
+
+            let stdout = if log::log_enabled!(log::Level::Debug) {
+                Stdio::inherit()
+            } else {
+                Stdio::null()
+            };
+
+            let stderr = if log::log_enabled!(log::Level::Error) {
+                Stdio::inherit()
+            } else {
+                Stdio::null()
+            };
+
+            let child = Command::new(program)
+                .args(args)
+                .arg(url.to_string())
+                .stdout(stdout)
+                .stderr(stderr)
+                .stdin(Stdio::null())
+                .spawn();
+
+            match child {
+                Ok(mut child) => {
+                    log::debug!("Successfully spawned child program");
+                    match child.wait().await {
+                        Ok(s) => {
+                            if !s.success() {
+                                Err(Box::<dyn std::error::Error + Sync + Send>::from(format!(
+                                    "The external player did not terminate successfully, code: {}",
+                                    s.code().unwrap_or(-1)
+                                )))
+                            } else {
+                                Ok(())
+                            }
+                        }
+                        Err(e) => Err(Box::new(e) as Box<dyn std::error::Error + Sync + Send>),
+                    }
+                }
+                Err(e) => {
+                    log::error!("Failed to spawn child program");
+                    Err(Box::new(e) as Box<dyn std::error::Error + Sync + Send>)
+                }
+            }
+        })
+        .await
+        .expect("Failed to spawn tokio")
     }
 }

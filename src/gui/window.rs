@@ -390,6 +390,47 @@ pub mod imp {
             self.toast_overlay.add_toast(toast);
         }
 
+        #[template_callback]
+        fn download_from_video_page(&self) {
+            if let Some(video) = self.video_page.video() {
+                self.download(video);
+            }
+        }
+
+        #[template_callback]
+        fn download(&self, video: Video) {
+            // TODO: Possibly have some UI for that, instead of just displaying toasts.
+            let obj = self.obj();
+            let url = video.playable_url();
+            let downloader = self.settings.string("downloader");
+
+            gspawn!(clone!(
+                #[strong]
+                obj,
+                async move {
+                    let s = obj.imp();
+
+                    let toast = Toast::builder()
+                        .title(gettextrs::gettext("Started Download"))
+                        .build();
+                    s.toast_overlay.add_toast(toast);
+
+                    let res = Utility::run_command_on_url(downloader, url).await;
+                    if let Err(e) = res {
+                        obj.display_error(
+                            gettextrs::gettext("Failed to spawn video downloader"),
+                            e,
+                        );
+                    } else {
+                        let toast = Toast::builder()
+                            .title(gettextrs::gettext("Finished Download"))
+                            .build();
+                        s.toast_overlay.add_toast(toast);
+                    }
+                }
+            ));
+        }
+
         fn setup_actions(&self, obj: &super::Window) {
             let action_settings = SimpleAction::new("settings", None);
             action_settings.connect_activate(clone!(

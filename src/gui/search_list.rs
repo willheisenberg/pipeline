@@ -206,6 +206,17 @@ pub mod imp {
                             }
                         ),
                     );
+                    item.connect_closure(
+                        "download",
+                        false,
+                        closure_local!(
+                            #[strong]
+                            obj,
+                            move |_: SearchListItem, video: Video| {
+                                obj.emit_by_name::<()>("download", &[&video]);
+                            }
+                        ),
+                    );
                 }
             ));
             self.list.set_factory(Some(&factory));
@@ -285,6 +296,9 @@ pub mod imp {
                         .param_types([Channel::static_type()])
                         .build(),
                     Signal::builder("copy-video-url")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("download")
                         .param_types([Video::static_type()])
                         .build(),
                 ]

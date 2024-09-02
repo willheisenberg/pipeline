@@ -26,6 +26,12 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
                 input-hints: no_spellcheck | no_emoji;
                 apply => $apply_external_player() swapped;
             }
+            Adw.EntryRow entry_external_downloader {
+                title: _("External Video Downloader");
+                show-apply-button: true;
+                input-hints: no_spellcheck | no_emoji;
+                apply => $apply_external_downloader() swapped;
+            }
         }
 
         Adw.PreferencesGroup {

@@ -1,14 +1,11 @@
-use std::{
-    borrow::Borrow,
-    process::{Command, Stdio},
-};
+use std::borrow::Borrow;
 
 use clapper::MediaItem;
 use gdk::prelude::SettingsExt;
 use glib::{clone, object::Cast, subclass::types::ObjectSubclassIsExt};
 use gtk::prelude::WidgetExt;
 
-use crate::{backend::Video, gspawn, tspawn};
+use crate::{backend::Video, gspawn, gui::utility::Utility};
 
 use super::window::Window;
 
@@ -61,73 +58,16 @@ impl VideoPage {
             let url = video.playable_url();
             let imp = self.imp();
 
-            let mut player = imp.settings.string("player").to_string();
-
-            if crate::config::FLATPAK {
-                player = format!("flatpak-spawn --host {}", player);
-            }
+            let player = imp.settings.string("player");
 
             gspawn!(clone!(
                 #[strong(rename_to = s)]
                 self,
-                #[strong]
-                url,
-                #[strong]
-                player,
                 async move {
-                    let error = tspawn!(async move {
-                        let mut player_iter = player.split(' ');
-                        let program = player_iter.next().expect("Non-empty player to be defined");
-                        let args: Vec<_> = player_iter.collect();
-
-                        let stdout = if log::log_enabled!(log::Level::Debug) {
-                            Stdio::inherit()
-                        } else {
-                            Stdio::null()
-                        };
-
-                        let stderr = if log::log_enabled!(log::Level::Error) {
-                            Stdio::inherit()
-                        } else {
-                            Stdio::null()
-                        };
-
-                        let child = Command::new(program)
-                            .args(args)
-                            .arg(url.to_string())
-                            .stdout(stdout)
-                            .stderr(stderr)
-                            .stdin(Stdio::null())
-                            .spawn();
-
-                        match child {
-                            Ok(mut child) => {
-                                log::debug!("Successfully spawned child program");
-                                match child.wait() {
-                                    Ok(s) => {
-                                        if !s.success() {
-                                            Some(Box::<dyn std::error::Error + Sync + Send>::from(format!("The external player did not terminate successfully, code: {}", s.code().unwrap_or(-1))))
-                                        } else {
-                                            None
-                                        }
-                                    },
-                                    Err(e) => Some(Box::new(e) as Box<dyn std::error::Error + Sync + Send>)
-                                }
-                            }
-                            Err(e) => {
-                                log::error!("Failed to spawn child program");
-                                Some(Box::new(e) as Box<dyn std::error::Error + Sync + Send>)
-                            }
-                        }
-                    })
-                    .await
-                    .expect("Failed to spawn tokio");
-
-                    if let Some(error) = error {
-                        s.window().display_error(
-                            gettextrs::gettext("Failed to spawn video player"),
-                            error,
-                        );
+                    let res = Utility::run_command_on_url(player, url).await;
+                    if let Err(e) = res {
+                        s.window()
+                            .display_error(gettextrs::gettext("Failed to spawn video player"), e);
                     }
                 }
             ));

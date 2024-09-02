@@ -101,6 +101,14 @@ Adw.NavigationPage main_page {
                 clicked => $copy_video_url_from_video_page() swapped;
             }
 
+            [start]
+            Gtk.Button {
+                tooltip-text: _("Download Video");
+                icon-name: "folder-download-symbolic";
+                visible: bind $and($is_some(video_page.video) as <bool>, $is_video_visible(main_stack.visible-child-name) as <bool>) as <bool>;
+                clicked => $download_from_video_page() swapped;
+            }
+
             title-widget: Adw.WindowTitle main_title {};
         }
 
@@ -125,6 +133,7 @@ Adw.NavigationPage main_page {
                     client: bind template.client;
                     play-video => $play_video_from_channel() swapped;
                     copy-video-url => $copy_video_url() swapped;
+                    download => $download() swapped;
                 };
             }
         }
@@ -237,6 +246,7 @@ Adw.NavigationPage sidebar_page {
                             visible: bind $not(video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
                             play-video => $play_video() swapped;
                             copy-video-url => $copy_video_url() swapped;
+                            download => $download() swapped;
                         }
 
                         Adw.StatusPage {
@@ -279,6 +289,7 @@ Adw.NavigationPage sidebar_page {
                         model: bind template.client as <$TFClient>.watch-later-store;
                         play-video => $play_video() swapped;
                         copy-video-url => $copy_video_url() swapped;
+                        download => $download() swapped;
                     }
 
                     Adw.StatusPage {
@@ -338,6 +349,7 @@ Adw.NavigationPage sidebar_page {
                             visible: bind $not(search_list.model as <$TFSearchStream>.is-empty) as <bool>;
                             play-video => $play_video() swapped;
                             copy-video-url => $copy_video_url() swapped;
+                            download => $download() swapped;
                             display-channel => $display_channel() swapped;
                         }
 
