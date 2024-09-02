@@ -87,6 +87,7 @@ pub mod imp {
     };
     use crate::config::{self, APP_ID, PROFILE};
     use crate::gspawn;
+    use crate::gui::channel_item::ChannelItem;
     use crate::gui::channel_page::ChannelPage;
     use crate::gui::error_dialog::ErrorDialog;
     use crate::gui::filter_dialog::FilterDialog;
@@ -95,6 +96,7 @@ pub mod imp {
     use crate::gui::search_list::SearchList;
     use crate::gui::subscriptions_list::SubscriptionsList;
     use crate::gui::utility::Utility;
+    use crate::gui::video_item::VideoItem;
     use crate::gui::video_list::VideoList;
     use crate::gui::video_page::VideoPage;
     use crate::gui::watch_later_list::WatchLaterList;
@@ -644,6 +646,8 @@ pub mod imp {
         type ParentType = adw::ApplicationWindow;
 
         fn class_init(klass: &mut Self::Class) {
+            VideoItem::ensure_type();
+            ChannelItem::ensure_type();
             VideoList::ensure_type();
             WatchLaterList::ensure_type();
             SubscriptionsList::ensure_type();
