@@ -30,6 +30,7 @@ impl WatchLaterStore {
                 videos.remove(index);
                 drop(videos);
                 self.items_changed(index as u32, 1, 0);
+                self.notify_is_empty();
                 false
             }
             Err(index) => {
