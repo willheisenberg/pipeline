@@ -65,17 +65,26 @@
                 lockFile = ./Cargo.lock;
 
                 outputHashes = {
-                  "tf_core-0.1.4" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_join-0.1.7" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_filter-0.1.3" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_observer-0.1.3" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_playlist-0.1.4" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_platform_youtube-0.1.7" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_platform_peertube-0.1.5" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
+                  "clapper-0.1.0" = "sha256-IFFqfSq2OpzfopQXSYfnJ68HGLY+rvcLqk7NTdDd+28=";
+                  "pipeline-api-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
+                  "pipeline-core-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
+                  "pipeline-provider-piped-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
+                  "pipeline-provider-peertube-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
                   "piped-openapi-sdk-1.0.0" = "sha256-UFzMYYqCzO6KyJvjvK/hBJtz3FOuSC2gWjKp72WFEGk=";
                 };
               };
-              src = ./.;
+              src = let fs = lib.fileset; in fs.toSource {
+                root = ./.;
+                fileset =
+                  fs.difference
+                    ./.
+                    (fs.unions [
+                      (fs.maybeMissing ./result)
+                      (fs.maybeMissing ./build)
+                      ./flake.nix
+                      ./flake.lock
+                    ]);
+              };
 
               buildInputs = with pkgs; [ pkgs.libadwaita clapper gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gtuber glib-networking sqlite ];
               nativeBuildInputs = with pkgs; [ wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl blueprint-compiler glib-networking ];
