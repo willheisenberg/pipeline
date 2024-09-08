@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-08-26 15:57+0200\n"
+"POT-Creation-Date: 2024-09-08 17:08+0200\n"
 "PO-Revision-Date: 2024-01-23 16:01+0000\n"
 "Last-Translator: Marek Ľach <graweeld@googlemail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
-#: data/resources/ui/window.blp:9
+#: data/resources/ui/window.blp:9 src/gui/video_page.rs:275
 #, fuzzy
 msgid "Pipeline"
 msgstr "O aplikaci Pipeline"
@@ -34,59 +34,63 @@ msgstr ""
 msgid "youtube;peertube;video;"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:265
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
-"without needing to navigate through different websites."
+"without needing to navigate through different websites. Its adaptive design "
+"allows you to enjoy content on any screen size."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:269
-msgid "Pipeline comes with several features:"
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
+msgid "Pipeline allows you to:"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:273
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
+msgid "Search for you favorite channels and subscribe to them."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
+msgid "Aggregate the videos of all subscriptions into a single feed."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:281
+msgid ""
+"Filter out unwanted items from the feed, like short videos or videos from a "
+"series."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
+msgid ""
+"Play those videos either in the built-in video player or with any other "
+"video player of your choice."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:285
+msgid "Manage videos you want to watch later."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
 #, fuzzy
-msgid "Subscribe to channels"
-msgstr "Přihlásit se k odběru kanálu…"
-
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:274
-msgid "Play videos with any video player"
-msgstr ""
-
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:275
-msgid "Filter out unwanted videos in the feed"
-msgstr ""
-
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:276
-#, fuzzy
-msgid "Import subscriptions from NewPipe or YouTube"
+msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr ""
 "Tímto způsobem importujete odběry z exportovaných dat ze služby NewPipe nebo "
 "Youtube."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
-msgid "Multiple platforms"
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
+msgid "Playing a Video"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
-#, fuzzy
-msgid "Feed List"
-msgstr "Feed"
-
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
-#: data/resources/ui/window.blp:244 src/gui/video_item.rs:104
-msgid "Watch Later"
-msgstr "Podívat se později"
-
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:291
-#, fuzzy
-msgid "Filter List"
-msgstr "Filtry"
-
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:295
-#: data/resources/ui/window.blp:268
-msgid "Subscriptions"
-msgstr "Odběry"
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:297
+msgid "Viewing Videos of a Channel"
+msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -140,6 +144,18 @@ msgstr ""
 msgid "Whether to reload when starting the application."
 msgstr ""
 
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+msgid "Whether to play with the external player by default."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:64
+msgid "Stores last volume value to apply on startup"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:68
+msgid "Stores last speed value to apply on startup"
+msgstr ""
+
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
 msgstr ""
@@ -151,7 +167,7 @@ msgstr ""
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:23
+#: data/resources/ui/shortcuts.blp:47
 msgid "General"
 msgstr "Obecné"
 
@@ -219,16 +235,24 @@ msgid "External Programs"
 msgstr "Programy"
 
 #: data/resources/ui/preferences_dialog.blp:21
+msgid "Play with External Player by Default"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:24
 msgid "External Video Player"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:29
+#: data/resources/ui/preferences_dialog.blp:30
+msgid "External Video Downloader"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:38
 #, fuzzy
 #| msgid "Piped API"
 msgid "Piped APIs"
 msgstr "Rizhraní Pipe-API"
 
-#: data/resources/ui/preferences_dialog.blp:30
+#: data/resources/ui/preferences_dialog.blp:39
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. The "
 "first instance will be primarily used, while the other instances are "
@@ -237,13 +261,13 @@ msgid ""
 "Instances\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:42
+#: data/resources/ui/preferences_dialog.blp:51
 #, fuzzy
 #| msgid "Preferences"
 msgid "Peertube Preferences"
 msgstr "Předvolby"
 
-#: data/resources/ui/preferences_dialog.blp:45
+#: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
 msgstr ""
 
@@ -260,34 +284,59 @@ msgstr "Přihlásit se k odběru kanálu…"
 msgid "Reload Video Feed or Channel Page"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:28 data/resources/ui/window.blp:142
-#: data/resources/ui/window.blp:292
+#: data/resources/ui/shortcuts.blp:22
+msgid "Play or Pause the Video"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:23
+msgid "Only when the video page is in focus"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:28
+msgid "Pages"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:32
+msgid "Switch to Feed Page"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:37
+msgid "Switch to Watch-Later Page"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:42
+#, fuzzy
+msgid "Switch to Subscriptions Page"
+msgstr "Žádné odběry"
+
+#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
+#: data/resources/ui/window.blp:331
 msgid "Search"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:33
+#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
 msgid "Go Back"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:38
+#: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:43
+#: data/resources/ui/shortcuts.blp:67
 msgid "Show Shortcuts"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:48
+#: data/resources/ui/shortcuts.blp:72
 #, fuzzy
 #| msgid "Preferences"
 msgid "Show Preferences"
 msgstr "Předvolby"
 
-#: data/resources/ui/shortcuts.blp:53
+#: data/resources/ui/shortcuts.blp:77
 msgid "Open Menu"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:43
+#: data/resources/ui/video_page.blp:45
 msgid "Video is Playing Externally"
 msgstr ""
 
@@ -296,101 +345,132 @@ msgstr ""
 msgid "Main Page"
 msgstr ""
 
-#: data/resources/ui/window.blp:51 data/resources/ui/window.blp:130
+#: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
 msgid "Reload"
 msgstr ""
 
-#: data/resources/ui/window.blp:95
+#: data/resources/ui/window.blp:98
+#, fuzzy
+#| msgid "Copy to Clipboard"
+msgid "Copy URL to Clipboard"
+msgstr "Zkopírovat do schránky"
+
+#: data/resources/ui/window.blp:106
+#, fuzzy
+#| msgid "Downloader"
+msgid "Download Video"
+msgstr "Stahovač"
+
+#: data/resources/ui/window.blp:120
 msgid "Video"
 msgstr ""
 
-#: data/resources/ui/window.blp:105
+#: data/resources/ui/window.blp:130
 #, fuzzy
 #| msgid "Channel Name"
 msgid "Channel"
 msgstr "Název kanálu"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:118
+#: data/resources/ui/window.blp:145
 msgid "Sidebar"
 msgstr ""
 
-#: data/resources/ui/window.blp:149
+#: data/resources/ui/window.blp:184
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr ""
 
-#: data/resources/ui/window.blp:153
+#: data/resources/ui/window.blp:188
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr ""
 
-#: data/resources/ui/window.blp:178
+#: data/resources/ui/window.blp:213
 msgid "Search for Videos and Channels"
 msgstr ""
 
-#: data/resources/ui/window.blp:193
+#: data/resources/ui/window.blp:228
 msgid "Feed"
 msgstr "Feed"
 
-#: data/resources/ui/window.blp:218 data/resources/ui/window.blp:275
+#: data/resources/ui/window.blp:255 data/resources/ui/window.blp:314
 #, fuzzy
 msgid "No Subscriptions Yet"
 msgstr "Žádné odběry"
 
-#: data/resources/ui/window.blp:219 data/resources/ui/window.blp:276
+#: data/resources/ui/window.blp:256 data/resources/ui/window.blp:315
 #, fuzzy
 msgid "Subscribe to channels first"
 msgstr "Přihlásit se k odběru kanálu…"
 
-#: data/resources/ui/window.blp:226
+#: data/resources/ui/window.blp:263
 msgid "Loading Videos"
 msgstr ""
 
-#: data/resources/ui/window.blp:234 data/resources/ui/window.blp:259
+#: data/resources/ui/window.blp:271 data/resources/ui/window.blp:298
 #, fuzzy
 #| msgid "No Videos Found"
 msgid "No Videos"
 msgstr "Žádná videa k nalezení"
 
-#: data/resources/ui/window.blp:235
+#: data/resources/ui/window.blp:272
 msgid "Try Reloading"
 msgstr ""
 
-#: data/resources/ui/window.blp:260
+#: data/resources/ui/window.blp:281 src/gui/video_item.rs:138
+msgid "Watch Later"
+msgstr "Podívat se později"
+
+#: data/resources/ui/window.blp:299
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
 
-#: data/resources/ui/window.blp:318
+#: data/resources/ui/window.blp:307
+msgid "Subscriptions"
+msgstr "Odběry"
+
+#: data/resources/ui/window.blp:359
 msgid "Searching"
 msgstr ""
 
-#: data/resources/ui/window.blp:329
+#: data/resources/ui/window.blp:370
 msgid "Show"
 msgstr ""
 
-#: data/resources/ui/window.blp:336
+#: data/resources/ui/window.blp:377
 #, fuzzy
 msgid "Manage Filters"
 msgstr "Žádné filtry"
 
-#: data/resources/ui/window.blp:342
+#: data/resources/ui/window.blp:383
 #, fuzzy
 msgid "Toggle Filters"
 msgstr "Žádné filtry"
 
-#: data/resources/ui/window.blp:354
+#: data/resources/ui/window.blp:391
+#, fuzzy
+msgid "Import"
+msgstr "Importovat…"
+
+#: data/resources/ui/window.blp:395
 msgid "Preferences"
 msgstr "Předvolby"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:400
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: data/resources/ui/window.blp:363
+#: data/resources/ui/window.blp:404
 #, fuzzy
 msgid "About Pipeline"
 msgstr "O aplikaci Pipeline"
+
+#: src/backend/channel.rs:87
+#, fuzzy
+#| msgid "Channel Name"
+msgid "Unknown Channel"
+msgstr "Název kanálu"
 
 #: src/backend/search_stream.rs:96
 #, fuzzy
@@ -408,11 +488,11 @@ msgid_plural "Error loading {} channels"
 msgstr[0] "Chyba při analýze jednoho odběru"
 msgstr[1] "Chyba při zpracování {} odběrů"
 
-#: src/gui/channel_item.rs:86 src/gui/window.rs:236
+#: src/gui/channel_item.rs:86 src/gui/window.rs:242
 msgid "Unsubscribe"
 msgstr ""
 
-#: src/gui/channel_item.rs:91 src/gui/window.rs:238
+#: src/gui/channel_item.rs:91 src/gui/window.rs:244
 #, fuzzy
 #| msgid "Subscriptions"
 msgid "Subscribe"
@@ -423,114 +503,160 @@ msgstr "Odběry"
 msgid "Failed to load channel data"
 msgstr "Video se nepovedlo stáhnout"
 
-#: src/gui/channel_page.rs:219 src/gui/video_page.rs:264
+#: src/gui/channel_page.rs:250 src/gui/video_page.rs:218
 msgid "one subscriber"
 msgid_plural "{} subscribers"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/gui/preferences_dialog.rs:238
+#: src/gui/preferences_dialog.rs:252
 #, fuzzy
 #| msgid "Piped API"
 msgid "New Piped API"
 msgstr "Rizhraní Pipe-API"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:51
+#: src/gui/utility.rs:61
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr ""
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:55
+#: src/gui/utility.rs:65
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr ""
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:59
+#: src/gui/utility.rs:69
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr ""
 
+#: src/gui/utility.rs:87
+#, fuzzy
+msgid "{title} uploaded by {channel} on {date}"
+msgstr "Video se nepovedlo stáhnout"
+
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:83
+#: src/gui/utility.rs:100
 msgid "%H:%M"
 msgstr ""
 
-#: src/gui/utility.rs:85
+#: src/gui/utility.rs:102
 msgid "Tomorrow"
 msgstr ""
 
-#: src/gui/utility.rs:87
+#: src/gui/utility.rs:104
 msgid "Yesterday"
 msgstr ""
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:90
+#: src/gui/utility.rs:107
 msgid "%a, %d. %B"
 msgstr ""
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:93
+#: src/gui/utility.rs:110
 msgid "%Y-%m-%d"
 msgstr ""
 
-#: src/gui/video_item.rs:99
+#: src/gui/video_item.rs:133
 #, fuzzy
 #| msgid "Watch Later"
 msgid "Remove from Watch Later"
 msgstr "Podívat se později"
 
-#: src/gui/video_item.rs:110
+#: src/gui/video_item.rs:145
+msgid "Play with Internal Player"
+msgstr ""
+
+#: src/gui/video_item.rs:150
 msgid "Play with External Player"
 msgstr ""
 
-#: src/gui/video_page.rs:115
+#: src/gui/video_item.rs:156
+#, fuzzy
+#| msgid "No Videos Found"
+msgid "Copy Video URL"
+msgstr "Žádná videa k nalezení"
+
+#: src/gui/video_item.rs:161
+msgid "Download"
+msgstr "Stáhnout"
+
+#: src/gui/video_page.rs:70
 #, fuzzy
 msgid "Failed to spawn video player"
 msgstr "Video se nepovedlo stáhnout"
 
-#: src/gui/video_page.rs:238
+#: src/gui/video_page.rs:192
 #, fuzzy
 msgid "Failed to populate video information"
 msgstr "Video se nepovedlo stáhnout"
 
-#: src/gui/video_page.rs:249
+#: src/gui/video_page.rs:203
 #, fuzzy
 msgid "Failed to channel information"
 msgstr "Neúspěšný import odběrů"
 
-#: src/gui/video_page.rs:273
+#: src/gui/video_page.rs:227
 msgid "Uploaded {}"
 msgstr ""
 
-#: src/gui/window.rs:69
+#: src/gui/window.rs:72
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/gui/window.rs:213
+#: src/gui/window.rs:219
 msgid "Remove this video from the watch-later list"
 msgstr ""
 
-#: src/gui/window.rs:215
+#: src/gui/window.rs:221
 msgid "Add this video to the watch-later list"
 msgstr ""
 
-#: src/gui/window.rs:548
+#: src/gui/window.rs:388
+msgid "Copied URL"
+msgstr ""
+
+#: src/gui/window.rs:414
+#, fuzzy
+#| msgid "Download"
+msgid "Started Download"
+msgstr "Stáhnout"
+
+#: src/gui/window.rs:421
+#, fuzzy
+msgid "Failed to spawn video downloader"
+msgstr "Video se nepovedlo stáhnout"
+
+#: src/gui/window.rs:426
+#, fuzzy
+#| msgid "Download"
+msgid "Finished Download"
+msgstr "Stáhnout"
+
+#: src/gui/window.rs:674
 #, fuzzy
 msgid "Failed to set up application"
 msgstr "Neúspěšný import odběrů"
 
-#~ msgid "Download"
-#~ msgstr "Stáhnout"
+#, fuzzy
+#~ msgid "Subscribe to channels"
+#~ msgstr "Přihlásit se k odběru kanálu…"
 
-#~ msgid "Copy to Clipboard"
-#~ msgstr "Zkopírovat do schránky"
+#, fuzzy
+#~ msgid "Feed List"
+#~ msgstr "Feed"
+
+#, fuzzy
+#~ msgid "Filter List"
+#~ msgstr "Filtry"
 
 #~ msgid "More Information"
 #~ msgstr "Více informací"
@@ -589,9 +715,6 @@ msgstr "Neúspěšný import odběrů"
 #~ msgid "Player"
 #~ msgstr "Přehrávač"
 
-#~ msgid "Downloader"
-#~ msgstr "Stahovač"
-
 #~ msgid "APIs"
 #~ msgstr "API"
 
@@ -644,10 +767,6 @@ msgstr "Neúspěšný import odběrů"
 
 #~ msgid "How about going outside?"
 #~ msgstr "Co takhle jít ven?"
-
-#, fuzzy
-#~ msgid "Import…"
-#~ msgstr "Importovat…"
 
 #~ msgid "Error connecting to the network"
 #~ msgstr "Chyba připojení k síti"
