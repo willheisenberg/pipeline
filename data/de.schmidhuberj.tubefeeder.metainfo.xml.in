@@ -12,7 +12,7 @@
     <name translate="no">Julian Schmidhuber</name>
   </developer>
   <translation type="gettext">tubefeeder</translation>
-  <update_contact>flatpak@schmiddi.anonaddy.com</update_contact>
+  <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
     <release version="1.15.0" date="2024-05-28">
@@ -262,19 +262,29 @@
   </releases>
 
   <description>
+    <!-- Translators: Part of the description of the application in the metainfo. -->
     <p>
       Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through
-      different websites.
+      different websites. Its adaptive design allows you to enjoy content on any screen size.
     </p>
+    <!-- Translators: Part of the description of the application in the metainfo. -->
     <p>
-      Pipeline comes with several features:
+      Pipeline allows you to:
     </p>
+    <!-- Translators: Part of the description of the application in the metainfo. -->
     <ul>
-      <li>Subscribe to channels</li>
-      <li>Play videos with any video player</li>
-      <li>Filter out unwanted videos in the feed</li>
-      <li>Import subscriptions from NewPipe or YouTube</li>
-      <li>Multiple platforms</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Search for you favorite channels and subscribe to them.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Aggregate the videos of all subscriptions into a single feed.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Filter out unwanted items from the feed, like short videos or videos from a series.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Play those videos either in the built-in video player or with any other video player of your choice.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Manage videos you want to watch later.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Import your subscriptions from NewPipe or YouTube.</li>
     </ul>
   </description>
 
@@ -300,12 +310,10 @@
   <provides>
     <binary>tubefeeder</binary>
   </provides>
-  <supports>
+  <recommends>
     <control>keyboard</control>
     <control>pointing</control>
     <control>touch</control>
-  </supports>
-  <recommends>
     <internet>always</internet>
   </recommends>
   <requires>
