@@ -7,10 +7,12 @@ template $TFSearchListItem: Box {
     play-video => $play_video() swapped;
     copy-video-url => $copy_video_url() swapped;
     download => $download() swapped;
+    client: bind template.client;
   }
 
   $TFChannelItem {
     channel: bind template.item as <$TFSearchItem>.channel;
     visible: bind $is_some(template.item as <$TFSearchItem>.channel) as <bool>;
+    client: bind template.client;
   }
 }

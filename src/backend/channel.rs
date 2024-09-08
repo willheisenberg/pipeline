@@ -25,15 +25,25 @@ impl Channel {
     }
 
     pub fn update(&self, channel: pcore::Channel) {
-        self.imp()
+        let old = self
+            .imp()
             .channel
             .replace_with(|c| c.clone().merge(channel));
+        let new = self.channel();
 
-        self.notify_name();
-        self.notify_description();
-        self.notify_subscribers();
-        self.notify_has_subscribers();
-        self.notify_platform()
+        if old.name != new.name {
+            self.notify_name();
+        }
+        if old.description != new.description {
+            self.notify_description();
+        }
+        if old.subscribers != new.subscribers {
+            self.notify_subscribers();
+            self.notify_has_subscribers();
+        }
+        if old.id.platform != new.id.platform {
+            self.notify_platform()
+        }
     }
 
     pub fn channel(&self) -> pcore::Channel {

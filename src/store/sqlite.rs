@@ -243,7 +243,7 @@ impl Store {
 
     pub fn remove_filter(&mut self, filter: &Filter) -> Result<(), Error> {
         self.connection.execute(
-            "DELETE FROM filters WHERE platform = ?1, title = ?2, channel = ?3;",
+            "DELETE FROM filters WHERE platform = ?1 AND title = ?2 AND channel = ?3;",
             (filter.platform(), filter.title(), filter.channel()),
         )?;
         Ok(())

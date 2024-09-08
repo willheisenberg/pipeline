@@ -41,20 +41,39 @@ impl Video {
     }
 
     pub fn update(&self, video: pcore::Video) {
-        self.imp().video.replace_with(|v| v.clone().merge(video));
+        let old = self.imp().video.replace_with(|v| v.clone().merge(video));
+        let new = self.video();
 
-        self.notify_title();
-        self.notify_uploaded_label();
-        self.notify_duration_label();
-        self.notify_description();
-        self.notify_views();
-        self.notify_has_views();
-        self.notify_likes();
-        self.notify_has_likes();
-        self.notify_dislikes();
-        self.notify_has_dislikes();
-        self.notify_is_live();
-        self.notify_platform();
+        if old.title != new.title {
+            self.notify_title();
+        }
+        if old.uploaded != new.uploaded {
+            self.notify_uploaded_label();
+        }
+        if old.duration != new.duration {
+            self.notify_duration_label();
+        }
+        if old.description != new.description {
+            self.notify_description();
+        }
+        if old.views != new.views {
+            self.notify_views();
+            self.notify_has_views();
+        }
+        if old.likes != new.likes {
+            self.notify_likes();
+            self.notify_has_likes();
+        }
+        if old.dislikes != new.dislikes {
+            self.notify_dislikes();
+            self.notify_has_dislikes();
+        }
+        if old.is_live != new.is_live {
+            self.notify_is_live();
+        }
+        if old.id.platform != new.id.platform {
+            self.notify_platform();
+        }
     }
 
     pub fn uploaded(&self) -> DateTime<Utc> {

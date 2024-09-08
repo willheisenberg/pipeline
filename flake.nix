@@ -65,17 +65,26 @@
                 lockFile = ./Cargo.lock;
 
                 outputHashes = {
-                  "tf_core-0.1.4" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_join-0.1.7" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_filter-0.1.3" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_observer-0.1.3" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_playlist-0.1.4" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_platform_youtube-0.1.7" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
-                  "tf_platform_peertube-0.1.5" = "sha256-IW5d0mn/olgm9ydN45ZaDd5AQSGj2kM7QvCHgZSnd8w=";
+                  "clapper-0.1.0" = "sha256-IFFqfSq2OpzfopQXSYfnJ68HGLY+rvcLqk7NTdDd+28=";
+                  "pipeline-api-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
+                  "pipeline-core-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
+                  "pipeline-provider-piped-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
+                  "pipeline-provider-peertube-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
                   "piped-openapi-sdk-1.0.0" = "sha256-UFzMYYqCzO6KyJvjvK/hBJtz3FOuSC2gWjKp72WFEGk=";
                 };
               };
-              src = ./.;
+              src = let fs = lib.fileset; in fs.toSource {
+                root = ./.;
+                fileset =
+                  fs.difference
+                    ./.
+                    (fs.unions [
+                      (fs.maybeMissing ./result)
+                      (fs.maybeMissing ./build)
+                      ./flake.nix
+                      ./flake.lock
+                    ]);
+              };
 
               buildInputs = with pkgs; [ pkgs.libadwaita clapper gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gtuber glib-networking sqlite ];
               nativeBuildInputs = with pkgs; [ wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl blueprint-compiler glib-networking ];
@@ -133,6 +142,102 @@
             inherit name;
             program = "${self.packages.${system}.default}/bin/${name}";
           };
+
+          # Note: This may only be run interactively as this requires network access.
+          # It requires manually picking a channel to display, waiting one minute for the screenshot to be taken, selecting a video to play and waiting another minute.
+          # It furthermore requires a `screenshot-aux` directory containing the `data.sqlite` and `~/.cache/tubefeeder` (renamed to `cache`) which will be copied to the VM.
+          packages.makeScreenshot =
+            let
+              nixos-lib = import (nixpkgs + "/nixos/lib") { };
+            in
+            nixos-lib.runTest {
+              name = "screenshot";
+              hostPkgs = pkgs;
+              imports = [
+                {
+                  nodes = {
+                    machine = { pkgs, ... }: {
+                      boot.loader.systemd-boot.enable = true;
+                      boot.loader.efi.canTouchEfiVariables = true;
+
+                      services.xserver.enable = true;
+                      services.xserver.displayManager.gdm.enable = true;
+                      services.xserver.desktopManager.gnome.enable = true;
+                      services.displayManager.autoLogin.enable = true;
+                      services.displayManager.autoLogin.user = "alice";
+
+                      users.users.alice = {
+                        isNormalUser = true;
+                        extraGroups = [ "wheel" ];
+                        uid = 1000;
+                      };
+
+                      system.stateVersion = "22.05";
+
+                      virtualisation.memorySize = 4096;
+
+                      environment.systemPackages = [
+                        self.packages.${system}.default
+                      ];
+
+                      environment.sessionVariables = {
+                        RUST_LOG="tubefeeder=trace";
+                      };
+
+                      systemd.user.services = {
+                        "org.gnome.Shell@wayland" = {
+                          serviceConfig = {
+                            ExecStart = [
+                              ""
+                              "${pkgs.gnome-shell}/bin/gnome-shell"
+                            ];
+                          };
+                        };
+                      };
+                    };
+                  };
+
+                  testScript = { nodes, ... }:
+                    let
+                      lib = pkgs.lib;
+                      l = lib.lists;
+
+                      user = nodes.machine.users.users.alice;
+                      username = user.name;
+
+                      type = word: "machine.send_chars(\"${word}\")";
+                      key = key: "machine.send_key(\"${key}\")";
+                      sleep = duration: "machine.sleep(${toString duration})";
+
+                      execution = [
+                        (sleep 60)
+                        (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
+                        "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-channel.png\")"
+                        "machine.copy_from_vm(\"screenshot-channel.png\", \".\")"
+
+                        (sleep 60)
+                        (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
+                        "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-video.png\")"
+                        "machine.copy_from_vm(\"screenshot-video.png\", \".\")"
+                      ];
+
+
+                      preExecution = [
+                        (sleep 20)
+                        "machine.copy_from_host(\"./screenshot-aux/data.sqlite\", \"/home/alice/.local/share/tubefeeder/data.sqlite\")"
+                        "machine.copy_from_host(\"./screenshot-aux/cache\", \"/home/alice/.cache/tubefeeder\")"
+                        (type "Pipeline")
+                        (key "ret")
+                      ];
+
+                      fullExecution = l.flatten [preExecution (sleep 5) execution ];
+
+                      code = lib.concatStringsSep "\nmachine.sleep(1)\n" fullExecution;
+                    in
+                      code;
+                }
+              ];
+            };
         })
     );
 }

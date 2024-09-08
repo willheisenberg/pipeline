@@ -12,7 +12,7 @@
     <name translate="no">Julian Schmidhuber</name>
   </developer>
   <translation type="gettext">tubefeeder</translation>
-  <update_contact>flatpak@schmiddi.anonaddy.com</update_contact>
+  <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
     <release version="1.15.0" date="2024-05-28">
@@ -262,45 +262,46 @@
   </releases>
 
   <description>
+    <!-- Translators: Part of the description of the application in the metainfo. -->
     <p>
       Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through
-      different websites.
+      different websites. Its adaptive design allows you to enjoy content on any screen size.
     </p>
+    <!-- Translators: Part of the description of the application in the metainfo. -->
     <p>
-      Pipeline comes with several features:
+      Pipeline allows you to:
     </p>
+    <!-- Translators: Part of the description of the application in the metainfo. -->
     <ul>
-      <li>Subscribe to channels</li>
-      <li>Play videos with any video player</li>
-      <li>Filter out unwanted videos in the feed</li>
-      <li>Import subscriptions from NewPipe or YouTube</li>
-      <li>Multiple platforms</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Search for you favorite channels and subscribe to them.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Aggregate the videos of all subscriptions into a single feed.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Filter out unwanted items from the feed, like short videos or videos from a series.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Play those videos either in the built-in video player or with any other video player of your choice.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Manage videos you want to watch later.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Import your subscriptions from NewPipe or YouTube.</li>
     </ul>
   </description>
 
   <screenshots>
     <screenshot type="default">
-      <caption>Feed List</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/feed.png</image>
+      <caption>Playing a Video</caption>
+      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/video.png</image>
     </screenshot>
     <screenshot type="default">
-      <caption>Watch Later</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/watch_later.png</image>
-    </screenshot>
-    <screenshot type="default">
-      <caption>Filter List</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/filters.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Subscriptions</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/subscriptions.png</image>
+      <caption>Viewing Videos of a Channel</caption>
+      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/channel.png</image>
     </screenshot>
   </screenshots>
 
   <url type="homepage">https://mobile.schmidhuberj.de/pipeline/</url>
   <url type="bugtracker">https://gitlab.com/schmiddi-on-mobile/pipeline/issues</url>
   <url type="help">https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/home</url>
-  <url type="donation">https://gitlab.com/schmiddi-on-mobile/pipeline#donate</url>
   <url type="contact">https://matrix.to/#/#pipelineapp:matrix.org</url>
   <url type="vcs-browser">https://gitlab.com/schmiddi-on-mobile/pipeline</url>
   <url type="contribute">https://gitlab.com/schmiddi-on-mobile/pipeline/-/blob/master/CONTRIBUTING.md</url>
@@ -309,12 +310,10 @@
   <provides>
     <binary>tubefeeder</binary>
   </provides>
-  <supports>
+  <recommends>
     <control>keyboard</control>
     <control>pointing</control>
     <control>touch</control>
-  </supports>
-  <recommends>
     <internet>always</internet>
   </recommends>
   <requires>
