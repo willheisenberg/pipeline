@@ -280,27 +280,18 @@
 
   <screenshots>
     <screenshot type="default">
-      <caption>Feed List</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/feed.png</image>
+      <caption>Playing a Video</caption>
+      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/video.png</image>
     </screenshot>
     <screenshot type="default">
-      <caption>Watch Later</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/watch_later.png</image>
-    </screenshot>
-    <screenshot type="default">
-      <caption>Filter List</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/filters.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Subscriptions</caption>
-      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/subscriptions.png</image>
+      <caption>Viewing Videos of a Channel</caption>
+      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/channel.png</image>
     </screenshot>
   </screenshots>
 
   <url type="homepage">https://mobile.schmidhuberj.de/pipeline/</url>
   <url type="bugtracker">https://gitlab.com/schmiddi-on-mobile/pipeline/issues</url>
   <url type="help">https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/home</url>
-  <url type="donation">https://gitlab.com/schmiddi-on-mobile/pipeline#donate</url>
   <url type="contact">https://matrix.to/#/#pipelineapp:matrix.org</url>
   <url type="vcs-browser">https://gitlab.com/schmiddi-on-mobile/pipeline</url>
   <url type="contribute">https://gitlab.com/schmiddi-on-mobile/pipeline/-/blob/master/CONTRIBUTING.md</url>

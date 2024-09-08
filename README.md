@@ -7,7 +7,7 @@
 Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through different websites.
 
 ## Screenshots
-![](/data/screenshots/feed.png)
+![](/data/screenshots/video.png)
 
 ## Installation
 
@@ -50,12 +50,3 @@ Pipeline can easily be translated for other languages, as it uses gettext. Pleas
 ## Wiki
 
 Please also take a look at the [wiki](https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/home) for more information on how to use the app.
-
-## Donate
-
-If you like this project and have some spare Monero left, consider donating to my Monero address:
-
-Monero:
-```
-82pRFY4iUjVUWm48ykaTKbjYeDksdMunWPHbrDbTmyKF7PWAxNX8FXM7G6B1n4NFvHfr3ztEg411A2gCjJjNJ8PtEnmcehf
-```

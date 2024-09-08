@@ -6,5 +6,7 @@ data/resources/ui/about.blp
 .flatpak-builder
 .direnv
 *.syscap
+screenshot-aux
+.nixos-test-history
 
 /subprojects/blueprint-compiler
