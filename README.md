@@ -1,12 +1,18 @@
-# Pipeline
+<div align="center">
+ <h1>📽 Pipeline</h1>
+ <strong>Follow your favorite video creators</strong> <!-- Why is there a line between the "h1" and "strong"? -->
+</div>
 
-[![Matrix](https://img.shields.io/badge/Matrix-Join-brightgreen)](https://matrix.to/#/%23pipelineapp:matrix.org)
-[![Translation status](https://hosted.weblate.org/widgets/schmiddi-on-mobile/-/pipeline/svg-badge.svg)](https://hosted.weblate.org/engage/schmiddi-on-mobile/)
+<div class="ignore-css">
+ <p align="center">
+  <a href="https://flathub.org/apps/de.schmidhuberj.tubefeeder"><img src="https://img.shields.io/flathub/downloads/de.schmidhuberj.tubefeeder?logo=flathub&labelColor=77767b&color=4a90d9"></a>
+  <a href="https://matrix.to/#/%23pipelineapp:matrix.org"><img src="https://img.shields.io/badge/Matrix-Join-brightgreen"></a>
+  <a href="https://hosted.weblate.org/engage/schmiddi-on-mobile/"><img src="https://hosted.weblate.org/widgets/schmiddi-on-mobile/-/pipeline/svg-badge.svg"></a>
+ </p>
+</div>
+<br>
+Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through different websites. Its adaptive design allows you to enjoy content on any screen size.
 
-
-Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through different websites.
-
-## Screenshots
 ![](/data/screenshots/video.png)
 
 ## Installation
@@ -26,9 +32,12 @@ Pipeline lets you watch and download videos from YouTube and PeerTube, all witho
 
 ## Features
 
-- Subscribe to channels
-- Play videos with any video player
-- Filter out unwanted videos in the feed
+- Search for you favorite channels and subscribe to them.
+- Aggregate videos from all subscriptions into a single feed
+- Filter out unwanted items from the feed, like short videos or videos from a series.
+- Play those videos either in the built-in video player or with any other video player of your choice.
+- Download videos for offline viewing.
+- Manage videos you want to watch later.
 - Import subscriptions from [NewPipe](https://github.com/TeamNewPipe/NewPipe/) or YouTube
 - Multiple platforms
     - YouTube (using Piped as the backend to prevent throttling)
