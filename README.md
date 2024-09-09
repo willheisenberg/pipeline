@@ -1,6 +1,6 @@
 <div align="center">
  <h1>📽 Pipeline</h1>
- <strong>Follow your favorite video creators</strong> <!-- Why is there a line between the "h1" and "strong"? -->
+ <strong>Follow your favorite video creators</strong>
 </div>
 
 <div class="ignore-css">
@@ -39,7 +39,7 @@ Pipeline lets you watch and download videos from YouTube and PeerTube, all witho
 - Download videos for offline viewing.
 - Manage videos you want to watch later.
 - Import subscriptions from [NewPipe](https://github.com/TeamNewPipe/NewPipe/) or YouTube
-- Multiple platforms
+- Multiple platforms:
     - YouTube (using Piped as the backend to prevent throttling)
     - PeerTube
     - suggest any other platform with a good API and it will be considered
