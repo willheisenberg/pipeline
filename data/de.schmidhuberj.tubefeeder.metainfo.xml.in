@@ -282,9 +282,13 @@
       <!-- Translators: Part of the description of the application in the metainfo. -->
       <li>Play those videos either in the built-in video player or with any other video player of your choice.</li>
       <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Download videos for offline viewing.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
       <li>Manage videos you want to watch later.</li>
       <!-- Translators: Part of the description of the application in the metainfo. -->
       <li>Import your subscriptions from NewPipe or YouTube.</li>
+      <!-- Translators: Part of the description of the application in the metainfo. -->
+      <li>Supports YouTube, PeerTube with the possibility to extend to other platforms on request.</li>
     </ul>
   </description>
 
