@@ -15,6 +15,25 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.0.0" date="2024-09-10">
+      <description translate="no">
+        <p>A complete rewrite of the application, in order to allow for easier maintenance, more features and a better user experience.</p>
+        <p>Added</p>
+        <ul>
+          <li>Search for videos and channels.</li>
+          <li>Play videos inside the application using Clapper.</li>
+          <li>Show toast when the video URL was copied.</li>
+          <li>Import PeerTube subscriptions from NewPipe</li>
+          <li>Allow for backup Piped instances.</li>
+          <li>Option to not automatically refresh when started.</li>
+          <li>Infinite scrolling of the feed.</li>
+        </ul>
+        <p>Fixed</p>
+        <ul>
+          <li>Many videos not showing up in the feed anymore. Workaround for an upstream Piped issue.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.15.0" date="2024-05-28">
       <description translate="no">
         <p>Fix</p>

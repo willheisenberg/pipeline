@@ -6,6 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2024-09-10
+
+A complete rewrite of the application, in order to allow for easier maintenance, more features and a better user experience.
+
+### Added
+
+- Search for videos and channels.
+- Play videos inside the application using [Clapper](https://github.com/Rafostar/clapper).
+- Show toast when the video URL was copied.
+- Import PeerTube subscriptions from NewPipe
+- Allow for backup Piped instances.
+- Option to not automatically refresh when started.
+- Infinite scrolling of the feed.
+
+### Fixed
+
+- Many videos not showing up in the feed anymore. Workaround for an [upstream Piped issue](https://github.com/TeamPiped/Piped/issues/3761).
+
+## Unreleased pre-2.0.0
+
 ### Fix
 
 - Not grabbing focus for the entry when adding a subscription.
