@@ -314,6 +314,7 @@ pub mod imp {
         #[template_callback]
         fn display_channel(&self, channel: Channel) {
             self.channel_page.set_channel(Some(channel));
+            self.video_page.pause();
             self.video_page.set_video(None::<Video>);
             self.split_view.set_show_content(true);
             self.main_stack.set_visible_child_name("channel-page");
