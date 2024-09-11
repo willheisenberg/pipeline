@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Infinite loading on channels with no videos.
+
 ## [2.0.0] - 2024-09-10
 
 A complete rewrite of the application, in order to allow for easier maintenance, more features and a better user experience.

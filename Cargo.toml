@@ -37,10 +37,10 @@ serde_json = "1.0"
 rusqlite = { version = "0.31", features = ["url", "chrono"] }
 rusqlite_migration = "1.2"
 
-pcore = { package = "pipeline-core", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "cb2aeb243a130e67d80691beca4387e61d6bbdd5" }
-papi = { package = "pipeline-api", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "cb2aeb243a130e67d80691beca4387e61d6bbdd5" }
-ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "cb2aeb243a130e67d80691beca4387e61d6bbdd5" }
-ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "cb2aeb243a130e67d80691beca4387e61d6bbdd5" }
+pcore = { package = "pipeline-core", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "1b0071771bfb40abf7b462ceae65f804ef4f884d" }
+papi = { package = "pipeline-api", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "1b0071771bfb40abf7b462ceae65f804ef4f884d" }
+ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "1b0071771bfb40abf7b462ceae65f804ef4f884d" }
+ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "1b0071771bfb40abf7b462ceae65f804ef4f884d" }
 
 clapper = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper" }
 clapper-gtk = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper-gtk" }
