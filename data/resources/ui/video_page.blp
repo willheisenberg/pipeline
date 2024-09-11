@@ -6,13 +6,16 @@ using Gdk 4.0;
 template $TFVideoPage: Adw.Bin {
     Gtk.Box {
         orientation: vertical;
-        valign: start;
+        valign: bind $fullscreen_to_valign(template.fullscreened) as <Gtk.Align>;
+        vexpand: bind template.fullscreened;
 
         // The player for playing internally.
         ClapperGtk.Video clapper {
             focusable: true;
             auto-inhibit: true;
             visible: bind template.external inverted;
+            valign: bind $fullscreen_to_valign(template.fullscreened) as <Gtk.Align>;
+            vexpand: bind template.fullscreened;
 
             [fading-overlay]
             ClapperGtk.TitleHeader {

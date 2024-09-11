@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Infinite loading on channels with no videos.
 - Video not stopping when displaying channel in the subscriptions tab.
+- Video player not centered on fullscreen when video aspect ratio does not match display aspect ratio.
 
 ## [2.0.0] - 2024-09-10
 
