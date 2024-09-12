@@ -81,6 +81,7 @@ impl Window {
 
 pub mod imp {
     use std::cell::{Cell, RefCell};
+    use std::time::Duration;
 
     use crate::backend::{
         Channel, Client, PlayType, SearchStream, SubscriptionsStore, Video, VideoFetcherStream,
@@ -251,6 +252,22 @@ pub mod imp {
                 "spinner"
             } else {
                 "button"
+            }
+        }
+
+        #[template_callback]
+        fn split_view_show_content(&self) {
+            if !self.split_view.shows_content() {
+                self.video_page.pause();
+                gspawn!(clone!(
+                    #[strong(rename_to=video_page)]
+                    self.video_page,
+                    async move {
+                        // Add timeout, otherwise segfault.
+                        glib::timeout_future(Duration::from_millis(100)).await;
+                        video_page.set_fullscreened(false);
+                    }
+                ));
             }
         }
 

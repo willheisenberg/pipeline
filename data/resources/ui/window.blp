@@ -19,6 +19,7 @@ template $TFWindow: Adw.ApplicationWindow {
     content: Adw.ToastOverlay toast_overlay {
         child: Adw.NavigationSplitView split_view {
             collapsed: bind $or(template.breakpoint_collapsed, $and($is_none(video_page.video) as <bool>, $is_none(channel_page.channel) as <bool>) as <bool>, video_page.fullscreened) as <bool>;
+            notify::show-content => $split_view_show_content() swapped;
             content: main_page;
             sidebar: sidebar_page;
         };
