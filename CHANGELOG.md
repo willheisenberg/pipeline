@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Video player not centered on fullscreen when video aspect ratio does not match display aspect ratio.
 - Slight redesign of channel page to fix video widgets growing in size when scrolling.
 - Swiping not pausing video and exiting fullscreen.
+- UI not fitting in window with certain widths.
 
 ## [2.0.0] - 2024-09-10
 
