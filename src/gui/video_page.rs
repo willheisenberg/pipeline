@@ -118,6 +118,7 @@ pub mod imp {
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
+    use gtk::Align;
     use gtk::CallbackAction;
     use gtk::CompositeTemplate;
     use gtk::Shortcut;
@@ -212,6 +213,15 @@ pub mod imp {
 
     #[gtk::template_callbacks]
     impl VideoPage {
+        #[template_callback(function)]
+        fn fullscreen_to_valign(fullscreened: bool) -> Align {
+            if fullscreened {
+                Align::Fill
+            } else {
+                Align::Start
+            }
+        }
+
         #[template_callback(function)]
         fn format_subscribers(subscribers: u64) -> String {
             gettextrs::ngettext(

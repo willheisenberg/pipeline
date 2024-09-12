@@ -81,6 +81,7 @@ impl Window {
 
 pub mod imp {
     use std::cell::{Cell, RefCell};
+    use std::time::Duration;
 
     use crate::backend::{
         Channel, Client, PlayType, SearchStream, SubscriptionsStore, Video, VideoFetcherStream,
@@ -255,6 +256,22 @@ pub mod imp {
         }
 
         #[template_callback]
+        fn split_view_show_content(&self) {
+            if !self.split_view.shows_content() {
+                self.video_page.pause();
+                gspawn!(clone!(
+                    #[strong(rename_to=video_page)]
+                    self.video_page,
+                    async move {
+                        // Add timeout, otherwise segfault.
+                        glib::timeout_future(Duration::from_millis(100)).await;
+                        video_page.set_fullscreened(false);
+                    }
+                ));
+            }
+        }
+
+        #[template_callback]
         fn go_back(&self) {
             let has_video = self.video_page.video().is_some();
             let has_channel = self.channel_page.channel().is_some();
@@ -314,6 +331,7 @@ pub mod imp {
         #[template_callback]
         fn display_channel(&self, channel: Channel) {
             self.channel_page.set_channel(Some(channel));
+            self.video_page.pause();
             self.video_page.set_video(None::<Video>);
             self.split_view.set_show_content(true);
             self.main_stack.set_visible_child_name("channel-page");
