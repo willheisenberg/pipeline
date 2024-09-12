@@ -15,6 +15,19 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.0.1" date="2024-09-12">
+      <description translate="no">
+        <p>Fixed</p>
+        <ul>
+          <li>Infinite loading on channels with no videos.</li>
+          <li>Video not stopping when displaying channel in the subscriptions tab.</li>
+          <li>Video player not centered on fullscreen when video aspect ratio does not match display aspect ratio.</li>
+          <li>Slight redesign of channel page to fix video widgets growing in size when scrolling.</li>
+          <li>Swiping not pausing video and exiting fullscreen.</li>
+          <li>UI not fitting in window with certain widths.</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.0.0" date="2024-09-10">
       <description translate="no">
         <p>A complete rewrite of the application, in order to allow for easier maintenance, more features and a better user experience.</p>
