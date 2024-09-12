@@ -7,7 +7,7 @@ use super::window::Window;
 
 gtk::glib::wrapper! {
     pub struct ChannelPage(ObjectSubclass<imp::ChannelPage>)
-        @extends adw::Bin, gtk::Widget,
+        @extends gtk::Box, gtk::Widget,
         @implements gtk::gio::ActionGroup, gtk::gio::ActionMap, gtk::Accessible, gtk::Buildable,
             gtk::ConstraintTarget;
 }
@@ -53,7 +53,6 @@ impl ChannelPage {
 pub mod imp {
     use std::cell::RefCell;
 
-    use adw::subclass::bin::BinImpl;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
     use glib::clone;
@@ -270,7 +269,7 @@ pub mod imp {
     impl ObjectSubclass for ChannelPage {
         const NAME: &'static str = "TFChannelPage";
         type Type = super::ChannelPage;
-        type ParentType = adw::Bin;
+        type ParentType = gtk::Box;
 
         fn class_init(klass: &mut Self::Class) {
             Self::bind_template(klass);
@@ -310,5 +309,5 @@ pub mod imp {
     }
 
     impl WidgetImpl for ChannelPage {}
-    impl BinImpl for ChannelPage {}
+    impl BoxImpl for ChannelPage {}
 }

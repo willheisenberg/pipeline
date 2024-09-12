@@ -2,73 +2,66 @@ using Gtk 4.0;
 using Adw 1;
 using Gdk 4.0;
 
-template $TFChannelPage: Adw.Bin {
-    ScrolledWindow scrolled_window {
-        hscrollbar-policy: never;
-        valign: start;
-        propagate-natural-height: true;
-        edge-reached => $edge_reached() swapped;
+template $TFChannelPage: Gtk.Box {
+    orientation: vertical;
+    spacing: 8;
+    hexpand: true;
+    halign: fill;
+    vexpand: true;
+    margin-start: 7;
+    margin-end: 7;
+    margin-top: 5;
+    margin-bottom: 5;
 
-        Viewport {
-            vscroll-policy: natural;
+    // TODO
+    // Picture banner {
+    //     styles [
+    //         "card",
+    //     ]
+    //     halign: center;
+    //     valign: fill;
+    //     hexpand: true;
+    //     vexpand: true;
+    //     paintable: bind template.channel as <$TFChannel>.banner;
+    // }
 
-            Box {
-                orientation: vertical;
-                spacing: 8;
-                hexpand: true;
-                halign: fill;
-                vexpand: true;
-                margin-start: 7;
-                margin-end: 7;
-                margin-top: 5;
-                margin-bottom: 5;
-                // TODO
-                // Picture banner {
-                //     styles [
-                //         "card",
-                //     ]
-                //     halign: center;
-                //     valign: fill;
-                //     hexpand: true;
-                //     vexpand: true;
-                //     paintable: bind template.channel as <$TFChannel>.banner;
-                // }
-                Box {
-                    margin-top: 6;
-                    margin-bottom: 6;
-                    margin-start: 6;
-                    margin-end: 6;
+    Box {
+        margin-top: 6;
+        margin-bottom: 6;
+        margin-start: 6;
+        margin-end: 6;
 
-                    Adw.Avatar {
-                        custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
-                        text: bind template.channel as <$TFChannel>.name;
-                        size: 64;
-                    }
+        Adw.Avatar {
+            custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
+            text: bind template.channel as <$TFChannel>.name;
+            size: 64;
+            valign: start;
+        }
 
-                    Box {
-                        orientation: vertical;
-                        margin-start: 6;
+        Box {
+            orientation: vertical;
+            margin-start: 6;
 
-                        Label label_author {
-                            label: bind template.channel as <$TFChannel>.name;
-                            single-line-mode: true;
-                            justify: left;
-                            valign: start;
-                            halign: start;
-                        }
+            Label label_author {
+                label: bind template.channel as <$TFChannel>.name;
+                single-line-mode: true;
+                justify: left;
+                valign: start;
+                halign: start;
+            }
 
-                        Label label_subscribers {
-                            label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
-                            visible: bind template.channel as <$TFChannel>.has-subscribers;
-                            single-line-mode: true;
-                            justify: left;
-                            valign: start;
-                            halign: start;
-                        }
-                    }
-                }
+            Label label_subscribers {
+                label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
+                visible: bind template.channel as <$TFChannel>.has-subscribers;
+                single-line-mode: true;
+                justify: left;
+                valign: start;
+                halign: start;
+            }
 
-                Label label_description {
+            Gtk.Expander {
+                label: _("Description");
+                child: Label label_description {
                     use-markup: true;
                     label: bind $escape_description(template.channel as <$TFChannel>.description) as <string>;
                     wrap: true;
@@ -77,22 +70,30 @@ template $TFChannelPage: Adw.Bin {
                     margin-start: 6;
                     justify: left;
                     valign: start;
-                }
-
-                GridView video_list {
-                    styles [
-                        "separators",
-                        "navigation-sidebar",
-                    ]
-
-                    vexpand: true;
-                    valign: fill;
-                    hexpand: true;
-                    halign: fill;
-                    tab-behavior: item;
-                    model: bind template.model;
-                }
+                };
             }
+
+        }
+    }
+
+    ScrolledWindow scrolled_window {
+        hscrollbar-policy: never;
+        valign: start;
+        propagate-natural-height: true;
+        edge-reached => $edge_reached() swapped;
+
+        GridView video_list {
+            styles [
+                "separators",
+                "navigation-sidebar",
+            ]
+
+            vexpand: true;
+            valign: fill;
+            hexpand: true;
+            halign: fill;
+            tab-behavior: item;
+            model: bind template.model;
         }
     }
 }
