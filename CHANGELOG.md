@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Bad performance of the built-in video player.
 
+### Added
+
+- Ignore Piped error when opening a video.
+
 ## [2.0.1] - 2024-09-12
 
 ### Fixed

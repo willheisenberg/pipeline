@@ -60,6 +60,12 @@ impl Window {
     }
 
     pub fn display_error(&self, text: String, error: Box<dyn std::error::Error>) {
+        // Ignore an error which happens whenever a YouTube video is opened and which therefore is very annoying.
+        // See the upstream error: https://github.com/TeamPiped/Piped/issues/3658.
+        if format!("{:?}", error).contains("Sign in to confirm that you're not a bot") {
+            return;
+        }
+
         let imp = self.imp();
         let mut errors = imp.errors.borrow_mut();
         errors.push((text.clone(), error));
