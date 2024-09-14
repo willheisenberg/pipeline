@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-05-03 17:24+0000\n"
+"PO-Revision-Date: 2024-09-14 09:08+0000\n"
 "Last-Translator: Philip Goto <philip.goto@gmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.5.3\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -165,11 +165,11 @@ msgstr ""
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Fouten"
 
 #: data/resources/ui/error_dialog.blp:23
 msgid "Clear Errors"
-msgstr ""
+msgstr "Fouten wissen"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
@@ -185,10 +185,8 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:18
-#, fuzzy
-#| msgid "No Filters"
 msgid "General Filters"
-msgstr "Geen filters"
+msgstr "Algemene filters"
 
 #: data/resources/ui/filter_dialog.blp:21
 #, fuzzy
@@ -213,10 +211,8 @@ msgid "Hide videos which came out today"
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "No Filters"
 msgid "Custom Filters"
-msgstr "Geen filters"
+msgstr "Aangepaste filters"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
@@ -225,10 +221,8 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:51
-#, fuzzy
-#| msgid "Title"
 msgid "Video Title"
-msgstr "Titel"
+msgstr "Video­titel"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
@@ -243,10 +237,8 @@ msgid "Reload on Startup"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:18
-#, fuzzy
-#| msgid "Programs"
 msgid "External Programs"
-msgstr "Apps"
+msgstr "Externe apps"
 
 #: data/resources/ui/preferences_dialog.blp:21
 msgid "Play with External Player by Default"
@@ -261,10 +253,8 @@ msgid "External Video Downloader"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:38
-#, fuzzy
-#| msgid "Piped API"
 msgid "Piped APIs"
-msgstr "Piped-api"
+msgstr "Piped-API's"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid ""
@@ -276,18 +266,16 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:51
-#, fuzzy
-#| msgid "Preferences"
 msgid "Peertube Preferences"
-msgstr "Voorkeuren"
+msgstr "PeerTube-voorkeuren"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
-msgstr ""
+msgstr "Instantie doorzoeken"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "App"
 
 #: data/resources/ui/shortcuts.blp:12
 #, fuzzy
@@ -309,7 +297,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "Pagina's"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
@@ -328,31 +316,27 @@ msgstr "U heeft geen abonnementen"
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
 #: data/resources/ui/window.blp:331
 msgid "Search"
-msgstr ""
+msgstr "Zoeken"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
 msgid "Go Back"
-msgstr ""
+msgstr "Terug"
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
-msgstr ""
+msgstr "Afsluiten"
 
 #: data/resources/ui/shortcuts.blp:67
-#, fuzzy
-#| msgid "Keyboard Shortcuts"
 msgid "Show Shortcuts"
-msgstr "Snel­toetsen"
+msgstr "Snel­toetsen tonen"
 
 #: data/resources/ui/shortcuts.blp:72
-#, fuzzy
-#| msgid "Preferences"
 msgid "Show Preferences"
-msgstr "Voorkeuren"
+msgstr "Voorkeuren tonen"
 
 #: data/resources/ui/shortcuts.blp:77
 msgid "Open Menu"
-msgstr ""
+msgstr "Menu openen"
 
 #: data/resources/ui/video_page.blp:45
 msgid "Video is Playing Externally"
@@ -361,12 +345,9 @@ msgstr ""
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:30
 msgid "Main Page"
-msgstr ""
+msgstr "Hoofd­pagina"
 
 #: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Reload"
 msgid "Reload"
 msgstr "Herladen"
 
@@ -384,18 +365,16 @@ msgstr "Downloader"
 
 #: data/resources/ui/window.blp:120
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: data/resources/ui/window.blp:130
-#, fuzzy
-#| msgid "Channel Name"
 msgid "Channel"
-msgstr "Kanaalnaam"
+msgstr "Kanaal"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:145
 msgid "Sidebar"
-msgstr ""
+msgstr "Zĳbalk"
 
 #: data/resources/ui/window.blp:184
 msgctxt "accessibility"
@@ -429,13 +408,11 @@ msgstr "Abonneer op kanalen"
 
 #: data/resources/ui/window.blp:263
 msgid "Loading Videos"
-msgstr ""
+msgstr "Video's laden"
 
 #: data/resources/ui/window.blp:271 data/resources/ui/window.blp:298
-#, fuzzy
-#| msgid "No Videos Found"
 msgid "No Videos"
-msgstr "Er zijn geen video's gevonden"
+msgstr "Geen video's"
 
 #: data/resources/ui/window.blp:272
 #, fuzzy
@@ -458,11 +435,11 @@ msgstr "Abonnementen"
 
 #: data/resources/ui/window.blp:359
 msgid "Searching"
-msgstr ""
+msgstr "Aan het zoeken"
 
 #: data/resources/ui/window.blp:370
 msgid "Show"
-msgstr ""
+msgstr "Tonen"
 
 #: data/resources/ui/window.blp:377
 #, fuzzy
@@ -477,10 +454,8 @@ msgid "Toggle Filters"
 msgstr "Geen filters"
 
 #: data/resources/ui/window.blp:391
-#, fuzzy
-#| msgid "Import…"
 msgid "Import"
-msgstr "Importeren…"
+msgstr "Importeren"
 
 #: data/resources/ui/window.blp:395
 msgid "Preferences"
@@ -518,13 +493,11 @@ msgstr[1] "{} abonnementen kunnen niet worden verwerkt"
 
 #: src/gui/channel_item.rs:86 src/gui/window.rs:242
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Deabonneren"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:244
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Subscribe"
-msgstr "Abonnementen"
+msgstr "Abonneren"
 
 #: src/gui/channel_page.rs:34
 #, fuzzy
@@ -548,19 +521,19 @@ msgstr "Piped-api"
 #: src/gui/utility.rs:61
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr ""
+msgstr "{} mld."
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:65
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr ""
+msgstr "{} mln."
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:69
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr ""
+msgstr "dznd."
 
 #: src/gui/utility.rs:87
 #, fuzzy
@@ -571,15 +544,15 @@ msgstr "Video downloaden mislukt"
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
-msgstr ""
+msgstr "Morgen"
 
 #: src/gui/utility.rs:104
 msgid "Yesterday"
-msgstr ""
+msgstr "Gisteren"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
