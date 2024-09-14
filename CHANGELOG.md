@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2024-09-14
+
 ### HOTFIX
 
 - Bad performance of the built-in video player.
@@ -152,7 +154,10 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v1.15.0...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.2...master
+[2.0.2]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.1...v2.0.2
+[2.0.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.0...v2.0.1
+[2.0.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v1.15.0...v2.0.0
 [1.15.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v1.14.5...v1.15.0
 [1.14.5]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v1.14.4...v1.14.5
 [1.14.4]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v1.14.3...v1.14.4
