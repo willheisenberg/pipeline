@@ -88,13 +88,19 @@ fn init_css() {
 
 fn main() {
     env_logger::init();
+
     init_internationalization().expect("Failed to initialize internationalization");
 
     gtk::init().expect("Failed to initialize gtk");
     adw::init().expect("Failed to initialize adw");
-    clapper::init().expect("Failed to initialize clapper");
-    let app = gtk::Application::builder().application_id(APP_ID).build();
 
+    // This improves performance of Clapper a lot.
+    // It still has some bugs though, that is why it is deactivated in Clapper by default.
+    // But as multiple people reported those performance issues compared with the external Clapper player, I'll set this either way.
+    glib::setenv("CLAPPER_USE_PLAYBIN3", "1", false).unwrap();
+    clapper::init().expect("Failed to initialize clapper");
+
+    let app = gtk::Application::builder().application_id(APP_ID).build();
     app.connect_activate(build_ui);
     app.run();
 }

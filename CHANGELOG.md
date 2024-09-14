@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### HOTFIX
+
+- Bad performance of the built-in video player.
+
+## [2.0.1] - 2024-09-12
+
 ### Fixed
 
 - Infinite loading on channels with no videos.
