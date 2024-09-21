@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-06-04 07:48+0000\n"
-"Last-Translator: Pedro De la Iglesia <pedro.yt.99@gmail.com>\n"
-"Language-Team: Spanish <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/es/>\n"
+"PO-Revision-Date: 2024-09-22 19:15+0000\n"
+"Last-Translator: Hongmeng Zhai <zhaihongmeng@gmail.com>\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6-dev\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -51,17 +51,18 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline te permite a:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Buscar tus canales favoritos y suscribirte a ellos."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
+#, fuzzy
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Agregar videos de todos tus suscripciones a una sola página."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:281
@@ -125,11 +126,11 @@ msgstr "La URL de API canalizada"
 #, fuzzy
 #| msgid "The piped api url"
 msgid "The piped api urls"
-msgstr "La URL de API canalizada"
+msgstr "Las URLs de API canalizada"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The peertube api used for searches"
-msgstr ""
+msgstr "La API de Peertube utilizada para busquedas"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Only show videos of yesterday."
