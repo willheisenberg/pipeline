@@ -60,8 +60,7 @@ Adw.NavigationPage main_page {
 
                 StackPage {
                     name: 'spinner';
-                    child: Spinner {
-                        spinning: true;
+                    child: Adw.Spinner {
                         halign: center;
                         valign: center;
                     };
@@ -165,8 +164,7 @@ Adw.NavigationPage sidebar_page {
 
                 StackPage {
                     name: 'spinner';
-                    child: Spinner {
-                        spinning: true;
+                    child: Adw.Spinner {
                         halign: center;
                         valign: center;
                     };
@@ -262,7 +260,6 @@ Adw.NavigationPage sidebar_page {
                             visible: bind $and(video_list.model as <$TFVideoFetcherStream>.loading, video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
                             hexpand: true;
                             title: _("Loading Videos");
-                            // TODO: Maybe use the new Adw.Spinner?
                             icon-name: "view-refresh-symbolic";
                         }
 
