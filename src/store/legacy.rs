@@ -88,7 +88,10 @@ pub fn load_watch_later() -> Result<Vec<Video>, Box<dyn std::error::Error>> {
         let (host, thumbnail_url, duration) = match platform {
             "youtube" => {
                 let thumbnail_url = Url::parse(&record[6])?;
-                let duration = Some(TimeDelta::seconds(record[7].parse()?));
+                let duration = record
+                    .get(7)
+                    .and_then(|s| s.parse().ok())
+                    .map(TimeDelta::seconds);
                 (None, thumbnail_url, duration)
             }
             "peertube" => {

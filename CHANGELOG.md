@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Panic for migrating watch-later list to the new version for some YouTube videos.
+
 ### Chores
 
 - Updated to GNOME 47 runtimes.
