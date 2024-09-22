@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-05-24 13:09+0000\n"
-"Last-Translator: Matee001 <azigazikovacs@gmail.com>\n"
-"Language-Team: Hungarian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/hu/>\n"
+"PO-Revision-Date: 2024-09-22 19:15+0000\n"
+"Last-Translator: rdbende <rdbende@proton.me>\n"
+"Language-Team: Hungarian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/hu/>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6-dev\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -33,7 +33,7 @@ msgstr "Videókészítők követése"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
-msgstr "youtube;peertube;video;"
+msgstr "youtube;peertube;video;videó;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
@@ -198,26 +198,20 @@ msgid "Hide Short Videos"
 msgstr "Rövid videók eltávolítása"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Removes all videos shorter than 1 minute"
 msgid "Hide videos shorter than one minute."
-msgstr "Eltávolítja az összes 1 percnél rövidebb videót"
+msgstr "Elrejti az 1 percnél rövidebb videókat."
 
 #: data/resources/ui/filter_dialog.blp:26
-#, fuzzy
-#| msgid "Show only Videos from Yesterday"
 msgid "Hide Videos from Today"
-msgstr "Csak tegnapi videók mutatása"
+msgstr "Mai videók elrejtése"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos which came out today"
-msgstr ""
+msgstr "Elrejti a ma közzétett videókat"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "No Filters"
 msgid "Custom Filters"
-msgstr "Nincsenek szűrők"
+msgstr "Egyéni szűrők"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
@@ -226,10 +220,8 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:51
-#, fuzzy
-#| msgid "Title"
 msgid "Video Title"
-msgstr "Cím"
+msgstr "Videó címe"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
@@ -237,35 +229,31 @@ msgstr "Csatorna neve"
 
 #: data/resources/ui/filter_dialog.blp:63
 msgid "Add Filter"
-msgstr "Filter hozzáadása"
+msgstr "Szűrő hozzáadása"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Újratöltés indításkor"
 
 #: data/resources/ui/preferences_dialog.blp:18
-#, fuzzy
-#| msgid "Programs"
 msgid "External Programs"
-msgstr "Programok"
+msgstr "Külső programok"
 
 #: data/resources/ui/preferences_dialog.blp:21
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Lejátszás külső lejátszóval alapértelmezettként"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "External Video Player"
-msgstr ""
+msgstr "Külső videólejátszó"
 
 #: data/resources/ui/preferences_dialog.blp:30
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Külső videóletöltő"
 
 #: data/resources/ui/preferences_dialog.blp:38
-#, fuzzy
-#| msgid "Piped API"
 msgid "Piped APIs"
-msgstr "Piped API"
+msgstr "Piped API-ok"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid ""
@@ -277,24 +265,20 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:51
-#, fuzzy
-#| msgid "Preferences"
 msgid "Peertube Preferences"
-msgstr "Preferenciák"
+msgstr "Peertube beállítások"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
-msgstr ""
+msgstr "Keresési példány"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Alkalmazás"
 
 #: data/resources/ui/shortcuts.blp:12
-#, fuzzy
-#| msgid "Subscribe to channels"
 msgid "Bookmark Video or Subscribe to Channel"
-msgstr "Feliratkozás csatornákra"
+msgstr "Videó könyvjelzőzése vagy feliratkozás a csatornára"
 
 #: data/resources/ui/shortcuts.blp:17
 msgid "Reload Video Feed or Channel Page"
@@ -302,7 +286,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:22
 msgid "Play or Pause the Video"
-msgstr ""
+msgstr "Videó lejátszása vagy megállítása"
 
 #: data/resources/ui/shortcuts.blp:23
 msgid "Only when the video page is in focus"
@@ -310,7 +294,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "Oldalak"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
@@ -329,31 +313,27 @@ msgstr "Nincsenek feliratkozások"
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
 #: data/resources/ui/window.blp:331
 msgid "Search"
-msgstr ""
+msgstr "Keresés"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
 msgid "Go Back"
-msgstr ""
+msgstr "Vissza"
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
-msgstr ""
+msgstr "Kilépés"
 
 #: data/resources/ui/shortcuts.blp:67
-#, fuzzy
-#| msgid "Keyboard Shortcuts"
 msgid "Show Shortcuts"
 msgstr "Gyorsbillentyűk"
 
 #: data/resources/ui/shortcuts.blp:72
-#, fuzzy
-#| msgid "Preferences"
 msgid "Show Preferences"
-msgstr "Preferenciák"
+msgstr "Beállítások megjelenítése"
 
 #: data/resources/ui/shortcuts.blp:77
 msgid "Open Menu"
-msgstr ""
+msgstr "Főmenü megnyitása"
 
 #: data/resources/ui/video_page.blp:45
 msgid "Video is Playing Externally"
@@ -365,33 +345,24 @@ msgid "Main Page"
 msgstr ""
 
 #: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Reload"
 msgid "Reload"
 msgstr "Újratöltés"
 
 #: data/resources/ui/window.blp:98
-#, fuzzy
-#| msgid "Copy to Clipboard"
 msgid "Copy URL to Clipboard"
-msgstr "Másolás a Vágólapra"
+msgstr "URL másolása"
 
 #: data/resources/ui/window.blp:106
-#, fuzzy
-#| msgid "Downloader"
 msgid "Download Video"
-msgstr "Letöltő"
+msgstr "Videó letöltése"
 
 #: data/resources/ui/window.blp:120
 msgid "Video"
-msgstr ""
+msgstr "Videó"
 
 #: data/resources/ui/window.blp:130
-#, fuzzy
-#| msgid "Channel Name"
 msgid "Channel"
-msgstr "Csatorna neve"
+msgstr "Csatorna"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:145
