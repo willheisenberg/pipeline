@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Chores
+
+- Updated to GNOME 47 runtimes.
+
 ## [2.0.2] - 2024-09-14
 
 ### HOTFIX
