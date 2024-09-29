@@ -8,14 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2024-09-30 09:15+0000\n"
+"Last-Translator: Hữu Quốc Kiệt Nguyễn <huuquockietn@gmail.com>\n"
+"Language-Team: Vietnamese <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/vi/>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -81,7 +83,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
 msgid "Playing a Video"
-msgstr ""
+msgstr "Phát một video"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:297
 msgid "Viewing Videos of a Channel"
@@ -89,11 +91,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "Chiều rộng cửa sổ"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "Chiều cao cửa sổ"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
@@ -125,7 +127,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Remove short videos."
-msgstr ""
+msgstr "Loại bỏ video ngắn."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Whether the filter is enabled."
@@ -153,18 +155,19 @@ msgstr ""
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Lỗi"
 
 #: data/resources/ui/error_dialog.blp:23
+#, fuzzy
 msgid "Clear Errors"
-msgstr ""
+msgstr "Xoá lỗi"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:47
 msgid "General"
-msgstr ""
+msgstr "Chung"
 
 #: data/resources/ui/filter_dialog.blp:13
 msgid ""
@@ -178,11 +181,11 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:21
 msgid "Hide Short Videos"
-msgstr ""
+msgstr "Ẩn video ngắn"
 
 #: data/resources/ui/filter_dialog.blp:22
 msgid "Hide videos shorter than one minute."
-msgstr ""
+msgstr "Ẩn video ngắn hơn một phút."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Videos from Today"
@@ -204,11 +207,11 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:51
 msgid "Video Title"
-msgstr ""
+msgstr "Tiêu đề video"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
-msgstr ""
+msgstr "Tên kênh"
 
 #: data/resources/ui/filter_dialog.blp:63
 msgid "Add Filter"
@@ -257,7 +260,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Ứng dụng"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Bookmark Video or Subscribe to Channel"
@@ -294,15 +297,15 @@ msgstr ""
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
 #: data/resources/ui/window.blp:331
 msgid "Search"
-msgstr ""
+msgstr "Tìm"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
 msgid "Go Back"
-msgstr ""
+msgstr "Quay lại"
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
-msgstr ""
+msgstr "Thoát"
 
 #: data/resources/ui/shortcuts.blp:67
 msgid "Show Shortcuts"
@@ -323,32 +326,32 @@ msgstr ""
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:30
 msgid "Main Page"
-msgstr ""
+msgstr "Trang chủ"
 
 #: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
 msgid "Reload"
-msgstr ""
+msgstr "Tải lại"
 
 #: data/resources/ui/window.blp:98
 msgid "Copy URL to Clipboard"
-msgstr ""
+msgstr "Sao chép URL vào bảng nhớ tạm"
 
 #: data/resources/ui/window.blp:106
 msgid "Download Video"
-msgstr ""
+msgstr "Tải xuống video này"
 
 #: data/resources/ui/window.blp:120
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: data/resources/ui/window.blp:130
 msgid "Channel"
-msgstr ""
+msgstr "Kênh"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:145
 msgid "Sidebar"
-msgstr ""
+msgstr "Thanh bên"
 
 #: data/resources/ui/window.blp:184
 msgctxt "accessibility"
@@ -386,11 +389,11 @@ msgstr ""
 
 #: data/resources/ui/window.blp:272
 msgid "Try Reloading"
-msgstr ""
+msgstr "Thử tải lại"
 
 #: data/resources/ui/window.blp:281 src/gui/video_item.rs:138
 msgid "Watch Later"
-msgstr ""
+msgstr "Xem sau"
 
 #: data/resources/ui/window.blp:299
 msgid "Add videos to your watch later list to display them here"
@@ -418,11 +421,11 @@ msgstr ""
 
 #: data/resources/ui/window.blp:391
 msgid "Import"
-msgstr ""
+msgstr "Nhập"
 
 #: data/resources/ui/window.blp:395
 msgid "Preferences"
-msgstr ""
+msgstr "Tuỳ chọn"
 
 #: data/resources/ui/window.blp:400
 msgid "Keyboard Shortcuts"
@@ -430,7 +433,7 @@ msgstr ""
 
 #: data/resources/ui/window.blp:404
 msgid "About Pipeline"
-msgstr ""
+msgstr "Về Pipeline"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
@@ -448,11 +451,11 @@ msgstr[1] ""
 
 #: src/gui/channel_item.rs:86 src/gui/window.rs:242
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Huỷ đăng ký"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:244
 msgid "Subscribe"
-msgstr ""
+msgstr "Đăng ký"
 
 #: src/gui/channel_page.rs:34
 msgid "Failed to load channel data"
@@ -497,11 +500,11 @@ msgstr ""
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
-msgstr ""
+msgstr "Ngày mai"
 
 #: src/gui/utility.rs:104
 msgid "Yesterday"
-msgstr ""
+msgstr "Hôm qua"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
@@ -531,7 +534,7 @@ msgstr ""
 
 #: src/gui/video_item.rs:161
 msgid "Download"
-msgstr ""
+msgstr "Tải xuống"
 
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
@@ -565,11 +568,11 @@ msgstr ""
 
 #: src/gui/window.rs:388
 msgid "Copied URL"
-msgstr ""
+msgstr "URL đã sao chép"
 
 #: src/gui/window.rs:414
 msgid "Started Download"
-msgstr ""
+msgstr "Bắt đầu tải xuống"
 
 #: src/gui/window.rs:421
 msgid "Failed to spawn video downloader"
