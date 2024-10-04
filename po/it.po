@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-09-22 19:15+0000\n"
+"PO-Revision-Date: 2024-10-05 15:15+0000\n"
 "Last-Translator: Jimmy Scionti <jimmy.scionti@gmail.com>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/it/>\n"
@@ -148,11 +148,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Se ricaricare quando si avvia l'applicazione."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Se riprodurre con il riproduttore esterno per impostazione predefinita."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Stores last volume value to apply on startup"
@@ -562,9 +562,8 @@ msgid "Failed to populate video information"
 msgstr "Impossibile popolare le informazioni del video"
 
 #: src/gui/video_page.rs:203
-#, fuzzy
 msgid "Failed to channel information"
-msgstr "Impossibile importare le iscrizioni"
+msgstr "Impossibile canalizzare le informazioni"
 
 #: src/gui/video_page.rs:227
 msgid "Uploaded {}"
