@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-09-30 09:15+0000\n"
+"PO-Revision-Date: 2024-10-07 14:16+0000\n"
 "Last-Translator: Hữu Quốc Kiệt Nguyễn <huuquockietn@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/vi/>\n"
@@ -23,12 +23,12 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
 #: data/resources/ui/window.blp:9 src/gui/video_page.rs:275
 msgid "Pipeline"
-msgstr ""
+msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:7
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "Theo dõi các nhà sáng tạo nội dung"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
@@ -45,12 +45,12 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline cho phép bạn:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Tìm kiếm những kênh bạn yêu thích và đăng ký chúng."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
@@ -74,12 +74,12 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:285
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Quản lý các video mà bạn muốn xem sau."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
+msgstr "Nhập dữ liệu từ NewPipe hoặc Youtube."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
 msgid "Playing a Video"
@@ -123,7 +123,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Only show videos of yesterday."
-msgstr ""
+msgstr "Chỉ hiển thị video của ngày hôm qua."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Remove short videos."
@@ -177,7 +177,7 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:18
 msgid "General Filters"
-msgstr ""
+msgstr "Bộ lọc chung"
 
 #: data/resources/ui/filter_dialog.blp:21
 msgid "Hide Short Videos"
@@ -189,15 +189,15 @@ msgstr "Ẩn video ngắn hơn một phút."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Videos from Today"
-msgstr ""
+msgstr "Ẩn các video từ hôm nay"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos which came out today"
-msgstr ""
+msgstr "Ẩn các video được đăng hôm nay"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Custom Filters"
-msgstr ""
+msgstr "Bộ lọc tùy chỉnh"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
