@@ -89,7 +89,8 @@ pub mod imp {
             let window = obj.window();
 
             let csv_filter = FileFilter::new();
-            csv_filter.add_mime_type("text/json");
+            csv_filter.add_mime_type("application/json");
+            csv_filter.add_mime_type("application/vnd.document+json");
             let file_dialog = FileDialog::builder()
                 .accept_label(gettextrs::gettext("Import"))
                 .default_filter(&csv_filter)
