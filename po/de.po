@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-07-18 15:09+0000\n"
-"Last-Translator: Michaela Kowalski <michaelakowalski+weblate@mailbox.org>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/de/>\n"
+"PO-Revision-Date: 2024-10-14 05:16+0000\n"
+"Last-Translator: Johannes Frieß <johannes@friess.studio>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -36,32 +36,29 @@ msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
-#, fuzzy
-#| msgid ""
-#| "Pipeline lets you watch and download videos from YouTube and PeerTube, "
-#| "all without needing to navigate through different websites."
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
 "Pipeline macht das Schauen von Videos auf YouTube und Peertube leicht, ohne "
-"zwischen verschiedenen Websites navigieren zu müssen."
+"zwischen verschiedenen Websites navigieren zu müssen. Das angepasste Design "
+"erlaubt es, Inhalte auf jeder Bildschirmgröße zu genießen."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline erlaubt es dir zu:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Suche nach deinen Lieblingskanälen und abonniere diese."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Sammle die Videos aller deiner Abonnements in einem einzelnen Feed."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:281
@@ -69,6 +66,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Filtere ungewollte Elemente vom Feed weg, wie Kurzvideos oder Videos aus "
+"Serien."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
@@ -76,26 +75,26 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Spiele diese Videos entweder mit dem eingebauten Video Player ab, oder mit "
+"jedem anderen Video Player deiner Wahl."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:285
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Verwalte Videos die du später ansehen möchtest."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
-#, fuzzy
-#| msgid "Import subscriptions from NewPipe or YouTube"
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr "Abonnements von NewPipe oder YouTube importieren"
+msgstr "Importiere deine Abonnements von NewPipe oder YouTube."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
 msgid "Playing a Video"
-msgstr ""
+msgstr "Video wird abgespielt"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:297
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Schaue Videos von einem Kanal"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -107,7 +106,7 @@ msgstr "Fensterhöhe"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr ""
+msgstr "Maximales Fenster"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
@@ -122,14 +121,12 @@ msgid "The piped api url"
 msgstr "Die Piped API URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
-#, fuzzy
-#| msgid "The piped api url"
 msgid "The piped api urls"
-msgstr "Die Piped API URL"
+msgstr "Die Piped API URLs"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The peertube api used for searches"
-msgstr ""
+msgstr "Die für die Suche verwendete Peertube API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Only show videos of yesterday."
@@ -141,7 +138,7 @@ msgstr "Entferne Kurzvideos."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Whether the filter is enabled."
-msgstr ""
+msgstr "Ob der Filter angewandt ist."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
@@ -150,27 +147,27 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Ob neu geladen werden sollte, wenn die Anwendung startet."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Ob standardmäßig mit dem externen Player abgespielt werden sollte."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Stores last volume value to apply on startup"
-msgstr ""
+msgstr "Speichert den letzten Lautstärkewert für den Start"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Stores last speed value to apply on startup"
-msgstr ""
+msgstr "Speichert den letzten Geschwindigkeitswert für den Start"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Fehler"
 
 #: data/resources/ui/error_dialog.blp:23
 msgid "Clear Errors"
-msgstr ""
+msgstr "Entferne Fehler"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
@@ -184,52 +181,44 @@ msgid ""
 "Filters are currently disabled. Those settings will not have an effect until "
 "you enable filters again."
 msgstr ""
+"Filter sind momentan deaktiviert. Diese Einstellungen haben keinen Effekt, "
+"bis du die Filter wieder aktivierst."
 
 #: data/resources/ui/filter_dialog.blp:18
-#, fuzzy
-#| msgid "No Filters"
 msgid "General Filters"
-msgstr "Keine Filter"
+msgstr "Allgemeine Filter"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Remove Short Videos"
 msgid "Hide Short Videos"
-msgstr "Entferne Kurzvideos"
+msgstr "Verstecke Kurzvideos"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Removes all videos shorter than 1 minute"
 msgid "Hide videos shorter than one minute."
-msgstr "Entfernt alle Videos kürzer als 1 Minute"
+msgstr "Versteckt alle Videos kürzer als eine Minute."
 
 #: data/resources/ui/filter_dialog.blp:26
-#, fuzzy
-#| msgid "Show only Videos from Yesterday"
 msgid "Hide Videos from Today"
-msgstr "Nur Videos von gestern anzeigen"
+msgstr "Videos von heute ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos which came out today"
-msgstr ""
+msgstr "Blende heute veröffentlichte Videos aus"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "No Filters"
 msgid "Custom Filters"
-msgstr "Keine Filter"
+msgstr "Individuelle Filter"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
+"Filtere Videos weg, welche einen bestimmten Titel enthalten oder von einem "
+"bestimmten Kanalnamen hochgeladen wurden"
 
 #: data/resources/ui/filter_dialog.blp:51
-#, fuzzy
-#| msgid "Title"
 msgid "Video Title"
-msgstr "Titel"
+msgstr "Video Titel"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
@@ -241,31 +230,27 @@ msgstr "Filter hinzufügen"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Neuladen beim Start"
 
 #: data/resources/ui/preferences_dialog.blp:18
-#, fuzzy
-#| msgid "Programs"
 msgid "External Programs"
-msgstr "Programme"
+msgstr "Externe Programme"
 
 #: data/resources/ui/preferences_dialog.blp:21
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Spiele standardmäßig mit externem Player ab"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "External Video Player"
-msgstr ""
+msgstr "Externer Video Player"
 
 #: data/resources/ui/preferences_dialog.blp:30
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Externer Video Downloader"
 
 #: data/resources/ui/preferences_dialog.blp:38
-#, fuzzy
-#| msgid "Piped API"
 msgid "Piped APIs"
-msgstr "Piped API"
+msgstr "Piped APIs"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid ""
@@ -275,128 +260,114 @@ msgid ""
 "public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">Instances page</a>."
 msgstr ""
+"Die Piped Instanzen welche Pipeline verwendet um YouTube Videos zu laden. "
+"Grundsätzlich wird die erste Instanz verwendet, während auf die weiteren "
+"Instanzen im Falle von Problemen zurückgegriffen wird. Für eine komplette "
+"Liste von öffentlichen APIs, wirf einen Blick auf: <a href=\"https://github."
+"com/TeamPiped/Piped/wiki/Instances\">Instances page</a>."
 
 #: data/resources/ui/preferences_dialog.blp:51
-#, fuzzy
-#| msgid "Preferences"
 msgid "Peertube Preferences"
-msgstr "Einstellungen"
+msgstr "Peertube Einstellungen"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
-msgstr ""
+msgstr "Suchinstanz"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Anwendung"
 
 #: data/resources/ui/shortcuts.blp:12
-#, fuzzy
-#| msgid "Subscribe to channels"
 msgid "Bookmark Video or Subscribe to Channel"
-msgstr "Kanäle abonnieren"
+msgstr "Markiere Video oder abonniere Kanal"
 
 #: data/resources/ui/shortcuts.blp:17
 msgid "Reload Video Feed or Channel Page"
-msgstr ""
+msgstr "Lade Video Feed oder Kanalseite neu"
 
 #: data/resources/ui/shortcuts.blp:22
 msgid "Play or Pause the Video"
-msgstr ""
+msgstr "Starte oder pausiere das Video"
 
 #: data/resources/ui/shortcuts.blp:23
 msgid "Only when the video page is in focus"
-msgstr ""
+msgstr "Nur wenn die Videoseite fokussiert ist"
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "Seiten"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
-msgstr ""
+msgstr "Wechsle zur Feed Seite"
 
 #: data/resources/ui/shortcuts.blp:37
 msgid "Switch to Watch-Later Page"
-msgstr ""
+msgstr "Wechsle zur Später-Ansehen Seite"
 
 #: data/resources/ui/shortcuts.blp:42
-#, fuzzy
-#| msgid "No Subscriptions"
 msgid "Switch to Subscriptions Page"
-msgstr "Keine Abonnements"
+msgstr "Wechsle zur Abonnement Seite"
 
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
 #: data/resources/ui/window.blp:331
 msgid "Search"
-msgstr ""
+msgstr "Suche"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
 msgid "Go Back"
-msgstr ""
+msgstr "Gehe zurück"
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
-msgstr ""
+msgstr "Beenden"
 
 #: data/resources/ui/shortcuts.blp:67
-#, fuzzy
-#| msgid "Keyboard Shortcuts"
 msgid "Show Shortcuts"
-msgstr "Tastenkürzel"
+msgstr "Zeige Tastenkürzel"
 
 #: data/resources/ui/shortcuts.blp:72
-#, fuzzy
-#| msgid "Preferences"
 msgid "Show Preferences"
-msgstr "Einstellungen"
+msgstr "Zeige Einstellungen"
 
 #: data/resources/ui/shortcuts.blp:77
 msgid "Open Menu"
-msgstr ""
+msgstr "Öffne das Menü"
 
 #: data/resources/ui/video_page.blp:45
 msgid "Video is Playing Externally"
-msgstr ""
+msgstr "Video wird extern abgespielt"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:30
 msgid "Main Page"
-msgstr ""
+msgstr "Hauptseite"
 
 #: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Reload"
 msgid "Reload"
-msgstr "Neu laden"
+msgstr "Lade neu"
 
 #: data/resources/ui/window.blp:98
-#, fuzzy
-#| msgid "Copy to Clipboard"
 msgid "Copy URL to Clipboard"
-msgstr "In die Zwischenablage kopieren"
+msgstr "Kopiere URL in die Zwischenablage"
 
 #: data/resources/ui/window.blp:106
-#, fuzzy
-#| msgid "Downloader"
 msgid "Download Video"
-msgstr "Herunterladen mit"
+msgstr "Video herunterladen"
 
 #: data/resources/ui/window.blp:120
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: data/resources/ui/window.blp:130
-#, fuzzy
-#| msgid "Channel Name"
 msgid "Channel"
-msgstr "Kanalname"
+msgstr "Kanal"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:145
 msgid "Sidebar"
-msgstr ""
+msgstr "Seitenleiste"
 
 #: data/resources/ui/window.blp:184
 msgctxt "accessibility"
@@ -410,40 +381,31 @@ msgstr "Hauptmenü"
 
 #: data/resources/ui/window.blp:213
 msgid "Search for Videos and Channels"
-msgstr ""
+msgstr "Suche nach Videos und Kanälen"
 
 #: data/resources/ui/window.blp:228
 msgid "Feed"
 msgstr "Feed"
 
 #: data/resources/ui/window.blp:255 data/resources/ui/window.blp:314
-#, fuzzy
-#| msgid "No Subscriptions"
 msgid "No Subscriptions Yet"
-msgstr "Keine Abonnements"
+msgstr "Noch keine Abonnements"
 
 #: data/resources/ui/window.blp:256 data/resources/ui/window.blp:315
-#, fuzzy
-#| msgid "Subscribe to channels"
 msgid "Subscribe to channels first"
-msgstr "Kanäle abonnieren"
+msgstr "Abonniere zuerst Kanäle"
 
 #: data/resources/ui/window.blp:263
 msgid "Loading Videos"
-msgstr ""
+msgstr "Lade Videos"
 
 #: data/resources/ui/window.blp:271 data/resources/ui/window.blp:298
-#, fuzzy
-#| msgid "No Videos Found"
 msgid "No Videos"
-msgstr "Keine Videos gefunden"
+msgstr "Keine Videos"
 
 #: data/resources/ui/window.blp:272
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Reload"
 msgid "Try Reloading"
-msgstr "Neu laden"
+msgstr "Versuche neu laden"
 
 #: data/resources/ui/window.blp:281 src/gui/video_item.rs:138
 msgid "Watch Later"
@@ -451,7 +413,7 @@ msgstr "Später ansehen"
 
 #: data/resources/ui/window.blp:299
 msgid "Add videos to your watch later list to display them here"
-msgstr ""
+msgstr "Füge Videos deiner Später-Ansehen Liste hinzu, um sie hier zu sehen"
 
 #: data/resources/ui/window.blp:307
 msgid "Subscriptions"
@@ -459,29 +421,23 @@ msgstr "Abonnements"
 
 #: data/resources/ui/window.blp:359
 msgid "Searching"
-msgstr ""
+msgstr "Suche"
 
 #: data/resources/ui/window.blp:370
 msgid "Show"
-msgstr ""
+msgstr "Anzeigen"
 
 #: data/resources/ui/window.blp:377
-#, fuzzy
-#| msgid "No Filters"
 msgid "Manage Filters"
-msgstr "Keine Filter"
+msgstr "Verwalte Filter"
 
 #: data/resources/ui/window.blp:383
-#, fuzzy
-#| msgid "No Filters"
 msgid "Toggle Filters"
-msgstr "Keine Filter"
+msgstr "Filter ein/aus"
 
 #: data/resources/ui/window.blp:391
-#, fuzzy
-#| msgid "Import…"
 msgid "Import"
-msgstr "Importieren…"
+msgstr "Importiere"
 
 #: data/resources/ui/window.blp:395
 msgid "Preferences"
@@ -496,188 +452,155 @@ msgid "About Pipeline"
 msgstr "Über Pipeline"
 
 #: src/backend/channel.rs:87
-#, fuzzy
-#| msgid "Channel Name"
 msgid "Unknown Channel"
-msgstr "Kanalname"
+msgstr "Unbekannter Kanal"
 
 #: src/backend/search_stream.rs:96
-#, fuzzy
-#| msgid "Error parsing one subscription"
-#| msgid_plural "Error parsing {} subscriptions"
 msgid "Error searching one platform"
-msgstr "Konnte ein Abonnement nicht analysieren"
+msgstr "Fehler beim suchen einer Plattform"
 
 #: src/backend/video_fetcher_stream.rs:130
-#, fuzzy
-#| msgid "Error parsing one subscription"
-#| msgid_plural "Error parsing {} subscriptions"
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
-msgstr[0] "Konnte ein Abonnement nicht analysieren"
-msgstr[1] "Konnte {} Abonnements nicht analysieren"
+msgstr[0] "Konnte einen Kanal nicht laden"
+msgstr[1] "Konnte {} Kanäle nicht laden"
 
 #: src/gui/channel_item.rs:86 src/gui/window.rs:242
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Deabonniere"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:244
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Subscribe"
-msgstr "Abonnements"
+msgstr "Abonniere"
 
 #: src/gui/channel_page.rs:34
-#, fuzzy
 msgid "Failed to load channel data"
-msgstr "Konnte Video nicht herunterladen"
+msgstr "Konnte Kanaldaten nicht herunterladen"
 
 #: src/gui/channel_page.rs:250 src/gui/video_page.rs:218
 msgid "one subscriber"
 msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ein Abonnent"
+msgstr[1] "{} Abonnenten"
 
 #: src/gui/preferences_dialog.rs:252
-#, fuzzy
-#| msgid "Piped API"
 msgid "New Piped API"
-msgstr "Piped API"
+msgstr "Neue Piped API"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:61
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr ""
+msgstr "{}Mrd."
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:65
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr ""
+msgstr "{}Mio."
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:69
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr ""
+msgstr "{}Tsd."
 
 #: src/gui/utility.rs:87
-#, fuzzy
 msgid "{title} uploaded by {channel} on {date}"
-msgstr "Konnte Video nicht herunterladen"
+msgstr "{title} hochgeladen von {channel}, am {date}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
-msgstr ""
+msgstr "morgen"
 
 #: src/gui/utility.rs:104
 msgid "Yesterday"
-msgstr ""
+msgstr "gestern"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
 msgid "%a, %d. %B"
-msgstr ""
+msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:110
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%d.%m.%Y"
 
 #: src/gui/video_item.rs:133
-#, fuzzy
-#| msgid "Watch Later"
 msgid "Remove from Watch Later"
-msgstr "Später ansehen"
+msgstr "Entferne von Später-Ansehen"
 
 #: src/gui/video_item.rs:145
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Play with Internal Player"
-msgstr "Spiele Videos mit jedem Abspieler"
+msgstr "Spiele mit internem Player ab"
 
 #: src/gui/video_item.rs:150
 msgid "Play with External Player"
-msgstr ""
+msgstr "Abspielen mit externem Player"
 
 #: src/gui/video_item.rs:156
-#, fuzzy
-#| msgid "No Videos Found"
 msgid "Copy Video URL"
-msgstr "Keine Videos gefunden"
+msgstr "Kopiere Video URL"
 
 #: src/gui/video_item.rs:161
 msgid "Download"
 msgstr "Herunterladen"
 
 #: src/gui/video_page.rs:70
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Failed to spawn video player"
-msgstr "Spiele Videos mit jedem Abspieler"
+msgstr "Video Player konnte nicht gestartet werden"
 
 #: src/gui/video_page.rs:192
-#, fuzzy
 msgid "Failed to populate video information"
-msgstr "Konnte Video nicht abspielen"
+msgstr "Konnte Video Information nicht einpflegen"
 
 #: src/gui/video_page.rs:203
-#, fuzzy
-#| msgid "Failed to add subscription"
 msgid "Failed to channel information"
-msgstr "Konnte Abonnement nicht hinzufügen"
+msgstr "Konnte Kanalinformation nicht hinzufügen"
 
 #: src/gui/video_page.rs:227
 msgid "Uploaded {}"
-msgstr ""
+msgstr "Hinaufgeladen {}"
 
 #: src/gui/window.rs:72
 msgid "One Error"
 msgid_plural "{} Errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ein Fehler"
+msgstr[1] "{} Fehler"
 
 #: src/gui/window.rs:219
 msgid "Remove this video from the watch-later list"
-msgstr ""
+msgstr "Entferne diese Video from deiner Später-Ansehen Liste"
 
 #: src/gui/window.rs:221
 msgid "Add this video to the watch-later list"
-msgstr ""
+msgstr "Füge dieses Video deiner Später-Ansehen Liste hinzu"
 
 #: src/gui/window.rs:388
 msgid "Copied URL"
-msgstr ""
+msgstr "URL kopiert"
 
 #: src/gui/window.rs:414
-#, fuzzy
-#| msgid "Download"
 msgid "Started Download"
-msgstr "Herunterladen"
+msgstr "Herunterladen begonnen"
 
 #: src/gui/window.rs:421
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Failed to spawn video downloader"
-msgstr "Spiele Videos mit jedem Abspieler"
+msgstr "Konnte Video Downloader nicht starten"
 
 #: src/gui/window.rs:426
-#, fuzzy
-#| msgid "Download"
 msgid "Finished Download"
-msgstr "Herunterladen"
+msgstr "Herunterladen abgeschlossen"
 
 #: src/gui/window.rs:674
-#, fuzzy
-#| msgid "Failed to add subscription"
 msgid "Failed to set up application"
-msgstr "Konnte Abonnement nicht hinzufügen"
+msgstr "Konnte Anwendung nicht vorbereiten"
 
 #~ msgid "Pipeline comes with several features:"
 #~ msgstr "Pipeline kommt mit verschiedenen Features:"
