@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Panic for migrating watch-later list to the new version for some YouTube videos.
+- Importing NewPipe videos not showing the file to import.
 
 ### Chores
 
