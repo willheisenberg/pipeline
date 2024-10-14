@@ -2,7 +2,6 @@
 Type=Application
 Icon=@app-id@
 Name=Pipeline
-Name[fa]=خط لوله
 Comment=Follow video creators
 StartupWMClass=Pipeline
 Exec=@bindir@/tubefeeder
