@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-06-18 17:09+0000\n"
-"Last-Translator: Roma <r.sg@ukr.net>\n"
-"Language-Team: Ukrainian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/uk/>\n"
+"PO-Revision-Date: 2024-10-18 10:16+0000\n"
+"Last-Translator: GolfNovemberUniform <standard-0010@proton.me>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.6-dev\n"
+"X-Generator: Weblate 5.8-rc\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -37,32 +37,29 @@ msgstr "youtube;peertube;відео;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
-#, fuzzy
-#| msgid ""
-#| "Pipeline lets you watch and download videos from YouTube and PeerTube, "
-#| "all without needing to navigate through different websites."
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
 "Pipeline дозволяє переглядати та завантажувати відео з YouTube та PeerTube "
-"без необхідності переходити на різні веб-сайти."
+"без необхідності переходити на різні веб-сайти. Його адаптивний дизайн "
+"дозволяє насолоджуватися вмістом на екрані будь-якого розміру."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline дозволяє вам:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Шукати улюблені канали та підписуватися на них."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Збирати відео з усіх підписок в одну стрічку."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:281
@@ -70,33 +67,33 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Відфільтровувати небажані відео зі стрічки, такі як короткі або серійні "
+"відео."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
-msgstr ""
+msgstr "Переглядати відео як у вбудованому плеєрі, так і в будь-якому іншому."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:285
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Керувати відео для перегляду пізніше."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
-#, fuzzy
-#| msgid "Import subscriptions from NewPipe or YouTube"
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr "Імпортуйте підписки з NewPipe або YouTube"
+msgstr "Імпортуйте ваші підписки з NewPipe або YouTube."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
 msgid "Playing a Video"
-msgstr ""
+msgstr "Відтворюється відео"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:297
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Перегляд відео з каналу"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -123,14 +120,12 @@ msgid "The piped api url"
 msgstr "URL-адреса Piped API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
-#, fuzzy
-#| msgid "The piped api url"
 msgid "The piped api urls"
-msgstr "URL-адреса Piped API"
+msgstr "URL-адреси Piped API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The peertube api used for searches"
-msgstr ""
+msgstr "API PeerTube, що використовується для пошуку"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Only show videos of yesterday."
@@ -142,7 +137,7 @@ msgstr "Видалити короткі відео."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Whether the filter is enabled."
-msgstr ""
+msgstr "Чи увімкнено фільтр."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
@@ -150,27 +145,27 @@ msgstr "Тип платформи, для якої була додана ост�
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Чи перезавантажувати при запуску додатка."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Чи відтворювати через зовнішній програвач за замовчуванням."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Stores last volume value to apply on startup"
-msgstr ""
+msgstr "Зберігає останнє значення гучності для застосування при запуску"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Stores last speed value to apply on startup"
-msgstr ""
+msgstr "Зберігає останнє значення швидкості для застосування при запуску"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Помилки"
 
 #: data/resources/ui/error_dialog.blp:23
 msgid "Clear Errors"
-msgstr ""
+msgstr "Очистити помилки"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
@@ -184,52 +179,42 @@ msgid ""
 "Filters are currently disabled. Those settings will not have an effect until "
 "you enable filters again."
 msgstr ""
+"Фільтри наразі вимкнено. Ці налаштування не працюватимуть допоки ви не "
+"увімкнете фільтри знову."
 
 #: data/resources/ui/filter_dialog.blp:18
-#, fuzzy
-#| msgid "No Filters"
 msgid "General Filters"
-msgstr "Немає фільтрів"
+msgstr "Загальні фільтри"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Remove Short Videos"
 msgid "Hide Short Videos"
-msgstr "Видалити короткі відео"
+msgstr "Приховати короткі відео"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Removes all videos shorter than 1 minute"
 msgid "Hide videos shorter than one minute."
-msgstr "Видаляє всі відео тривалістю менше 1 хвилини"
+msgstr "Приховати відео тривалістю менше однієї хвилини."
 
 #: data/resources/ui/filter_dialog.blp:26
-#, fuzzy
-#| msgid "Show only Videos from Yesterday"
 msgid "Hide Videos from Today"
-msgstr "Показувати лише відео за вчора"
+msgstr "Приховати відео за сьогодні"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos which came out today"
-msgstr ""
+msgstr "Приховати відео, що вийшли сьогодні"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "No Filters"
 msgid "Custom Filters"
-msgstr "Немає фільтрів"
+msgstr "Користувальницькі фільтри"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
-msgstr ""
+msgstr "Відфільтрувати відео, що мають вказані назву та автора"
 
 #: data/resources/ui/filter_dialog.blp:51
-#, fuzzy
-#| msgid "Title"
 msgid "Video Title"
-msgstr "Назва"
+msgstr "Назва відео"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
@@ -241,29 +226,25 @@ msgstr "Додати фільтр"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Перезавантажити при запуску"
 
 #: data/resources/ui/preferences_dialog.blp:18
-#, fuzzy
-#| msgid "Programs"
 msgid "External Programs"
-msgstr "Програми"
+msgstr "Зовнішні програми"
 
 #: data/resources/ui/preferences_dialog.blp:21
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Відтворювати через зовнішній програвач за замовчуванням"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "External Video Player"
-msgstr ""
+msgstr "Зовнішній програвач відео"
 
 #: data/resources/ui/preferences_dialog.blp:30
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Зовнішній завантажувач відео"
 
 #: data/resources/ui/preferences_dialog.blp:38
-#, fuzzy
-#| msgid "Piped API"
 msgid "Piped APIs"
 msgstr "Piped API"
 
@@ -275,128 +256,114 @@ msgid ""
 "public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">Instances page</a>."
 msgstr ""
+"Інстанція Piped, яку використовуватиме Pipeline для збору відео з YouTube. "
+"Зазвичай буде використано першу інстанцію, а ішні будуть запасними для "
+"випадків, коли попередні інстанції не працюють. Для повного списку публічних "
+"API, перегляньте <a href=\"https://github.com/TeamPiped/Piped/wiki/"
+"Instances\">Інстанції</a>."
 
 #: data/resources/ui/preferences_dialog.blp:51
-#, fuzzy
-#| msgid "Preferences"
 msgid "Peertube Preferences"
-msgstr "Уподобання"
+msgstr "Уподобання Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
-msgstr ""
+msgstr "Пошук інстанцій"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Додаток"
 
 #: data/resources/ui/shortcuts.blp:12
-#, fuzzy
-#| msgid "Subscribe to channels"
 msgid "Bookmark Video or Subscribe to Channel"
-msgstr "Підписатися на канали"
+msgstr "Додати відео до закладок або підписатися на канал"
 
 #: data/resources/ui/shortcuts.blp:17
 msgid "Reload Video Feed or Channel Page"
-msgstr ""
+msgstr "Перезавантажити стрічку відео або сторінку каналу"
 
 #: data/resources/ui/shortcuts.blp:22
 msgid "Play or Pause the Video"
-msgstr ""
+msgstr "Відтворювати чи зупиняти відео"
 
 #: data/resources/ui/shortcuts.blp:23
 msgid "Only when the video page is in focus"
-msgstr ""
+msgstr "Лише коли сторінка з відео у фокусі"
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "Сторінки"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
-msgstr ""
+msgstr "Перейти до стрічки"
 
 #: data/resources/ui/shortcuts.blp:37
 msgid "Switch to Watch-Later Page"
-msgstr ""
+msgstr "Перейти на сторінку \"Переглянути пізніше\""
 
 #: data/resources/ui/shortcuts.blp:42
-#, fuzzy
-#| msgid "No Subscriptions"
 msgid "Switch to Subscriptions Page"
-msgstr "Немає підписок"
+msgstr "Перейти до сторінки підписок"
 
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
 #: data/resources/ui/window.blp:331
 msgid "Search"
-msgstr ""
+msgstr "Пошук"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
 msgid "Go Back"
-msgstr ""
+msgstr "Назад"
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
-msgstr ""
+msgstr "Вийти"
 
 #: data/resources/ui/shortcuts.blp:67
-#, fuzzy
-#| msgid "Keyboard Shortcuts"
 msgid "Show Shortcuts"
-msgstr "Комбінації клавіш"
+msgstr "Показати комбінації клавіш"
 
 #: data/resources/ui/shortcuts.blp:72
-#, fuzzy
-#| msgid "Preferences"
 msgid "Show Preferences"
-msgstr "Уподобання"
+msgstr "Показати уподобання"
 
 #: data/resources/ui/shortcuts.blp:77
 msgid "Open Menu"
-msgstr ""
+msgstr "Відкрити меню"
 
 #: data/resources/ui/video_page.blp:45
 msgid "Video is Playing Externally"
-msgstr ""
+msgstr "Відео відтворюється за допомогою зовнішнього програвача"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:30
 msgid "Main Page"
-msgstr ""
+msgstr "Головна сторінка"
 
 #: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Reload"
 msgid "Reload"
 msgstr "Оновити"
 
 #: data/resources/ui/window.blp:98
-#, fuzzy
-#| msgid "Copy to Clipboard"
 msgid "Copy URL to Clipboard"
-msgstr "Копіювати в буфер обміну"
+msgstr "Копіювати URL-адресу в буфер обміну"
 
 #: data/resources/ui/window.blp:106
-#, fuzzy
-#| msgid "Downloader"
 msgid "Download Video"
-msgstr "Завантажувач"
+msgstr "Завантажити відео"
 
 #: data/resources/ui/window.blp:120
 msgid "Video"
-msgstr ""
+msgstr "Відео"
 
 #: data/resources/ui/window.blp:130
-#, fuzzy
-#| msgid "Channel Name"
 msgid "Channel"
-msgstr "Назва каналу"
+msgstr "Канал"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:145
 msgid "Sidebar"
-msgstr ""
+msgstr "Бічне меню"
 
 #: data/resources/ui/window.blp:184
 msgctxt "accessibility"
@@ -410,40 +377,31 @@ msgstr "Основне меню"
 
 #: data/resources/ui/window.blp:213
 msgid "Search for Videos and Channels"
-msgstr ""
+msgstr "Шукати відео та канали"
 
 #: data/resources/ui/window.blp:228
 msgid "Feed"
 msgstr "Стрічка"
 
 #: data/resources/ui/window.blp:255 data/resources/ui/window.blp:314
-#, fuzzy
-#| msgid "No Subscriptions"
 msgid "No Subscriptions Yet"
-msgstr "Немає підписок"
+msgstr "Підписок поки що немає"
 
 #: data/resources/ui/window.blp:256 data/resources/ui/window.blp:315
-#, fuzzy
-#| msgid "Subscribe to channels"
 msgid "Subscribe to channels first"
-msgstr "Підписатися на канали"
+msgstr "Спершу підпишіться на канали"
 
 #: data/resources/ui/window.blp:263
 msgid "Loading Videos"
-msgstr ""
+msgstr "Завантаження відео"
 
 #: data/resources/ui/window.blp:271 data/resources/ui/window.blp:298
-#, fuzzy
-#| msgid "No Videos Found"
 msgid "No Videos"
-msgstr "Не знайдено жодного відео"
+msgstr "Немає відео"
 
 #: data/resources/ui/window.blp:272
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Reload"
 msgid "Try Reloading"
-msgstr "Оновити"
+msgstr "Спробуйте оновити"
 
 #: data/resources/ui/window.blp:281 src/gui/video_item.rs:138
 msgid "Watch Later"
@@ -452,6 +410,7 @@ msgstr "Переглянути пізніше"
 #: data/resources/ui/window.blp:299
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
+"Додайте відео до списку \"Переглянути пізніше\" щоб вони відображалися тут"
 
 #: data/resources/ui/window.blp:307
 msgid "Subscriptions"
@@ -459,29 +418,23 @@ msgstr "Підписки"
 
 #: data/resources/ui/window.blp:359
 msgid "Searching"
-msgstr ""
+msgstr "Пошук"
 
 #: data/resources/ui/window.blp:370
 msgid "Show"
-msgstr ""
+msgstr "Показати"
 
 #: data/resources/ui/window.blp:377
-#, fuzzy
-#| msgid "No Filters"
 msgid "Manage Filters"
-msgstr "Немає фільтрів"
+msgstr "Керувати фільтрами"
 
 #: data/resources/ui/window.blp:383
-#, fuzzy
-#| msgid "No Filters"
 msgid "Toggle Filters"
-msgstr "Немає фільтрів"
+msgstr "Перемкнути фільтри"
 
 #: data/resources/ui/window.blp:391
-#, fuzzy
-#| msgid "Import…"
 msgid "Import"
-msgstr "Імпорт…"
+msgstr "Імпорт"
 
 #: data/resources/ui/window.blp:395
 msgid "Preferences"
@@ -496,56 +449,42 @@ msgid "About Pipeline"
 msgstr "Про Pipeline"
 
 #: src/backend/channel.rs:87
-#, fuzzy
-#| msgid "Channel Name"
 msgid "Unknown Channel"
-msgstr "Назва каналу"
+msgstr "Невідомий канал"
 
 #: src/backend/search_stream.rs:96
-#, fuzzy
-#| msgid "Error parsing one subscription"
-#| msgid_plural "Error parsing {} subscriptions"
 msgid "Error searching one platform"
-msgstr "Помилка аналізу {} підписки"
+msgstr "Помилка пошуку однієї платформи"
 
 #: src/backend/video_fetcher_stream.rs:130
-#, fuzzy
-#| msgid "Error parsing one subscription"
-#| msgid_plural "Error parsing {} subscriptions"
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
-msgstr[0] "Помилка аналізу {} підписки"
-msgstr[1] "Помилка аналізу {} підписок"
-msgstr[2] "Помилка аналізу {} підписок"
+msgstr[0] "Помилка завантаження одного каналу"
+msgstr[1] "Помилка завантаження {} каналів"
+msgstr[2] "Помилка завантаження {} каналів"
 
 #: src/gui/channel_item.rs:86 src/gui/window.rs:242
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Відписатися"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:244
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Subscribe"
-msgstr "Підписки"
+msgstr "Підписатися"
 
 #: src/gui/channel_page.rs:34
-#, fuzzy
-#| msgid "Failed to Download Video"
 msgid "Failed to load channel data"
-msgstr "Не вдалося завантажити відео"
+msgstr "Не вдалося завантажити дані каналу"
 
 #: src/gui/channel_page.rs:250 src/gui/video_page.rs:218
 msgid "one subscriber"
 msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "підписник"
+msgstr[1] "підписники"
+msgstr[2] "підписників"
 
 #: src/gui/preferences_dialog.rs:252
-#, fuzzy
-#| msgid "Piped API"
 msgid "New Piped API"
-msgstr "Piped API"
+msgstr "Новий Piped API"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:61
@@ -566,10 +505,8 @@ msgid "{}K"
 msgstr ""
 
 #: src/gui/utility.rs:87
-#, fuzzy
-#| msgid "Failed to Download Video"
 msgid "{title} uploaded by {channel} on {date}"
-msgstr "Не вдалося завантажити відео"
+msgstr "{title} опубліковано {channel} {date}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
@@ -578,11 +515,11 @@ msgstr ""
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
-msgstr ""
+msgstr "Завтра"
 
 #: src/gui/utility.rs:104
 msgid "Yesterday"
-msgstr ""
+msgstr "Вчора"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
@@ -595,36 +532,28 @@ msgid "%Y-%m-%d"
 msgstr ""
 
 #: src/gui/video_item.rs:133
-#, fuzzy
-#| msgid "Watch Later"
 msgid "Remove from Watch Later"
-msgstr "Переглянути пізніше"
+msgstr "Видалити зі списку \"Переглянути пізніше\""
 
 #: src/gui/video_item.rs:145
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Play with Internal Player"
-msgstr "Відтворюйте відео за допомогою будь-якого відеоплеєра"
+msgstr "Відтворювати через внутрішній програвач"
 
 #: src/gui/video_item.rs:150
 msgid "Play with External Player"
-msgstr ""
+msgstr "Відтворити через зовнішній програвач"
 
 #: src/gui/video_item.rs:156
-#, fuzzy
-#| msgid "No Videos Found"
 msgid "Copy Video URL"
-msgstr "Не знайдено жодного відео"
+msgstr "Зкопіювати URL-адресу відео"
 
 #: src/gui/video_item.rs:161
 msgid "Download"
 msgstr "Завантажити"
 
 #: src/gui/video_page.rs:70
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Failed to spawn video player"
-msgstr "Відтворюйте відео за допомогою будь-якого відеоплеєра"
+msgstr "Не вдалося запустити програвач відео"
 
 #: src/gui/video_page.rs:192
 #, fuzzy
@@ -636,54 +565,46 @@ msgstr "Не вдалося відтворити відео"
 #, fuzzy
 #| msgid "Failed to add subscription"
 msgid "Failed to channel information"
-msgstr "Не вдалося додати підписку"
+msgstr "Failed to channel information"
 
 #: src/gui/video_page.rs:227
 msgid "Uploaded {}"
-msgstr ""
+msgstr "Відвантажено {}"
 
 #: src/gui/window.rs:72
 msgid "One Error"
 msgid_plural "{} Errors"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Одна помилка"
+msgstr[1] "{} помилки"
+msgstr[2] "{} помилок"
 
 #: src/gui/window.rs:219
 msgid "Remove this video from the watch-later list"
-msgstr ""
+msgstr "Видалити це відео зі списку \"Переглянути пізніше\""
 
 #: src/gui/window.rs:221
 msgid "Add this video to the watch-later list"
-msgstr ""
+msgstr "Додати це відео до списку \"Переглянути пізніше\""
 
 #: src/gui/window.rs:388
 msgid "Copied URL"
-msgstr ""
+msgstr "Зкопійоване посилання"
 
 #: src/gui/window.rs:414
-#, fuzzy
-#| msgid "Download"
 msgid "Started Download"
-msgstr "Завантажити"
+msgstr "Завантаження почалося"
 
 #: src/gui/window.rs:421
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Failed to spawn video downloader"
-msgstr "Відтворюйте відео за допомогою будь-якого відеоплеєра"
+msgstr "Не вдалося запустити завантажувач відео"
 
 #: src/gui/window.rs:426
-#, fuzzy
-#| msgid "Download"
 msgid "Finished Download"
-msgstr "Завантажити"
+msgstr "Завантаження закінчено"
 
 #: src/gui/window.rs:674
-#, fuzzy
-#| msgid "Failed to add subscription"
 msgid "Failed to set up application"
-msgstr "Не вдалося додати підписку"
+msgstr "Не вдалося налаштувати додаток"
 
 #~ msgid "Pipeline comes with several features:"
 #~ msgstr "Pipeline має декілька функцій:"
