@@ -8,20 +8,22 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2024-10-23 18:15+0000\n"
+"Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Kabyle <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/kab/>\n"
 "Language: kab\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.8.2-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
 #: data/resources/ui/window.blp:9 src/gui/video_page.rs:275
 msgid "Pipeline"
-msgstr ""
+msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:7
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
@@ -30,7 +32,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;tividyutin;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
@@ -153,7 +155,7 @@ msgstr ""
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Tuccḍiwin"
 
 #: data/resources/ui/error_dialog.blp:23
 msgid "Clear Errors"
@@ -164,7 +166,7 @@ msgstr ""
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:47
 msgid "General"
-msgstr ""
+msgstr "Amatu"
 
 #: data/resources/ui/filter_dialog.blp:13
 msgid ""
@@ -257,7 +259,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Asnas"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Bookmark Video or Subscribe to Channel"
@@ -277,7 +279,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "Isebtar"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
@@ -294,7 +296,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
 #: data/resources/ui/window.blp:331
 msgid "Search"
-msgstr ""
+msgstr "Nadi"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
 msgid "Go Back"
@@ -302,7 +304,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
-msgstr ""
+msgstr "Tuffɣa"
 
 #: data/resources/ui/shortcuts.blp:67
 msgid "Show Shortcuts"
@@ -327,7 +329,7 @@ msgstr ""
 
 #: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
 msgid "Reload"
-msgstr ""
+msgstr "Smiren"
 
 #: data/resources/ui/window.blp:98
 msgid "Copy URL to Clipboard"
@@ -339,16 +341,16 @@ msgstr ""
 
 #: data/resources/ui/window.blp:120
 msgid "Video"
-msgstr ""
+msgstr "Tavidyutt"
 
 #: data/resources/ui/window.blp:130
 msgid "Channel"
-msgstr ""
+msgstr "Abadu"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:145
 msgid "Sidebar"
-msgstr ""
+msgstr "Tafeggagt n yidis"
 
 #: data/resources/ui/window.blp:184
 msgctxt "accessibility"
@@ -402,11 +404,11 @@ msgstr ""
 
 #: data/resources/ui/window.blp:359
 msgid "Searching"
-msgstr ""
+msgstr "Anadi"
 
 #: data/resources/ui/window.blp:370
 msgid "Show"
-msgstr ""
+msgstr "Sken-d"
 
 #: data/resources/ui/window.blp:377
 msgid "Manage Filters"
@@ -418,11 +420,11 @@ msgstr ""
 
 #: data/resources/ui/window.blp:391
 msgid "Import"
-msgstr ""
+msgstr "Kter"
 
 #: data/resources/ui/window.blp:395
 msgid "Preferences"
-msgstr ""
+msgstr "Imenyafen"
 
 #: data/resources/ui/window.blp:400
 msgid "Keyboard Shortcuts"
