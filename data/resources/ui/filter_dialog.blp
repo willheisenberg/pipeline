@@ -55,13 +55,10 @@ template $TFFilterDialog: Adw.PreferencesDialog {
                   title: _("Channel Name");
                 }
 
-                // TODO: ButtonRow
-                Gtk.Button {
-                    styles [
-                        "flat"
-                    ]
-                    label: _("Add Filter");
-                    clicked => $add_filter() swapped;
+                Adw.ButtonRow {
+                  title: _("Add Filter");
+                  start-icon-name: "list-add-symbolic";
+                  activated => $add_filter() swapped;
                 }
             }
         }
