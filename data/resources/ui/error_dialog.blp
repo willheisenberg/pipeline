@@ -14,15 +14,10 @@ template $TFErrorDialog: Adw.Dialog {
         }
 
         [bottom]
-        Gtk.Box {
-            styles [
-                "toolbar"
-            ]
-
+        ActionBar {
+            [end]
             Gtk.Button {
                 label: _("Clear Errors");
-                halign: end;
-                hexpand: true;
                 clicked => $clear_errors() swapped;
             }
         }
@@ -33,6 +28,8 @@ template $TFErrorDialog: Adw.Dialog {
                     styles [
                         "boxed-list"
                     ]
+
+                    selection-mode: none;
                 }
             }
         }
