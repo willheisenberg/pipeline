@@ -46,6 +46,7 @@ pub mod imp {
     use gtk::CompositeTemplate;
     use gtk::Label;
     use gtk::ListBox;
+    use gtk::Align;
 
     use crate::backend::Client;
     use crate::backend::Filter;
@@ -137,6 +138,7 @@ pub mod imp {
                         row.add_css_class("property");
 
                         let remove_button = Button::from_icon_name("user-trash-symbolic");
+                        remove_button.set_valign(Align::Center);
                         remove_button.add_css_class("flat");
                         remove_button.connect_clicked(clone!(
                             #[weak]

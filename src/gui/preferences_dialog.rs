@@ -62,6 +62,7 @@ pub mod imp {
     use gtk::ListBox;
     use gtk::ListBoxRow;
     use gtk::StateFlags;
+    use gtk::Align;
     use url::Url;
 
     #[derive(CompositeTemplate)]
@@ -126,6 +127,7 @@ pub mod imp {
             row.add_prefix(&icon);
 
             let remove_button = Button::from_icon_name("user-trash-symbolic");
+            remove_button.set_valign(Align::Center);
             remove_button.add_css_class("flat");
             remove_button.connect_clicked(clone!(
                 #[weak(rename_to = s)]
