@@ -207,9 +207,12 @@ Adw.NavigationPage sidebar_page {
             key-capture-widget: sidebar_page;
             search-mode-enabled: bind search_toggle.active bidirectional;
 
-            child: Gtk.SearchEntry search_entry {
-                activate => $search() swapped;
-                placeholder-text: _("Search for Videos and Channels");
+            child: Adw.Clamp {
+                Gtk.SearchEntry search_entry {
+                    activate => $search() swapped;
+                    placeholder-text: _("Search for Videos and Channels");
+                    hexpand: true;
+                }
             };
         }
 
