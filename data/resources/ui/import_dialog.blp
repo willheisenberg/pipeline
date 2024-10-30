@@ -3,7 +3,7 @@ using Adw 1;
 
 template $TFImportDialog: Adw.Dialog {
     content-width: 400;
-    content-height: 200;
+    content-height: 220;
 
     child: Adw.ToolbarView {
         [top]
@@ -16,65 +16,60 @@ template $TFImportDialog: Adw.Dialog {
         Gtk.ScrolledWindow {
             hscrollbar-policy: never;
 
-            Gtk.Viewport {
-                Adw.ViewStack platform_stack {
-                    Adw.ViewStackPage {
-                        name: "youtube";
-                        icon-name: "youtube";
-                        title: "YouTube";
+            Adw.ViewStack platform_stack {
+                Adw.ViewStackPage {
+                    name: "youtube";
+                    icon-name: "youtube";
+                    title: "YouTube";
 
-                        child: Gtk.Box {
-                            orientation: vertical;
-                            margin-top: 6;
-                            margin-bottom: 6;
-                            margin-start: 6;
-                            margin-end: 6;
+                    child: Gtk.Box {
+                        orientation: vertical;
+                        valign: center;
+                        spacing: 18;
 
-                            Gtk.Label {
-                                label: _("To import subscriptions from YouTube, you need to export your subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded file to import it into Pipeline.");
-                                wrap: true;
-                                use-markup: true;
-                            }
+                        Gtk.Label {
+                            label: _("To import subscriptions from YouTube, you need to export your subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded file to import it into Pipeline.");
+                            wrap: true;
+                            use-markup: true;
+                            halign: center;
+                            justify: center;
+                        }
 
-                            Gtk.Button {
-                                styles ["pill", "suggested-action"]
-                                label: _("Import from YouTube");
-                                valign: end;
-                                vexpand: true;
-                                clicked => $import_youtube() swapped;
-                            }
-                        };
-                    }
+                        Gtk.Button {
+                            styles ["pill", "suggested-action"]
+                            label: _("Import from YouTube");
+                            halign: center;
+                            clicked => $import_youtube() swapped;
+                        }
+                    };
+                }
 
-                    Adw.ViewStackPage {
-                        name: "newpipe";
-                        icon-name: "newpipe";
-                        title: "NewPipe";
+                Adw.ViewStackPage {
+                    name: "newpipe";
+                    icon-name: "newpipe";
+                    title: "NewPipe";
 
-                        child: Gtk.Box {
-                            orientation: vertical;
-                            margin-top: 6;
-                            margin-bottom: 6;
-                            margin-start: 6;
-                            margin-end: 6;
+                    child: Gtk.Box {
+                        orientation: vertical;
+                        valign: center;
+                        spacing: 18;
 
-                            Gtk.Label {
-                                label: _("To import subscriptions from NewPipe, you need to export your subscriptions to a JSON file. Afterwards, select the downloaded file to import it into Pipeline.");
-                                wrap: true;
-                            }
+                        Gtk.Label {
+                            label: _("To import subscriptions from NewPipe, you need to export your subscriptions to a JSON file. Afterwards, select the downloaded file to import it into Pipeline.");
+                            wrap: true;
+                            halign: center;
+                            justify: center;
+                        }
 
-                            Gtk.Button {
-                                styles ["pill", "suggested-action"]
-                                label: _("Import from NewPipe");
-                                valign: end;
-                                vexpand: true;
-                                clicked => $import_newpipe() swapped;
-                            }
-                        };
-                    }
+                        Gtk.Button {
+                            styles ["pill", "suggested-action"]
+                            label: _("Import from NewPipe");
+                            halign: center;
+                            clicked => $import_newpipe() swapped;
+                        }
+                    };
                 }
             }
         }
-
     };
 }
