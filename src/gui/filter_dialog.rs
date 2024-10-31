@@ -42,11 +42,11 @@ pub mod imp {
     use gtk::prelude::ObjectExt;
     use gtk::prelude::WidgetExt;
     use gtk::subclass::prelude::*;
+    use gtk::Align;
     use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::Label;
     use gtk::ListBox;
-    use gtk::Align;
 
     use crate::backend::Client;
     use crate::backend::Filter;

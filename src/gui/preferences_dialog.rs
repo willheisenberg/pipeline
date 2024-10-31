@@ -51,6 +51,7 @@ pub mod imp {
     use gtk::prelude::ListBoxRowExt;
     use gtk::prelude::WidgetExt;
     use gtk::subclass::prelude::*;
+    use gtk::Align;
     use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::DragIcon;
@@ -62,7 +63,6 @@ pub mod imp {
     use gtk::ListBox;
     use gtk::ListBoxRow;
     use gtk::StateFlags;
-    use gtk::Align;
     use url::Url;
 
     #[derive(CompositeTemplate)]
