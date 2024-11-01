@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-07-10 16:09+0000\n"
-"Last-Translator: Stanisław łajszczak <stanislaw.lajszczak@gmail.com>\n"
-"Language-Team: Polish <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/pl/>\n"
+"PO-Revision-Date: 2024-11-02 20:00+0000\n"
+"Last-Translator: Jakub <fioletowy.temp@tutanota.com>\n"
+"Language-Team: Polish <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 5.8.2\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -37,17 +37,15 @@ msgstr "youtube;peertube;filmik;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
-#, fuzzy
-#| msgid ""
-#| "Pipeline lets you watch and download videos from YouTube and PeerTube, "
-#| "all without needing to navigate through different websites."
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
-"Pipeline pozwala ci oglądać i pobierać filmiki z Youtuba i Peertuba bez "
-"potrzeby przechodzenia przez różne strony."
+"Pipeline umożliwia oglądanie i pobieranie filmów z serwisów YouTube i "
+"PeerTube bez konieczności nawigowania po różnych stronach internetowych. "
+"Jego adaptacyjna konstrukcja pozwala cieszyć się zawartością na dowolnym "
+"rozmiarze ekranu."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
