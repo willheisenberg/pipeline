@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-09-14 09:08+0000\n"
+"PO-Revision-Date: 2024-11-02 20:00+0000\n"
 "Last-Translator: Philip Goto <philip.goto@gmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 5.8.2\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -189,10 +189,8 @@ msgid "General Filters"
 msgstr "Algemene filters"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Remove Short Videos"
 msgid "Hide Short Videos"
-msgstr "Korte video's verwijderen"
+msgstr "Korte video's verbergen"
 
 #: data/resources/ui/filter_dialog.blp:22
 #, fuzzy
@@ -358,10 +356,8 @@ msgid "Copy URL to Clipboard"
 msgstr "Kopiëren naar klembord"
 
 #: data/resources/ui/window.blp:106
-#, fuzzy
-#| msgid "Downloader"
 msgid "Download Video"
-msgstr "Downloader"
+msgstr "Video downloaden"
 
 #: data/resources/ui/window.blp:120
 msgid "Video"
@@ -442,16 +438,12 @@ msgid "Show"
 msgstr "Tonen"
 
 #: data/resources/ui/window.blp:377
-#, fuzzy
-#| msgid "No Filters"
 msgid "Manage Filters"
-msgstr "Geen filters"
+msgstr "Filters beheren"
 
 #: data/resources/ui/window.blp:383
-#, fuzzy
-#| msgid "No Filters"
 msgid "Toggle Filters"
-msgstr "Geen filters"
+msgstr "Filters omschakelen"
 
 #: data/resources/ui/window.blp:391
 msgid "Import"
@@ -470,10 +462,8 @@ msgid "About Pipeline"
 msgstr "Over Pipeline"
 
 #: src/backend/channel.rs:87
-#, fuzzy
-#| msgid "Channel Name"
 msgid "Unknown Channel"
-msgstr "Kanaalnaam"
+msgstr "Onbekend kanaal"
 
 #: src/backend/search_stream.rs:96
 #, fuzzy
@@ -610,7 +600,7 @@ msgstr "Abonnement toevoegen mislukt"
 
 #: src/gui/video_page.rs:227
 msgid "Uploaded {}"
-msgstr ""
+msgstr "{} geüpload"
 
 #: src/gui/window.rs:72
 msgid "One Error"
@@ -628,13 +618,11 @@ msgstr ""
 
 #: src/gui/window.rs:388
 msgid "Copied URL"
-msgstr ""
+msgstr "URL gekopieerd"
 
 #: src/gui/window.rs:414
-#, fuzzy
-#| msgid "Download"
 msgid "Started Download"
-msgstr "Downloaden"
+msgstr "Download gestart"
 
 #: src/gui/window.rs:421
 #, fuzzy
@@ -643,10 +631,8 @@ msgid "Failed to spawn video downloader"
 msgstr "Speel video's af met elke video­speler"
 
 #: src/gui/window.rs:426
-#, fuzzy
-#| msgid "Download"
 msgid "Finished Download"
-msgstr "Downloaden"
+msgstr "Download voltooid"
 
 #: src/gui/window.rs:674
 #, fuzzy
