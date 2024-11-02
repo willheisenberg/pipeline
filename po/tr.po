@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: de.schmidhuberj.tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-08 17:08+0200\n"
-"PO-Revision-Date: 2024-09-17 12:09+0000\n"
-"Last-Translator: Yasin Karaaslan <yasinkaraaslan@proton.me>\n"
+"PO-Revision-Date: 2024-11-02 20:00+0000\n"
+"Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/tr/>\n"
 "Language: tr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 5.8.2\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -66,7 +66,7 @@ msgstr "Bütün aboneliklerinizin videolarını tek bir akışta toplayın."
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
-msgstr ""
+msgstr "Kısa videolar ve video serileri gibi istenmeyen ögeleri beslemeden süz."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
@@ -143,7 +143,7 @@ msgstr "Son aboneliğin eklendiği platform türü."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Uygulama başlatılırken yeniden yüklenme durumu."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether to play with the external player by default."
@@ -262,24 +262,20 @@ msgstr ""
 "Instances\">Sunucu sayfasına</a> göz atın."
 
 #: data/resources/ui/preferences_dialog.blp:51
-#, fuzzy
-#| msgid "Preferences"
 msgid "Peertube Preferences"
-msgstr "Tercihler"
+msgstr "Peertube Tercihleri"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
-msgstr ""
+msgstr "Arama Örnekleri"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
 msgstr "Uygulama"
 
 #: data/resources/ui/shortcuts.blp:12
-#, fuzzy
-#| msgid "Subscribe to channels"
 msgid "Bookmark Video or Subscribe to Channel"
-msgstr "Kanallara abone ol"
+msgstr "Kanal için Video ya da Abonelikleri imle"
 
 #: data/resources/ui/shortcuts.blp:17
 msgid "Reload Video Feed or Channel Page"
@@ -306,10 +302,8 @@ msgid "Switch to Watch-Later Page"
 msgstr "Daha Sonra İzle Sayfasına Geç"
 
 #: data/resources/ui/shortcuts.blp:42
-#, fuzzy
-#| msgid "No Subscriptions"
 msgid "Switch to Subscriptions Page"
-msgstr "Abonelik Yok"
+msgstr "Abonelik Sayfasına Geç"
 
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
 #: data/resources/ui/window.blp:331
@@ -346,9 +340,6 @@ msgid "Main Page"
 msgstr "Ana Sayfa"
 
 #: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Reload"
 msgid "Reload"
 msgstr "Yeniden Yükle"
 
@@ -460,11 +451,8 @@ msgid "Unknown Channel"
 msgstr "Bilinmeyen Kanal"
 
 #: src/backend/search_stream.rs:96
-#, fuzzy
-#| msgid "Error parsing one subscription"
-#| msgid_plural "Error parsing {} subscriptions"
 msgid "Error searching one platform"
-msgstr "Abonelik ayrıştırılırken hata"
+msgstr "Bir platform aranırken hata"
 
 #: src/backend/video_fetcher_stream.rs:130
 msgid "Error loading one channel"
