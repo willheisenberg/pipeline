@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Improved import dialogs.
+- Make the search bar wider.
+- Improved error dialog.
+
 ### Fixed
 
 - Panic for migrating watch-later list to the new version for some YouTube videos.
