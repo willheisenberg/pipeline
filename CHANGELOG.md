@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved import dialogs.
 - Make the search bar wider.
 - Improved error dialog.
+- Show that the app is loading when starting the app.
 
 ### Fixed
 
