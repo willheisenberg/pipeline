@@ -56,6 +56,15 @@
                   hash = "sha256-pkbTxCN7LagIbOtpiUCkh40aHw6uRtalQVFa47waXjU=";
                 };
               });
+              libadwaita = prev.libadwaita.overrideAttrs (old: {
+                src = prev.fetchFromGitLab {
+                  domain = "gitlab.gnome.org";
+                  owner = "GNOME";
+                  repo = "libadwaita";
+                  rev = "8c01db80be540aeeadfaf15b5c3a87e2900f55c1";
+                  hash = "sha256-S3SfCdTg/XPBbmLmx6a5pUFtFJ/m5o8pHCpLloVeA7g=";
+                };
+              });
             })];
           };
           name = "pipeline";

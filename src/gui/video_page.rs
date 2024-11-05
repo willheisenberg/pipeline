@@ -251,6 +251,40 @@ pub mod imp {
             obj.set_fullscreened(!obj.fullscreened());
         }
 
+        #[template_callback]
+        fn download(&self) {
+            let obj = self.obj();
+            if let Some(video) = obj.video() {
+                obj.emit_by_name::<()>("download-video", &[&video]);
+            }
+        }
+
+        #[template_callback]
+        fn copy_to_clipboard(&self) {
+            let obj = self.obj();
+            if let Some(video) = obj.video() {
+                obj.emit_by_name::<()>("copy-video-url-to-clipboard", &[&video]);
+            }
+        }
+
+        #[template_callback(function)]
+        fn watch_later_icon_name(is_watch_later: bool) -> &'static str {
+            if is_watch_later {
+                "bookmark-toggled-symbolic"
+            } else {
+                "bookmark-untoggled-symbolic"
+            }
+        }
+
+        #[template_callback(function)]
+        fn watch_later_tooltip_text(is_watch_later: bool) -> String {
+            if is_watch_later {
+                gettextrs::gettext("Remove video from Watch Later")
+            } else {
+                gettextrs::gettext("Add video to Watch Later")
+            }
+        }
+
         fn setup(&self) {
             let obj = self.obj();
             let shortcut_escape = Shortcut::new(
@@ -332,9 +366,17 @@ pub mod imp {
 
         fn signals() -> &'static [Signal] {
             static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
-                vec![Signal::builder("display-channel")
-                    .param_types([Channel::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("display-channel")
+                        .param_types([Channel::static_type()])
+                        .build(),
+                    Signal::builder("download-video")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("copy-video-url-to-clipboard")
+                        .param_types([Video::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }

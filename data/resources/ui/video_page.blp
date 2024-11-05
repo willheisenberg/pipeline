@@ -67,18 +67,16 @@ template $TFVideoPage: Adw.Bin {
             propagate-natural-height: true;
             visible: bind template.fullscreened inverted;
 
-            Viewport {
-                vscroll-policy: natural;
+            Adw.Clamp {
+                maximum-size: 850;
+                margin-top: 18;
+                margin-bottom: 12;
+                margin-start: 6;
+                margin-end: 6;
 
                 Box {
                     orientation: vertical;
-                    hexpand: true;
-                    halign: fill;
-                    vexpand: true;
-                    margin-start: 5;
-                    margin-end: 5;
-                    margin-top: 5;
-                    margin-bottom: 5;
+                    spacing: 12;
 
                     Label label_title {
                         styles [
@@ -86,6 +84,7 @@ template $TFVideoPage: Adw.Bin {
                         ]
 
                         label: bind template.video as <$TFVideo>.title;
+                        selectable: true;
                         ellipsize: end;
                         wrap: true;
                         wrap-mode: word;
@@ -93,140 +92,191 @@ template $TFVideoPage: Adw.Bin {
                         justify: left;
                         valign: start;
                         xalign: 0;
-                        margin-start: 6;
-                        margin-end: 6;
-                        margin-top: 6;
                     }
 
-                    Box {
-                        margin-start: 6;
-                        margin-end: 6;
-                        margin-top: 6;
-                        margin-bottom: 6;
-                        visible: bind template.fullscreened inverted;
+                    Adw.WrapBox {
+                      line-spacing: 6;
+                      justify: spread;
+                      justify-last-line: true;
+
+                      Gtk.Box {
+                        Gtk.Button {
+                          styles [
+                              "circular"
+                          ]
+
+                          halign: start;
+                          clicked => $display_channel() swapped;
+
+                          Box {
+                              margin-top: 6;
+                              margin-bottom: 6;
+                              margin-start: 6;
+                              margin-end: 12;
+                              spacing: 12;
+
+                              Adw.Avatar {
+                                  custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
+                                  text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                                  size: 32;
+                              }
+
+                              Box {
+                                  orientation: vertical;
+
+                                  Label label_author {
+                                      label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                                      single-line-mode: true;
+                                      ellipsize: end;
+                                      max-width-chars: 30;
+                                      justify: left;
+                                      valign: center;
+                                      halign: start;
+                                  }
+
+                                  Box {
+                                      orientation: horizontal;
+
+                                      Gtk.Image {
+                                          resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
+                                          height-request: 12;
+                                          width-request: 12;
+                                          valign: center;
+                                          margin-end: 6;
+                                      }
+
+                                      Label label_subscribers {
+                                          styles [
+                                              "caption",
+                                              "dim-label"
+                                          ]
+
+                                          visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
+                                          label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
+                                          single-line-mode: true;
+                                          justify: left;
+                                          valign: start;
+                                          halign: start;
+                                      }
+                                  }
+                              }
+                          }
+                        }
+                      }
+
+                      Box {
+                          valign: center;
+                          spacing: 6;
+
+                          Gtk.Button {
+                              styles ["pill"]
+
+                              icon-name: "folder-download-symbolic";
+                              tooltip-text: _("Download");
+                              clicked => $download() swapped;
+                          }
+
+                          Gtk.ToggleButton {
+                              styles ["pill"]
+
+                              action-name: "win.watch-later";
+
+                              tooltip-text: bind $watch_later_tooltip_text(template.video as <$TFVideo>.watch-later) as <string>;
+                              icon-name: bind $watch_later_icon_name(template.video as <$TFVideo>.watch-later) as <string>;
+                              active: bind template.video as <$TFVideo>.watch-later;
+                          }
+
+                          Gtk.Button {
+                              styles ["pill"]
+
+                              icon-name: "edit-copy-symbolic";
+                              tooltip-text: _("Copy Video Link");
+                              clicked => $copy_to_clipboard() swapped;
+                          }
+                      }
+                    }
+
+                    Gtk.Box {
+                      orientation: vertical;
+                      spacing: 5;
+                      styles ["card", "video-description"]
+
+                      Adw.WrapBox {
+                          child-spacing: 12;
+                          line-spacing: 4;
+                          justify: spread;
+                          justify-last-line: true;
 
                         Label label_uploaded {
                             label: bind $format_uploaded(template.video as <$TFVideo>.uploaded-label) as <string>;
+                            selectable: true;
                             single-line-mode: true;
                             justify: left;
-                            valign: start;
                             halign: start;
-                            hexpand: true;
+                            styles ["heading"]
                         }
-
-                        Box box_views {
-                            visible: bind template.video as <$TFVideo>.has-views;
-                            margin-end: 12;
-
-                            Image {
-                                icon-name: "eye-open-symbolic";
-                                margin-end: 6;
-                            }
-
-                            Label label_views {
-                                label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
-                            }
-                        }
-
-                        Box box_likes {
-                            visible: bind template.video as <$TFVideo>.has-likes;
-                            margin-end: 12;
-
-                            Image {
-                                icon-name: "thumbs-up-symbolic";
-                                margin-end: 6;
-                            }
-
-                            Label label_likes {
-                                label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
-                            }
-                        }
-
-                        Box box_dislikes {
-                            visible: bind template.video as <$TFVideo>.has-dislikes;
-
-                            Image {
-                                icon-name: "thumbs-down-symbolic";
-                                margin-end: 6;
-                            }
-
-                            Label label_dislikes {
-                                label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
-                            }
-                        }
-                    }
-
-                    Gtk.Button {
-                        styles [
-                            "circular"
-                        ]
-
-                        halign: start;
-                        clicked => $display_channel() swapped;
 
                         Box {
-                            margin-top: 6;
-                            margin-bottom: 6;
-                            margin-start: 6;
-                            margin-end: 12;
+                            spacing: 12;
 
-                            Adw.Avatar {
-                                custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
-                                text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-                                size: 32;
-                            }
+                            Box box_views {
+                                styles ["dim-label"]
+                                visible: bind template.video as <$TFVideo>.has-views;
+                                spacing: 6;
 
-                            Box {
-                                orientation: vertical;
-                                margin-start: 12;
-
-                                Label label_author {
-                                    label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-                                    single-line-mode: true;
-                                    justify: left;
-                                    valign: start;
-                                    halign: start;
+                                Image {
+                                    icon-name: "eye-open-negative-filled-symbolic";
                                 }
 
-                                Box {
-                                    orientation: horizontal;
+                                Label label_views {
+                                    label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
+                                    styles ["heading"]
+                                }
+                            }
 
-                                    Gtk.Image {
-                                        resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
-                                        height-request: 12;
-                                        width-request: 12;
-                                        valign: center;
-                                        margin-end: 6;
-                                    }
+                            Box box_likes {
+                                styles ["dim-label"]
+                                visible: bind template.video as <$TFVideo>.has-likes;
+                                spacing: 6;
 
-                                    Label label_subscribers {
-                                        styles [
-                                            "caption"
-                                        ]
+                                Image {
+                                    icon-name: "thumbs-up-symbolic";
+                                }
 
-                                        visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
-                                        label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
-                                        single-line-mode: true;
-                                        justify: left;
-                                        valign: start;
-                                        halign: start;
-                                    }
+                                Label label_likes {
+                                    label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
+                                    styles ["heading"]
+                                }
+                            }
+
+                            Box box_dislikes {
+                                styles ["dim-label"]
+                                visible: bind template.video as <$TFVideo>.has-dislikes;
+                                spacing: 6;
+
+                                Image {
+                                    icon-name: "thumbs-down-symbolic";
+                                }
+
+                                Label label_dislikes {
+                                    label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
+                                    styles ["heading"]
                                 }
                             }
                         }
-                    }
+                      }
 
-                    Label label_description {
-                        use-markup: true;
-                        label: bind $escape_description(template.video as <$TFVideo>.description) as <string>;
-                        wrap: true;
-                        wrap-mode: word_char;
-                        halign: start;
-                        margin-start: 6;
-                        margin-top: 6;
-                        justify: left;
-                        valign: start;
-                        xalign: 0.0;
+                      Label label_description {
+                          use-markup: true;
+                          label: bind $escape_description(template.video as <$TFVideo>.description) as <string>;
+                          selectable: true;
+                          wrap: true;
+                          wrap-mode: word_char;
+                          halign: start;
+                          justify: left;
+                          valign: start;
+                          xalign: 0.0;
+                      }
                     }
                 }
             }
