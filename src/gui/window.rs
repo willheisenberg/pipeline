@@ -212,24 +212,6 @@ pub mod imp {
         }
 
         #[template_callback(function)]
-        fn watch_later_icon_name(is_watch_later: bool) -> &'static str {
-            if is_watch_later {
-                "bookmark-toggled-symbolic"
-            } else {
-                "bookmark-untoggled-symbolic"
-            }
-        }
-
-        #[template_callback(function)]
-        fn watch_later_tooltip_text(is_watch_later: bool) -> String {
-            if is_watch_later {
-                gettextrs::gettext("Remove this video from the watch-later list")
-            } else {
-                gettextrs::gettext("Add this video to the watch-later list")
-            }
-        }
-
-        #[template_callback(function)]
         fn is_channel_visible(page: Option<&str>) -> bool {
             page == Some("channel-page")
         }

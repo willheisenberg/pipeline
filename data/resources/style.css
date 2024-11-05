@@ -18,3 +18,8 @@ clapper-gtk-seek-bar scale trough highlight {
   color: var(--accent-fg-color);
   background-color: var(--accent-bg-color);
 }
+
+.video-description {
+  padding: 12px;
+}
+

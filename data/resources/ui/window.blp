@@ -9,7 +9,7 @@ template $TFWindow: Adw.ApplicationWindow {
     title: _("Pipeline");
 
     Adw.Breakpoint {
-        condition ("max-width: 640sp")
+        condition ("max-width: 800sp")
 
         setters {
             template.breakpoint_collapsed: true;
@@ -73,40 +73,11 @@ Adw.NavigationPage main_page {
                     "bookmark-button",
                 ]
 
-                tooltip-text: bind $watch_later_tooltip_text(video_page.video as <$TFVideo>.watch-later) as <string>;
-                icon-name: bind $watch_later_icon_name(video_page.video as <$TFVideo>.watch-later) as <string>;
-                active: bind video_page.video as <$TFVideo>.watch-later;
-                action-name: "win.watch-later";
-                visible: bind $and($is_some(video_page.video) as <bool>, $is_video_visible(main_stack.visible-child-name) as <bool>) as <bool>;
-            }
-
-            [start]
-            Gtk.ToggleButton {
-                styles [
-                    "bookmark-button",
-                ]
-
                 tooltip-text: bind $subscribe_tooltip_text(channel_page.channel as <$TFChannel>.subscribed) as <string>;
                 icon-name: bind $subscribe_icon_name(channel_page.channel as <$TFChannel>.subscribed) as <string>;
                 active: bind channel_page.channel as <$TFChannel>.subscribed;
                 action-name: "win.subscribe";
                 visible: bind $and($is_some(channel_page.channel) as <bool>, $is_channel_visible(main_stack.visible-child-name) as <bool>) as <bool>;
-            }
-
-            [start]
-            Gtk.Button {
-                tooltip-text: _("Copy URL to Clipboard");
-                icon-name: "edit-copy-symbolic";
-                visible: bind $and($is_some(video_page.video) as <bool>, $is_video_visible(main_stack.visible-child-name) as <bool>) as <bool>;
-                clicked => $copy_video_url_from_video_page() swapped;
-            }
-
-            [start]
-            Gtk.Button {
-                tooltip-text: _("Download Video");
-                icon-name: "folder-download-symbolic";
-                visible: bind $and($is_some(video_page.video) as <bool>, $is_video_visible(main_stack.visible-child-name) as <bool>) as <bool>;
-                clicked => $download_from_video_page() swapped;
             }
 
             title-widget: Adw.WindowTitle main_title {};
@@ -122,6 +93,8 @@ Adw.NavigationPage main_page {
                 child: $TFVideoPage video_page {
                     client: bind template.client;
                     display-channel => $display_channel_from_video() swapped;
+                    download-video => $download_from_video_page() swapped;
+                    copy-video-url-to-clipboard => $copy_video_url_from_video_page() swapped; 
                 };
             }
 
