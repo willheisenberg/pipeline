@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-10-27 07:00+0000\n"
+"PO-Revision-Date: 2024-11-07 12:00+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
-"Language-Team: Swedish <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/sv/>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8.2-dev\n"
+"X-Generator: Weblate 5.8.2\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -81,7 +81,7 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Ladda ner videor för offlinevisning."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
@@ -99,6 +99,8 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Stöder YouTube, PeerTube med möjlighet att utöka med andra plattformar på "
+"begäran."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
@@ -173,10 +175,8 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Lagrar senaste hastighetsvärde som ska tillämpas vid start"
 
 #: data/resources/ui/channel_page.blp:63
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Description"
-msgstr "Prenumerationer"
+msgstr "Beskrivning"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -361,10 +361,8 @@ msgid "Download"
 msgstr "Ladda ner"
 
 #: data/resources/ui/video_page.blp:193
-#, fuzzy
-#| msgid "Copy Video URL"
 msgid "Copy Video Link"
-msgstr "Kopiera Video-URL"
+msgstr "Kopiera video länk"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:31
@@ -576,26 +574,20 @@ msgid "Failed to populate video information"
 msgstr "Misslyckades att fylla i information om videon"
 
 #: src/gui/video_page.rs:204
-#, fuzzy
-#| msgid "Failed to channel information"
 msgid "Failed to fetch channel information"
-msgstr "Misslyckades med att läsa kanalinformation"
+msgstr "Misslyckades med att hämta kanalinformation"
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
 msgstr "Uppladdad {}"
 
 #: src/gui/video_page.rs:282
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove video from Watch Later"
-msgstr "Ta bort från titta senare"
+msgstr "Ta bort video från titta senare"
 
 #: src/gui/video_page.rs:284
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Add video to Watch Later"
-msgstr "Ta bort från titta senare"
+msgstr "Lägg till video till titta senare"
 
 #: src/gui/window.rs:78
 msgid "One Error"
