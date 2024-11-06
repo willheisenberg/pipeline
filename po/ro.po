@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-08 17:08+0200\n"
+"POT-Creation-Date: 2024-11-06 10:41+0100\n"
 "PO-Revision-Date: 2024-09-10 14:09+0000\n"
 "Last-Translator: CocolinoFan <arvamircea@gmail.com>\n"
-"Language-Team: Romanian <https://hosted.weblate.org/projects/"
-"schmiddi-on-mobile/pipeline/ro/>\n"
+"Language-Team: Romanian <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/ro/>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:275
+#: data/resources/ui/window.blp:9 src/gui/video_page.rs:319
 msgid "Pipeline"
 msgstr "Pipeline"
 
-#: data/de.schmidhuberj.tubefeeder.desktop.in.in:7
+#: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
 msgstr "Urmăriți creatorii de conținut"
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;videoclipuri;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:331
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,22 +47,22 @@ msgstr ""
 "adaptiv vă permite să vă bucurați de conținut pe ecran de orice dimensiune."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:336
 msgid "Pipeline allows you to:"
 msgstr "Pipeline vă permite să:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:342
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Căutați canalele preferate și abonați-vă la ele."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Agregați videoclipurile din toate abonamentele într-un singur flux."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:281
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:346
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -71,28 +71,40 @@ msgstr ""
 "videoclipurile dintr-o serie."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:348
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:285
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
+msgid "Download videos for offline viewing."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
 msgid "Manage videos you want to watch later."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:354
 #, fuzzy
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Importă abonamentele din datele exportate din NewPipe sau YouTube."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:356
+msgid ""
+"Supports YouTube, PeerTube with the possibility to extend to other platforms "
+"on request."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:297
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:366
 msgid "Viewing Videos of a Channel"
 msgstr ""
 
@@ -162,11 +174,17 @@ msgstr ""
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
+#: data/resources/ui/channel_page.blp:63
+#, fuzzy
+#| msgid "Subscriptions"
+msgid "Description"
+msgstr "Abonamente"
+
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
 msgstr ""
 
-#: data/resources/ui/error_dialog.blp:23
+#: data/resources/ui/error_dialog.blp:20
 msgid "Clear Errors"
 msgstr ""
 
@@ -233,7 +251,7 @@ msgstr "Titlu"
 msgid "Channel Name"
 msgstr "Numele canalului"
 
-#: data/resources/ui/filter_dialog.blp:63
+#: data/resources/ui/filter_dialog.blp:59
 msgid "Add Filter"
 msgstr "Adaugă un filtru"
 
@@ -323,12 +341,12 @@ msgstr ""
 msgid "Switch to Subscriptions Page"
 msgstr "Niciun abonament"
 
-#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
-#: data/resources/ui/window.blp:331
+#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:149
+#: data/resources/ui/window.blp:305
 msgid "Search"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
+#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:40
 msgid "Go Back"
 msgstr ""
 
@@ -352,142 +370,140 @@ msgstr "Preferințe"
 msgid "Open Menu"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:45
+#: data/resources/ui/video_page.blp:49
 msgid "Video is Playing Externally"
 msgstr ""
 
+#: data/resources/ui/video_page.blp:175 src/gui/video_item.rs:161
+msgid "Download"
+msgstr "Descarcă"
+
+#: data/resources/ui/video_page.blp:193
+#, fuzzy
+#| msgid "No Videos Found"
+msgid "Copy Video Link"
+msgstr "Niciun video"
+
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:30
+#: data/resources/ui/window.blp:31
 msgid "Main Page"
 msgstr ""
 
-#: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
+#: data/resources/ui/window.blp:57 data/resources/ui/window.blp:134
 #, fuzzy
 #| msgctxt "accessibility"
 #| msgid "Reload"
 msgid "Reload"
 msgstr "Reîncarcă"
 
-#: data/resources/ui/window.blp:98
-#, fuzzy
-#| msgid "Copy to Clipboard"
-msgid "Copy URL to Clipboard"
-msgstr "Copiază în memorie"
-
-#: data/resources/ui/window.blp:106
-#, fuzzy
-#| msgid "Downloader"
-msgid "Download Video"
-msgstr "Descărcător"
-
-#: data/resources/ui/window.blp:120
+#: data/resources/ui/window.blp:91
 msgid "Video"
 msgstr ""
 
-#: data/resources/ui/window.blp:130
+#: data/resources/ui/window.blp:103
 #, fuzzy
 #| msgid "Channel Name"
 msgid "Channel"
 msgstr "Numele canalului"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:145
+#: data/resources/ui/window.blp:118
 msgid "Sidebar"
 msgstr ""
 
-#: data/resources/ui/window.blp:184
+#: data/resources/ui/window.blp:156
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Opțiuni principale"
 
-#: data/resources/ui/window.blp:188
+#: data/resources/ui/window.blp:160
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Opțiuni principale"
 
-#: data/resources/ui/window.blp:213
+#: data/resources/ui/window.blp:186
 msgid "Search for Videos and Channels"
 msgstr ""
 
-#: data/resources/ui/window.blp:228
+#: data/resources/ui/window.blp:203
 msgid "Feed"
 msgstr "Flux"
 
-#: data/resources/ui/window.blp:255 data/resources/ui/window.blp:314
+#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:288
 #, fuzzy
 #| msgid "No Subscriptions"
 msgid "No Subscriptions Yet"
 msgstr "Niciun abonament"
 
-#: data/resources/ui/window.blp:256 data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:231 data/resources/ui/window.blp:289
 #, fuzzy
 msgid "Subscribe to channels first"
 msgstr "Abonează-te la un canal…"
 
-#: data/resources/ui/window.blp:263
+#: data/resources/ui/window.blp:238
 msgid "Loading Videos"
 msgstr ""
 
-#: data/resources/ui/window.blp:271 data/resources/ui/window.blp:298
+#: data/resources/ui/window.blp:245 data/resources/ui/window.blp:272
 #, fuzzy
 #| msgid "No Videos Found"
 msgid "No Videos"
 msgstr "Niciun video"
 
-#: data/resources/ui/window.blp:272
+#: data/resources/ui/window.blp:246
 #, fuzzy
 #| msgctxt "accessibility"
 #| msgid "Reload"
 msgid "Try Reloading"
 msgstr "Reîncarcă"
 
-#: data/resources/ui/window.blp:281 src/gui/video_item.rs:138
+#: data/resources/ui/window.blp:255 src/gui/video_item.rs:138
 msgid "Watch Later"
 msgstr "Vizionează mai târziu"
 
-#: data/resources/ui/window.blp:299
+#: data/resources/ui/window.blp:273
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:281
 msgid "Subscriptions"
 msgstr "Abonamente"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:333
 msgid "Searching"
 msgstr ""
 
-#: data/resources/ui/window.blp:370
+#: data/resources/ui/window.blp:344
 msgid "Show"
 msgstr ""
 
-#: data/resources/ui/window.blp:377
+#: data/resources/ui/window.blp:351
 #, fuzzy
 #| msgid "No Filters"
 msgid "Manage Filters"
 msgstr "Niciun filtru"
 
-#: data/resources/ui/window.blp:383
+#: data/resources/ui/window.blp:357
 #, fuzzy
 #| msgid "No Filters"
 msgid "Toggle Filters"
 msgstr "Niciun filtru"
 
-#: data/resources/ui/window.blp:391
+#: data/resources/ui/window.blp:365
 #, fuzzy
 #| msgid "Import…"
 msgid "Import"
 msgstr "Importă…"
 
-#: data/resources/ui/window.blp:395
+#: data/resources/ui/window.blp:369
 msgid "Preferences"
 msgstr "Preferințe"
 
-#: data/resources/ui/window.blp:400
+#: data/resources/ui/window.blp:374
 msgid "Keyboard Shortcuts"
 msgstr "Taste rapide"
 
-#: data/resources/ui/window.blp:404
+#: data/resources/ui/window.blp:378
 #, fuzzy
 msgid "About Pipeline"
 msgstr "Despre Pipeline"
@@ -515,11 +531,11 @@ msgstr[0] "Eroare la analizarea unui abonament"
 msgstr[1] "Eroare la analizarea a {} abonamente"
 msgstr[2] "Eroare la analizarea a {} de abonamente"
 
-#: src/gui/channel_item.rs:86 src/gui/window.rs:242
+#: src/gui/channel_item.rs:86 src/gui/window.rs:231
 msgid "Unsubscribe"
 msgstr ""
 
-#: src/gui/channel_item.rs:91 src/gui/window.rs:244
+#: src/gui/channel_item.rs:91 src/gui/window.rs:233
 #, fuzzy
 #| msgid "Subscriptions"
 msgid "Subscribe"
@@ -530,14 +546,14 @@ msgstr "Abonamente"
 msgid "Failed to load channel data"
 msgstr "Nu s-a reușit descărcarea videoclipului"
 
-#: src/gui/channel_page.rs:250 src/gui/video_page.rs:218
+#: src/gui/channel_page.rs:249 src/gui/video_page.rs:228
 msgid "one subscriber"
 msgid_plural "{} subscribers"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/gui/preferences_dialog.rs:252
+#: src/gui/preferences_dialog.rs:254
 #, fuzzy
 #| msgid "Piped API"
 msgid "New Piped API"
@@ -609,71 +625,81 @@ msgstr ""
 msgid "Copy Video URL"
 msgstr "Niciun video"
 
-#: src/gui/video_item.rs:161
-msgid "Download"
-msgstr "Descarcă"
-
 #: src/gui/video_page.rs:70
 #, fuzzy
 msgid "Failed to spawn video player"
 msgstr "Videoclipul nu a putut fi redat"
 
-#: src/gui/video_page.rs:192
+#: src/gui/video_page.rs:193
 #, fuzzy
 msgid "Failed to populate video information"
 msgstr "Videoclipul nu a putut fi redat"
 
-#: src/gui/video_page.rs:203
+#: src/gui/video_page.rs:204
 #, fuzzy
 #| msgid "Failed to add subscription"
-msgid "Failed to channel information"
+msgid "Failed to fetch channel information"
 msgstr "Nu s-a putut adăuga abonamentul"
 
-#: src/gui/video_page.rs:227
+#: src/gui/video_page.rs:237
 msgid "Uploaded {}"
 msgstr ""
 
-#: src/gui/window.rs:72
+#: src/gui/video_page.rs:282
+#, fuzzy
+#| msgid "Watch Later"
+msgid "Remove video from Watch Later"
+msgstr "Vizionează mai târziu"
+
+#: src/gui/video_page.rs:284
+#, fuzzy
+#| msgid "Watch Later"
+msgid "Add video to Watch Later"
+msgstr "Vizionează mai târziu"
+
+#: src/gui/window.rs:78
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/gui/window.rs:219
-msgid "Remove this video from the watch-later list"
-msgstr ""
-
-#: src/gui/window.rs:221
-msgid "Add this video to the watch-later list"
-msgstr ""
-
-#: src/gui/window.rs:388
+#: src/gui/window.rs:394
 msgid "Copied URL"
 msgstr ""
 
-#: src/gui/window.rs:414
+#: src/gui/window.rs:420
 #, fuzzy
 #| msgid "Download"
 msgid "Started Download"
 msgstr "Descarcă"
 
-#: src/gui/window.rs:421
+#: src/gui/window.rs:427
 #, fuzzy
 msgid "Failed to spawn video downloader"
 msgstr "Videoclipul nu a putut fi redat"
 
-#: src/gui/window.rs:426
+#: src/gui/window.rs:432
 #, fuzzy
 #| msgid "Download"
 msgid "Finished Download"
 msgstr "Descarcă"
 
-#: src/gui/window.rs:674
+#: src/gui/window.rs:680
 #, fuzzy
 #| msgid "Failed to add subscription"
 msgid "Failed to set up application"
 msgstr "Nu s-a putut adăuga abonamentul"
+
+#, fuzzy
+#~| msgid "Copy to Clipboard"
+#~ msgid "Copy URL to Clipboard"
+#~ msgstr "Copiază în memorie"
+
+#, fuzzy
+#~| msgid "Downloader"
+#~ msgid "Download Video"
+#~ msgstr "Descărcător"
 
 #, fuzzy
 #~ msgid "Subscribe to channels"

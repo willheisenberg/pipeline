@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-08 17:08+0200\n"
+"POT-Creation-Date: 2024-11-06 10:41+0100\n"
 "PO-Revision-Date: 2024-08-31 09:09+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:275
+#: data/resources/ui/window.blp:9 src/gui/video_page.rs:319
 msgid "Pipeline"
 msgstr "Pipeline"
 
-#: data/de.schmidhuberj.tubefeeder.desktop.in.in:7
+#: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
 msgstr "Praćenje autora videa"
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:331
 #, fuzzy
 #| msgid ""
 #| "Pipeline lets you watch and download videos from YouTube and PeerTube, "
@@ -50,53 +50,65 @@ msgstr ""
 "potrebe za navigacijom kroz različite web stranice."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:336
 msgid "Pipeline allows you to:"
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:342
 msgid "Search for you favorite channels and subscribe to them."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:281
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:346
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:348
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:285
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
+msgid "Download videos for offline viewing."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
 msgid "Manage videos you want to watch later."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:354
 #, fuzzy
 #| msgid "Import subscriptions from NewPipe or YouTube"
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Uvoz pretplata s NewPipe ili YouTube stranica"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:356
+msgid ""
+"Supports YouTube, PeerTube with the possibility to extend to other platforms "
+"on request."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 #, fuzzy
 #| msgid "Loading Videos"
 msgid "Playing a Video"
 msgstr "Učitavanje videa"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:297
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:366
 #, fuzzy
 #| msgid "Search for Videos and Channels"
 msgid "Viewing Videos of a Channel"
@@ -166,11 +178,17 @@ msgstr ""
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
+#: data/resources/ui/channel_page.blp:63
+#, fuzzy
+#| msgid "Subscriptions"
+msgid "Description"
+msgstr "Pretplate"
+
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
 msgstr "Greške"
 
-#: data/resources/ui/error_dialog.blp:23
+#: data/resources/ui/error_dialog.blp:20
 msgid "Clear Errors"
 msgstr "Izbriši greške"
 
@@ -229,7 +247,7 @@ msgstr "Naslov videa"
 msgid "Channel Name"
 msgstr "Ime kanala"
 
-#: data/resources/ui/filter_dialog.blp:63
+#: data/resources/ui/filter_dialog.blp:59
 msgid "Add Filter"
 msgstr "Dodaj filtar"
 
@@ -316,12 +334,12 @@ msgstr ""
 msgid "Switch to Subscriptions Page"
 msgstr "Još nema pretplata"
 
-#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
-#: data/resources/ui/window.blp:331
+#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:149
+#: data/resources/ui/window.blp:305
 msgid "Search"
 msgstr "Pretraga"
 
-#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
+#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:40
 msgid "Go Back"
 msgstr "Idi natrag"
 
@@ -341,125 +359,123 @@ msgstr "Prikaži postavke"
 msgid "Open Menu"
 msgstr "Otvori izbornik"
 
-#: data/resources/ui/video_page.blp:45
+#: data/resources/ui/video_page.blp:49
 msgid "Video is Playing Externally"
 msgstr "Video se reproducira eksterno"
 
+#: data/resources/ui/video_page.blp:175 src/gui/video_item.rs:161
+msgid "Download"
+msgstr "Preuzmi"
+
+#: data/resources/ui/video_page.blp:193
+#, fuzzy
+#| msgid "No Videos"
+msgid "Copy Video Link"
+msgstr "Nema videa"
+
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:30
+#: data/resources/ui/window.blp:31
 msgid "Main Page"
 msgstr "Glavna stranica"
 
-#: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
+#: data/resources/ui/window.blp:57 data/resources/ui/window.blp:134
 msgid "Reload"
 msgstr "Učitaj ponovo"
 
-#: data/resources/ui/window.blp:98
-#, fuzzy
-#| msgid "Copy to Clipboard"
-msgid "Copy URL to Clipboard"
-msgstr "Kopiraj u međuspremnik"
-
-#: data/resources/ui/window.blp:106
-#, fuzzy
-#| msgid "Downloader"
-msgid "Download Video"
-msgstr "Program za preuzimanje"
-
-#: data/resources/ui/window.blp:120
+#: data/resources/ui/window.blp:91
 msgid "Video"
 msgstr "Video"
 
-#: data/resources/ui/window.blp:130
+#: data/resources/ui/window.blp:103
 msgid "Channel"
 msgstr "Kanal"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:145
+#: data/resources/ui/window.blp:118
 msgid "Sidebar"
 msgstr "Bočna traka"
 
-#: data/resources/ui/window.blp:184
+#: data/resources/ui/window.blp:156
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Primarni izbornik"
 
-#: data/resources/ui/window.blp:188
+#: data/resources/ui/window.blp:160
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Primarni izbornik"
 
-#: data/resources/ui/window.blp:213
+#: data/resources/ui/window.blp:186
 msgid "Search for Videos and Channels"
 msgstr "Traži videa i kanale"
 
-#: data/resources/ui/window.blp:228
+#: data/resources/ui/window.blp:203
 msgid "Feed"
 msgstr "Feed"
 
-#: data/resources/ui/window.blp:255 data/resources/ui/window.blp:314
+#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:288
 msgid "No Subscriptions Yet"
 msgstr "Još nema pretplata"
 
-#: data/resources/ui/window.blp:256 data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:231 data/resources/ui/window.blp:289
 msgid "Subscribe to channels first"
 msgstr "Najprije se pretplati na kanale"
 
-#: data/resources/ui/window.blp:263
+#: data/resources/ui/window.blp:238
 msgid "Loading Videos"
 msgstr "Učitavanje videa"
 
-#: data/resources/ui/window.blp:271 data/resources/ui/window.blp:298
+#: data/resources/ui/window.blp:245 data/resources/ui/window.blp:272
 msgid "No Videos"
 msgstr "Nema videa"
 
-#: data/resources/ui/window.blp:272
+#: data/resources/ui/window.blp:246
 msgid "Try Reloading"
 msgstr "Pokušaj ponovo učitati"
 
-#: data/resources/ui/window.blp:281 src/gui/video_item.rs:138
+#: data/resources/ui/window.blp:255 src/gui/video_item.rs:138
 msgid "Watch Later"
 msgstr "Gledaj kasnije"
 
-#: data/resources/ui/window.blp:299
+#: data/resources/ui/window.blp:273
 msgid "Add videos to your watch later list to display them here"
 msgstr "Dodaj videa u tvoj popis „Gledaj kasnije” da bi se ovdje prikazali"
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:281
 msgid "Subscriptions"
 msgstr "Pretplate"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:333
 msgid "Searching"
 msgstr "Pretraživanje"
 
-#: data/resources/ui/window.blp:370
+#: data/resources/ui/window.blp:344
 msgid "Show"
 msgstr "Prikaži"
 
-#: data/resources/ui/window.blp:377
+#: data/resources/ui/window.blp:351
 msgid "Manage Filters"
 msgstr "Upravljaj filtrima"
 
-#: data/resources/ui/window.blp:383
+#: data/resources/ui/window.blp:357
 msgid "Toggle Filters"
 msgstr "Uključi/Isključi filtre"
 
-#: data/resources/ui/window.blp:391
+#: data/resources/ui/window.blp:365
 #, fuzzy
 #| msgid "Import…"
 msgid "Import"
 msgstr "Uvezi …"
 
-#: data/resources/ui/window.blp:395
+#: data/resources/ui/window.blp:369
 msgid "Preferences"
 msgstr "Postavke"
 
-#: data/resources/ui/window.blp:400
+#: data/resources/ui/window.blp:374
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovni prečaci"
 
-#: data/resources/ui/window.blp:404
+#: data/resources/ui/window.blp:378
 msgid "About Pipeline"
 msgstr "O Pipeline"
 
@@ -480,11 +496,11 @@ msgstr[0] "Greška prilikom učitavanja jednog kanala"
 msgstr[1] "Greška prilikom učitavanja {} kanala"
 msgstr[2] "Greška prilikom učitavanja {} kanala"
 
-#: src/gui/channel_item.rs:86 src/gui/window.rs:242
+#: src/gui/channel_item.rs:86 src/gui/window.rs:231
 msgid "Unsubscribe"
 msgstr "Odjavi pretplatu"
 
-#: src/gui/channel_item.rs:91 src/gui/window.rs:244
+#: src/gui/channel_item.rs:91 src/gui/window.rs:233
 msgid "Subscribe"
 msgstr "Pretplati se"
 
@@ -492,14 +508,14 @@ msgstr "Pretplati se"
 msgid "Failed to load channel data"
 msgstr "Neuspjelo učitavanje podataka kanala"
 
-#: src/gui/channel_page.rs:250 src/gui/video_page.rs:218
+#: src/gui/channel_page.rs:249 src/gui/video_page.rs:228
 msgid "one subscriber"
 msgid_plural "{} subscribers"
 msgstr[0] "jedan pretplatnik"
 msgstr[1] "{} pretplatnika"
 msgstr[2] "{} pretplatnika"
 
-#: src/gui/preferences_dialog.rs:252
+#: src/gui/preferences_dialog.rs:254
 msgid "New Piped API"
 msgstr "Novo Piped API sučelje"
 
@@ -570,70 +586,86 @@ msgstr "Reproduciraj s eksternim playerom"
 msgid "Copy Video URL"
 msgstr "Nema videa"
 
-#: src/gui/video_item.rs:161
-msgid "Download"
-msgstr "Preuzmi"
-
 #: src/gui/video_page.rs:70
 #, fuzzy
 #| msgid "Play videos with any video player"
 msgid "Failed to spawn video player"
 msgstr "Reprodukcija videa s bilo kojim playerom"
 
-#: src/gui/video_page.rs:192
+#: src/gui/video_page.rs:193
 msgid "Failed to populate video information"
 msgstr "Neuspjelo popunjavanje podataka videa"
 
-#: src/gui/video_page.rs:203
+#: src/gui/video_page.rs:204
 #, fuzzy
 #| msgid "Failed to add subscription"
-msgid "Failed to channel information"
+msgid "Failed to fetch channel information"
 msgstr "Neuspjelo dodavanje pretplate"
 
-#: src/gui/video_page.rs:227
+#: src/gui/video_page.rs:237
 msgid "Uploaded {}"
 msgstr "Prenešeno {}"
 
-#: src/gui/window.rs:72
+#: src/gui/video_page.rs:282
+#, fuzzy
+#| msgid "Remove from Watch Later"
+msgid "Remove video from Watch Later"
+msgstr "Ukloni iz „Gledaj kasnije”"
+
+#: src/gui/video_page.rs:284
+#, fuzzy
+#| msgid "Remove from Watch Later"
+msgid "Add video to Watch Later"
+msgstr "Ukloni iz „Gledaj kasnije”"
+
+#: src/gui/window.rs:78
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "Jedna greška"
 msgstr[1] "{} greške"
 msgstr[2] "{} greški"
 
-#: src/gui/window.rs:219
-msgid "Remove this video from the watch-later list"
-msgstr "Ukloni ovaj video iz tvog popisa „Gledaj kasnije”"
-
-#: src/gui/window.rs:221
-msgid "Add this video to the watch-later list"
-msgstr "Dodaj ovaj video u tvoj popis „Gledaj kasnije”"
-
-#: src/gui/window.rs:388
+#: src/gui/window.rs:394
 msgid "Copied URL"
 msgstr ""
 
-#: src/gui/window.rs:414
+#: src/gui/window.rs:420
 #, fuzzy
 #| msgid "Download"
 msgid "Started Download"
 msgstr "Preuzmi"
 
-#: src/gui/window.rs:421
+#: src/gui/window.rs:427
 #, fuzzy
 #| msgid "Play videos with any video player"
 msgid "Failed to spawn video downloader"
 msgstr "Reprodukcija videa s bilo kojim playerom"
 
-#: src/gui/window.rs:426
+#: src/gui/window.rs:432
 #, fuzzy
 #| msgid "Download"
 msgid "Finished Download"
 msgstr "Preuzmi"
 
-#: src/gui/window.rs:674
+#: src/gui/window.rs:680
 msgid "Failed to set up application"
 msgstr "Neuspjelo postavljanje aplikacije"
+
+#, fuzzy
+#~| msgid "Copy to Clipboard"
+#~ msgid "Copy URL to Clipboard"
+#~ msgstr "Kopiraj u međuspremnik"
+
+#, fuzzy
+#~| msgid "Downloader"
+#~ msgid "Download Video"
+#~ msgstr "Program za preuzimanje"
+
+#~ msgid "Remove this video from the watch-later list"
+#~ msgstr "Ukloni ovaj video iz tvog popisa „Gledaj kasnije”"
+
+#~ msgid "Add this video to the watch-later list"
+#~ msgstr "Dodaj ovaj video u tvoj popis „Gledaj kasnije”"
 
 #~ msgid "Pipeline comes with several features:"
 #~ msgstr "Pipeline sadrži nekoliko značajki:"

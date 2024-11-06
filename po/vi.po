@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-08 17:08+0200\n"
+"POT-Creation-Date: 2024-11-06 10:41+0100\n"
 "PO-Revision-Date: 2024-10-07 14:16+0000\n"
 "Last-Translator: Hữu Quốc Kiệt Nguyễn <huuquockietn@gmail.com>\n"
-"Language-Team: Vietnamese <https://hosted.weblate.org/projects/"
-"schmiddi-on-mobile/pipeline/vi/>\n"
+"Language-Team: Vietnamese <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/vi/>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,11 +21,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:275
+#: data/resources/ui/window.blp:9 src/gui/video_page.rs:319
 msgid "Pipeline"
 msgstr "Pipeline"
 
-#: data/de.schmidhuberj.tubefeeder.desktop.in.in:7
+#: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
 msgstr "Theo dõi các nhà sáng tạo nội dung"
@@ -35,7 +35,7 @@ msgid "youtube;peertube;video;"
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:266
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:331
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -43,49 +43,61 @@ msgid ""
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:271
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:336
 msgid "Pipeline allows you to:"
 msgstr "Pipeline cho phép bạn:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:277
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:342
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Tìm kiếm những kênh bạn yêu thích và đăng ký chúng."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:279
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:281
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:346
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:283
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:348
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:285
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
+msgid "Download videos for offline viewing."
+msgstr ""
+
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
 msgid "Manage videos you want to watch later."
 msgstr "Quản lý các video mà bạn muốn xem sau."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:287
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:354
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Nhập dữ liệu từ NewPipe hoặc Youtube."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:293
+#. Translators: Part of the description of the application in the metainfo.
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:356
+msgid ""
+"Supports YouTube, PeerTube with the possibility to extend to other platforms "
+"on request."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
 msgstr "Phát một video"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:297
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:366
 msgid "Viewing Videos of a Channel"
 msgstr ""
 
@@ -153,11 +165,15 @@ msgstr ""
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
+#: data/resources/ui/channel_page.blp:63
+msgid "Description"
+msgstr ""
+
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
 msgstr "Lỗi"
 
-#: data/resources/ui/error_dialog.blp:23
+#: data/resources/ui/error_dialog.blp:20
 #, fuzzy
 msgid "Clear Errors"
 msgstr "Xoá lỗi"
@@ -213,7 +229,7 @@ msgstr "Tiêu đề video"
 msgid "Channel Name"
 msgstr "Tên kênh"
 
-#: data/resources/ui/filter_dialog.blp:63
+#: data/resources/ui/filter_dialog.blp:59
 msgid "Add Filter"
 msgstr ""
 
@@ -294,12 +310,12 @@ msgstr ""
 msgid "Switch to Subscriptions Page"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:177
-#: data/resources/ui/window.blp:331
+#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:149
+#: data/resources/ui/window.blp:305
 msgid "Search"
 msgstr "Tìm"
 
-#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:39
+#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:40
 msgid "Go Back"
 msgstr "Quay lại"
 
@@ -319,119 +335,119 @@ msgstr ""
 msgid "Open Menu"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:45
+#: data/resources/ui/video_page.blp:49
 msgid "Video is Playing Externally"
 msgstr ""
 
+#: data/resources/ui/video_page.blp:175 src/gui/video_item.rs:161
+msgid "Download"
+msgstr "Tải xuống"
+
+#: data/resources/ui/video_page.blp:193
+msgid "Copy Video Link"
+msgstr ""
+
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:30
+#: data/resources/ui/window.blp:31
 msgid "Main Page"
 msgstr "Trang chủ"
 
-#: data/resources/ui/window.blp:56 data/resources/ui/window.blp:161
+#: data/resources/ui/window.blp:57 data/resources/ui/window.blp:134
 msgid "Reload"
 msgstr "Tải lại"
 
-#: data/resources/ui/window.blp:98
-msgid "Copy URL to Clipboard"
-msgstr "Sao chép URL vào bảng nhớ tạm"
-
-#: data/resources/ui/window.blp:106
-msgid "Download Video"
-msgstr "Tải xuống video này"
-
-#: data/resources/ui/window.blp:120
+#: data/resources/ui/window.blp:91
 msgid "Video"
 msgstr "Video"
 
-#: data/resources/ui/window.blp:130
+#: data/resources/ui/window.blp:103
 msgid "Channel"
 msgstr "Kênh"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:145
+#: data/resources/ui/window.blp:118
 msgid "Sidebar"
 msgstr "Thanh bên"
 
-#: data/resources/ui/window.blp:184
+#: data/resources/ui/window.blp:156
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr ""
 
-#: data/resources/ui/window.blp:188
+#: data/resources/ui/window.blp:160
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr ""
 
-#: data/resources/ui/window.blp:213
+#: data/resources/ui/window.blp:186
 msgid "Search for Videos and Channels"
 msgstr ""
 
-#: data/resources/ui/window.blp:228
+#: data/resources/ui/window.blp:203
 msgid "Feed"
 msgstr ""
 
-#: data/resources/ui/window.blp:255 data/resources/ui/window.blp:314
+#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:288
 msgid "No Subscriptions Yet"
 msgstr ""
 
-#: data/resources/ui/window.blp:256 data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:231 data/resources/ui/window.blp:289
 msgid "Subscribe to channels first"
 msgstr ""
 
-#: data/resources/ui/window.blp:263
+#: data/resources/ui/window.blp:238
 msgid "Loading Videos"
 msgstr ""
 
-#: data/resources/ui/window.blp:271 data/resources/ui/window.blp:298
+#: data/resources/ui/window.blp:245 data/resources/ui/window.blp:272
 msgid "No Videos"
 msgstr ""
 
-#: data/resources/ui/window.blp:272
+#: data/resources/ui/window.blp:246
 msgid "Try Reloading"
 msgstr "Thử tải lại"
 
-#: data/resources/ui/window.blp:281 src/gui/video_item.rs:138
+#: data/resources/ui/window.blp:255 src/gui/video_item.rs:138
 msgid "Watch Later"
 msgstr "Xem sau"
 
-#: data/resources/ui/window.blp:299
+#: data/resources/ui/window.blp:273
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:281
 msgid "Subscriptions"
 msgstr ""
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:333
 msgid "Searching"
 msgstr ""
 
-#: data/resources/ui/window.blp:370
+#: data/resources/ui/window.blp:344
 msgid "Show"
 msgstr ""
 
-#: data/resources/ui/window.blp:377
+#: data/resources/ui/window.blp:351
 msgid "Manage Filters"
 msgstr ""
 
-#: data/resources/ui/window.blp:383
+#: data/resources/ui/window.blp:357
 msgid "Toggle Filters"
 msgstr ""
 
-#: data/resources/ui/window.blp:391
+#: data/resources/ui/window.blp:365
 msgid "Import"
 msgstr "Nhập"
 
-#: data/resources/ui/window.blp:395
+#: data/resources/ui/window.blp:369
 msgid "Preferences"
 msgstr "Tuỳ chọn"
 
-#: data/resources/ui/window.blp:400
+#: data/resources/ui/window.blp:374
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: data/resources/ui/window.blp:404
+#: data/resources/ui/window.blp:378
 msgid "About Pipeline"
 msgstr "Về Pipeline"
 
@@ -449,11 +465,11 @@ msgid_plural "Error loading {} channels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/channel_item.rs:86 src/gui/window.rs:242
+#: src/gui/channel_item.rs:86 src/gui/window.rs:231
 msgid "Unsubscribe"
 msgstr "Huỷ đăng ký"
 
-#: src/gui/channel_item.rs:91 src/gui/window.rs:244
+#: src/gui/channel_item.rs:91 src/gui/window.rs:233
 msgid "Subscribe"
 msgstr "Đăng ký"
 
@@ -461,13 +477,13 @@ msgstr "Đăng ký"
 msgid "Failed to load channel data"
 msgstr ""
 
-#: src/gui/channel_page.rs:250 src/gui/video_page.rs:218
+#: src/gui/channel_page.rs:249 src/gui/video_page.rs:228
 msgid "one subscriber"
 msgid_plural "{} subscribers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/preferences_dialog.rs:252
+#: src/gui/preferences_dialog.rs:254
 msgid "New Piped API"
 msgstr ""
 
@@ -532,56 +548,60 @@ msgstr ""
 msgid "Copy Video URL"
 msgstr ""
 
-#: src/gui/video_item.rs:161
-msgid "Download"
-msgstr "Tải xuống"
-
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
 msgstr ""
 
-#: src/gui/video_page.rs:192
+#: src/gui/video_page.rs:193
 msgid "Failed to populate video information"
 msgstr ""
 
-#: src/gui/video_page.rs:203
-msgid "Failed to channel information"
+#: src/gui/video_page.rs:204
+msgid "Failed to fetch channel information"
 msgstr ""
 
-#: src/gui/video_page.rs:227
+#: src/gui/video_page.rs:237
 msgid "Uploaded {}"
 msgstr ""
 
-#: src/gui/window.rs:72
+#: src/gui/video_page.rs:282
+msgid "Remove video from Watch Later"
+msgstr ""
+
+#: src/gui/video_page.rs:284
+#, fuzzy
+#| msgid "Watch Later"
+msgid "Add video to Watch Later"
+msgstr "Xem sau"
+
+#: src/gui/window.rs:78
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/window.rs:219
-msgid "Remove this video from the watch-later list"
-msgstr ""
-
-#: src/gui/window.rs:221
-msgid "Add this video to the watch-later list"
-msgstr ""
-
-#: src/gui/window.rs:388
+#: src/gui/window.rs:394
 msgid "Copied URL"
 msgstr "URL đã sao chép"
 
-#: src/gui/window.rs:414
+#: src/gui/window.rs:420
 msgid "Started Download"
 msgstr "Bắt đầu tải xuống"
 
-#: src/gui/window.rs:421
+#: src/gui/window.rs:427
 msgid "Failed to spawn video downloader"
 msgstr ""
 
-#: src/gui/window.rs:426
+#: src/gui/window.rs:432
 msgid "Finished Download"
 msgstr ""
 
-#: src/gui/window.rs:674
+#: src/gui/window.rs:680
 msgid "Failed to set up application"
 msgstr ""
+
+#~ msgid "Copy URL to Clipboard"
+#~ msgstr "Sao chép URL vào bảng nhớ tạm"
+
+#~ msgid "Download Video"
+#~ msgstr "Tải xuống video này"
