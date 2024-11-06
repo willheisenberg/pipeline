@@ -201,7 +201,7 @@ pub mod imp {
                         if let Err(e) = result {
                             log::error!("Failed to populate channel information: {}", e);
                             obj.window().display_error(
-                                gettextrs::gettext("Failed to channel information"),
+                                gettextrs::gettext("Failed to fetch channel information"),
                                 Box::new(e),
                             );
                         }
