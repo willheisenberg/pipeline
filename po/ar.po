@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-10-26 05:15+0000\n"
+"PO-Revision-Date: 2024-11-07 12:00+0000\n"
 "Last-Translator: Ahmed Mohammed <ira.traq@outlook.com>\n"
-"Language-Team: Arabic <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/ar/>\n"
+"Language-Team: Arabic <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/ar/>\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 5.8.2-dev\n"
+"X-Generator: Weblate 5.8.2\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -79,7 +79,7 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "تنزيل مقاطع الفيديو لمشاهدتها دون شبكة."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
@@ -96,7 +96,7 @@ msgstr "استيراد اشتراكاتك من NewPipe أو YouTube."
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
-msgstr ""
+msgstr "دعم منصتي يوتيوب وبيرتيوب، مع قابلية التوسع لمنصات أخرى عند الطلب."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
@@ -171,10 +171,8 @@ msgid "Stores last speed value to apply on startup"
 msgstr "يخزن آخر قيمة لمستوى السرعة كي يطبقها عند البدء"
 
 #: data/resources/ui/channel_page.blp:63
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Description"
-msgstr "الاشتراكات"
+msgstr "الوصف"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -354,10 +352,8 @@ msgid "Download"
 msgstr "نزِّل"
 
 #: data/resources/ui/video_page.blp:193
-#, fuzzy
-#| msgid "Copy Video URL"
 msgid "Copy Video Link"
-msgstr "انسخ مسار الفيديو"
+msgstr "انسِخ رابط الفيديو"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:31
@@ -577,8 +573,6 @@ msgid "Failed to populate video information"
 msgstr "تعذَّر ملئ معلومات الفيديو"
 
 #: src/gui/video_page.rs:204
-#, fuzzy
-#| msgid "Failed to channel information"
 msgid "Failed to fetch channel information"
 msgstr "تعذَّر استيراد معلومات القناة"
 
@@ -587,16 +581,12 @@ msgid "Uploaded {}"
 msgstr "رُفِع {}"
 
 #: src/gui/video_page.rs:282
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove video from Watch Later"
-msgstr "أزِل من «المشاهدة لاحقًا»"
+msgstr "أزِل الفيديو من «المشاهدة لاحقًا»"
 
 #: src/gui/video_page.rs:284
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Add video to Watch Later"
-msgstr "أزِل من «المشاهدة لاحقًا»"
+msgstr "أضِف الفيديو إلى «المشاهدة لاحقًا»"
 
 #: src/gui/window.rs:78
 msgid "One Error"
