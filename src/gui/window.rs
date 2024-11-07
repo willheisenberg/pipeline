@@ -684,6 +684,10 @@ pub mod imp {
                 self.video_list.reload();
             }
         }
+
+        fn setup_search(&self) {
+            self.search_bar.connect_entry(&self.search_entry.get());
+        }
     }
 
     #[glib::object_subclass]
@@ -716,6 +720,7 @@ pub mod imp {
     impl ObjectImpl for Window {
         fn constructed(&self) {
             self.parent_constructed();
+            self.setup_search();
             self.setup_actions(&self.obj());
 
             self.setup_client();
