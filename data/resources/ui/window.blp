@@ -67,19 +67,6 @@ Adw.NavigationPage main_page {
                 }
             }
 
-            [start]
-            Gtk.ToggleButton {
-                styles [
-                    "bookmark-button",
-                ]
-
-                tooltip-text: bind $subscribe_tooltip_text(channel_page.channel as <$TFChannel>.subscribed) as <string>;
-                icon-name: bind $subscribe_icon_name(channel_page.channel as <$TFChannel>.subscribed) as <string>;
-                active: bind channel_page.channel as <$TFChannel>.subscribed;
-                action-name: "win.subscribe";
-                visible: bind $and($is_some(channel_page.channel) as <bool>, $is_channel_visible(main_stack.visible-child-name) as <bool>) as <bool>;
-            }
-
             title-widget: Adw.WindowTitle main_title {};
         }
 

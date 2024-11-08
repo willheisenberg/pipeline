@@ -8,8 +8,6 @@ template $TFChannelPage: Gtk.Box {
     hexpand: true;
     halign: fill;
     vexpand: true;
-    margin-start: 7;
-    margin-end: 7;
     margin-top: 5;
     margin-bottom: 5;
 
@@ -25,55 +23,86 @@ template $TFChannelPage: Gtk.Box {
     //     paintable: bind template.channel as <$TFChannel>.banner;
     // }
 
-    Box {
+    Gtk.Box {
         margin-top: 6;
         margin-bottom: 6;
-        margin-start: 6;
-        margin-end: 6;
+        margin-start: 12;
+        margin-end: 12;
 
         Adw.Avatar {
             custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
             text: bind template.channel as <$TFChannel>.name;
-            size: 64;
+            size: 100;
             valign: start;
         }
 
         Box {
             orientation: vertical;
-            margin-start: 6;
+            margin-start: 12;
+            spacing: 6;
 
             Label label_author {
+                styles [
+                  "title-2"
+                ]
+
                 label: bind template.channel as <$TFChannel>.name;
-                single-line-mode: true;
+                selectable: true;
+                wrap: true;
+                wrap-mode: word_char;
+                ellipsize: end;
+                lines: 2;
                 justify: left;
                 valign: start;
                 halign: start;
+                xalign: 0.0;
             }
 
             Label label_subscribers {
+                styles [
+                  "dimmed"
+                ]
+
                 label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
                 visible: bind template.channel as <$TFChannel>.has-subscribers;
                 single-line-mode: true;
                 justify: left;
                 valign: start;
                 halign: start;
+                xalign: 0.0;
             }
 
-            Gtk.Expander {
-                label: _("Description");
-                child: Label label_description {
-                    use-markup: true;
-                    label: bind $escape_description(template.channel as <$TFChannel>.description) as <string>;
-                    wrap: true;
-                    wrap-mode: word_char;
-                    halign: start;
-                    margin-start: 6;
-                    justify: left;
-                    valign: start;
-                };
+            Gtk.Button button_subscribe {
+                styles [
+                  "pill",
+                ]
+                halign: start;
+                action-name: "win.subscribe";
+                label: bind $subscribe_label(template.channel as <$TFChannel>.subscribed) as <string>;
             }
 
         }
+    }
+
+    Gtk.Expander {
+        label: _("Description");
+        margin-start: 12;
+        margin-end: 12;
+        margin-bottom: 6;
+
+        child: Label label_description {
+            use-markup: true;
+            label: bind $escape_description(template.channel as <$TFChannel>.description) as <string>;
+            selectable: true;
+            wrap: true;
+            wrap-mode: word_char;
+            halign: start;
+            margin-top: 6;
+            margin-start: 6;
+            justify: left;
+            valign: start;
+            xalign: 0.0;
+        };
     }
 
     ScrolledWindow scrolled_window {
