@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-11-07 12:00+0000\n"
+"PO-Revision-Date: 2024-11-08 16:00+0000\n"
 "Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/et/>\n"
@@ -28,11 +28,11 @@ msgstr "Pipeline"
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "Vaata, mida videote loojad teevad"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;video;muusikavideo;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:331
@@ -41,21 +41,25 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
+"Pipeline võimaldab sul vaadata ja allalaadida videoid YouTube'i ja "
+"PeerTube'i teenustest nii, et sa ei pea ei saitide vahel klõpsima. Ekraaniga "
+"kohanduv kujundus võimaldab seda rakendust kasutada eri mõõtu ekraaniga "
+"arvutites ja nutiseadmetes."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:336
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline annab võimaluse sul:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:342
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Otsida lemmikkanaleid ja neid tellida/jälgida."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Koondada kõikide tellimuste videod ühte meediavoogu."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:346
@@ -63,6 +67,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Jätta meediavoost välja mittevajalikud kirjed, nagu näiteks lühivideod või "
+"seriaalide sisu."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:348
@@ -70,21 +76,23 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Vaadata videoid kas rakenduse sees või sulle sobiva välise meediamängijaga."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
 msgid "Download videos for offline viewing."
 msgstr ""
+"Laadida videoid alla vallasrežiimis (ehk ilma võrguühenduseta) vaatamiseks."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Hallata hiljemvaadatavaid videoid."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:354
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
+msgstr "Importida oma tellimusi YouTube'i ja PeerTube'i teenustest."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:356
@@ -92,14 +100,16 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Toetab YouTube'i ja PeerTube'i teenuseid, aga huviliste korral saab lisada "
+"teisi sarnaseid teenuseid."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
-msgstr ""
+msgstr "Esitame videot"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:366
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Vaatame kanali videoid"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -111,84 +121,88 @@ msgstr "Akna kõrgus"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr ""
+msgstr "Akna maksimaalne vaade"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr ""
+msgstr "Kasutatav meediamängija"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
-msgstr ""
+msgstr "Kasutatav allalaadimisrakendus"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The piped api url"
-msgstr ""
+msgstr "Piped'i teenuse API võrguaadress"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api urls"
-msgstr ""
+msgstr "Piped'i teenuse API võrguaadressid"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The peertube api used for searches"
-msgstr ""
+msgstr "Otsinguteks kasutatav Peertube'i API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Only show videos of yesterday."
-msgstr ""
+msgstr "Näita vaid eilseid videoid."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Remove short videos."
-msgstr ""
+msgstr "Eemalda lühivideod."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Whether the filter is enabled."
-msgstr ""
+msgstr "Kas filter on kasutusel."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
-msgstr ""
+msgstr "Teenuse tüüp, millele viimane tellimus lisati."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Kas rakenduse käivitamisel peaks andmed uuesti laadima."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Kas vaikimisi peaksime videoid vaatama välise rakendusega."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Stores last volume value to apply on startup"
 msgstr ""
+"Salvestame viimatikasutatud helivaljuse kasutamiseks järgmisel käivitusel"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Stores last speed value to apply on startup"
 msgstr ""
+"Salvestame viimatikasutatud esituskiiruse kasutamiseks järgmisel käivitusel"
 
 #: data/resources/ui/channel_page.blp:63
 msgid "Description"
-msgstr ""
+msgstr "Kirjeldus"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Vead"
 
 #: data/resources/ui/error_dialog.blp:20
 msgid "Clear Errors"
-msgstr ""
+msgstr "Eemalda vead"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:47
 msgid "General"
-msgstr ""
+msgstr "Üldised seadistused"
 
 #: data/resources/ui/filter_dialog.blp:13
 msgid ""
 "Filters are currently disabled. Those settings will not have an effect until "
 "you enable filters again."
 msgstr ""
+"Filtrid pole hetkel kasutusel. Need seadistused ei kehti seni, kuni "
+"filtreerimise uuesti sisse lülitad."
 
 #: data/resources/ui/filter_dialog.blp:18
 msgid "General Filters"
@@ -212,49 +226,49 @@ msgstr "Peida täna avaldatud videod"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Custom Filters"
-msgstr ""
+msgstr "Sinu loodud filtrid"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
-msgstr ""
+msgstr "Filtreeri videoid pealkirja ja konkreetse kanali nime alusel"
 
 #: data/resources/ui/filter_dialog.blp:51
 msgid "Video Title"
-msgstr ""
+msgstr "Video pealkiri"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
-msgstr ""
+msgstr "Kanali nimi"
 
 #: data/resources/ui/filter_dialog.blp:59
 msgid "Add Filter"
-msgstr ""
+msgstr "Lisa filter"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Laadi andmed rakenduse käivitamisel uuesti"
 
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "External Programs"
-msgstr ""
+msgstr "Välised rakendused"
 
 #: data/resources/ui/preferences_dialog.blp:21
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Vaikimisi esita videoid välise meediamängijaga"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "External Video Player"
-msgstr ""
+msgstr "Väline meediamängija"
 
 #: data/resources/ui/preferences_dialog.blp:30
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Väline meediaallalaadija"
 
 #: data/resources/ui/preferences_dialog.blp:38
 msgid "Piped APIs"
-msgstr ""
+msgstr "Piped'i APId"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid ""
@@ -264,18 +278,22 @@ msgid ""
 "public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">Instances page</a>."
 msgstr ""
+"Piped'i serverid, mille kaudu Pipeline laadib YouTube'i videoid. Põhiliselt "
+"kasutame esimesena nimetatud serverit ning järgmised on kasutusel, siis kui "
+"esimene ei toimi. Avalike API serverite loendi <a href=\"https://github.com/"
+"TeamPiped/Piped/wiki/Instances\">leiad siit lehelt</a>."
 
 #: data/resources/ui/preferences_dialog.blp:51
 msgid "Peertube Preferences"
-msgstr ""
+msgstr "Peertube'i eelistused"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
-msgstr ""
+msgstr "Otsi serverit"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Rakendus"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Bookmark Video or Subscribe to Channel"
@@ -291,7 +309,7 @@ msgstr "Esita videot või peata esitamine"
 
 #: data/resources/ui/shortcuts.blp:23
 msgid "Only when the video page is in focus"
-msgstr "Vaid siis kui video vaade on fookuses"
+msgstr "Vaid siis kui videovaade on fookuses"
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
@@ -312,7 +330,7 @@ msgstr "Lülita tellimuste lehele"
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:149
 #: data/resources/ui/window.blp:305
 msgid "Search"
-msgstr "Otsi"
+msgstr "Otsing"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:40
 msgid "Go Back"
@@ -404,195 +422,195 @@ msgstr "Videoid pole"
 
 #: data/resources/ui/window.blp:246
 msgid "Try Reloading"
-msgstr ""
+msgstr "Proovi uuesti laadimist"
 
 #: data/resources/ui/window.blp:255 src/gui/video_item.rs:138
 msgid "Watch Later"
-msgstr ""
+msgstr "Vaata hiljem"
 
 #: data/resources/ui/window.blp:273
 msgid "Add videos to your watch later list to display them here"
-msgstr ""
+msgstr "Lisa siia loendisse videod hilisemaks vaatamiseks"
 
 #: data/resources/ui/window.blp:281
 msgid "Subscriptions"
-msgstr ""
+msgstr "Tellimused"
 
 #: data/resources/ui/window.blp:333
 msgid "Searching"
-msgstr ""
+msgstr "Otsime"
 
 #: data/resources/ui/window.blp:344
 msgid "Show"
-msgstr ""
+msgstr "Näita"
 
 #: data/resources/ui/window.blp:351
 msgid "Manage Filters"
-msgstr ""
+msgstr "Halda filtreid"
 
 #: data/resources/ui/window.blp:357
 msgid "Toggle Filters"
-msgstr ""
+msgstr "Lülita filtrid sisse/välja"
 
 #: data/resources/ui/window.blp:365
 msgid "Import"
-msgstr ""
+msgstr "Impordi"
 
 #: data/resources/ui/window.blp:369
 msgid "Preferences"
-msgstr ""
+msgstr "Eelistused"
 
 #: data/resources/ui/window.blp:374
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klaviatuuri kiirklahvid"
 
 #: data/resources/ui/window.blp:378
 msgid "About Pipeline"
-msgstr ""
+msgstr "Rakenduse teave"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
-msgstr ""
+msgstr "Tundmatu kanal"
 
 #: src/backend/search_stream.rs:96
 msgid "Error searching one platform"
-msgstr ""
+msgstr "Viga ühest teenusest otsimisel"
 
 #: src/backend/video_fetcher_stream.rs:130
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Viga ühe kanali laadimisel"
+msgstr[1] "Viga {} kanali laadimisel"
 
 #: src/gui/channel_item.rs:86 src/gui/window.rs:231
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Loobu tellimusest"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:233
 msgid "Subscribe"
-msgstr ""
+msgstr "Telli"
 
 #: src/gui/channel_page.rs:34
 msgid "Failed to load channel data"
-msgstr ""
+msgstr "Kanali andmete laadimine ei õnnestunud"
 
 #: src/gui/channel_page.rs:249 src/gui/video_page.rs:228
 msgid "one subscriber"
 msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "üks tellija"
+msgstr[1] "{} tellijat"
 
 #: src/gui/preferences_dialog.rs:254
 msgid "New Piped API"
-msgstr ""
+msgstr "Uus Piped'i API"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:61
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr ""
+msgstr "{}mlrd"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:65
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr ""
+msgstr "{}mln"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:69
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr ""
+msgstr "{}tuh"
 
 #: src/gui/utility.rs:87
 msgid "{title} uploaded by {channel} on {date}"
-msgstr ""
+msgstr "{title} üleslaaditud kanalisse {channel} {date}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
-msgstr ""
+msgstr "Homme"
 
 #: src/gui/utility.rs:104
 msgid "Yesterday"
-msgstr ""
+msgstr "Eile"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
 msgid "%a, %d. %B"
-msgstr ""
+msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:110
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%d.%m.%Y"
 
 #: src/gui/video_item.rs:133
 msgid "Remove from Watch Later"
-msgstr ""
+msgstr "Eemalda hilisemate vaatamiste loendist"
 
 #: src/gui/video_item.rs:145
 msgid "Play with Internal Player"
-msgstr ""
+msgstr "Esita sisemise meediamängijaga"
 
 #: src/gui/video_item.rs:150
 msgid "Play with External Player"
-msgstr ""
+msgstr "Esita välise meediamängijaga"
 
 #: src/gui/video_item.rs:156
 msgid "Copy Video URL"
-msgstr ""
+msgstr "Kopeeri video veebiaadress"
 
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
-msgstr ""
+msgstr "Meediamängija protsessi käivitamine ei õnnestunud"
 
 #: src/gui/video_page.rs:193
 msgid "Failed to populate video information"
-msgstr ""
+msgstr "Video teabe lisamine ei õnnestunud"
 
 #: src/gui/video_page.rs:204
 msgid "Failed to fetch channel information"
-msgstr ""
+msgstr "Kanali teabe laadimine ei õnnestunud"
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
-msgstr ""
+msgstr "Üleslaaditud {}"
 
 #: src/gui/video_page.rs:282
 msgid "Remove video from Watch Later"
-msgstr ""
+msgstr "Eemalda video hilisemate vaatamiste loendist"
 
 #: src/gui/video_page.rs:284
 msgid "Add video to Watch Later"
-msgstr ""
+msgstr "Lisa video hiljem vaatamiseks"
 
 #: src/gui/window.rs:78
 msgid "One Error"
 msgid_plural "{} Errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Üks viga"
+msgstr[1] "{} viga"
 
 #: src/gui/window.rs:394
 msgid "Copied URL"
-msgstr ""
+msgstr "Veebiaadress on kopeeritud"
 
 #: src/gui/window.rs:420
 msgid "Started Download"
-msgstr ""
+msgstr "Allalaadimine algas"
 
 #: src/gui/window.rs:427
 msgid "Failed to spawn video downloader"
-msgstr ""
+msgstr "Video allalaadija protsessi käivitamine ei õnnestunud"
 
 #: src/gui/window.rs:432
 msgid "Finished Download"
-msgstr ""
+msgstr "Allalaadimine lõppes"
 
 #: src/gui/window.rs:680
 msgid "Failed to set up application"
-msgstr ""
+msgstr "Rakenduse ettevalmistamine ei õnnestunud"
