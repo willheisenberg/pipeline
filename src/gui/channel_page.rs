@@ -66,6 +66,7 @@ pub mod imp {
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
+    use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::GridView;
     use gtk::PositionType;
@@ -88,6 +89,8 @@ pub mod imp {
     pub struct ChannelPage {
         #[template_child]
         video_list: TemplateChild<GridView>,
+        #[template_child]
+        button_subscribe: TemplateChild<Button>,
 
         #[property(get, set = Self::set_channel, nullable)]
         channel: RefCell<Option<Channel>>,
@@ -251,6 +254,17 @@ pub mod imp {
                 subscribers.try_into().unwrap_or_default(),
             )
             .replace("{}", &Utility::format_number_compact(subscribers))
+        }
+
+        #[template_callback]
+        fn subscribe_label(&self, subscribed: bool) -> String {
+            if subscribed {
+                self.button_subscribe.remove_css_class("suggested-action");
+                gettextrs::gettext("Unsubscribe")
+            } else {
+                self.button_subscribe.add_css_class("suggested-action");
+                gettextrs::gettext("Subscribe")
+            }
         }
 
         #[template_callback]

@@ -217,24 +217,6 @@ pub mod imp {
         }
 
         #[template_callback(function)]
-        fn subscribe_icon_name(is_subscribed: bool) -> &'static str {
-            if is_subscribed {
-                "bookmark-toggled-symbolic"
-            } else {
-                "bookmark-untoggled-symbolic"
-            }
-        }
-
-        #[template_callback(function)]
-        fn subscribe_tooltip_text(is_subscribed: bool) -> String {
-            if is_subscribed {
-                gettextrs::gettext("Unsubscribe")
-            } else {
-                gettextrs::gettext("Subscribe")
-            }
-        }
-
-        #[template_callback(function)]
         fn refresh_button_visible_child_name(loading: bool) -> &'static str {
             if loading {
                 "spinner"
