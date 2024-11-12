@@ -1,5 +1,6 @@
 .duration-osd {
-  border-radius: 6pt;
+  border-radius: 4.5pt;
+  padding: 2px 3px;
 }
 
 /* Don't have a pressed-in look for bookmark icons as they already have a "filled" icon */
