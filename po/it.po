@@ -9,16 +9,16 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-10-05 15:15+0000\n"
-"Last-Translator: Jimmy Scionti <jimmy.scionti@gmail.com>\n"
-"Language-Team: Italian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/it/>\n"
+"PO-Revision-Date: 2024-11-16 21:00+0000\n"
+"Last-Translator: Angelo Schirinzi <muten619@hotmail.it>\n"
+"Language-Team: Italian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 5.9-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -82,7 +82,7 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Scarica i video per la visione offline."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
@@ -100,6 +100,8 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Supporta YouTube, PeerTube con possibilità di estensione ad altre "
+"piattaforme su richiesta."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
@@ -151,7 +153,7 @@ msgstr "Rimuovi Shorts."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Whether the filter is enabled."
-msgstr "Se il filstro è abilitato."
+msgstr "Se il filtro è abilitato."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
@@ -176,10 +178,8 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Ricorda la velocità di riproduzione da applicare all'avvio"
 
 #: data/resources/ui/channel_page.blp:63
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Description"
-msgstr "Iscrizioni"
+msgstr "Descrizione"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -364,10 +364,8 @@ msgid "Download"
 msgstr "Scaricati"
 
 #: data/resources/ui/video_page.blp:193
-#, fuzzy
-#| msgid "Copy Video URL"
 msgid "Copy Video Link"
-msgstr "Copia URL video"
+msgstr "Copia collegamento video"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:31
@@ -579,26 +577,20 @@ msgid "Failed to populate video information"
 msgstr "Impossibile popolare le informazioni del video"
 
 #: src/gui/video_page.rs:204
-#, fuzzy
-#| msgid "Failed to channel information"
 msgid "Failed to fetch channel information"
-msgstr "Impossibile canalizzare le informazioni"
+msgstr "Impossibile recuperare le informazioni sul canale"
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
 msgstr "Caricati {}"
 
 #: src/gui/video_page.rs:282
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove video from Watch Later"
-msgstr "Rimuovere da Guarda più tardi"
+msgstr "Rimuovi video da Guarda più tardi"
 
 #: src/gui/video_page.rs:284
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Add video to Watch Later"
-msgstr "Rimuovere da Guarda più tardi"
+msgstr "Aggiungi video a Guarda più tardi"
 
 #: src/gui/window.rs:78
 msgid "One Error"
