@@ -6,9 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Major UI improvements to the video page.
+- Major UI improvements to the channel page.
+- Minor UI improvements to duration indicators.
+
 ### Fixed
 
 - Start with the watch-later list at the top instead of the bottom.
+- Long video and channel names breaking window size on small screens.
 
 ## [2.0.3] - 2024-11-02
 
