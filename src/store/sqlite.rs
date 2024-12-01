@@ -199,7 +199,7 @@ impl Store {
     }
 
     pub fn watch_later_list(&self) -> Result<Vec<Video>, Error> {
-        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, channels.id, channels.name, avatar, banner, channels.description, subscribers FROM videos JOIN watch_later ON videos.platform = watch_later.platform AND videos.id = watch_later.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id;")?;
+        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, channels.id, channels.name, avatar, banner, channels.description, subscribers FROM videos JOIN watch_later ON videos.platform = watch_later.platform AND videos.id = watch_later.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id ORDER BY uploaded DESC;")?;
         let videos = statement.query_map([], |row| {
             Ok(Video {
                 id: VideoId {
