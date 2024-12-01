@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Start with the watch-later list at the top instead of the bottom.
 - Long video and channel names breaking window size on small screens.
+- Wrong background color for video list and channel list.
 
 ## [2.0.3] - 2024-11-02
 

@@ -24,3 +24,7 @@ clapper-gtk-seek-bar scale trough highlight {
   padding: 12px;
 }
 
+/* Default views have a background color which does not match with the window background color. Undo this background color. */
+.background-view {
+  background-color: transparent;
+}
