@@ -2,70 +2,14 @@
   description = "Follow video creators";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  inputs.nixpkgs-gnome.url = "github:NixOS/nixpkgs/gnome";
   inputs.flake-utils.url = "github:numtide/flake-utils";
 
-  outputs = { self, nixpkgs, nixpkgs-gnome, flake-utils, ... }@inputs:
+  outputs = { self, nixpkgs, flake-utils, ... }@inputs:
     (flake-utils.lib.eachDefaultSystem
       (system:
         let
           pkgs = import nixpkgs {
             inherit system;
-
-            overlays = [ (final: prev: {
-              gtuber = prev.stdenv.mkDerivation {
-                name = "gtuber";
-                version = "0.4.0";
-
-                src = prev.fetchFromGitHub {
-                  owner = "Rafostar";
-                  repo = "gtuber";
-                  rev = "f5a64d442c18ae2fa732a851ccb4859c8a45d944";
-                  hash = "sha256-Ua7wUttF7iBsP00iAV5VQiUP/svoybLOIH2vOi33cAs=";
-                };
-
-                nativeBuildInputs = [
-                  prev.meson
-                  prev.ninja
-                  prev.cmake
-                  prev.pkg-config
-                  prev.glib
-                  prev.libsoup_3
-                  prev.gobject-introspection
-                  prev.vala
-                  prev.json-glib
-                  prev.libxml2
-                  prev.gst_all_1.gstreamer prev.gst_all_1.gst-plugins-base prev.gst_all_1.gst-plugins-good prev.gst_all_1.gst-plugins-bad
-                ];
-                buildInputs = [
-                  prev.glib-networking
-                ];
-              };
-            })];
-          };
-          pkgs-gnome = import nixpkgs-gnome {
-            inherit system;
-            overlays = [ (final: prev: {
-              # Not yet released patches required, otherwise it would panic for certain usage regarding breakpoints.
-              blueprint-compiler = prev.blueprint-compiler.overrideAttrs (old: {
-                src = prev.fetchFromGitLab {
-                  domain = "gitlab.gnome.org";
-                  owner = "jwestman";
-                  repo = "blueprint-compiler";
-                  rev = "v0.14.0";
-                  hash = "sha256-pkbTxCN7LagIbOtpiUCkh40aHw6uRtalQVFa47waXjU=";
-                };
-              });
-              libadwaita = prev.libadwaita.overrideAttrs (old: {
-                src = prev.fetchFromGitLab {
-                  domain = "gitlab.gnome.org";
-                  owner = "GNOME";
-                  repo = "libadwaita";
-                  rev = "8c01db80be540aeeadfaf15b5c3a87e2900f55c1";
-                  hash = "sha256-S3SfCdTg/XPBbmLmx6a5pUFtFJ/m5o8pHCpLloVeA7g=";
-                };
-              });
-            })];
           };
           name = "pipeline";
           legacyname = "tubefeeder";
@@ -100,8 +44,8 @@
                     ]);
               };
 
-              buildInputs = with pkgs; [ pkgs-gnome.libadwaita pkgs-gnome.clapper pkgs-gnome.gst_all_1.gstreamer pkgs-gnome.gst_all_1.gst-plugins-base pkgs-gnome.gst_all_1.gst-plugins-good pkgs-gnome.gst_all_1.gst-plugins-bad gtuber pkgs-gnome.glib-networking sqlite ];
-              nativeBuildInputs = with pkgs; [ pkgs-gnome.wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext pkgs-gnome.glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl pkgs-gnome.blueprint-compiler pkgs-gnome.glib-networking ];
+              buildInputs = with pkgs; [ pkgs.libadwaita pkgs.clapper pkgs.gst_all_1.gstreamer pkgs.gst_all_1.gst-plugins-base pkgs.gst_all_1.gst-plugins-good pkgs.gst_all_1.gst-plugins-bad gtuber pkgs.glib-networking sqlite ];
+              nativeBuildInputs = with pkgs; [ pkgs.wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext pkgs.glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl pkgs.blueprint-compiler pkgs.glib-networking ];
 
               inherit name;
             };
@@ -131,16 +75,16 @@
             with pkgs;
             pkgs.mkShell {
               src = ./.;
-              buildInputs = self.packages.${system}.default.buildInputs ++ [ pkgs-gnome.glib-networking ];
-              nativeBuildInputs = self.packages.${system}.default.nativeBuildInputs ++ [ rustfmt python3 libxml2 gdb cargo-deny clippy pkgs-gnome.glib-networking sysprof ] ++ [ run check format debug prof ];
+              buildInputs = self.packages.${system}.default.buildInputs ++ [ pkgs.glib-networking ];
+              nativeBuildInputs = self.packages.${system}.default.nativeBuildInputs ++ [ rustfmt python3 libxml2 gdb cargo-deny clippy pkgs.glib-networking sysprof ] ++ [ run check format debug prof ];
               shellHook = ''
-                # export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${pkgs-gnome.glib-networking}/lib/gio/modules
+                # export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${pkgs.glib-networking}/lib/gio/modules
                 meson setup -Dprofile=development build
               '';
-              GSETTINGS_SCHEMA_DIR = "${pkgs-gnome.gtk4}/share/gsettings-schemas/${pkgs-gnome.gtk4.name}/glib-2.0/schemas/:${pkgs-gnome.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs-gnome.gsettings-desktop-schemas.name}/glib-2.0/schemas/:./build/data/";
-              GIO_MODULE_DIR="${pkgs-gnome.glib-networking}/lib/gio/modules/";
+              GSETTINGS_SCHEMA_DIR = "${pkgs.gtk4}/share/gsettings-schemas/${pkgs.gtk4.name}/glib-2.0/schemas/:${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas/:./build/data/";
+              GIO_MODULE_DIR="${pkgs.glib-networking}/lib/gio/modules/";
 
-              GDK_PIXBUF_MODULE_FILE="${pkgs-gnome.gnome._gdkPixbufCacheBuilder_DO_NOT_USE { 
+              GDK_PIXBUF_MODULE_FILE="${pkgs.gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
                                 extraLoaders = [ 
                                   pkgs.libjxl 
                                   pkgs.librsvg 
