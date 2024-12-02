@@ -3,125 +3,123 @@ using Adw 1;
 using Gdk 4.0;
 
 template $TFChannelPage: Gtk.Box {
-    orientation: vertical;
-    spacing: 8;
-    hexpand: true;
-    halign: fill;
-    vexpand: true;
-    margin-top: 5;
-    margin-bottom: 5;
+  orientation: vertical;
+  spacing: 8;
+  hexpand: true;
+  halign: fill;
+  vexpand: true;
+  margin-top: 5;
+  margin-bottom: 5;
+  // TODO
+  // Picture banner {
+  //     styles [
+  //         "card",
+  //     ]
+  //     halign: center;
+  //     valign: fill;
+  //     hexpand: true;
+  //     vexpand: true;
+  //     paintable: bind template.channel as <$TFChannel>.banner;
+  // }
+  Gtk.Box {
+    margin-top: 6;
+    margin-bottom: 6;
+    margin-start: 12;
+    margin-end: 12;
 
-    // TODO
-    // Picture banner {
-    //     styles [
-    //         "card",
-    //     ]
-    //     halign: center;
-    //     valign: fill;
-    //     hexpand: true;
-    //     vexpand: true;
-    //     paintable: bind template.channel as <$TFChannel>.banner;
-    // }
-
-    Gtk.Box {
-        margin-top: 6;
-        margin-bottom: 6;
-        margin-start: 12;
-        margin-end: 12;
-
-        Adw.Avatar {
-            custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
-            text: bind template.channel as <$TFChannel>.name;
-            size: 100;
-            valign: start;
-        }
-
-        Box {
-            orientation: vertical;
-            margin-start: 12;
-            spacing: 6;
-
-            Label label_author {
-                styles [
-                  "title-2"
-                ]
-
-                label: bind template.channel as <$TFChannel>.name;
-                selectable: true;
-                wrap: true;
-                wrap-mode: word_char;
-                ellipsize: end;
-                lines: 2;
-                justify: left;
-                valign: start;
-                halign: start;
-                xalign: 0.0;
-            }
-
-            Label label_subscribers {
-                styles [
-                  "dimmed"
-                ]
-
-                label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
-                visible: bind template.channel as <$TFChannel>.has-subscribers;
-                single-line-mode: true;
-                justify: left;
-                valign: start;
-                halign: start;
-                xalign: 0.0;
-            }
-
-            Gtk.Button button_subscribe {
-                styles [
-                  "pill",
-                ]
-                halign: start;
-                action-name: "win.subscribe";
-                label: bind $subscribe_label(template.channel as <$TFChannel>.subscribed) as <string>;
-            }
-
-        }
+    Adw.Avatar {
+      custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
+      text: bind template.channel as <$TFChannel>.name;
+      size: 100;
+      valign: start;
     }
 
-    Gtk.Expander {
-        label: _("Description");
-        margin-start: 12;
-        margin-end: 12;
-        margin-bottom: 6;
+    Box {
+      orientation: vertical;
+      margin-start: 12;
+      spacing: 6;
 
-        child: Label label_description {
-            use-markup: true;
-            label: bind $escape_description(template.channel as <$TFChannel>.description) as <string>;
-            selectable: true;
-            wrap: true;
-            wrap-mode: word_char;
-            halign: start;
-            margin-top: 6;
-            margin-start: 6;
-            justify: left;
-            valign: start;
-            xalign: 0.0;
-        };
-    }
+      Label label_author {
+        styles [
+          "title-2"
+        ]
 
-    ScrolledWindow scrolled_window {
-        hscrollbar-policy: never;
+        label: bind template.channel as <$TFChannel>.name;
+        selectable: true;
+        wrap: true;
+        wrap-mode: word_char;
+        ellipsize: end;
+        lines: 2;
+        justify: left;
         valign: start;
-        propagate-natural-height: true;
-        edge-reached => $edge_reached() swapped;
+        halign: start;
+        xalign: 0.0;
+      }
 
-        GridView video_list {
-            styles [
-                "background-view",
-            ]
+      Label label_subscribers {
+        styles [
+          "dimmed"
+        ]
 
-            vexpand: true;
-            valign: fill;
-            hexpand: true;
-            halign: fill;
-            tab-behavior: item;
-            model: bind template.model;
-        }
+        label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
+        visible: bind template.channel as <$TFChannel>.has-subscribers;
+        single-line-mode: true;
+        justify: left;
+        valign: start;
+        halign: start;
+        xalign: 0.0;
+      }
+
+      Gtk.Button button_subscribe {
+        styles [
+          "pill",
+        ]
+
+        halign: start;
+        action-name: "win.subscribe";
+        label: bind $subscribe_label(template.channel as <$TFChannel>.subscribed) as <string>;
+      }
     }
+  }
+
+  Gtk.Expander {
+    label: _("Description");
+    margin-start: 12;
+    margin-end: 12;
+    margin-bottom: 6;
+
+    child: Label label_description {
+      use-markup: true;
+      label: bind $escape_description(template.channel as <$TFChannel>.description) as <string>;
+      selectable: true;
+      wrap: true;
+      wrap-mode: word_char;
+      halign: start;
+      margin-top: 6;
+      margin-start: 6;
+      justify: left;
+      valign: start;
+      xalign: 0.0;
+    };
+  }
+
+  ScrolledWindow scrolled_window {
+    hscrollbar-policy: never;
+    valign: start;
+    propagate-natural-height: true;
+    edge-reached => $edge_reached() swapped;
+
+    GridView video_list {
+      styles [
+        "background-view",
+      ]
+
+      vexpand: true;
+      valign: fill;
+      hexpand: true;
+      halign: fill;
+      tab-behavior: item;
+      model: bind template.model;
+    }
+  }
 }
