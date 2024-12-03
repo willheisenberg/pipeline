@@ -92,109 +92,124 @@ template $TFVideoPage: Adw.Bin {
             xalign: 0;
           }
 
-          Adw.WrapBox {
-            line-spacing: 12;
-            justify: spread;
-            justify-last-line: true;
+          Adw.BreakpointBin {
+            width-request: 300;
+            height-request: 1;
 
-            Gtk.Box {
-              Gtk.Button {
-                styles [
-                  "circular"
-                ]
+            Adw.Breakpoint {
+              condition ("max-width: 500sp")
 
-                halign: start;
-                clicked => $display_channel() swapped;
+              setters {
+                box.orientation: vertical;
+                button_box.halign: start;
+              }
+            }
 
-                Box {
-                  margin-top: 6;
-                  margin-bottom: 6;
-                  margin-start: 6;
-                  margin-end: 12;
-                  spacing: 12;
+            Gtk.Box box {
+              orientation: horizontal;
+              spacing: 6;
 
-                  Adw.Avatar {
-                    custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
-                    text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-                    size: 32;
-                  }
+              Gtk.Box {
+                Gtk.Button {
+                  styles [
+                    "circular"
+                  ]
+
+                  halign: start;
+                  clicked => $display_channel() swapped;
 
                   Box {
-                    orientation: vertical;
+                    margin-top: 6;
+                    margin-bottom: 6;
+                    margin-start: 6;
+                    margin-end: 12;
+                    spacing: 12;
 
-                    Label label_author {
-                      label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-                      single-line-mode: true;
-                      ellipsize: end;
-                      max-width-chars: 30;
-                      justify: left;
-                      valign: center;
-                      halign: start;
+                    Adw.Avatar {
+                      custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
+                      text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                      size: 32;
                     }
 
                     Box {
-                      orientation: horizontal;
+                      orientation: vertical;
 
-                      Gtk.Image {
-                        resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
-                        height-request: 12;
-                        width-request: 12;
+                      Label label_author {
+                        label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                        single-line-mode: true;
+                        ellipsize: end;
+                        max-width-chars: 30;
+                        justify: left;
                         valign: center;
-                        margin-end: 6;
+                        halign: start;
                       }
 
-                      Label label_subscribers {
-                        styles [
-                          "caption",
-                          "dim-label"
-                        ]
+                      Box {
+                        orientation: horizontal;
 
-                        visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
-                        label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
-                        single-line-mode: true;
-                        justify: left;
-                        valign: start;
-                        halign: start;
+                        Gtk.Image {
+                          resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
+                          height-request: 12;
+                          width-request: 12;
+                          valign: center;
+                          margin-end: 6;
+                        }
+
+                        Label label_subscribers {
+                          styles [
+                            "caption",
+                            "dim-label"
+                          ]
+
+                          visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
+                          label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
+                          single-line-mode: true;
+                          justify: left;
+                          valign: start;
+                          halign: start;
+                        }
                       }
                     }
                   }
                 }
               }
-            }
 
-            Box {
-              valign: center;
-              spacing: 6;
+              Box button_box {
+                valign: center;
+                hexpand: true;
+                halign: end;
+                spacing: 6;
 
-              Gtk.Button {
-                styles [
-                  "pill"
-                ]
+                Gtk.Button {
+                  styles [
+                    "pill"
+                  ]
 
-                icon-name: "folder-download-symbolic";
-                tooltip-text: _("Download");
-                clicked => $download() swapped;
-              }
+                  icon-name: "folder-download-symbolic";
+                  tooltip-text: _("Download");
+                  clicked => $download() swapped;
+                }
 
-              Gtk.ToggleButton {
-                styles [
-                  "pill"
-                ]
+                Gtk.ToggleButton {
+                  styles [
+                    "pill"
+                  ]
 
-                action-name: "win.watch-later";
-                tooltip-text: bind $watch_later_tooltip_text(template.video as <$TFVideo>.watch-later) as <string>;
-                icon-name: bind $watch_later_icon_name(template.video as <$TFVideo>.watch-later) as <string>;
-                active: bind template.video as <$TFVideo>.watch-later;
-              }
+                  action-name: "win.watch-later";
+                  tooltip-text: bind $watch_later_tooltip_text(template.video as <$TFVideo>.watch-later) as <string>;
+                  icon-name: bind $watch_later_icon_name(template.video as <$TFVideo>.watch-later) as <string>;
+                  active: bind template.video as <$TFVideo>.watch-later;
+                }
 
-              Gtk.Button {
-                styles [
-                  "pill"
-                ]
+                Gtk.Button {
+                  styles [
+                    "pill"
+                  ]
 
-                icon-name: "edit-copy-symbolic";
-                tooltip-text: _("Copy Video Link");
-                clicked => $copy_to_clipboard() swapped;
+                  icon-name: "edit-copy-symbolic";
+                  tooltip-text: _("Copy Video Link");
+                  clicked => $copy_to_clipboard() swapped;
+                }
               }
             }
           }
@@ -208,87 +223,101 @@ template $TFVideoPage: Adw.Bin {
               "video-description"
             ]
 
-            Adw.WrapBox {
-              child-spacing: 12;
-              line-spacing: 4;
-              justify: spread;
-              justify-last-line: true;
+            Adw.BreakpointBin {
+              width-request: 300;
+              height-request: 1;
 
-              Label label_uploaded {
-                label: bind $format_uploaded(template.video as <$TFVideo>.uploaded-label) as <string>;
-                selectable: true;
-                single-line-mode: true;
-                justify: left;
-                halign: start;
+              Adw.Breakpoint {
+                condition ("max-width: 400sp")
 
-                styles [
-                  "heading"
-                ]
+                setters {
+                  box_info.orientation: vertical;
+                  box_numbers.halign: start;
+                }
               }
 
-              Box {
-                spacing: 12;
+              Gtk.Box box_info {
+                spacing: 6;
 
-                Box box_views {
+                Label label_uploaded {
+                  label: bind $format_uploaded(template.video as <$TFVideo>.uploaded-label) as <string>;
+                  selectable: true;
+                  single-line-mode: true;
+                  justify: left;
+                  halign: start;
+                  ellipsize: start;
+
                   styles [
-                    "dim-label"
+                    "heading"
                   ]
-
-                  visible: bind template.video as <$TFVideo>.has-views;
-                  spacing: 6;
-
-                  Image {
-                    icon-name: "eye-open-negative-filled-symbolic";
-                  }
-
-                  Label label_views {
-                    label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
-
-                    styles [
-                      "heading"
-                    ]
-                  }
                 }
 
-                Box box_likes {
-                  styles [
-                    "dim-label"
-                  ]
+                Box box_numbers {
+                  spacing: 12;
+                  halign: end;
+                  hexpand: true;
 
-                  visible: bind template.video as <$TFVideo>.has-likes;
-                  spacing: 6;
-
-                  Image {
-                    icon-name: "thumbs-up-symbolic";
-                  }
-
-                  Label label_likes {
-                    label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
-
+                  Box box_views {
                     styles [
-                      "heading"
+                      "dim-label"
                     ]
+
+                    visible: bind template.video as <$TFVideo>.has-views;
+                    spacing: 6;
+
+                    Image {
+                      icon-name: "eye-open-negative-filled-symbolic";
+                    }
+
+                    Label label_views {
+                      label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
+
+                      styles [
+                        "heading"
+                      ]
+                    }
                   }
-                }
 
-                Box box_dislikes {
-                  styles [
-                    "dim-label"
-                  ]
-
-                  visible: bind template.video as <$TFVideo>.has-dislikes;
-                  spacing: 6;
-
-                  Image {
-                    icon-name: "thumbs-down-symbolic";
-                  }
-
-                  Label label_dislikes {
-                    label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
-
+                  Box box_likes {
                     styles [
-                      "heading"
+                      "dim-label"
                     ]
+
+                    visible: bind template.video as <$TFVideo>.has-likes;
+                    spacing: 6;
+
+                    Image {
+                      icon-name: "thumbs-up-symbolic";
+                    }
+
+                    Label label_likes {
+                      label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
+
+                      styles [
+                        "heading"
+                      ]
+                    }
+                  }
+
+                  Box box_dislikes {
+                    styles [
+                      "dim-label"
+                    ]
+
+                    visible: bind template.video as <$TFVideo>.has-dislikes;
+                    spacing: 6;
+
+                    Image {
+                      icon-name: "thumbs-down-symbolic";
+                    }
+
+                    Label label_dislikes {
+                      label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
+
+                      styles [
+                        "heading"
+                      ]
+                    }
                   }
                 }
               }
