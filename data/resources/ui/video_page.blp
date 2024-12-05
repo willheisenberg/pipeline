@@ -97,7 +97,7 @@ template $TFVideoPage: Adw.Bin {
             height-request: 1;
 
             Adw.Breakpoint {
-              condition ("max-width: 500sp")
+              condition ("max-width: 450sp")
 
               setters {
                 box.orientation: vertical;
@@ -167,6 +167,7 @@ template $TFVideoPage: Adw.Bin {
                           justify: left;
                           valign: start;
                           halign: start;
+                          ellipsize: end;
                         }
                       }
                     }
