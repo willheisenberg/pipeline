@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2024-12-05
+
 ### Changed
 
 - Major UI improvements to the video page.
@@ -184,7 +186,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.3...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.4...master
+[2.0.4]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.3...v2.0.4
 [2.0.3]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.2...v2.0.3
 [2.0.2]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.1...v2.0.2
 [2.0.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/v2.0.0...v2.0.1
