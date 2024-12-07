@@ -8,5 +8,6 @@ data/resources/ui/about.blp
 *.syscap
 screenshot-aux
 .nixos-test-history
+result
 
 /subprojects/blueprint-compiler
