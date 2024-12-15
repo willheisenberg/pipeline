@@ -8,14 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2024-12-16 21:00+0000\n"
+"Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
+"Language-Team: Finnish <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.9\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -26,11 +28,11 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "Seuraa videoiden tekijöitä"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:331
@@ -101,11 +103,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "Ikkunan leveys"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "Ikkunan korkeus"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
@@ -165,22 +167,22 @@ msgstr ""
 
 #: data/resources/ui/channel_page.blp:63
 msgid "Description"
-msgstr ""
+msgstr "Kuvaus"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Virheet"
 
 #: data/resources/ui/error_dialog.blp:20
 msgid "Clear Errors"
-msgstr ""
+msgstr "Tyhjennä virheet"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:47
 msgid "General"
-msgstr ""
+msgstr "Yleiset"
 
 #: data/resources/ui/filter_dialog.blp:13
 msgid ""
@@ -190,11 +192,11 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:18
 msgid "General Filters"
-msgstr ""
+msgstr "Yleiset suodattimet"
 
 #: data/resources/ui/filter_dialog.blp:21
 msgid "Hide Short Videos"
-msgstr ""
+msgstr "Piilota lyhytvideot"
 
 #: data/resources/ui/filter_dialog.blp:22
 msgid "Hide videos shorter than one minute."
@@ -202,7 +204,7 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Videos from Today"
-msgstr ""
+msgstr "Piilota videot kuluvalta päivältä"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos which came out today"
@@ -210,7 +212,7 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Custom Filters"
-msgstr ""
+msgstr "Mukautetut suodattimet"
 
 #: data/resources/ui/filter_dialog.blp:33
 msgid ""
@@ -220,35 +222,35 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:51
 msgid "Video Title"
-msgstr ""
+msgstr "Videon nimi"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
-msgstr ""
+msgstr "Kanavan nimi"
 
 #: data/resources/ui/filter_dialog.blp:59
 msgid "Add Filter"
-msgstr ""
+msgstr "Lisää suodatin"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Lataa uudelleen käynnistyksen yhteydessä"
 
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "External Programs"
-msgstr ""
+msgstr "Ulkoiset ohjelmat"
 
 #: data/resources/ui/preferences_dialog.blp:21
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Toista ulkoisella soittimella oletusarvoisesti"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "External Video Player"
-msgstr ""
+msgstr "Ulkoinen videosoitin"
 
 #: data/resources/ui/preferences_dialog.blp:30
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Ulkoinen videon latausohjelma"
 
 #: data/resources/ui/preferences_dialog.blp:38
 msgid "Piped APIs"
@@ -265,7 +267,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:51
 msgid "Peertube Preferences"
-msgstr ""
+msgstr "Peertube-asetukset"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
@@ -273,152 +275,153 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Sovellus"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Bookmark Video or Subscribe to Channel"
-msgstr ""
+msgstr "Lisää video kirjanmerkkeihin tai tilaa kanava"
 
 #: data/resources/ui/shortcuts.blp:17
 msgid "Reload Video Feed or Channel Page"
-msgstr ""
+msgstr "Lataa uudelleen videosyöte tai kanavan sivu"
 
 #: data/resources/ui/shortcuts.blp:22
 msgid "Play or Pause the Video"
-msgstr ""
+msgstr "Toista tai keskeytä video"
 
 #: data/resources/ui/shortcuts.blp:23
 msgid "Only when the video page is in focus"
-msgstr ""
+msgstr "Vain kun kohdistus on videosivussa"
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "Sivut"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
-msgstr ""
+msgstr "Vaihda syötesivulle"
 
 #: data/resources/ui/shortcuts.blp:37
 msgid "Switch to Watch-Later Page"
-msgstr ""
+msgstr "Vaihda \"Katso myöhemmin\"-sivulle"
 
 #: data/resources/ui/shortcuts.blp:42
 msgid "Switch to Subscriptions Page"
-msgstr ""
+msgstr "Vaihda Tilaukset-sivulle"
 
 #: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:149
 #: data/resources/ui/window.blp:305
 msgid "Search"
-msgstr ""
+msgstr "Hae"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:40
 msgid "Go Back"
-msgstr ""
+msgstr "Takaisin"
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
-msgstr ""
+msgstr "Lopeta"
 
 #: data/resources/ui/shortcuts.blp:67
 msgid "Show Shortcuts"
-msgstr ""
+msgstr "Näytä pikanäppäimet"
 
 #: data/resources/ui/shortcuts.blp:72
 msgid "Show Preferences"
-msgstr ""
+msgstr "Näytä asetukset"
 
 #: data/resources/ui/shortcuts.blp:77
 msgid "Open Menu"
-msgstr ""
+msgstr "Avaa valikko"
 
 #: data/resources/ui/video_page.blp:49
 msgid "Video is Playing Externally"
-msgstr ""
+msgstr "Videota toistetaan ulkoisesti"
 
 #: data/resources/ui/video_page.blp:175 src/gui/video_item.rs:161
 msgid "Download"
-msgstr ""
+msgstr "Lataa"
 
 #: data/resources/ui/video_page.blp:193
 msgid "Copy Video Link"
-msgstr ""
+msgstr "Kopioi videolinkki"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:31
 msgid "Main Page"
-msgstr ""
+msgstr "Pääsivu"
 
 #: data/resources/ui/window.blp:57 data/resources/ui/window.blp:134
 msgid "Reload"
-msgstr ""
+msgstr "Päivitä"
 
 #: data/resources/ui/window.blp:91
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: data/resources/ui/window.blp:103
 msgid "Channel"
-msgstr ""
+msgstr "Kanava"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:118
 msgid "Sidebar"
-msgstr ""
+msgstr "Sivupalkki"
 
 #: data/resources/ui/window.blp:156
 msgctxt "accessibility"
 msgid "Primary menu"
-msgstr ""
+msgstr "Ensisijainen valikko"
 
 #: data/resources/ui/window.blp:160
 msgctxt "tooltip"
 msgid "Primary menu"
-msgstr ""
+msgstr "Ensisijainen valikko"
 
 #: data/resources/ui/window.blp:186
 msgid "Search for Videos and Channels"
-msgstr ""
+msgstr "Etsi videoita ja kanavia"
 
 #: data/resources/ui/window.blp:203
 msgid "Feed"
-msgstr ""
+msgstr "Syöte"
 
 #: data/resources/ui/window.blp:230 data/resources/ui/window.blp:288
 msgid "No Subscriptions Yet"
-msgstr ""
+msgstr "Ei tilauksia vielä"
 
 #: data/resources/ui/window.blp:231 data/resources/ui/window.blp:289
 msgid "Subscribe to channels first"
-msgstr ""
+msgstr "Tilaa kanavat ensin"
 
 #: data/resources/ui/window.blp:238
 msgid "Loading Videos"
-msgstr ""
+msgstr "Ladataan videoita"
 
 #: data/resources/ui/window.blp:245 data/resources/ui/window.blp:272
 msgid "No Videos"
-msgstr ""
+msgstr "Ei videoita"
 
 #: data/resources/ui/window.blp:246
 msgid "Try Reloading"
-msgstr ""
+msgstr "Kokeile ladata uudelleen"
 
 #: data/resources/ui/window.blp:255 src/gui/video_item.rs:138
 msgid "Watch Later"
-msgstr ""
+msgstr "Katso myöhemmin"
 
 #: data/resources/ui/window.blp:273
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
+"Lisää videoita \"Katso myöhemmin\"-listallesi, jolloin ne näkyvät täällä"
 
 #: data/resources/ui/window.blp:281
 msgid "Subscriptions"
-msgstr ""
+msgstr "Tilaukset"
 
 #: data/resources/ui/window.blp:333
 msgid "Searching"
-msgstr ""
+msgstr "Haetaan"
 
 #: data/resources/ui/window.blp:344
 msgid "Show"
@@ -426,31 +429,31 @@ msgstr ""
 
 #: data/resources/ui/window.blp:351
 msgid "Manage Filters"
-msgstr ""
+msgstr "Hallitse suodattimia"
 
 #: data/resources/ui/window.blp:357
 msgid "Toggle Filters"
-msgstr ""
+msgstr "Suodattimet päällä/pois"
 
 #: data/resources/ui/window.blp:365
 msgid "Import"
-msgstr ""
+msgstr "Tuo"
 
 #: data/resources/ui/window.blp:369
 msgid "Preferences"
-msgstr ""
+msgstr "Asetukset"
 
 #: data/resources/ui/window.blp:374
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Pikanäppäimet"
 
 #: data/resources/ui/window.blp:378
 msgid "About Pipeline"
-msgstr ""
+msgstr "Tietoja - Pipeline"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
-msgstr ""
+msgstr "Tuntematon kanava"
 
 #: src/backend/search_stream.rs:96
 msgid "Error searching one platform"
@@ -459,26 +462,26 @@ msgstr ""
 #: src/backend/video_fetcher_stream.rs:130
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Virhe ladatessa yhtä kanavaa"
+msgstr[1] "Virhe ladatessa {} kanavaa"
 
 #: src/gui/channel_item.rs:86 src/gui/window.rs:231
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Lopeta tilaus"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:233
 msgid "Subscribe"
-msgstr ""
+msgstr "Tilaa"
 
 #: src/gui/channel_page.rs:34
 msgid "Failed to load channel data"
-msgstr ""
+msgstr "Kanavan tietojen lataaminen epäonnistui"
 
 #: src/gui/channel_page.rs:249 src/gui/video_page.rs:228
 msgid "one subscriber"
 msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "yksi tilaaja"
+msgstr[1] "{} tilaajaa"
 
 #: src/gui/preferences_dialog.rs:254
 msgid "New Piped API"
@@ -513,11 +516,11 @@ msgstr ""
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
-msgstr ""
+msgstr "Huomenna"
 
 #: src/gui/utility.rs:104
 msgid "Yesterday"
-msgstr ""
+msgstr "Eilen"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
@@ -531,19 +534,19 @@ msgstr ""
 
 #: src/gui/video_item.rs:133
 msgid "Remove from Watch Later"
-msgstr ""
+msgstr "Poista \"Katso myöhemmin\"-listalta"
 
 #: src/gui/video_item.rs:145
 msgid "Play with Internal Player"
-msgstr ""
+msgstr "Toista sisäisellä soittimella"
 
 #: src/gui/video_item.rs:150
 msgid "Play with External Player"
-msgstr ""
+msgstr "Poista ulkoisella soittimella"
 
 #: src/gui/video_item.rs:156
 msgid "Copy Video URL"
-msgstr ""
+msgstr "Kopioi videon osoite"
 
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
@@ -559,29 +562,29 @@ msgstr ""
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
-msgstr ""
+msgstr "Lähetetty {}"
 
 #: src/gui/video_page.rs:282
 msgid "Remove video from Watch Later"
-msgstr ""
+msgstr "Poista video \"Katso myöhemmin\"-listalta"
 
 #: src/gui/video_page.rs:284
 msgid "Add video to Watch Later"
-msgstr ""
+msgstr "Lisää video \"Katso myöhemmin\"-listalle"
 
 #: src/gui/window.rs:78
 msgid "One Error"
 msgid_plural "{} Errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Yksi virhe"
+msgstr[1] "{} virhettä"
 
 #: src/gui/window.rs:394
 msgid "Copied URL"
-msgstr ""
+msgstr "Osoite kopioitu"
 
 #: src/gui/window.rs:420
 msgid "Started Download"
-msgstr ""
+msgstr "Lataus käynnistetty"
 
 #: src/gui/window.rs:427
 msgid "Failed to spawn video downloader"
@@ -589,7 +592,7 @@ msgstr ""
 
 #: src/gui/window.rs:432
 msgid "Finished Download"
-msgstr ""
+msgstr "Lataus valmistui"
 
 #: src/gui/window.rs:680
 msgid "Failed to set up application"
