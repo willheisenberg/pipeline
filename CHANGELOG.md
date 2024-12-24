@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Buttons and some video information being cut off in the video page on small height.
+
 ## [2.1.0] - 2024-12-05
 
 ### Changed
