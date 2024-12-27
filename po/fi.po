@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-12-16 21:00+0000\n"
+"PO-Revision-Date: 2024-12-28 09:00+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/fi/>\n"
@@ -17,13 +17,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.9\n"
+"X-Generator: Weblate 5.10-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
 #: data/resources/ui/window.blp:9 src/gui/video_page.rs:319
 msgid "Pipeline"
-msgstr ""
+msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
@@ -41,16 +41,20 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
+"Pipeline mahdollistaa videoiden katselun sekä lataamisen YouTubesta ja "
+"PeerTubesta suoraan sovelluksesta, ilman tarvetta käyttää eri sivustoja "
+"selaimella. Mukautuva käyttöliittymä asettuu mukavasti kaikenkokoisille "
+"näytöille."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:336
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipelinen avulla voit:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:342
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Etsiä suosikkikanaviasi ja tilata ne."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
@@ -95,11 +99,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
-msgstr ""
+msgstr "Videon toistaminen"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:366
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Kanavan videoiden listaus"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -115,11 +119,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr ""
+msgstr "Käytettävä toistin"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
-msgstr ""
+msgstr "Käytettävä latausohjelma"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The piped api url"
@@ -139,7 +143,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Remove short videos."
-msgstr ""
+msgstr "Poista lyhytvideot."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Whether the filter is enabled."
@@ -200,7 +204,7 @@ msgstr "Piilota lyhytvideot"
 
 #: data/resources/ui/filter_dialog.blp:22
 msgid "Hide videos shorter than one minute."
-msgstr ""
+msgstr "Piilota videot, joiden kesto on alle minuutti."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Videos from Today"
@@ -208,7 +212,7 @@ msgstr "Piilota videot kuluvalta päivältä"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos which came out today"
-msgstr ""
+msgstr "Piilota videot, jotka on julkaistu tänään"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Custom Filters"
