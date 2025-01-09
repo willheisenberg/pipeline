@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2025-01-09 01:00+0000\n"
+"PO-Revision-Date: 2025-01-10 01:09+0000\n"
 "Last-Translator: benhaotang <benhaotang@outlook.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/schmiddi-on-mobile/pipeline/zh_Hans/>\n"
@@ -56,9 +56,8 @@ msgstr "搜索并订阅您喜欢的频道。"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
-#, fuzzy
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr "将所有订阅的视频汇总到单个Feed中。"
+msgstr "将来自所有订阅的视频汇总到单个信息流中。"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:346
@@ -150,7 +149,7 @@ msgstr "筛选器是否已启用。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
-msgstr ""
+msgstr "最后一次新增订阅所用的平台类型。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether to reload when starting the application."
@@ -162,11 +161,11 @@ msgstr "是否默认使用外置播放器。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Stores last volume value to apply on startup"
-msgstr ""
+msgstr "保存上一次应用于启动的音量信息"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Stores last speed value to apply on startup"
-msgstr ""
+msgstr "保存上一次应用于启动的播放速率信息"
 
 #: data/resources/ui/channel_page.blp:63
 msgid "Description"
@@ -257,7 +256,7 @@ msgstr "外置视频下载器"
 
 #: data/resources/ui/preferences_dialog.blp:38
 msgid "Piped APIs"
-msgstr "Piped APIs"
+msgstr "Piped的API"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid ""
@@ -301,7 +300,7 @@ msgstr "仅当视频页面处于焦点时"
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "页"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
@@ -390,7 +389,7 @@ msgstr "搜索视频与频道"
 
 #: data/resources/ui/window.blp:203
 msgid "Feed"
-msgstr ""
+msgstr "资讯"
 
 #: data/resources/ui/window.blp:230 data/resources/ui/window.blp:288
 msgid "No Subscriptions Yet"
@@ -515,7 +514,7 @@ msgstr "{title}由{channel}上传于{date}"
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
