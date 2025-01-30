@@ -15,6 +15,14 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.1.1" date="2025-01-30">
+      <description translate="no">
+        <p>Fixed</p>
+        <ul>
+          <li>Buttons and some video information being cut off in the video page on small height.</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.1.0" date="2024-12-05">
       <description translate="no">
         <p>Changed</p>
