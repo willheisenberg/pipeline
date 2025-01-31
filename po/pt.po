@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2025-01-10 01:09+0000\n"
-"Last-Translator: aquila0101 <aquila.santos@ba.estudante.senai.br>\n"
+"PO-Revision-Date: 2025-02-01 13:02+0000\n"
+"Last-Translator: Bruno Fragoso <darth_signa@hotmail.com>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/pt/>\n"
 "Language: pt\n"
@@ -583,10 +583,8 @@ msgid "Uploaded {}"
 msgstr "Publicado {}"
 
 #: src/gui/video_page.rs:282
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove video from Watch Later"
-msgstr "Remover de Ver Mais Tarde"
+msgstr "Remover vídeo de Ver Mais Tarde"
 
 #: src/gui/video_page.rs:284
 msgid "Add video to Watch Later"
