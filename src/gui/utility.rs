@@ -15,16 +15,14 @@ impl Utility {
     fn or(#[rest] values: &[gtk::glib::Value]) -> bool {
         values
             .iter()
-            .map(|v| v.get::<bool>().expect("Expected boolean for argument"))
-            .any(|v| v)
+            .any(|v| v.get::<bool>().expect("Expected boolean for argument"))
     }
 
     #[template_callback]
     fn and(#[rest] values: &[gtk::glib::Value]) -> bool {
         values
             .iter()
-            .map(|v| v.get::<bool>().expect("Expected boolean for argument"))
-            .all(|v| v)
+            .all(|v| v.get::<bool>().expect("Expected boolean for argument"))
     }
 
     #[template_callback]
