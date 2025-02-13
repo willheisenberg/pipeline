@@ -11,31 +11,33 @@ license = "GPL-3.0-or-later"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-gtk = { version = "0.9.0", package = "gtk4", features = ["v4_14"] }
-gdk = { version = "0.9.0", package = "gdk4" }
-adw = { version = "0.7.0", package = "libadwaita", features = ["v1_5"]}
-glib = "0.20.0"
+gtk = { version = "0.9.5", package = "gtk4", features = ["v4_14"] }
+gdk = { version = "0.9.5", package = "gdk4" }
+adw = { version = "0.7.1", package = "libadwaita", features = ["v1_5"] }
+glib = "0.20.7"
 
-tokio = {version = "1.39.2", features = ["full"]}
-futures = "0.3.30"
-chrono = { version = "0.4.38" }
-csv = "1.3.0"
+tokio = { version = "1.43.0", features = ["full"] }
+futures = "0.3.31"
+chrono = { version = "0.4.39" }
+csv = "1.3.1"
+# Version 0.12 is already available, but requires pipeline-backend upgrades.
 reqwest = "0.11.27"
 
-log = "0.4.22"
-env_logger = "0.11.5"
+log = "0.4.25"
+env_logger = "0.11.6"
 
-once_cell = "1.19.0"
+once_cell = "1.20.3"
 
 url = { version = "2.5", features = ["serde"] }
 
-gettext-rs = { version = "0.7.0", features = ["gettext-system"] }
+gettext-rs = { version = "0.7.2", features = ["gettext-system"] }
 
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
-rusqlite = { version = "0.31", features = ["url", "chrono"] }
-rusqlite_migration = "1.2"
+# Version 0.33 is already available, but held back by `rusqlite_migration`.
+rusqlite = { version = "0.32.1", features = ["url", "chrono"] }
+rusqlite_migration = "1.3"
 
 pcore = { package = "pipeline-core", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "1b0071771bfb40abf7b462ceae65f804ef4f884d" }
 papi = { package = "pipeline-api", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend", rev = "1b0071771bfb40abf7b462ceae65f804ef4f884d" }
