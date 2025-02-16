@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-12-28 09:00+0000\n"
+"PO-Revision-Date: 2025-02-16 12:43+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/fi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.10-dev\n"
+"X-Generator: Weblate 5.10\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -258,7 +258,7 @@ msgstr "Ulkoinen videon latausohjelma"
 
 #: data/resources/ui/preferences_dialog.blp:38
 msgid "Piped APIs"
-msgstr ""
+msgstr "Piped-rajapinnat"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid ""
@@ -268,6 +268,11 @@ msgid ""
 "public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">Instances page</a>."
 msgstr ""
+"Piped-instanssit, joita Pipeline käyttää YouTube-videoiden hakuun. "
+"Ensimmäinen instanssi on ensisijainen, muut olemassa siltä varalta, että "
+"aiempi instanssi epäonnistuu. Listaa julkisista rajapinnoista ylläpidetään "
+"<a href=\"https://github.com/TeamPiped/Piped/wiki/Instances\">Instanssit-"
+"sivulla</a>."
 
 #: data/resources/ui/preferences_dialog.blp:51
 msgid "Peertube Preferences"
@@ -275,7 +280,7 @@ msgstr "Peertube-asetukset"
 
 #: data/resources/ui/preferences_dialog.blp:54
 msgid "Search Instance"
-msgstr ""
+msgstr "Hakuinstanssi"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
@@ -429,7 +434,7 @@ msgstr "Haetaan"
 
 #: data/resources/ui/window.blp:344
 msgid "Show"
-msgstr ""
+msgstr "Näytä"
 
 #: data/resources/ui/window.blp:351
 msgid "Manage Filters"
@@ -461,7 +466,7 @@ msgstr "Tuntematon kanava"
 
 #: src/backend/search_stream.rs:96
 msgid "Error searching one platform"
-msgstr ""
+msgstr "Virhe haettaessa yhdeltä alustalta"
 
 #: src/backend/video_fetcher_stream.rs:130
 msgid "Error loading one channel"
@@ -489,7 +494,7 @@ msgstr[1] "{} tilaajaa"
 
 #: src/gui/preferences_dialog.rs:254
 msgid "New Piped API"
-msgstr ""
+msgstr "Uusi Piped-rajapinta"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:61
@@ -516,7 +521,7 @@ msgstr ""
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
 msgid "%H:%M"
-msgstr ""
+msgstr "%H.%M"
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
@@ -562,7 +567,7 @@ msgstr ""
 
 #: src/gui/video_page.rs:204
 msgid "Failed to fetch channel information"
-msgstr ""
+msgstr "Kanavan tietojen noutaminen epäonnistui"
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
