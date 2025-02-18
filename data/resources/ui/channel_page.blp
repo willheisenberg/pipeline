@@ -41,7 +41,7 @@ template $TFChannelPage: Gtk.Box {
 
       Label label_author {
         styles [
-          "title-2"
+          "title-2",
         ]
 
         label: bind template.channel as <$TFChannel>.name;
@@ -58,7 +58,7 @@ template $TFChannelPage: Gtk.Box {
 
       Label label_subscribers {
         styles [
-          "dimmed"
+          "dimmed",
         ]
 
         label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;

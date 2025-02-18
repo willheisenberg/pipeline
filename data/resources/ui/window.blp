@@ -198,7 +198,7 @@ Adw.NavigationPage sidebar_page {
           [overlay]
           Gtk.ProgressBar {
             styles [
-              "osd"
+              "osd",
             ]
 
             fraction: bind video_list.model as <$TFVideoFetcherStream>.loaded-fraction;
@@ -301,7 +301,7 @@ Adw.NavigationPage sidebar_page {
           [overlay]
           Gtk.ProgressBar {
             styles [
-              "osd"
+              "osd",
             ]
 
             fraction: bind search_list.model as <$TFSearchStream>.loaded-fraction;

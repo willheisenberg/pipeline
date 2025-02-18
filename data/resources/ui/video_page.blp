@@ -42,7 +42,7 @@ template $TFVideoPage: Adw.Bin {
       Label {
         styles [
           "osd",
-          "title-1"
+          "title-1",
         ]
 
         label: _("Video is Playing Externally");
@@ -78,7 +78,7 @@ template $TFVideoPage: Adw.Bin {
 
           Label label_title {
             styles [
-              "title-1"
+              "title-1",
             ]
 
             label: bind template.video as <$TFVideo>.title;
@@ -112,7 +112,7 @@ template $TFVideoPage: Adw.Bin {
               Gtk.Box {
                 Gtk.Button {
                   styles [
-                    "circular"
+                    "circular",
                   ]
 
                   halign: start;
@@ -158,7 +158,7 @@ template $TFVideoPage: Adw.Bin {
                         Label label_subscribers {
                           styles [
                             "caption",
-                            "dim-label"
+                            "dim-label",
                           ]
 
                           visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
@@ -183,7 +183,7 @@ template $TFVideoPage: Adw.Bin {
 
                 Gtk.Button {
                   styles [
-                    "pill"
+                    "pill",
                   ]
 
                   icon-name: "folder-download-symbolic";
@@ -193,7 +193,7 @@ template $TFVideoPage: Adw.Bin {
 
                 Gtk.ToggleButton {
                   styles [
-                    "pill"
+                    "pill",
                   ]
 
                   action-name: "win.watch-later";
@@ -204,7 +204,7 @@ template $TFVideoPage: Adw.Bin {
 
                 Gtk.Button {
                   styles [
-                    "pill"
+                    "pill",
                   ]
 
                   icon-name: "edit-copy-symbolic";
@@ -221,7 +221,7 @@ template $TFVideoPage: Adw.Bin {
 
             styles [
               "card",
-              "video-description"
+              "video-description",
             ]
 
             Adw.BreakpointBin {
@@ -249,7 +249,7 @@ template $TFVideoPage: Adw.Bin {
                   ellipsize: start;
 
                   styles [
-                    "heading"
+                    "heading",
                   ]
                 }
 
@@ -260,7 +260,7 @@ template $TFVideoPage: Adw.Bin {
 
                   Box box_views {
                     styles [
-                      "dim-label"
+                      "dim-label",
                     ]
 
                     visible: bind template.video as <$TFVideo>.has-views;
@@ -274,14 +274,14 @@ template $TFVideoPage: Adw.Bin {
                       label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
 
                       styles [
-                        "heading"
+                        "heading",
                       ]
                     }
                   }
 
                   Box box_likes {
                     styles [
-                      "dim-label"
+                      "dim-label",
                     ]
 
                     visible: bind template.video as <$TFVideo>.has-likes;
@@ -295,14 +295,14 @@ template $TFVideoPage: Adw.Bin {
                       label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
 
                       styles [
-                        "heading"
+                        "heading",
                       ]
                     }
                   }
 
                   Box box_dislikes {
                     styles [
-                      "dim-label"
+                      "dim-label",
                     ]
 
                     visible: bind template.video as <$TFVideo>.has-dislikes;
@@ -316,7 +316,7 @@ template $TFVideoPage: Adw.Bin {
                       label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
 
                       styles [
-                        "heading"
+                        "heading",
                       ]
                     }
                   }
