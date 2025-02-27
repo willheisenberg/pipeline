@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-10-23 18:15+0000\n"
+"PO-Revision-Date: 2025-02-28 00:59+0000\n"
 "Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Kabyle <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/kab/>\n"
+"Language-Team: Kabyle <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/kab/>\n"
 "Language: kab\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.8.2-dev\n"
+"X-Generator: Weblate 5.10.2-rc\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -103,11 +103,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "Teɣzi n usfaylu"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "Tehri n usfaylu"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
@@ -167,7 +167,7 @@ msgstr ""
 
 #: data/resources/ui/channel_page.blp:63
 msgid "Description"
-msgstr ""
+msgstr "Aglam"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -222,15 +222,15 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:51
 msgid "Video Title"
-msgstr ""
+msgstr "Azwel n tviyutt"
 
 #: data/resources/ui/filter_dialog.blp:55
 msgid "Channel Name"
-msgstr ""
+msgstr "Isem n ubadu"
 
 #: data/resources/ui/filter_dialog.blp:59
 msgid "Add Filter"
-msgstr ""
+msgstr "Rnu imsizdeg"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -316,7 +316,7 @@ msgstr "Nadi"
 
 #: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:40
 msgid "Go Back"
-msgstr ""
+msgstr "Tuɣalin"
 
 #: data/resources/ui/shortcuts.blp:62
 msgid "Quit"
@@ -324,15 +324,15 @@ msgstr "Tuffɣa"
 
 #: data/resources/ui/shortcuts.blp:67
 msgid "Show Shortcuts"
-msgstr ""
+msgstr "Sken-d inegzumen"
 
 #: data/resources/ui/shortcuts.blp:72
 msgid "Show Preferences"
-msgstr ""
+msgstr "Sken-d ismenyifen"
 
 #: data/resources/ui/shortcuts.blp:77
 msgid "Open Menu"
-msgstr ""
+msgstr "Ldi umuɣ"
 
 #: data/resources/ui/video_page.blp:49
 msgid "Video is Playing Externally"
@@ -340,7 +340,7 @@ msgstr ""
 
 #: data/resources/ui/video_page.blp:175 src/gui/video_item.rs:161
 msgid "Download"
-msgstr ""
+msgstr "Zdem"
 
 #: data/resources/ui/video_page.blp:193
 msgid "Copy Video Link"
@@ -371,12 +371,12 @@ msgstr "Tafeggagt n yidis"
 #: data/resources/ui/window.blp:156
 msgctxt "accessibility"
 msgid "Primary menu"
-msgstr ""
+msgstr "Umuɣ agejdan"
 
 #: data/resources/ui/window.blp:160
 msgctxt "tooltip"
 msgid "Primary menu"
-msgstr ""
+msgstr "Umuɣ agejdan"
 
 #: data/resources/ui/window.blp:186
 msgid "Search for Videos and Channels"
@@ -400,7 +400,7 @@ msgstr ""
 
 #: data/resources/ui/window.blp:245 data/resources/ui/window.blp:272
 msgid "No Videos"
-msgstr ""
+msgstr "Ula d yiwet n tvidyutt"
 
 #: data/resources/ui/window.blp:246
 msgid "Try Reloading"
@@ -416,7 +416,7 @@ msgstr ""
 
 #: data/resources/ui/window.blp:281
 msgid "Subscriptions"
-msgstr ""
+msgstr "Ijerriden"
 
 #: data/resources/ui/window.blp:333
 msgid "Searching"
@@ -444,11 +444,11 @@ msgstr "Imenyafen"
 
 #: data/resources/ui/window.blp:374
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Inegzumen n unasiw"
 
 #: data/resources/ui/window.blp:378
 msgid "About Pipeline"
-msgstr ""
+msgstr "Ɣef Pipeline"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
@@ -466,7 +466,7 @@ msgstr[1] ""
 
 #: src/gui/channel_item.rs:86 src/gui/window.rs:231
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Ffeɣ seg ujerred"
 
 #: src/gui/channel_item.rs:91 src/gui/window.rs:233
 msgid "Subscribe"
@@ -511,25 +511,25 @@ msgstr ""
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
-msgstr ""
+msgstr "Azekka"
 
 #: src/gui/utility.rs:104
 msgid "Yesterday"
-msgstr ""
+msgstr "Iḍelli"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
 msgid "%a, %d. %B"
-msgstr ""
+msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:110
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%d-%m-%Y"
 
 #: src/gui/video_item.rs:133
 msgid "Remove from Watch Later"
