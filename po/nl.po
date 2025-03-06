@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-11-02 20:00+0000\n"
-"Last-Translator: Philip Goto <philip.goto@gmail.com>\n"
+"PO-Revision-Date: 2025-03-07 00:19+0000\n"
+"Last-Translator: luke <cont-misc.xm2mj@aleeas.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
 "Language: nl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 5.10.3-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -51,17 +51,17 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:336
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline laat u toe:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:342
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Zoek je favoriete kanalen en abonneer u erop."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Verzamel de video's van alle abonnementen in één feed."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:346
@@ -69,6 +69,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Filter ongewenste items uit de feed, zoals korte video's of video's uit een "
+"serie."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:348
@@ -76,23 +78,23 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Speel deze video's af in de ingebouwde videospeler of met een andere speler "
+"naar keuze."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Download video's om offline te bekijken."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Beheer video's die u later wilt bekijken."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:354
-#, fuzzy
-#| msgid "Import subscriptions from NewPipe or YouTube"
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr "Importeer abonnementen van NewPipe of YouTube"
+msgstr "Importeer uw abonnementen van NewPipe of YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:356
@@ -100,14 +102,16 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Ondersteunt YouTube, PeerTube met de mogelijkheid om uit te breiden naar "
+"andere platforms op aanvraag."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
-msgstr ""
+msgstr "Speelt een video af"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:366
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Video's van een kanaal bekijken"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -134,14 +138,12 @@ msgid "The piped api url"
 msgstr "Piped-API-URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
-#, fuzzy
-#| msgid "The piped api url"
 msgid "The piped api urls"
-msgstr "Piped-API-URL"
+msgstr "De piped urls"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The peertube api used for searches"
-msgstr ""
+msgstr "De peertube api gebruikt voor zoekopdrachten"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Only show videos of yesterday."
@@ -153,7 +155,7 @@ msgstr "Korte video's verwĳderen"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Whether the filter is enabled."
-msgstr ""
+msgstr "Of de filter is geactiveerd."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "The type of platform for which the last subscription was added."
@@ -165,21 +167,19 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Of de video automatisch af te spelen met de externe video speler."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Stores last volume value to apply on startup"
-msgstr ""
+msgstr "De laatste volumewaarde opslaan om toe te passen bij het opstarten"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Stores last speed value to apply on startup"
-msgstr ""
+msgstr "De laatste afspeelsnelheid opslaan om toe te passen bij het opstarten"
 
 #: data/resources/ui/channel_page.blp:63
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Description"
-msgstr "Abonnementen"
+msgstr "Omschrijving"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -201,6 +201,8 @@ msgid ""
 "Filters are currently disabled. Those settings will not have an effect until "
 "you enable filters again."
 msgstr ""
+"Filters zijn uitgeschakeld. Deze instellingen hebben geen effect totdat je "
+"filters inschakelt."
 
 #: data/resources/ui/filter_dialog.blp:18
 msgid "General Filters"
@@ -211,20 +213,16 @@ msgid "Hide Short Videos"
 msgstr "Korte video's verbergen"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Removes all videos shorter than 1 minute"
 msgid "Hide videos shorter than one minute."
-msgstr "Verwijdert alle video's korter dan 1 minuut"
+msgstr "Verstop alle video's korter dan één minuut."
 
 #: data/resources/ui/filter_dialog.blp:26
-#, fuzzy
-#| msgid "Show only Videos from Yesterday"
 msgid "Hide Videos from Today"
-msgstr "Alleen video's van gisteren tonen"
+msgstr "Verberg video's van vandaag"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos which came out today"
-msgstr ""
+msgstr "Verberg video's die vandaag zijn uitgekomen"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Custom Filters"
@@ -235,6 +233,8 @@ msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
+"Filter video's uit die een bepaalde titel bevatten en zijn geüpload door een "
+"bepaalde kanaalnaam"
 
 #: data/resources/ui/filter_dialog.blp:51
 msgid "Video Title"
@@ -250,7 +250,7 @@ msgstr "Filter toevoegen"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Herlaad tijdens het opstarten"
 
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "External Programs"
@@ -258,15 +258,15 @@ msgstr "Externe apps"
 
 #: data/resources/ui/preferences_dialog.blp:21
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Automatisch met externe speler afspelen"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "External Video Player"
-msgstr ""
+msgstr "Externe videospeler"
 
 #: data/resources/ui/preferences_dialog.blp:30
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Externe video-downloader"
 
 #: data/resources/ui/preferences_dialog.blp:38
 msgid "Piped APIs"
@@ -280,6 +280,11 @@ msgid ""
 "public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">Instances page</a>."
 msgstr ""
+"De Piped instanties die Pipeline zal gebruiken om YouTube-video's op te "
+"halen. De eerste instantie zal primair worden gebruikt, terwijl de andere "
+"instanties reserve zijn voor het geval dat de vorige instanties allemaal "
+"faalden. Voor een volledige lijst van openbare API's, zie de <a href="
+"\"https://github.com/TeamPiped/Piped/wiki/Instances\"> Instances pagina</a>."
 
 #: data/resources/ui/preferences_dialog.blp:51
 msgid "Peertube Preferences"
