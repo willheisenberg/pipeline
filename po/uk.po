@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-11-06 10:41+0100\n"
-"PO-Revision-Date: 2024-10-18 10:16+0000\n"
-"Last-Translator: GolfNovemberUniform <standard-0010@proton.me>\n"
-"Language-Team: Ukrainian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/uk/>\n"
+"PO-Revision-Date: 2025-03-27 02:31+0000\n"
+"Last-Translator: Roma <roma.shulha@gmail.com>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.8-rc\n"
+"X-Generator: Weblate 5.11-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
@@ -80,7 +80,7 @@ msgstr "Переглядати відео як у вбудованому пле�
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Завантажити відео для офлайн перегляду."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
@@ -98,6 +98,8 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Підтримує YouTube, PeerTube з можливістю до розширення на інші платформи за "
+"запитом."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
 msgid "Playing a Video"
@@ -172,10 +174,8 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Зберігає останнє значення швидкості для застосування при запуску"
 
 #: data/resources/ui/channel_page.blp:63
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Description"
-msgstr "Підписки"
+msgstr "Опис"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -358,10 +358,8 @@ msgid "Download"
 msgstr "Завантажити"
 
 #: data/resources/ui/video_page.blp:193
-#, fuzzy
-#| msgid "Copy Video URL"
 msgid "Copy Video Link"
-msgstr "Зкопіювати URL-адресу відео"
+msgstr "Скопіювати посилання на відео"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:31
@@ -510,19 +508,19 @@ msgstr "Новий Piped API"
 #: src/gui/utility.rs:61
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr ""
+msgstr "{}млрд"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:65
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr ""
+msgstr "{}млн."
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:69
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr ""
+msgstr "{}тис."
 
 #: src/gui/utility.rs:87
 msgid "{title} uploaded by {channel} on {date}"
@@ -531,7 +529,7 @@ msgstr "{title} опубліковано {channel} {date}"
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:100
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:102
 msgid "Tomorrow"
@@ -544,12 +542,12 @@ msgstr "Вчора"
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:107
 msgid "%a, %d. %B"
-msgstr ""
+msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:110
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%d-%m-%Y"
 
 #: src/gui/video_item.rs:133
 msgid "Remove from Watch Later"
@@ -565,39 +563,31 @@ msgstr "Відтворити через зовнішній програвач"
 
 #: src/gui/video_item.rs:156
 msgid "Copy Video URL"
-msgstr "Зкопіювати URL-адресу відео"
+msgstr "Скопіювати посилання на відео"
 
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
 msgstr "Не вдалося запустити програвач відео"
 
 #: src/gui/video_page.rs:193
-#, fuzzy
-#| msgid "Failed to Play Video"
 msgid "Failed to populate video information"
-msgstr "Не вдалося відтворити відео"
+msgstr "Не вдалося заповнити інформацію про відео"
 
 #: src/gui/video_page.rs:204
-#, fuzzy
-#| msgid "Failed to add subscription"
 msgid "Failed to fetch channel information"
-msgstr "Failed to channel information"
+msgstr "Не вдалося отримати інформацію про канал"
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
 msgstr "Відвантажено {}"
 
 #: src/gui/video_page.rs:282
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove video from Watch Later"
-msgstr "Видалити зі списку \"Переглянути пізніше\""
+msgstr "Видалити відео зі списку \"Переглянути пізніше\""
 
 #: src/gui/video_page.rs:284
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Add video to Watch Later"
-msgstr "Видалити зі списку \"Переглянути пізніше\""
+msgstr "Додати до списку \"Переглянути пізніше\""
 
 #: src/gui/window.rs:78
 msgid "One Error"
