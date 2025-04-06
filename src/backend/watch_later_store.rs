@@ -24,7 +24,13 @@ impl WatchLaterStore {
     pub fn toggle(&self, video: Video) -> bool {
         let mut videos = self.imp().videos.borrow_mut();
 
-        let index = videos.binary_search_by(|v| v.uploaded().cmp(&video.uploaded()).reverse());
+        let index = videos.binary_search_by(|v| {
+            v.uploaded()
+                .cmp(&video.uploaded())
+                .then_with(|| v.id().id.cmp(&video.id().id))
+                .then_with(|| v.platform().cmp(&video.platform()))
+                .reverse()
+        });
         match index {
             Ok(index) => {
                 videos.remove(index);
