@@ -120,7 +120,7 @@ pub fn load_watch_later() -> Result<Vec<Video>, Box<dyn std::error::Error>> {
                 .ok_or("cannot parse video id")?,
             "peertube" => url
                 .path_segments()
-                .and_then(|s| s.last())
+                .and_then(|mut s| s.next_back())
                 .ok_or("cannot parse video id")?
                 .to_owned(),
             _ => continue,

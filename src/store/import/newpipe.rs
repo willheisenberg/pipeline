@@ -28,7 +28,11 @@ pub fn from_newpipe_json(file: File) -> Result<Vec<Channel>, Box<dyn std::error:
         let channel = match subscription.service_id {
             // YouTube
             0 => {
-                if let Some(id) = subscription.url.path_segments().and_then(|i| i.last()) {
+                if let Some(id) = subscription
+                    .url
+                    .path_segments()
+                    .and_then(|mut i| i.next_back())
+                {
                     Some(Channel {
                         id: ChannelId {
                             id: id.to_owned(),
@@ -52,7 +56,10 @@ pub fn from_newpipe_json(file: File) -> Result<Vec<Channel>, Box<dyn std::error:
             3 => {
                 if let (Some(host), Some(id)) = (
                     subscription.url.host_str(),
-                    subscription.url.path_segments().and_then(|i| i.last()),
+                    subscription
+                        .url
+                        .path_segments()
+                        .and_then(|mut i| i.next_back()),
                 ) {
                     Some(Channel {
                         id: ChannelId {
