@@ -76,7 +76,7 @@
             pkgs.mkShell {
               src = ./.;
               buildInputs = self.packages.${system}.default.buildInputs ++ [ pkgs.glib-networking ];
-              nativeBuildInputs = self.packages.${system}.default.nativeBuildInputs ++ [ rustfmt python3 libxml2 gdb cargo-deny clippy pkgs.glib-networking sysprof ] ++ [ run check format debug prof ];
+              nativeBuildInputs = self.packages.${system}.default.nativeBuildInputs ++ [ rustfmt python3 libxml2 gdb cargo-deny clippy pkgs.glib-networking sysprof pkgs.md4c ] ++ [ run check format debug prof ];
               shellHook = ''
                 # export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${pkgs.glib-networking}/lib/gio/modules
                 meson setup -Dprofile=development build
