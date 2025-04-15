@@ -92,7 +92,7 @@ pub mod imp {
     use crate::backend::{
         Channel, Client, PlayType, SearchStream, SubscriptionsStore, Video, VideoFetcherStream,
     };
-    use crate::config::{self, APP_ID, PROFILE};
+    use crate::config::{self, BASE_ID, PROFILE};
     use crate::gspawn;
     use crate::gui::channel_item::ChannelItem;
     use crate::gui::channel_page::ChannelPage;
@@ -191,7 +191,7 @@ pub mod imp {
 
                 errors: Default::default(),
 
-                settings: gtk::gio::Settings::new(APP_ID),
+                settings: gtk::gio::Settings::new(BASE_ID),
 
                 breakpoint_collapsed: Default::default(),
                 client: Default::default(),

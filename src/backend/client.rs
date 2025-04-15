@@ -462,7 +462,7 @@ mod imp {
                 subscriptions_store: Default::default(),
                 watch_later_store: Default::default(),
                 filter_store: Default::default(),
-                settings: Settings::new(crate::config::APP_ID),
+                settings: Settings::new(crate::config::BASE_ID),
             }
         }
     }

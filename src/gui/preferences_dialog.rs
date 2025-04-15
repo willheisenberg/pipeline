@@ -365,7 +365,7 @@ pub mod imp {
                 switch_reload_on_startup: Default::default(),
                 piped_api_urls: Default::default(),
                 entry_peertube_search_api: Default::default(),
-                settings: Settings::new(crate::config::APP_ID),
+                settings: Settings::new(crate::config::BASE_ID),
             }
         }
 

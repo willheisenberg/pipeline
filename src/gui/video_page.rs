@@ -129,7 +129,7 @@ pub mod imp {
     use crate::backend::Channel;
     use crate::backend::Client;
     use crate::backend::Video;
-    use crate::config::APP_ID;
+    use crate::config::BASE_ID;
     use crate::gspawn;
     use crate::gui::utility::Utility;
 
@@ -162,7 +162,7 @@ pub mod imp {
                 fullscreened: Default::default(),
                 external: Default::default(),
                 client: Default::default(),
-                settings: gtk::gio::Settings::new(APP_ID),
+                settings: gtk::gio::Settings::new(BASE_ID),
             }
         }
     }

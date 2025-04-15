@@ -38,6 +38,6 @@
   <gresource prefix="/de/schmidhuberj/tubefeeder/">
     <file compressed="true">style.css</file>
 
-    <file preprocess="xml-stripblanks" alias="de.schmidhuberj.tubefeeder.metainfo.xml">de.schmidhuberj.tubefeeder.metainfo.xml</file>
+    <file preprocess="xml-stripblanks">@app-id@.metainfo.xml</file>
   </gresource>
 </gresources>

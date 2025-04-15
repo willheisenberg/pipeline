@@ -41,7 +41,7 @@ pub mod imp {
     use crate::backend::Client;
     use crate::backend::PlayType;
     use crate::backend::Video;
-    use crate::config::APP_ID;
+    use crate::config::BASE_ID;
     use crate::gui::utility::Utility;
 
     #[derive(CompositeTemplate, Properties)]
@@ -66,7 +66,7 @@ pub mod imp {
                 popover_menu: Default::default(),
                 video: Default::default(),
                 client: Default::default(),
-                settings: gtk::gio::Settings::new(APP_ID),
+                settings: gtk::gio::Settings::new(BASE_ID),
             }
         }
     }

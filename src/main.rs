@@ -7,7 +7,7 @@ use gtk::{prelude::GtkWindowExt, prelude::RootExt, CssProvider};
 use once_cell::sync::Lazy;
 
 mod config;
-use self::config::{APP_ID, GETTEXT_PACKAGE, LOCALEDIR, RESOURCES_BYTES};
+use self::config::{APP_ID, GETTEXT_PACKAGE, LOCALEDIR, RESOURCES_BYTES, RESOURCES_PATH};
 
 mod backend;
 mod gui;
@@ -113,7 +113,10 @@ fn main() {
     glib::setenv("CLAPPER_USE_PLAYBIN3", "1", false).unwrap();
     clapper::init().expect("Failed to initialize clapper");
 
-    let app = gtk::Application::builder().application_id(APP_ID).build();
+    let app = gtk::Application::builder()
+        .application_id(APP_ID)
+        .resource_base_path(RESOURCES_PATH)
+        .build();
     app.connect_activate(build_ui);
     app.run();
 }
