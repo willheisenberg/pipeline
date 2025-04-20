@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Videos with the same uploaded timestamp replacing each other in the watch-later list.
 
+### Chores
+
+- Updated the Piped API list to add more APIs.
+
 ## [2.1.1] - 2025-01-30
 
 ### Fixed

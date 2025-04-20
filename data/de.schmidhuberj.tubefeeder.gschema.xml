@@ -26,7 +26,7 @@
       <summary>The piped api url</summary>
     </key>
     <key name="piped-api-urls" type="as">
-      <default>["https://pipedapi.kavin.rocks", "https://pipedapi-libre.kavin.rocks"]</default>
+      <default>["https://pipedapi.kavin.rocks", "https://pipedapi-libre.kavin.rocks", "https://pipedapi.leptons.xyz", "https://pipedapi.nosebs.ru", "https://pipedapi.adminforge.de", "https://api.piped.yt/", "https://piapi.ggtyler.dev/", "https://pipedapi.ducks.party/", "https://pipedapi.reallyaweso.me/", "https://api.piped.private.coffee/", "https://pipedapi.orangenet.cc/"]</default>
       <summary>The piped api urls</summary>
     </key>
     <key name="peertube-search-api" type="s">
