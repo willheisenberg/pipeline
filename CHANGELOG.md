@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Make Piped requests distributed among all instances in the instance list.
+  This should speed up refreshing the feed a lot.
+
 ### Fixed
 
 - Videos with the same uploaded timestamp replacing each other in the watch-later list.

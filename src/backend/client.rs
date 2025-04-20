@@ -161,6 +161,7 @@ impl Client {
                 .into_iter()
                 .flat_map(|u| Url::parse(&u).ok())
                 .collect(),
+            ppiped::RequestOrder::Random,
         );
         let peertube = ppeertube::PeertubeProvider::new(
             client,

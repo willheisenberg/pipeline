@@ -38,7 +38,7 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
 
     Adw.PreferencesGroup {
       title: _("Piped APIs");
-      description: _("The Piped instances Pipeline will use to fetch YouTube videos from. The first instance will be primarily used, while the other instances are fallbacks in case the previous instances all failed. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>.");
+      description: _("The Piped instances Pipeline will use to fetch YouTube videos from. The requests will be balanced across all listed instances. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>.");
 
       ListBox piped_api_urls {
         styles [
