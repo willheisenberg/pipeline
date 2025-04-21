@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Option to automatically update the Piped instance list on every startup.
+
 ## [2.2.1] - 2025-04-20
 
 ## [2.2.0] - 2025-04-20

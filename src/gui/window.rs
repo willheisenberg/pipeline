@@ -655,16 +655,23 @@ pub mod imp {
         fn setup_client(&self) {
             let obj = self.obj();
             let client = obj.client();
-
             let res = client.setup();
+
             if let Err(e) = res {
                 log::error!("Error setting up the client: {}", e);
                 obj.display_error(gettextrs::gettext("Failed to set up application"), e);
             }
 
-            if self.settings.boolean("reload-on-startup") {
-                self.video_list.reload();
-            }
+            gspawn!(clone!(
+                #[weak(rename_to = s)]
+                self,
+                async move {
+                    s.obj().client().setup_async().await;
+                    if s.settings.boolean("reload-on-startup") {
+                        s.video_list.reload();
+                    }
+                }
+            ));
         }
 
         fn setup_search(&self) {

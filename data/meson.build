@@ -45,7 +45,8 @@ if appstream_cli.found()
 
 
 # Compile schemas
-gnome.compile_schemas(build_by_default: true)
+settings_schemas = [ '@0@.gschema.xml'.format(base_id) ]
+gnome.compile_schemas(depend_files: files(settings_schemas))
 install_data('@0@.gschema.xml'.format(base_id),
   install_dir: join_paths(get_option('datadir'), 'glib-2.0/schemas')
 )
