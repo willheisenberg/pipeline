@@ -243,6 +243,19 @@ pub mod imp {
 
             let apis: Vec<String> = self.settings.get("piped-api-urls");
 
+            let automatic_row = SwitchRow::builder()
+                .title(gettextrs::gettext("Automatically Manage Instances"))
+                .build();
+            self.piped_api_urls.append(&automatic_row);
+            self.settings
+                .bind(
+                    "piped-automatically-manage-instances",
+                    &automatic_row,
+                    "active",
+                )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+
             for api in apis {
                 if let Ok(url) = Url::parse(&api) {
                     let row = self.create_piped_row(url);
@@ -254,6 +267,15 @@ pub mod imp {
                 .title(gettextrs::gettext("New Piped API"))
                 .show_apply_button(true)
                 .build();
+
+            automatic_row.connect_active_notify(clone!(
+                #[weak(rename_to = s)]
+                self,
+                move |_| {
+                    s.piped_automatic_changed();
+                }
+            ));
+
             create_new_row.connect_apply(clone!(
                 #[weak(rename_to = s)]
                 self,
@@ -261,6 +283,7 @@ pub mod imp {
                     let text = create_new_row.text();
                     if let Ok(url) = Url::parse(&text) {
                         let row = s.create_piped_row(url);
+
                         s.piped_api_urls.remove(create_new_row);
                         s.piped_api_urls.append(&row);
                         s.piped_api_urls.append(create_new_row);
@@ -281,13 +304,28 @@ pub mod imp {
             self.piped_api_urls.append(&create_new_row);
 
             self.piped_apis_updated();
+            self.piped_automatic_changed();
+        }
+
+        fn piped_automatic_changed(&self) {
+            let automatic = self
+                .settings
+                .boolean("piped-automatically-manage-instances");
+
+            // Skip one child, that is the "automatic" switch.
+            let mut child = self.piped_api_urls.first_child().unwrap().next_sibling();
+            while let Some(row) = child {
+                row.set_visible(!automatic);
+                child = row.next_sibling();
+            }
         }
 
         fn piped_apis_updated(&self) {
             let mut urls = vec![];
 
             let mut n_action_rows = 0;
-            let mut child = self.piped_api_urls.first_child();
+            // Skip one child, that is the "automatic" switch.
+            let mut child = self.piped_api_urls.first_child().unwrap().next_sibling();
             while let Some(row) = child {
                 if let Some(action_row) = row.dynamic_cast_ref::<ActionRow>() {
                     n_action_rows += 1;

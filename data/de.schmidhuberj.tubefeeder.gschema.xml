@@ -25,6 +25,10 @@
       <default>"https://pipedapi.kavin.rocks"</default>
       <summary>The piped api url</summary>
     </key>
+    <key name="piped-automatically-manage-instances" type="b">
+      <default>true</default>
+      <summary>Automatically manage Piped instances.</summary>
+    </key>
     <key name="piped-api-urls" type="as">
       <default>["https://pipedapi.kavin.rocks", "https://pipedapi-libre.kavin.rocks", "https://pipedapi.leptons.xyz", "https://pipedapi.nosebs.ru", "https://pipedapi.adminforge.de", "https://api.piped.yt/", "https://piapi.ggtyler.dev/", "https://pipedapi.ducks.party/", "https://pipedapi.reallyaweso.me/", "https://api.piped.private.coffee/", "https://pipedapi.orangenet.cc/"]</default>
       <summary>The piped api urls</summary>

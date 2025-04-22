@@ -1698,7 +1698,7 @@ dependencies = [
 [[package]]
 name = "pipeline-api"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=523fb04b877248c39607531a8963ff816c5615f1#523fb04b877248c39607531a8963ff816c5615f1"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=fb3e2187ce836b87dd04af4e1702d3708ac78b86#fb3e2187ce836b87dd04af4e1702d3708ac78b86"
 dependencies = [
  "futures",
  "log",
@@ -1708,7 +1708,7 @@ dependencies = [
 [[package]]
 name = "pipeline-core"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=523fb04b877248c39607531a8963ff816c5615f1#523fb04b877248c39607531a8963ff816c5615f1"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=fb3e2187ce836b87dd04af4e1702d3708ac78b86#fb3e2187ce836b87dd04af4e1702d3708ac78b86"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1719,7 +1719,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-peertube"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=523fb04b877248c39607531a8963ff816c5615f1#523fb04b877248c39607531a8963ff816c5615f1"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=fb3e2187ce836b87dd04af4e1702d3708ac78b86#fb3e2187ce836b87dd04af4e1702d3708ac78b86"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1727,14 +1727,13 @@ dependencies = [
  "pipeline-core",
  "reqwest",
  "serde",
- "serde_json",
  "url",
 ]
 
 [[package]]
 name = "pipeline-provider-piped"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=523fb04b877248c39607531a8963ff816c5615f1#523fb04b877248c39607531a8963ff816c5615f1"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend?rev=fb3e2187ce836b87dd04af4e1702d3708ac78b86#fb3e2187ce836b87dd04af4e1702d3708ac78b86"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1744,6 +1743,7 @@ dependencies = [
  "pipeline-core",
  "rand",
  "reqwest",
+ "serde",
  "tokio",
  "url",
 ]

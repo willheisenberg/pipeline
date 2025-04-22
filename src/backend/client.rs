@@ -86,13 +86,15 @@ impl Client {
             .flags(SettingsBindFlags::DEFAULT)
             .build();
 
-        gspawn!(clone!(
-            #[strong(rename_to = s)]
-            self,
-            async move { s.update_internal().await }
-        ));
-
         Ok(())
+    }
+
+    pub async fn setup_async(&self) {
+        let settings = &self.imp().settings;
+        if settings.boolean("piped-automatically-manage-instances") {
+            self.refresh_piped_instances().await;
+        }
+        self.update_internal().await;
     }
 
     pub fn cleanup(&self) -> Result<(), Box<dyn std::error::Error>> {
@@ -142,27 +144,51 @@ impl Client {
         Ok(())
     }
 
-    async fn update_internal(&self) {
-        let settings = &self.imp().settings;
-        let piped_apis: Vec<String> = settings.get("piped-api-urls");
-        let peertube_search_api: String = settings.get("peertube-search-api");
-
-        // TODO: Some kind of error when anything is not a valid URL?
-
+    async fn refresh_piped_instances(&self) {
         let client = self
             .imp()
             .reqwest_client
             .borrow()
             .clone()
             .expect("Client to be set up");
-        let piped = ppiped::PipedProvider::new(
-            client.clone(),
-            piped_apis
-                .into_iter()
-                .flat_map(|u| Url::parse(&u).ok())
-                .collect(),
-            ppiped::RequestOrder::Random,
-        );
+        let settings = &self.imp().settings;
+
+        if let Ok(instances) =
+            tspawn!(async move { ppiped::PipedProvider::find_instances(&client).await })
+                .await
+                .expect("Failed to spawn tokio")
+        {
+            let instances_string = instances.iter().map(|u| u.as_str()).collect::<Vec<_>>();
+            log::info!(
+                "Updating the Piped instance list to: {:?}.",
+                instances_string
+            );
+            let _ = settings.set("piped-api-urls", instances_string);
+        } else {
+            log::warn!("Failed to fetch Piped the instance list. Using the previously saved instance list.");
+        }
+    }
+
+    async fn update_internal(&self) {
+        log::trace!("Updating the internal providers");
+        let settings = &self.imp().settings;
+        let client = self
+            .imp()
+            .reqwest_client
+            .borrow()
+            .clone()
+            .expect("Client to be set up");
+
+        // TODO: Some kind of error when anything is not a valid URL?
+        let piped_apis = settings
+            .get::<Vec<String>>("piped-api-urls")
+            .into_iter()
+            .flat_map(|u| Url::parse(&u).ok())
+            .collect();
+        let peertube_search_api: String = settings.get("peertube-search-api");
+
+        let piped =
+            ppiped::PipedProvider::new(client.clone(), piped_apis, ppiped::RequestOrder::Random);
         let peertube = ppeertube::PeertubeProvider::new(
             client,
             Url::parse(&peertube_search_api).unwrap_or_else(|_| {
