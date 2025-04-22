@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.2.2" date="2025-04-22">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Option to automatically update the Piped instance list on every startup.</li> </ul>
+      </description>
+    </release>
     <release version="2.2.1" date="2025-04-20">
       <description translate="no">
         
