@@ -48,6 +48,7 @@ impl Video {
             self.notify_title();
         }
         if old.uploaded != new.uploaded {
+            self.notify_uploaded_unix();
             self.notify_uploaded_label();
         }
         if old.duration != new.duration {
@@ -107,6 +108,7 @@ mod imp {
     #[properties(wrapper_type = super::Video)]
     pub struct Video {
         #[property(name = "title", member = title, type = String, get)]
+        #[property(name = "uploaded-unix", type = i64, get = |d: &Self| d.video.borrow().uploaded.timestamp())]
         #[property(name = "uploaded-label", type = String, get = |d: &Self| Utility::format_date_human(&d.video.borrow().uploaded))]
         #[property(name = "duration-label", type = String, get = |d: &Self| d.video.borrow().duration.map(Utility::format_duration_human).unwrap_or_default())]
         #[property(name = "description", type = Option<String>, get = |d: &Self| d.video.borrow().description.clone())]

@@ -1,7 +1,8 @@
 use gdk::gio;
 use gdk::prelude::{Cast, ListModelExt};
 use gdk::subclass::prelude::ObjectSubclassIsExt;
-use glib::Object;
+use glib::object::ObjectExt;
+use glib::{clone, Object};
 
 use super::Video;
 
@@ -33,6 +34,13 @@ impl WatchLaterStore {
         });
         match index {
             Ok(index) => {
+                // Remove any installed signal handler.
+                if let Some(handler) = self.imp().signal_handlers.borrow_mut().remove(&video.id()) {
+                    video.disconnect(handler);
+                } else {
+                    log::warn!("Removing a video from the watch later list, which does not have a handler installed. This should not happen.");
+                }
+
                 videos.remove(index);
                 drop(videos);
                 self.items_changed(index as u32, 1, 0);
@@ -40,6 +48,22 @@ impl WatchLaterStore {
                 false
             }
             Err(index) => {
+                // As the uploaded time can be inaccurate in the case of YouTube (they only say e.g. "1 day ago"), the uploaded date can vary over time in the watch later list.
+                // Add a handler to reinsert the element in the watch later list when that happens.
+                let handler = video.connect_uploaded_unix_notify(clone!(
+                    #[strong(rename_to=s)]
+                    self,
+                    move |video| {
+                        log::trace!("Video uploaded changed; reinserting into watch later list");
+                        s.toggle(video.clone());
+                        s.toggle(video.clone());
+                    }
+                ));
+                self.imp()
+                    .signal_handlers
+                    .borrow_mut()
+                    .insert(video.id(), handler);
+
                 videos.insert(index, video);
                 drop(videos);
                 self.items_changed(index as u32, 0, 1);
@@ -60,10 +84,13 @@ mod imp {
     use gdk::prelude::Cast;
     use glib::subclass::types::ObjectSubclassExt;
     use glib::types::StaticType;
+    use glib::SignalHandlerId;
     use gtk::glib;
     use gtk::prelude::SelectionModelExt;
     use gtk::subclass::selection_model::SelectionModelImpl;
+    use pcore::VideoId;
     use std::cell::RefCell;
+    use std::collections::HashMap;
 
     use gdk::subclass::prelude::{DerivedObjectProperties, ListModelImpl};
     use gdk::{
@@ -79,6 +106,8 @@ mod imp {
     pub struct WatchLaterStore {
         #[property(name = "is-empty", type = bool, get = |s: &Self| s.videos.borrow().is_empty())]
         pub(super) videos: RefCell<Vec<Video>>,
+
+        pub(super) signal_handlers: RefCell<HashMap<VideoId, SignalHandlerId>>,
 
         #[property(get, set = Self::set_selected, nullable)]
         selected: RefCell<Option<Video>>,
