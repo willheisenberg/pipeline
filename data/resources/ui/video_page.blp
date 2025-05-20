@@ -50,6 +50,14 @@ template $TFVideoPage: Adw.Bin {
         halign: fill;
       }
 
+      [overlay]
+      Button {
+        valign: fill;
+        halign: fill;
+
+        clicked => $play_external() swapped;
+      }
+
       Picture thumbnail {
         halign: fill;
         valign: start;

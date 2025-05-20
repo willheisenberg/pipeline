@@ -260,6 +260,12 @@ pub mod imp {
         }
 
         #[template_callback]
+        fn play_external(&self) {
+            let obj = self.obj();
+            obj.play_external();
+        }
+
+        #[template_callback]
         fn copy_to_clipboard(&self) {
             let obj = self.obj();
             if let Some(video) = obj.video() {

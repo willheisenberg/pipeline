@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- When playing with the external player, click the thumbnail to spawn the external player again.
+
 ### Fixed
 
 - Bug where video appears multiple times in watch later list.
