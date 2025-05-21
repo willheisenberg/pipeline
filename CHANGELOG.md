@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bug where video appears multiple times in watch later list.
 - Videos starting playback with low resolution.
 
+### Changed
+
+- Disable the override to the GL renderer for new GTK versions, where the renderer was removed.
+
 ## [2.2.2] - 2025-04-22
 
 ### Added
