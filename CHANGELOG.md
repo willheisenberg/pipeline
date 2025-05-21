@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Bug where video appears multiple times in watch later list.
+- Videos starting playback with low resolution.
 
 ## [2.2.2] - 2025-04-22
 

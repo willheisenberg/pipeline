@@ -71,5 +71,10 @@
       <default>1.0</default>
       <summary>Stores last speed value to apply on startup</summary>
     </key>
+    <!-- Changed type to "u" as the type of the property is unsigned -->
+    <key name="player-adaptive-start-bitrate" type="u">
+      <default>1600000</default>
+      <summary>Stores initial adaptive streaming bitrate to apply on startup</summary>
+    </key>
   </schema>
 </schemalist>

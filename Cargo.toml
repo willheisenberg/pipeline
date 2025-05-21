@@ -47,5 +47,5 @@ papi = { package = "pipeline-api", git = "https://gitlab.com/schmiddi-on-mobile/
 ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "60e617c655bfa0f393e5954dd8e2a00f8dac2461" }
 ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "60e617c655bfa0f393e5954dd8e2a00f8dac2461" }
 
-clapper = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper" }
-clapper-gtk = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper-gtk" }
+clapper = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper", rev = "28caa15b7875dbd71698afd84dd2dc2ef06a9a1d", features = ["v0_8"] }
+clapper-gtk = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper-gtk", rev = "28caa15b7875dbd71698afd84dd2dc2ef06a9a1d" }

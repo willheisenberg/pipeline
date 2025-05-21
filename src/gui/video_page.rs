@@ -293,6 +293,8 @@ pub mod imp {
 
         fn setup(&self) {
             let obj = self.obj();
+            let settings = &self.settings;
+
             let shortcut_escape = Shortcut::new(
                 Some(
                     ShortcutTrigger::parse_string("Escape")
@@ -327,11 +329,28 @@ pub mod imp {
             );
 
             player.add_feature(&mpris);
+            player.connect_state_notify(clone!(
+                #[weak]
+                settings,
+                move |p| {
+                    let _ =
+                        settings.set_uint("player-adaptive-start-bitrate", p.adaptive_bandwidth());
+                }
+            ));
 
             // Set up player settings
-            let settings = &self.settings;
             settings.bind("player-volume", &player, "volume").build();
             settings.bind("player-speed", &player, "speed").build();
+            // Set initial bit rate from last observed bit rate.
+            // Very crude approximation, but is simple to implement.
+            // A more involved implementation could look at the history of bitrates.
+            settings
+                .bind(
+                    "player-adaptive-start-bitrate",
+                    &player,
+                    "adaptive-start-bitrate",
+                )
+                .build();
         }
     }
 
