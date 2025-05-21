@@ -44,8 +44,8 @@
                     ]);
               };
 
-              buildInputs = with pkgs; [ pkgs.libadwaita pkgs.clapper pkgs.gst_all_1.gstreamer pkgs.gst_all_1.gst-plugins-base pkgs.gst_all_1.gst-plugins-good pkgs.gst_all_1.gst-plugins-bad gtuber pkgs.glib-networking sqlite ];
-              nativeBuildInputs = with pkgs; [ pkgs.wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext pkgs.glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl pkgs.blueprint-compiler pkgs.glib-networking ];
+              buildInputs = with pkgs; [ pkgs.libadwaita pkgs.clapper-unwrapped pkgs.clapper-enhancers pkgs.yt-dlp pkgs.gst_all_1.gstreamer pkgs.gst_all_1.gst-plugins-base pkgs.gst_all_1.gst-plugins-good pkgs.gst_all_1.gst-plugins-bad pkgs.gst_all_1.gst-plugins-ugly pkgs.gst_all_1.gst-libav pkgs.gst_all_1.gst-vaapi pkgs.glib-networking sqlite ];
+              nativeBuildInputs = with pkgs; [ pkgs.clapper-unwrapped pkgs.clapper-enhancers pkgs.yt-dlp pkgs.wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext pkgs.glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl pkgs.blueprint-compiler pkgs.glib-networking ];
 
               inherit name;
             };
@@ -83,6 +83,9 @@
               '';
               GSETTINGS_SCHEMA_DIR = "${pkgs.gtk4}/share/gsettings-schemas/${pkgs.gtk4.name}/glib-2.0/schemas/:${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas/:./build/data/";
               GIO_MODULE_DIR="${pkgs.glib-networking}/lib/gio/modules/";
+
+              # Source: https://github.com/NixOS/nixpkgs/blob/ca49c4304acf0973078db0a9d200fd2bae75676d/pkgs/by-name/cl/clapper/package.nix#L38C44-L38C107
+              CLAPPER_ENHANCERS_PATH = "${clapper-enhancers}/${clapper-enhancers.passthru.pluginPath}";
 
               GDK_PIXBUF_MODULE_FILE="${pkgs.gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
                                 extraLoaders = [ 
