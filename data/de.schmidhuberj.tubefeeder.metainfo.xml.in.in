@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.2.3" date="2025-05-24">
+      <description translate="no">
+        <p>Added</p> <ul> <li>When playing with the external player, click the thumbnail to spawn the external player again.</li> </ul> <p>Fixed</p> <ul> <li>Bug where video appears multiple times in watch later list.</li> <li>Videos starting playback with low resolution.</li> </ul> <p>Changed</p> <ul> <li>Disable the override to the GL renderer for new GTK versions, where the renderer was removed.</li> </ul>
+      </description>
+    </release>
     <release version="2.2.2" date="2025-04-22">
       <description translate="no">
         <p>Added</p> <ul> <li>Option to automatically update the Piped instance list on every startup.</li> </ul>
