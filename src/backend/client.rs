@@ -8,7 +8,7 @@ use pcore::{ChannelId, Provider, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
-use crate::store::{import, legacy, Cache, Store};
+use crate::store::{import, Cache, Store};
 use crate::{gspawn, tspawn};
 
 use super::{Channel, Filter, SearchItem, SearchStream, Video, VideoFetcherStream};
@@ -115,19 +115,9 @@ impl Client {
         let mut binding = self.imp().store.borrow_mut();
         let store = binding.as_mut().expect("Store to be set up");
 
-        let mut subscriptions = store.subscriptions()?;
-        if subscriptions.is_empty() {
-            subscriptions = legacy::load_subscriptions().unwrap_or_default();
-        }
-
-        let mut watch_later = store.watch_later_list()?;
-        if watch_later.is_empty() {
-            watch_later = legacy::load_watch_later().unwrap_or_default();
-        }
-        let mut filters = store.filters()?;
-        if filters.is_empty() {
-            filters = legacy::load_filters().unwrap_or_default();
-        }
+        let subscriptions = store.subscriptions()?;
+        let watch_later = store.watch_later_list()?;
+        let filters = store.filters()?;
 
         drop(binding);
 
