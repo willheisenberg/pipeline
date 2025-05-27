@@ -78,6 +78,8 @@ mod imp {
         hide_shorts: Cell<bool>,
         #[property(get, set = Self::set_hide_today)]
         hide_today: Cell<bool>,
+        #[property(get, set = Self::set_hide_requires_payment)]
+        hide_requires_payment: Cell<bool>,
 
         #[property(get, set = Self::set_enabled)]
         enabled: Cell<bool>,
@@ -95,6 +97,15 @@ mod imp {
 
         fn set_hide_today(&self, value: bool) {
             self.hide_today.set(value);
+            self.obj().changed(if value {
+                FilterChange::MoreStrict
+            } else {
+                FilterChange::LessStrict
+            });
+        }
+
+        fn set_hide_requires_payment(&self, value: bool) {
+            self.hide_requires_payment.set(value);
             self.obj().changed(if value {
                 FilterChange::MoreStrict
             } else {
@@ -159,8 +170,12 @@ mod imp {
                 obj.hide_shorts() && video.duration().is_some_and(|d| d < TimeDelta::minutes(1));
             let matches_today =
                 obj.hide_today() && video.uploaded().date_naive() == Local::now().date_naive();
+            let matches_requires_payment = obj.hide_requires_payment() && video.requires_payment();
 
-            !matches_short && !matches_today && self.filters.borrow().iter().all(|f| f.match_(item))
+            !matches_short
+                && !matches_today
+                && !matches_requires_payment
+                && self.filters.borrow().iter().all(|f| f.match_(item))
         }
     }
 }

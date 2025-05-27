@@ -72,6 +72,9 @@ impl Video {
         if old.is_live != new.is_live {
             self.notify_is_live();
         }
+        if old.requires_payment != new.requires_payment {
+            self.notify_requires_payment();
+        }
         if old.id.platform != new.id.platform {
             self.notify_platform();
         }
@@ -119,6 +122,7 @@ mod imp {
         #[property(name = "dislikes", type = u64, get = |d: &Self| d.video.borrow().dislikes.unwrap_or_default())]
         #[property(name = "has-dislikes", type = bool, get = |d: &Self| d.video.borrow().dislikes.is_some())]
         #[property(name = "is-live", type = bool, get = |d: &Self| d.video.borrow().is_live.unwrap_or_default())]
+        #[property(name = "requires-payment", type = bool, get = |d: &Self| d.video.borrow().requires_payment.unwrap_or_default())]
         #[property(name = "platform", type = String, get = |d: &Self| d.video.borrow().id.platform.to_string())]
         pub(super) video: RefCell<pcore::Video>,
 
@@ -162,6 +166,7 @@ mod imp {
                     likes: Default::default(),
                     dislikes: Default::default(),
                     is_live: Default::default(),
+                    requires_payment: Default::default(),
                 }),
                 thumbnail: Default::default(),
                 watch_later: Default::default(),

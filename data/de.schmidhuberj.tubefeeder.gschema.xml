@@ -45,6 +45,10 @@
       <default>false</default>
       <summary>Remove short videos.</summary>
     </key>
+    <key name="remove-requires-payment" type="b">
+      <default>true</default>
+      <summary>Remove videos which require payment.</summary>
+    </key>
     <key name="filter-enabled" type="b">
       <default>true</default>
       <summary>Whether the filter is enabled.</summary>
