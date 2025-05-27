@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Option to hide videos which require payment; this is enabled by default as Pipeline cannot play those.
+
+### Fixed
+
+- Improved startup speed.
+- Some extra information for YouTube videos not loading.
+- Searches including YouTube videos with extremely many views not loading.
+
+### Removed
+
+- Support for importing data from versions earlier than 2.0.0.
+
 ## [2.2.3] - 2025-05-24
 
 ### Added
