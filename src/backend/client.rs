@@ -82,6 +82,14 @@ impl Client {
             .flags(SettingsBindFlags::DEFAULT)
             .build();
         settings
+            .bind(
+                "remove-requires-payment",
+                &self.filter_store(),
+                "hide-requires-payment",
+            )
+            .flags(SettingsBindFlags::DEFAULT)
+            .build();
+        settings
             .bind("filter-enabled", &self.filter_store(), "enabled")
             .flags(SettingsBindFlags::DEFAULT)
             .build();

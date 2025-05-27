@@ -62,6 +62,8 @@ pub mod imp {
         switch_hide_shorts: TemplateChild<SwitchRow>,
         #[template_child]
         switch_hide_today: TemplateChild<SwitchRow>,
+        #[template_child]
+        switch_hide_requires_payment: TemplateChild<SwitchRow>,
 
         #[template_child]
         entry_title: TemplateChild<EntryRow>,
@@ -84,6 +86,14 @@ pub mod imp {
                 .bind(
                     "remove-short-videos",
                     &self.switch_hide_shorts.get(),
+                    "active",
+                )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+            self.settings
+                .bind(
+                    "remove-requires-payment",
+                    &self.switch_hide_requires_payment.get(),
                     "active",
                 )
                 .flags(SettingsBindFlags::DEFAULT)
@@ -186,10 +196,11 @@ pub mod imp {
                 label_filters_disabled: Default::default(),
                 switch_hide_shorts: Default::default(),
                 switch_hide_today: Default::default(),
+                switch_hide_requires_payment: Default::default(),
                 entry_title: Default::default(),
                 entry_channel: Default::default(),
                 custom_filter_box: Default::default(),
-                settings: Settings::new(crate::config::APP_ID),
+                settings: Settings::new(crate::config::BASE_ID),
                 client: Default::default(),
             }
         }

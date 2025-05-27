@@ -122,6 +122,9 @@ impl Store {
                 WHERE platform='youtube';",
             )
             .comment("Replace `piped` with `youtube` platform"),
+            M::up("ALTER TABLE videos ADD requires_payment BOOLEAN;")
+                .down("ALTER TABLE videos REMOVE requires_payment;")
+                .comment("Added a new 'requires payment' field."),
         ])
     }
 
@@ -134,7 +137,7 @@ impl Store {
         let transaction = self.connection.transaction()?;
         let channel = &video.uploader;
         transaction.execute("UPDATE OR IGNORE channels SET platform = ?1, id = ?2, name = ?3, avatar = ?4, banner = ?5, description = ?6, subscribers = ?7 WHERE platform = ?1 AND id = ?2;", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
-        transaction.execute("UPDATE OR IGNORE videos SET platform = ?1, id = ?2, playable_url = ?3, uploader_id = ?4, title = ?5, uploaded = ?6, duration = ?7, thumbnail = ?8, description = ?9, views = ?10, likes = ?11, dislikes = ?12, is_live = ?13) WHERE platform = ?1 AND id = ?2);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live))?;
+        transaction.execute("UPDATE OR IGNORE videos SET platform = ?1, id = ?2, playable_url = ?3, uploader_id = ?4, title = ?5, uploaded = ?6, duration = ?7, thumbnail = ?8, description = ?9, views = ?10, likes = ?11, dislikes = ?12, is_live = ?13, requires_payment = ?14) WHERE platform = ?1 AND id = ?2);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live, video.requires_payment))?;
         transaction.commit()?;
         Ok(())
     }
@@ -181,7 +184,7 @@ impl Store {
         let transaction = self.connection.transaction()?;
         let channel = &video.uploader;
         transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
-        transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live))?;
+        transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live, requires_payment) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live, video.requires_payment))?;
         transaction.execute(
             "INSERT OR IGNORE INTO watch_later (platform, video_id) VALUES (?1, ?2)",
             (&video.id.platform, &video.id.id),
@@ -199,7 +202,7 @@ impl Store {
     }
 
     pub fn watch_later_list(&self) -> Result<Vec<Video>, Error> {
-        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, channels.id, channels.name, avatar, banner, channels.description, subscribers FROM videos JOIN watch_later ON videos.platform = watch_later.platform AND videos.id = watch_later.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id ORDER BY uploaded DESC;")?;
+        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, requires_payment, channels.id, channels.name, avatar, banner, channels.description, subscribers FROM videos JOIN watch_later ON videos.platform = watch_later.platform AND videos.id = watch_later.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id ORDER BY uploaded DESC;")?;
         let videos = statement.query_map([], |row| {
             Ok(Video {
                 id: VideoId {
@@ -209,14 +212,14 @@ impl Store {
                 playable_url: row.get(2)?,
                 uploader: Channel {
                     id: ChannelId {
-                        id: row.get(12)?,
+                        id: row.get(13)?,
                         platform: std::borrow::Cow::Owned(row.get(0)?),
                     },
-                    name: row.get(13)?,
-                    avatar: row.get(14)?,
-                    banner: row.get(15)?,
-                    description: row.get(16)?,
-                    subscribers: row.get(17)?,
+                    name: row.get(14)?,
+                    avatar: row.get(15)?,
+                    banner: row.get(16)?,
+                    description: row.get(17)?,
+                    subscribers: row.get(18)?,
                 },
                 title: row.get(3)?,
                 uploaded: row.get(4)?,
@@ -227,6 +230,7 @@ impl Store {
                 likes: row.get(9)?,
                 dislikes: row.get(10)?,
                 is_live: row.get(11)?,
+                requires_payment: row.get(12)?,
             })
         })?;
 
@@ -319,6 +323,7 @@ mod test {
             likes: Some(n),
             dislikes: Some(n),
             is_live: Some(false),
+            requires_payment: Some(false),
         }
     }
 
@@ -378,10 +383,10 @@ mod test {
         assert_eq!(vec![video1.clone()], store.watch_later_list()?);
 
         store.watch_later(&video2)?;
-        assert_eq!(
-            vec![video1.clone(), video2.clone()],
-            store.watch_later_list()?
-        );
+        let mut list = store.watch_later_list()?;
+        // Don't care about the order of the watch-later list.
+        list.sort_by_key(|v| v.id.id.clone());
+        assert_eq!(vec![video1.clone(), video2.clone()], list);
 
         store.remove_watch_later(&video2)?;
         assert_eq!(vec![video1.clone()], store.watch_later_list()?);

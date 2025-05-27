@@ -22,6 +22,11 @@ template $TFFilterDialog: Adw.PreferencesDialog {
         subtitle: _("Hide videos shorter than one minute.");
       }
 
+      Adw.SwitchRow switch_hide_requires_payment {
+        title: _("Hide Payed Videos");
+        subtitle: _("Hide videos which require a payment.");
+      }
+
       Adw.SwitchRow switch_hide_today {
         title: _("Hide Videos from Today");
         subtitle: _("Hide videos which came out today");
