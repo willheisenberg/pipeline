@@ -131,14 +131,17 @@ impl Client {
 
         drop(binding);
 
+        // All the data is already loaded from sqlite.
+        // Therefore, the `_internal` functions can be used without interacting with the sqlite store.
+        // This also speeds up startup a lot.
         for vid in watch_later {
-            self.toggle_watch_later(self.construct_video(vid));
+            self.toggle_watch_later_internal(self.construct_video(vid), false);
         }
         for sub in subscriptions {
-            self.toggle_subscription(self.construct_channel(sub));
+            self.toggle_subscription_internal(self.construct_channel(sub), false);
         }
         for fil in filters {
-            self.toggle_filter(fil);
+            self.toggle_filter_internal(fil, false);
         }
 
         Ok(())
@@ -371,43 +374,61 @@ impl Client {
     }
 
     pub fn toggle_subscription(&self, channel: Channel) {
+        self.toggle_subscription_internal(channel, true);
+    }
+
+    fn toggle_subscription_internal(&self, channel: Channel, interact_with_store: bool) {
         let now_subscribed = self.subscriptions_store().toggle(channel.clone());
         channel.set_subscribed(now_subscribed);
 
-        let mut binding = self.imp().store.borrow_mut();
-        let store = binding.as_mut().expect("Store to be set up");
-        // TODO: Error handling?
-        if now_subscribed {
-            let _ = store.subscribe(&channel.channel());
-        } else {
-            let _ = store.unsubscribe(&channel.channel());
+        if interact_with_store {
+            let mut binding = self.imp().store.borrow_mut();
+            let store = binding.as_mut().expect("Store to be set up");
+            // TODO: Error handling?
+            if now_subscribed {
+                let _ = store.subscribe(&channel.channel());
+            } else {
+                let _ = store.unsubscribe(&channel.channel());
+            }
         }
     }
 
     pub fn toggle_watch_later(&self, video: Video) {
+        self.toggle_watch_later_internal(video, true);
+    }
+
+    fn toggle_watch_later_internal(&self, video: Video, interact_with_store: bool) {
         let now_watch_later = self.watch_later_store().toggle(video.clone());
         video.set_watch_later(now_watch_later);
 
-        let mut binding = self.imp().store.borrow_mut();
-        let store = binding.as_mut().expect("Store to be set up");
-        // TODO: Error handling?
-        if now_watch_later {
-            let _ = store.watch_later(&video.video());
-        } else {
-            let _ = store.remove_watch_later(&video.video());
+        if interact_with_store {
+            let mut binding = self.imp().store.borrow_mut();
+            let store = binding.as_mut().expect("Store to be set up");
+            // TODO: Error handling?
+            if now_watch_later {
+                let _ = store.watch_later(&video.video());
+            } else {
+                let _ = store.remove_watch_later(&video.video());
+            }
         }
     }
 
     pub fn toggle_filter(&self, filter: Filter) {
+        self.toggle_filter_internal(filter, true);
+    }
+
+    fn toggle_filter_internal(&self, filter: Filter, interact_with_store: bool) {
         let now_active = self.filter_store().toggle(filter.clone());
 
-        let mut binding = self.imp().store.borrow_mut();
-        let store = binding.as_mut().expect("Store to be set up");
-        // TODO: Error handling?
-        if now_active {
-            let _ = store.add_filter(&filter);
-        } else {
-            let _ = store.remove_filter(&filter);
+        if interact_with_store {
+            let mut binding = self.imp().store.borrow_mut();
+            let store = binding.as_mut().expect("Store to be set up");
+            // TODO: Error handling?
+            if now_active {
+                let _ = store.add_filter(&filter);
+            } else {
+                let _ = store.remove_filter(&filter);
+            }
         }
     }
 
