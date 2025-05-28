@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2025-05-28
+
 ### Added
 
 - Option to hide videos which require payment; this is enabled by default as Pipeline cannot play those.
@@ -244,7 +246,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.2.3...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.3.0...master
+[2.3.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.2.3...2.3.0
 [2.2.3]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.2.2...2.2.3
 [2.2.2]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.2.1...2.2.2
 [2.2.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.2.0...2.2.1
