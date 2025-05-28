@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-05-28 09:47+0200\n"
-"PO-Revision-Date: 2024-11-08 16:00+0000\n"
+"PO-Revision-Date: 2025-05-29 22:38+0000\n"
 "Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/et/>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -137,7 +137,7 @@ msgstr "Piped'i teenuse API võrguaadress"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Halda Piped'i servereid automaatselt."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
@@ -157,7 +157,7 @@ msgstr "Eemalda lühivideod."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Eemalda tasulised videod."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether the filter is enabled."
@@ -186,11 +186,10 @@ msgstr ""
 "Salvestame viimatikasutatud esituskiiruse kasutamiseks järgmisel käivitusel"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:81
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
-"Salvestame viimatikasutatud esituskiiruse kasutamiseks järgmisel käivitusel"
+"Salvestame voogedastuse kohanduva bitikiiruse kasutamiseks järgmisel "
+"käivitusel"
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
@@ -232,16 +231,12 @@ msgid "Hide videos shorter than one minute."
 msgstr "Peida videod kestusega alla ühe minuti."
 
 #: data/resources/ui/filter_dialog.blp:26
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Peida lühivideod"
+msgstr "Peida tasutud videod"
 
 #: data/resources/ui/filter_dialog.blp:27
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Peida täna avaldatud videod"
+msgstr "Peida tasulised videod."
 
 #: data/resources/ui/filter_dialog.blp:31
 msgid "Hide Videos from Today"
@@ -280,10 +275,14 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Importimaks YouTube'i tellimusi, pead nad esmalt <a href="
+"\"https://takeout.google.com/settings/takeout/downloads\">Google Takeouti</"
+"a> teenusest eksportima CSV-faili. Seejärel saad allalaaditud faili valida "
+"Pipeline'i importimiseks."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Impordi YouTube'ist"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -291,10 +290,12 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Importimaks NewPipe'i tellimusi, pead nad esmalt eksportima JSON-faili. "
+"Seejärel saad allalaaditud faili valida Pipeline'i importimiseks."
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Impordi NewPipe'ist"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -317,19 +318,10 @@ msgid "External Video Downloader"
 msgstr "Väline meediaallalaadija"
 
 #: data/resources/ui/preferences_dialog.blp:40
-#, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
-msgstr "Eelistused"
+msgstr "Piped'i Eelistused"
 
 #: data/resources/ui/preferences_dialog.blp:41
-#, fuzzy
-#| msgid ""
-#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
-#| "first instance will be primarily used, while the other instances are "
-#| "fallbacks in case the previous instances all failed. For a complete list "
-#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-#| "Instances\">Instances page</a>."
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -339,10 +331,13 @@ msgid ""
 "github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\">Instances page</a>."
 msgstr ""
-"Piped'i serverid, mille kaudu Pipeline laadib YouTube'i videoid. Põhiliselt "
-"kasutame esimesena nimetatud serverit ning järgmised on kasutusel, siis kui "
-"esimene ei toimi. Avalike API serverite loendi <a href=\"https://github.com/"
-"TeamPiped/Piped/wiki/Instances\">leiad siit lehelt</a>."
+"Piped'i serverid, mille kaudu Pipeline laadib YouTube'i videoid. Andmeid "
+"igal käivitamisel uuendades haldab Pipeline seda loendit automaatselt. Kui "
+"sul on mõni oma Piped'i server, mida tahad kasutada, siis muuda seda loendit "
+"vastavalt oma eelistustele. Liikluse jagamiseks jagunevad päringud võrdselt "
+"kõikide loendis olevate serverite vahel. Avalike API serverite loendi <a "
+"href=\"https://github.com/TeamPiped/Piped/wiki/Instances\">leiad siit "
+"lehelt</a>."
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "Peertube Preferences"
@@ -563,28 +558,24 @@ msgstr[0] "üks tellija"
 msgstr[1] "{} tellijat"
 
 #: src/gui/import_dialog.rs:61
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Import YouTube Subscriptions"
-msgstr "Tellimused"
+msgstr "Impordi YouTube'i tellimusi"
 
 #: src/gui/import_dialog.rs:75
 msgid "Error importing YouTube subscriptions"
-msgstr ""
+msgstr "Viga YouTube'i videote importimisel"
 
 #: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Import NewPipe Subscriptions"
-msgstr "Tellimused"
+msgstr "Impordi NewPipe'i tellimusi"
 
 #: src/gui/import_dialog.rs:111
 msgid "Error importing NewPipe subscriptions"
-msgstr ""
+msgstr "Viga NewPipe'i videote importimisel"
 
 #: src/gui/preferences_dialog.rs:247
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "Halda servereid automaatselt"
 
 #: src/gui/preferences_dialog.rs:267
 msgid "New Piped API"
