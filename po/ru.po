@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-06 10:41+0100\n"
+"POT-Creation-Date: 2025-05-28 09:47+0200\n"
 "PO-Revision-Date: 2024-11-23 02:14+0000\n"
 "Last-Translator: Richard Balzac <q00f71dx1@mozmail.com>\n"
-"Language-Team: Russian <https://hosted.weblate.org/projects/"
-"schmiddi-on-mobile/pipeline/ru/>\n"
+"Language-Team: Russian <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,13 +21,13 @@ msgstr ""
 "X-Generator: Weblate 5.9-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:319
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
+#: data/resources/ui/window.blp:9 src/gui/video_page.rs:327
 msgid "Pipeline"
 msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:7
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
 msgstr "Смотреть видео"
 
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;видео;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:331
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:375
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,22 +47,22 @@ msgstr ""
 "позволяет наслаждаться контентом на экране любого размера."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:336
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:380
 msgid "Pipeline allows you to:"
 msgstr "Pipeline позволяет вам:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:342
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:386
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Искать ваши любимые каналы и подписываться на них."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:344
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:388
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Собирать видео со всех подписок в одну ленту."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:346
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -71,7 +71,7 @@ msgstr ""
 "видео."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:348
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:392
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -80,22 +80,22 @@ msgstr ""
 "выбору."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:350
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:394
 msgid "Download videos for offline viewing."
 msgstr "Скачивать видео для просмотра оффлайн."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:352
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:396
 msgid "Manage videos you want to watch later."
 msgstr "Управляйте видео для просмотра позже."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:354
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:398
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Импортируйте ваши подписки из NewPipe или Youtube."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:356
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -103,11 +103,11 @@ msgstr ""
 "Поддержка YouTube и PeerTube c возможностью расширения на другие платформы "
 "по запросу."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:362
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:406
 msgid "Playing a Video"
 msgstr "Воспроизведение видео"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in:366
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
 msgid "Viewing Videos of a Channel"
 msgstr "Просмотр видео с канала"
 
@@ -136,46 +136,60 @@ msgid "The piped api url"
 msgstr "Переданная ссылка на API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+msgid "Automatically manage Piped instances."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
 msgstr "URL-адресы Piped API"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The peertube api used for searches"
 msgstr "API PeerTube, используемые для поиска"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Only show videos of yesterday."
 msgstr "Показывать только вчерашние видео."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Remove short videos."
 msgstr "Скрыть короткие видео."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
+msgid "Remove videos which require payment."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether the filter is enabled."
 msgstr "Включён ли фильтр."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "The type of platform for which the last subscription was added."
 msgstr "Тип платформы, для которой была добавлена последняя подписка."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether to reload when starting the application."
 msgstr "Перезагрузить ли при запуске приложения."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "Whether to play with the external player by default."
 msgstr "Проигрывать ли через внешний проигрыватель по умолчанию."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:64
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Stores last volume value to apply on startup"
 msgstr "Сохраняет последнее значение громкости для применения при запуске"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:68
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Stores last speed value to apply on startup"
 msgstr "Сохраняет последнее значение скорости для применения при запуске"
 
-#: data/resources/ui/channel_page.blp:63
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:81
+#, fuzzy
+#| msgid "Stores last speed value to apply on startup"
+msgid "Stores initial adaptive streaming bitrate to apply on startup"
+msgstr "Сохраняет последнее значение скорости для применения при запуске"
+
+#: data/resources/ui/channel_page.blp:86
 msgid "Description"
 msgstr "Описание"
 
@@ -215,18 +229,30 @@ msgid "Hide videos shorter than one minute."
 msgstr "Скрыть все видео короче минуты."
 
 #: data/resources/ui/filter_dialog.blp:26
+#, fuzzy
+#| msgid "Hide Short Videos"
+msgid "Hide Payed Videos"
+msgstr "Скрыть короткие видео"
+
+#: data/resources/ui/filter_dialog.blp:27
+#, fuzzy
+#| msgid "Hide videos which came out today"
+msgid "Hide videos which require a payment."
+msgstr "Скрыть видео, вышедшие сегодня"
+
+#: data/resources/ui/filter_dialog.blp:31
 msgid "Hide Videos from Today"
 msgstr "Скрыть видео за сегодня"
 
-#: data/resources/ui/filter_dialog.blp:27
+#: data/resources/ui/filter_dialog.blp:32
 msgid "Hide videos which came out today"
 msgstr "Скрыть видео, вышедшие сегодня"
 
-#: data/resources/ui/filter_dialog.blp:32
+#: data/resources/ui/filter_dialog.blp:37
 msgid "Custom Filters"
 msgstr "Пользовательские фильтры"
 
-#: data/resources/ui/filter_dialog.blp:33
+#: data/resources/ui/filter_dialog.blp:38
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
@@ -234,17 +260,40 @@ msgstr ""
 "Отфильтровать видео с определённым названием и загруженые определённым "
 "каналом"
 
-#: data/resources/ui/filter_dialog.blp:51
+#: data/resources/ui/filter_dialog.blp:57
 msgid "Video Title"
 msgstr "Название видео"
 
-#: data/resources/ui/filter_dialog.blp:55
+#: data/resources/ui/filter_dialog.blp:61
 msgid "Channel Name"
 msgstr "Название канала"
 
-#: data/resources/ui/filter_dialog.blp:59
+#: data/resources/ui/filter_dialog.blp:65
 msgid "Add Filter"
 msgstr "Добавить фильтр"
+
+#: data/resources/ui/import_dialog.blp:33
+msgid ""
+"To import subscriptions from YouTube, you need to export your subscriptions "
+"as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
+"downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
+"import it into Pipeline."
+msgstr ""
+
+#: data/resources/ui/import_dialog.blp:46
+msgid "Import from YouTube"
+msgstr ""
+
+#: data/resources/ui/import_dialog.blp:68
+msgid ""
+"To import subscriptions from NewPipe, you need to export your subscriptions "
+"to a JSON file. Afterwards, select the downloaded file to import it into "
+"Pipeline."
+msgstr ""
+
+#: data/resources/ui/import_dialog.blp:80
+msgid "Import from NewPipe"
+msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -258,25 +307,36 @@ msgstr "Внешние программы"
 msgid "Play with External Player by Default"
 msgstr "Проигрывать внешним проигрывателем по умолчанию"
 
-#: data/resources/ui/preferences_dialog.blp:24
+#: data/resources/ui/preferences_dialog.blp:25
 msgid "External Video Player"
 msgstr "Внешний проигрыватель видео"
 
-#: data/resources/ui/preferences_dialog.blp:30
+#: data/resources/ui/preferences_dialog.blp:32
 msgid "External Video Downloader"
 msgstr "Внешний загрузчик видео"
 
-#: data/resources/ui/preferences_dialog.blp:38
-msgid "Piped APIs"
-msgstr "Piped API"
+#: data/resources/ui/preferences_dialog.blp:40
+#, fuzzy
+#| msgid "Preferences"
+msgid "Piped Preferences"
+msgstr "Предпочтения"
 
-#: data/resources/ui/preferences_dialog.blp:39
+#: data/resources/ui/preferences_dialog.blp:41
+#, fuzzy
+#| msgid ""
+#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
+#| "first instance will be primarily used, while the other instances are "
+#| "fallbacks in case the previous instances all failed. For a complete list "
+#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
+#| "Instances\">Instances page</a>."
 msgid ""
-"The Piped instances Pipeline will use to fetch YouTube videos from. The "
-"first instance will be primarily used, while the other instances are "
-"fallbacks in case the previous instances all failed. For a complete list of "
-"public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-"Instances\">Instances page</a>."
+"The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
+"can maintain this list automatically, which will refresh it on every "
+"startup. You can freely modify this list if you have your own Piped "
+"instances you want to use. The requests will be balanced across all listed "
+"instances. For a complete list of public APIs, see the <a href=\"https://"
+"github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
+"index.md\">Instances page</a>."
 msgstr ""
 "Инстанция Piped, которую будет использовать Pipeline для сбора видео с "
 "YouTube. Обычно будет использована первая инстанция, а другие будут "
@@ -284,11 +344,11 @@ msgstr ""
 "списка публичных API, посмотрите <a href=\"https://github.com/TeamPiped/"
 "Piped/wiki/Instances\">Инстанции</a>."
 
-#: data/resources/ui/preferences_dialog.blp:51
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "Peertube Preferences"
 msgstr "Предпочтения Peertube"
 
-#: data/resources/ui/preferences_dialog.blp:54
+#: data/resources/ui/preferences_dialog.blp:56
 msgid "Search Instance"
 msgstr "Поиск инстанций"
 
@@ -328,40 +388,40 @@ msgstr "Перейти на страницу \"Смотреть позже\""
 msgid "Switch to Subscriptions Page"
 msgstr "Перейти на страницу подписок"
 
-#: data/resources/ui/shortcuts.blp:52 data/resources/ui/window.blp:149
-#: data/resources/ui/window.blp:305
+#: data/resources/ui/shortcuts.blp:51 data/resources/ui/window.blp:140
+#: data/resources/ui/window.blp:296
 msgid "Search"
 msgstr "Поиск"
 
-#: data/resources/ui/shortcuts.blp:57 data/resources/ui/window.blp:40
+#: data/resources/ui/shortcuts.blp:56 data/resources/ui/window.blp:41
 msgid "Go Back"
 msgstr "Назад"
 
-#: data/resources/ui/shortcuts.blp:62
+#: data/resources/ui/shortcuts.blp:61
 msgid "Quit"
 msgstr "Выйти"
 
-#: data/resources/ui/shortcuts.blp:67
+#: data/resources/ui/shortcuts.blp:66
 msgid "Show Shortcuts"
 msgstr "Показать комбинации клавиш"
 
-#: data/resources/ui/shortcuts.blp:72
+#: data/resources/ui/shortcuts.blp:71
 msgid "Show Preferences"
 msgstr "Показать предпочтения"
 
-#: data/resources/ui/shortcuts.blp:77
+#: data/resources/ui/shortcuts.blp:76
 msgid "Open Menu"
 msgstr "Открыть меню"
 
-#: data/resources/ui/video_page.blp:49
+#: data/resources/ui/video_page.blp:48
 msgid "Video is Playing Externally"
 msgstr "Видео проигрывается во внешнем плеере"
 
-#: data/resources/ui/video_page.blp:175 src/gui/video_item.rs:161
+#: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:161
 msgid "Download"
 msgstr "Скачать"
 
-#: data/resources/ui/video_page.blp:193
+#: data/resources/ui/video_page.blp:218
 msgid "Copy Video Link"
 msgstr "Копировать ссылку на видео"
 
@@ -370,102 +430,103 @@ msgstr "Копировать ссылку на видео"
 msgid "Main Page"
 msgstr "Главная страница"
 
-#: data/resources/ui/window.blp:57 data/resources/ui/window.blp:134
+#: data/resources/ui/window.blp:58 data/resources/ui/window.blp:124
 msgid "Reload"
 msgstr "Перезагрузить"
 
-#: data/resources/ui/window.blp:91
+#: data/resources/ui/window.blp:80
 msgid "Video"
 msgstr "Видео"
 
-#: data/resources/ui/window.blp:103
+#: data/resources/ui/window.blp:92
 msgid "Channel"
 msgstr "Канал"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:118
+#: data/resources/ui/window.blp:107
 msgid "Sidebar"
 msgstr "Боковое меню"
 
-#: data/resources/ui/window.blp:156
+#: data/resources/ui/window.blp:147
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Основное меню"
 
-#: data/resources/ui/window.blp:160
+#: data/resources/ui/window.blp:151
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Основное меню"
 
-#: data/resources/ui/window.blp:186
+#: data/resources/ui/window.blp:177
 msgid "Search for Videos and Channels"
 msgstr "Искать видео и каналы"
 
-#: data/resources/ui/window.blp:203
+#: data/resources/ui/window.blp:194
 msgid "Feed"
 msgstr "Лента"
 
-#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:288
+#: data/resources/ui/window.blp:221 data/resources/ui/window.blp:279
 msgid "No Subscriptions Yet"
 msgstr "Подписок пока что нет"
 
-#: data/resources/ui/window.blp:231 data/resources/ui/window.blp:289
+#: data/resources/ui/window.blp:222 data/resources/ui/window.blp:280
 msgid "Subscribe to channels first"
 msgstr "Сначала, подпишитесь на каналы"
 
-#: data/resources/ui/window.blp:238
+#: data/resources/ui/window.blp:229
 msgid "Loading Videos"
 msgstr "Загрузка видео"
 
-#: data/resources/ui/window.blp:245 data/resources/ui/window.blp:272
+#: data/resources/ui/window.blp:236 data/resources/ui/window.blp:263
 msgid "No Videos"
 msgstr "Нет видео"
 
-#: data/resources/ui/window.blp:246
+#: data/resources/ui/window.blp:237
 msgid "Try Reloading"
 msgstr "Попробуйте перезагрузить"
 
-#: data/resources/ui/window.blp:255 src/gui/video_item.rs:138
+#: data/resources/ui/window.blp:246 src/gui/video_item.rs:138
 msgid "Watch Later"
 msgstr "Смотреть позже"
 
-#: data/resources/ui/window.blp:273
+#: data/resources/ui/window.blp:264
 msgid "Add videos to your watch later list to display them here"
 msgstr "Добавьте видео в список \"Смотреть позже\", чтобы они отображались тут"
 
-#: data/resources/ui/window.blp:281
+#: data/resources/ui/window.blp:272
 msgid "Subscriptions"
 msgstr "Подписки"
 
-#: data/resources/ui/window.blp:333
+#: data/resources/ui/window.blp:324
 msgid "Searching"
 msgstr "Поиск"
 
-#: data/resources/ui/window.blp:344
+#: data/resources/ui/window.blp:335
 msgid "Show"
 msgstr "Показать"
 
-#: data/resources/ui/window.blp:351
+#: data/resources/ui/window.blp:342
 msgid "Manage Filters"
 msgstr "Управлять фильтрами"
 
-#: data/resources/ui/window.blp:357
+#: data/resources/ui/window.blp:348
 msgid "Toggle Filters"
 msgstr "Переключать фильтры"
 
-#: data/resources/ui/window.blp:365
+#: data/resources/ui/window.blp:356 src/gui/import_dialog.rs:59
+#: src/gui/import_dialog.rs:95
 msgid "Import"
 msgstr "Импортировать"
 
-#: data/resources/ui/window.blp:369
+#: data/resources/ui/window.blp:361
 msgid "Preferences"
 msgstr "Предпочтения"
 
-#: data/resources/ui/window.blp:374
+#: data/resources/ui/window.blp:366
 msgid "Keyboard Shortcuts"
 msgstr "Назначения клавиатуры"
 
-#: data/resources/ui/window.blp:378
+#: data/resources/ui/window.blp:371
 msgid "About Pipeline"
 msgstr "О Pipeline"
 
@@ -484,11 +545,11 @@ msgstr[0] "Ошибка загрузки {} канала"
 msgstr[1] "Ошибка загрузки {} каналов"
 msgstr[2] "Ошибка загрузки {} каналов"
 
-#: src/gui/channel_item.rs:86 src/gui/window.rs:231
+#: src/gui/channel_item.rs:86 src/gui/channel_page.rs:263
 msgid "Unsubscribe"
 msgstr "Отписаться"
 
-#: src/gui/channel_item.rs:91 src/gui/window.rs:233
+#: src/gui/channel_item.rs:91 src/gui/channel_page.rs:266
 msgid "Subscribe"
 msgstr "Подписаться"
 
@@ -496,59 +557,87 @@ msgstr "Подписаться"
 msgid "Failed to load channel data"
 msgstr "Не удалось загрузить данные канала"
 
-#: src/gui/channel_page.rs:249 src/gui/video_page.rs:228
+#: src/gui/channel_page.rs:252 src/gui/video_page.rs:228
 msgid "one subscriber"
 msgid_plural "{} subscribers"
 msgstr[0] "подписчик"
 msgstr[1] "подписчика"
 msgstr[2] "подписчиков"
 
-#: src/gui/preferences_dialog.rs:254
+#: src/gui/import_dialog.rs:61
+#, fuzzy
+#| msgid "Import Subscriptions"
+msgid "Import YouTube Subscriptions"
+msgstr "Подписки"
+
+#: src/gui/import_dialog.rs:75
+#, fuzzy
+#| msgid "Failure to import subscriptions"
+msgid "Error importing YouTube subscriptions"
+msgstr "Не удалось импортировать подписки"
+
+#: src/gui/import_dialog.rs:97
+#, fuzzy
+#| msgid "Import Subscriptions"
+msgid "Import NewPipe Subscriptions"
+msgstr "Подписки"
+
+#: src/gui/import_dialog.rs:111
+#, fuzzy
+#| msgid "Failure to import subscriptions"
+msgid "Error importing NewPipe subscriptions"
+msgstr "Не удалось импортировать подписки"
+
+#: src/gui/preferences_dialog.rs:247
+msgid "Automatically Manage Instances"
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:267
 msgid "New Piped API"
 msgstr "Новый Piped API"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:61
+#: src/gui/utility.rs:59
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{}млрд."
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:65
+#: src/gui/utility.rs:63
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{}млн."
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:69
+#: src/gui/utility.rs:67
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{}тыс."
 
-#: src/gui/utility.rs:87
+#: src/gui/utility.rs:85
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{title} опубликовано каналом {channel} {date}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:98
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/gui/utility.rs:102
+#: src/gui/utility.rs:100
 msgid "Tomorrow"
 msgstr "Завтра"
 
-#: src/gui/utility.rs:104
+#: src/gui/utility.rs:102
 msgid "Yesterday"
 msgstr "Вчера"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:107
+#: src/gui/utility.rs:105
 msgid "%a, %d. %B"
 msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:110
+#: src/gui/utility.rs:108
 msgid "%Y-%m-%d"
 msgstr "%d-%m-%Y"
 
@@ -584,11 +673,11 @@ msgstr "Не удалось получить информацию о канал�
 msgid "Uploaded {}"
 msgstr "Загружено {}"
 
-#: src/gui/video_page.rs:282
+#: src/gui/video_page.rs:288
 msgid "Remove video from Watch Later"
 msgstr "Удалить видео из списка \"Смотреть позже\""
 
-#: src/gui/video_page.rs:284
+#: src/gui/video_page.rs:290
 msgid "Add video to Watch Later"
 msgstr "Добавить видео в список \"Смотреть позже\""
 
@@ -599,25 +688,28 @@ msgstr[0] "{} ошибка"
 msgstr[1] "{} ошибки"
 msgstr[2] "{} ошибок"
 
-#: src/gui/window.rs:394
+#: src/gui/window.rs:376
 msgid "Copied URL"
 msgstr "Скопирована ссылка"
 
-#: src/gui/window.rs:420
+#: src/gui/window.rs:402
 msgid "Started Download"
 msgstr "Загрузка началась"
 
-#: src/gui/window.rs:427
+#: src/gui/window.rs:409
 msgid "Failed to spawn video downloader"
 msgstr "Не удалось запустить загрузчик видео"
 
-#: src/gui/window.rs:432
+#: src/gui/window.rs:414
 msgid "Finished Download"
 msgstr "Загрузка закончена"
 
-#: src/gui/window.rs:680
+#: src/gui/window.rs:662
 msgid "Failed to set up application"
 msgstr "Не удалось настроить приложение"
+
+#~ msgid "Piped APIs"
+#~ msgstr "Piped API"
 
 #~ msgid "Copy URL to Clipboard"
 #~ msgstr "Скопировать URL-адрес в буфер обмена"
@@ -699,9 +791,6 @@ msgstr "Не удалось настроить приложение"
 
 #~ msgid "Add"
 #~ msgstr "Добавить"
-
-#~ msgid "Import Subscriptions"
-#~ msgstr "Подписки"
 
 #~ msgid ""
 #~ "This will import your subscriptions from exported data from NewPipe or "
@@ -785,9 +874,6 @@ msgstr "Не удалось настроить приложение"
 
 #~ msgid "Select NewPipe subscriptions file"
 #~ msgstr "Выберите файл подписки на NewPipe"
-
-#~ msgid "Failure to import subscriptions"
-#~ msgstr "Не удалось импортировать подписки"
 
 #~ msgid "Select YouTube subscription file"
 #~ msgstr "Выберите файл подписки на YouTube"
