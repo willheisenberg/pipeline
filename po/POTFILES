@@ -1,14 +1,15 @@
-# fd -t f -e ui . data/
+# fd -t f -e blp . data/
 # fd -t f -e rs . src/
 
 data/de.schmidhuberj.tubefeeder.desktop.in.in
-data/de.schmidhuberj.tubefeeder.metainfo.xml.in
+data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in
 data/de.schmidhuberj.tubefeeder.gschema.xml
 
 data/resources/ui/channel_item.blp
 data/resources/ui/channel_page.blp
 data/resources/ui/error_dialog.blp
 data/resources/ui/filter_dialog.blp
+data/resources/ui/import_dialog.blp
 data/resources/ui/preferences_dialog.blp
 data/resources/ui/search_list.blp
 data/resources/ui/search_list_item.blp
@@ -35,6 +36,7 @@ src/gui/channel_item.rs
 src/gui/channel_page.rs
 src/gui/error_dialog.rs
 src/gui/filter_dialog.rs
+src/gui/import_dialog.rs
 src/gui/mod.rs
 src/gui/preferences_dialog.rs
 src/gui/search_list.rs
@@ -49,6 +51,8 @@ src/gui/window.rs
 src/main.rs
 src/store/cache.rs
 src/store/error.rs
-src/store/legacy.rs
+src/store/import/mod.rs
+src/store/import/newpipe.rs
+src/store/import/youtube.rs
 src/store/mod.rs
 src/store/sqlite.rs
