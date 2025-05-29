@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-05-28 09:47+0200\n"
-"PO-Revision-Date: 2025-02-01 13:02+0000\n"
-"Last-Translator: Bruno Fragoso <darth_signa@hotmail.com>\n"
-"Language-Team: Portuguese <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/pt/>\n"
+"PO-Revision-Date: 2025-05-29 22:38+0000\n"
+"Last-Translator: Manuela Silva <mmsrs@sky.com>\n"
+"Language-Team: Portuguese <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/pt/>\n"
 "Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.10-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -28,7 +28,7 @@ msgstr "Pipeline"
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr "Siga criadores de vídeos"
+msgstr "Seguir criadores de vídeos"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
@@ -41,24 +41,24 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
-"Com o Pipeline pode ver e descarregar vídeos do YouTube e do PeerTube, sem "
-"precisar navegar por diferentes páginas da web. O seu design adaptativo "
+"Com o Pipeline pode ver e transferir vídeos do YouTube e de PeerTube, sem "
+"precisar de navegar por diferentes páginas da Web. O seu desenho adaptativo "
 "permite que desfrute de conteúdos em ecrãs de qualquer tamanho."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:380
 msgid "Pipeline allows you to:"
-msgstr "O Pipeline permite-o:"
+msgstr "Pipeline permite-lhe:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:386
 msgid "Search for you favorite channels and subscribe to them."
-msgstr "Pesquisar pelos seus canais favoritos e inscrever-se neles."
+msgstr "Pesquisar pelos seus canais favoritos e subscrever os mesmos."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:388
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr "Agregar os vídeos de todas as inscrições num único feed."
+msgstr "Agregar os vídeos de todas as subscrições numa única feed."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
@@ -66,7 +66,7 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
-"Filtrar elementos indesejáveis para fora do feed, como vídeos curtos ou "
+"Filtrar itens indesejáveis para fora da feed, tais como vídeos curtos ou "
 "vídeos de uma série."
 
 #. Translators: Part of the description of the application in the metainfo.
@@ -81,7 +81,7 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:394
 msgid "Download videos for offline viewing."
-msgstr "Baixe vídeos para ver offline."
+msgstr "Transferir vídeos para ver off-line."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:396
@@ -120,23 +120,24 @@ msgstr "Altura da janela"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr "Estado maximizado da janela"
+msgstr "Estado da janela maximizada"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr "O reprodutor a ser utilizado"
+msgstr "O reprodutor a utilizar"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
-msgstr "O descarregador a ser utilizado"
+msgstr "O transferidor a utilizar"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The piped api url"
-msgstr "A URL da API Piped"
+msgstr "O URL da API Piped"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+#, fuzzy
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Gerir automaticamente as instâncias Piped."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
@@ -156,38 +157,39 @@ msgstr "Remover vídeos curtos."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Remover vídeos que requerem pagamento."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether the filter is enabled."
-msgstr "Se o filtro está ativado."
+msgstr "Se o filtro está ou não ativado."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "The type of platform for which the last subscription was added."
-msgstr "O tipo de plataforma para a qual a última inscrição foi adicionada."
+msgstr "O tipo de plataforma para a qual a última subscrição foi adicionada."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether to reload when starting the application."
-msgstr "Se o conteúdo deve ser recarregado ao iniciar o aplicação."
+msgstr "Se o conteúdo deve ou não ser recarregado quando iniciar a aplicação."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "Whether to play with the external player by default."
 msgstr ""
-"Se os vídeos devem ser reproduzidos com o reprodutor externo por padrão."
+"Se os vídeos devem ou não ser reproduzidos com o reprodutor externo por "
+"predefinição."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Stores last volume value to apply on startup"
-msgstr "Grava o valor de volume mais recente para aplicar ao iniciar"
+msgstr "Guarda o último valor do volume para aplicar ao iniciar"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Stores last speed value to apply on startup"
-msgstr "Grava o valor de velocidade mais recente para aplicar ao iniciar"
+msgstr "Guarda o valor da última velocidade para aplicar ao iniciar"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:81
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
-msgstr "Grava o valor de velocidade mais recente para aplicar ao iniciar"
+msgstr ""
+"Guarda a taxa de bits de transmissão adaptativa inicial para aplicar ao "
+"iniciar"
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
@@ -199,7 +201,7 @@ msgstr "Erros"
 
 #: data/resources/ui/error_dialog.blp:20
 msgid "Clear Errors"
-msgstr "Limpar erros"
+msgstr "Limpar Erros"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
@@ -213,36 +215,32 @@ msgid ""
 "Filters are currently disabled. Those settings will not have an effect until "
 "you enable filters again."
 msgstr ""
-"Os filtros estão atualmente desativados. Essas configurações não surtirão "
-"efeito até que ative os filtros novamente."
+"Os filtros estão atualmente desativados. Essas definições não serão "
+"aplicadas até que ative os filtros novamente."
 
 #: data/resources/ui/filter_dialog.blp:18
 msgid "General Filters"
-msgstr "Filtros gerais"
+msgstr "Filtros Gerais"
 
 #: data/resources/ui/filter_dialog.blp:21
 msgid "Hide Short Videos"
-msgstr "Ocultar vídeos curtos"
+msgstr "Ocultar Vídeos Curtos"
 
 #: data/resources/ui/filter_dialog.blp:22
 msgid "Hide videos shorter than one minute."
-msgstr "Ocultar vídeos com menos que 1 minuto de duração."
+msgstr "Ocultar vídeos com menos de 1 minuto de duração."
 
 #: data/resources/ui/filter_dialog.blp:26
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Ocultar vídeos curtos"
+msgstr "Ocultar Vídeos Pagos"
 
 #: data/resources/ui/filter_dialog.blp:27
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Ocultar vídeos que foram lançados hoje"
+msgstr "Ocultar vídeos que requerem um pagamento."
 
 #: data/resources/ui/filter_dialog.blp:31
 msgid "Hide Videos from Today"
-msgstr "Ocultar vídeos de hoje"
+msgstr "Ocultar Vídeos de Hoje"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Hide videos which came out today"
@@ -250,7 +248,7 @@ msgstr "Ocultar vídeos que foram lançados hoje"
 
 #: data/resources/ui/filter_dialog.blp:37
 msgid "Custom Filters"
-msgstr "Filtros personalizados"
+msgstr "Filtros Personalizados"
 
 #: data/resources/ui/filter_dialog.blp:38
 msgid ""
@@ -279,10 +277,14 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Para importar as subscrições do YouTube, tem de exportar as suas subscrições "
+"como CSV de <a href=\"https://takeout.google.com/settings/takeout/downloads\""
+">Google Takeout</a>. Depois, selecione o ficheiro transferido para importar "
+"para Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Importar do YouTube"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -290,10 +292,13 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Para importar as subscrições de NewPipe, tem de exportar as suas subscrições "
+"para um ficheiro JSON. Depois, selecione o ficheiro transferido para "
+"importar para Pipeline."
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Importar de NewPipe"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -313,7 +318,7 @@ msgstr "Reprodutor de vídeo externo"
 
 #: data/resources/ui/preferences_dialog.blp:32
 msgid "External Video Downloader"
-msgstr "Decarregador de vídeo externo"
+msgstr "Transferidor de Vídeo Externo"
 
 #: data/resources/ui/preferences_dialog.blp:40
 #, fuzzy
@@ -419,7 +424,7 @@ msgstr "O vídeo está a ser reproduzido externamente"
 
 #: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:161
 msgid "Download"
-msgstr "Download"
+msgstr "Transferir"
 
 #: data/resources/ui/video_page.blp:218
 msgid "Copy Video Link"
@@ -588,7 +593,7 @@ msgstr "Importar Inscrições"
 
 #: src/gui/preferences_dialog.rs:247
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "Gerir Automaticamente as Instâncias"
 
 #: src/gui/preferences_dialog.rs:267
 msgid "New Piped API"
@@ -691,15 +696,15 @@ msgstr "URL copiada"
 
 #: src/gui/window.rs:402
 msgid "Started Download"
-msgstr "Descarga iniciado"
+msgstr "Transferência iniciada"
 
 #: src/gui/window.rs:409
 msgid "Failed to spawn video downloader"
-msgstr "Falha ao abrir o descarregador de vídeo"
+msgstr "Não foi possível abrir o transferidor de vídeo"
 
 #: src/gui/window.rs:414
 msgid "Finished Download"
-msgstr "Descarga concluído"
+msgstr "Transferência Terminada"
 
 #: src/gui/window.rs:662
 msgid "Failed to set up application"
