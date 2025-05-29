@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-05-28 09:47+0200\n"
-"PO-Revision-Date: 2024-10-14 05:16+0000\n"
-"Last-Translator: Johannes Frieß <johannes@friess.studio>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/de/>\n"
+"PO-Revision-Date: 2025-05-29 22:38+0000\n"
+"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -577,10 +577,8 @@ msgid "Error importing YouTube subscriptions"
 msgstr "Konnte Abonnements nicht importieren"
 
 #: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import NewPipe Subscriptions"
-msgstr "Abonnements importieren"
+msgstr "NewPipe-Abonnements importieren"
 
 #: src/gui/import_dialog.rs:111
 #, fuzzy
