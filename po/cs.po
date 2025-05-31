@@ -7,8 +7,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-05-28 09:47+0200\n"
-"PO-Revision-Date: 2025-01-10 01:09+0000\n"
-"Last-Translator: Marie Nováková <misc.cold092@passinbox.com>\n"
+"PO-Revision-Date: 2025-06-01 17:01+0000\n"
+"Last-Translator: Tadeáš Erban <tada@boobs.institute>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/cs/>\n"
 "Language: cs\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 5.10-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -41,6 +41,9 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
+"Pipeline vám umožňuje sledovat a stahovat videa z YouTube a PeerTube, a to "
+"bez nutnosti procházet více různých webových stránek. Díky jeho adaptivnímu "
+"designu si můžete užít obsah na obrazovce jakékoli velikosti."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:380
@@ -50,12 +53,12 @@ msgstr "Pipeline Vám umožňuje:"
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:386
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Najděte svoje oblíbené kanály a dejte jim odběr."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:388
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Získejte sjednocený přehled nových videí od všech vašich odběrů."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
@@ -63,6 +66,7 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Skryjte nežádoucí položky jako je krátkometrážní obsah nebo videa ze série."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:392
@@ -70,24 +74,23 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Přehrávejte videa buď pomocí zabudovaného přehrávače nebo jakéhokoli jiného "
+"dle vaší volby."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:394
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Stahujte videa pro sledování bez internetu."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:396
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Označte videa, na které se chcete podívat později."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:398
-#, fuzzy
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
-"Tímto způsobem importujete odběry z exportovaných dat ze služby NewPipe nebo "
-"Youtube."
+msgstr "Importujte odběry z aplikace NewPipe nebo webu YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
@@ -95,6 +98,8 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Podporuje YouTube a PeerTube s možností rozšířit podporu o jiné platformy, "
+"kdyby byl zájem."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:406
 msgid "Playing a Video"
