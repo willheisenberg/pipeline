@@ -195,6 +195,7 @@ pub mod imp {
                 move |_, list_item| {
                     let list_item = list_item.downcast_ref::<gtk::ListItem>().unwrap();
                     let video_item = VideoItem::new();
+                    video_item.set_filter_out_similar_enabled(true);
                     list_item.set_child(Some(&video_item));
 
                     list_item

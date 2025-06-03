@@ -23,10 +23,10 @@ pub mod imp {
     use std::cell::RefCell;
 
     use adw::prelude::ActionRowExt;
+    use adw::prelude::AdwDialogExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
     use adw::ActionRow;
-    use adw::EntryRow;
     use adw::SwitchRow;
     use gdk::gio::Settings;
     use gdk::gio::SettingsBindFlags;
@@ -38,7 +38,6 @@ pub mod imp {
     use glib::Properties;
     use gtk::glib;
     use gtk::prelude::ButtonExt;
-    use gtk::prelude::EditableExt;
     use gtk::prelude::ObjectExt;
     use gtk::prelude::WidgetExt;
     use gtk::subclass::prelude::*;
@@ -49,7 +48,7 @@ pub mod imp {
     use gtk::ListBox;
 
     use crate::backend::Client;
-    use crate::backend::Filter;
+    use crate::gui::filter_similar_dialog::FilterSimilarDialog;
 
     #[derive(CompositeTemplate, Properties)]
     #[properties(wrapper_type = super::FilterDialog)]
@@ -64,11 +63,6 @@ pub mod imp {
         switch_hide_today: TemplateChild<SwitchRow>,
         #[template_child]
         switch_hide_requires_payment: TemplateChild<SwitchRow>,
-
-        #[template_child]
-        entry_title: TemplateChild<EntryRow>,
-        #[template_child]
-        entry_channel: TemplateChild<EntryRow>,
 
         #[template_child]
         custom_filter_box: TemplateChild<ListBox>,
@@ -173,15 +167,8 @@ pub mod imp {
 
         #[template_callback]
         fn add_filter(&self) {
-            let title = self.entry_title.text();
-            let channel = self.entry_channel.text();
-
-            self.client
-                .borrow()
-                .toggle_filter(Filter::new("".into(), title, channel));
-
-            self.entry_title.set_text("");
-            self.entry_channel.set_text("");
+            let dialog = FilterSimilarDialog::new(self.obj().client());
+            dialog.present(Some(self.obj().as_ref()));
         }
     }
 
@@ -197,8 +184,6 @@ pub mod imp {
                 switch_hide_shorts: Default::default(),
                 switch_hide_today: Default::default(),
                 switch_hide_requires_payment: Default::default(),
-                entry_title: Default::default(),
-                entry_channel: Default::default(),
                 custom_filter_box: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
                 client: Default::default(),

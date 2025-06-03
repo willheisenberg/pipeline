@@ -11,6 +11,7 @@
     <file preprocess="xml-stripblanks">ui/channel_page.ui</file>
     <file preprocess="xml-stripblanks">ui/preferences_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/filter_dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/filter_similar_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/search_list.ui</file>
     <file preprocess="xml-stripblanks">ui/search_list_item.ui</file>
     <file preprocess="xml-stripblanks">ui/shortcuts.ui</file>

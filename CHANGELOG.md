@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- New menu item for videos in the feed to filter out similar videos.
+
+### Changed
+
+- UI change for adding filters from the filter management dialog.
+
 ## [2.3.0] - 2025-05-28
 
 ### Added
