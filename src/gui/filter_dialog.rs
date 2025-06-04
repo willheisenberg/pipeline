@@ -28,6 +28,7 @@ pub mod imp {
     use adw::subclass::prelude::PreferencesDialogImpl;
     use adw::ActionRow;
     use adw::SwitchRow;
+    use gdk::gio::prelude::SettingsExt;
     use gdk::gio::Settings;
     use gdk::gio::SettingsBindFlags;
     use gdk::prelude::ListModelExt;
@@ -58,6 +59,8 @@ pub mod imp {
         label_filters_disabled: TemplateChild<Label>,
 
         #[template_child]
+        switch_hide_watched: TemplateChild<SwitchRow>,
+        #[template_child]
         switch_hide_shorts: TemplateChild<SwitchRow>,
         #[template_child]
         switch_hide_today: TemplateChild<SwitchRow>,
@@ -76,6 +79,16 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl FilterDialog {
         fn init_settings(&self) {
+            if self.settings.boolean("watch-history-enabled") {
+                self.settings
+                    .bind("remove-watched", &self.switch_hide_watched.get(), "active")
+                    .flags(SettingsBindFlags::DEFAULT)
+                    .build();
+            } else {
+                self.switch_hide_watched.set_active(false);
+                self.switch_hide_watched.set_sensitive(false);
+                self.switch_hide_watched.set_subtitle(&gettextrs::gettext("This filter is disabled due to your preference to not save your watch history. Enable the preference to allow for enabling this filter."));
+            }
             self.settings
                 .bind(
                     "remove-short-videos",
@@ -181,6 +194,7 @@ pub mod imp {
         fn new() -> Self {
             Self {
                 label_filters_disabled: Default::default(),
+                switch_hide_watched: Default::default(),
                 switch_hide_shorts: Default::default(),
                 switch_hide_today: Default::default(),
                 switch_hide_requires_payment: Default::default(),

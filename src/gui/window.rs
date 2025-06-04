@@ -243,6 +243,10 @@ pub mod imp {
 
         #[template_callback]
         fn go_back(&self) {
+            if let Some(video) = self.video_page.video() {
+                self.obj().client().watched(video);
+            }
+
             let has_video = self.video_page.video().is_some();
             let has_channel = self.channel_page.channel().is_some();
             let currently_displaying_video =
@@ -276,6 +280,10 @@ pub mod imp {
 
         #[template_callback]
         fn play_video(&self, video: Video, play_type: PlayType) {
+            if let Some(video) = self.video_page.video() {
+                self.obj().client().watched(video);
+            }
+
             self.channel_page.set_channel(None::<Channel>);
             self.play_video_from_channel(video, play_type);
         }
@@ -300,6 +308,9 @@ pub mod imp {
 
         #[template_callback]
         fn display_channel(&self, channel: Channel) {
+            if let Some(video) = self.video_page.video() {
+                self.obj().client().watched(video);
+            }
             self.channel_page.set_channel(Some(channel));
             self.video_page.pause();
             self.video_page.set_video(None::<Video>);
@@ -309,6 +320,9 @@ pub mod imp {
 
         #[template_callback]
         fn display_channel_from_video(&self, channel: Channel) {
+            if let Some(video) = self.video_page.video() {
+                self.obj().client().watched(video);
+            }
             self.channel_page.set_channel(Some(channel));
             self.video_page.pause();
             self.split_view.set_show_content(true);
@@ -425,7 +439,7 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    let settings = PreferencesDialog::new();
+                    let settings = PreferencesDialog::new(obj.client());
                     settings.present(Some(&obj));
                 }
             ));

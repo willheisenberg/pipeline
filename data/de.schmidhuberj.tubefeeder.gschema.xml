@@ -49,9 +49,17 @@
       <default>true</default>
       <summary>Remove videos which require payment.</summary>
     </key>
+    <key name="remove-watched" type="b">
+      <default>false</default>
+      <summary>Remove videos which have already been watched.</summary>
+    </key>
     <key name="filter-enabled" type="b">
       <default>true</default>
       <summary>Whether the filter is enabled.</summary>
+    </key>
+    <key name="watch-history-enabled" type="b">
+      <default>true</default>
+      <summary>Whether the application keeps the history of watched videos.</summary>
     </key>
     <key name="last-added-platform" type="s">
       <default>"youtube"</default>

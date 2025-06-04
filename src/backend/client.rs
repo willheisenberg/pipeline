@@ -1,9 +1,12 @@
+use std::collections::HashSet;
+
 use gdk::gdk_pixbuf::Pixbuf;
 use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
 use gdk::prelude::{SettingsExt, SettingsExtManual};
 use glib::object::ObjectExt;
 use glib::{clone, Bytes};
 use glib::{subclass::types::ObjectSubclassIsExt, Object};
+use gtk::prelude::FilterExt;
 use pcore::{ChannelId, Provider, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
@@ -90,6 +93,10 @@ impl Client {
             .flags(SettingsBindFlags::DEFAULT)
             .build();
         settings
+            .bind("remove-watched", &self.filter_store(), "hide-watched")
+            .flags(SettingsBindFlags::DEFAULT)
+            .build();
+        settings
             .bind("filter-enabled", &self.filter_store(), "enabled")
             .flags(SettingsBindFlags::DEFAULT)
             .build();
@@ -126,12 +133,16 @@ impl Client {
         let subscriptions = store.subscriptions()?;
         let watch_later = store.watch_later_list()?;
         let filters = store.filters()?;
+        let watched = store.watch_history()?;
 
         drop(binding);
 
         // All the data is already loaded from sqlite.
         // Therefore, the `_internal` functions can be used without interacting with the sqlite store.
         // This also speeds up startup a lot.
+        for wat in watched {
+            self.watched_internal(wat, false);
+        }
         for vid in watch_later {
             self.toggle_watch_later_internal(self.construct_video(vid), false);
         }
@@ -141,6 +152,8 @@ impl Client {
         for fil in filters {
             self.toggle_filter_internal(fil, false);
         }
+
+        self.imp().watched_store.borrow();
 
         Ok(())
     }
@@ -323,6 +336,9 @@ impl Client {
             let id = video.id.clone();
             let uploader = video.uploader.clone();
             let object = Video::new(video, &self.construct_channel(uploader));
+            if self.imp().watched_store.borrow().contains(&id) {
+                object.set_watched(true);
+            }
             cache.insert(id, object.downgrade());
             self.populate_thumbnail(&object);
             object
@@ -434,6 +450,51 @@ impl Client {
         self.subscriptions_store().channels()
     }
 
+    pub fn watched(&self, video: Video) {
+        if self.imp().settings.boolean("watch-history-enabled") {
+            video.set_watched(true);
+            self.watched_internal(video.id(), true);
+            self.filter_store().changed(gtk::FilterChange::MoreStrict);
+        }
+    }
+
+    fn watched_internal(&self, video: VideoId, interact_with_store: bool) {
+        self.imp().watched_store.borrow_mut().insert(video.clone());
+
+        if interact_with_store {
+            let mut binding = self.imp().store.borrow_mut();
+            let store = binding.as_mut().expect("Store to be set up");
+            // TODO: Error handling?
+            let _ = store.watched(&video);
+        }
+    }
+
+    pub fn delete_watch_history(&self) {
+        // Delete from store.
+        let mut binding = self.imp().store.borrow_mut();
+        let store = binding.as_mut().expect("Store to be set up");
+        // TODO: Error handling?
+        let _ = store.delete_watch_history();
+
+        // Set watched to false for all videos in the in-memory cache.
+        let video_cache = self.imp().video_cache.borrow();
+        for video_id in self.imp().watched_store.borrow().iter() {
+            if let Some(cached) = video_cache.get(video_id).and_then(|r| r.upgrade()) {
+                cached.set_watched(false);
+            }
+        }
+
+        // Clear the in-memory watched cache.
+        self.imp().watched_store.replace(HashSet::new());
+
+        // Notify the filter that it changed.
+        self.filter_store().changed(gtk::FilterChange::LessStrict);
+    }
+
+    pub fn has_watch_history(&self) -> bool {
+        !self.imp().watched_store.borrow().is_empty()
+    }
+
     pub fn import_youtube(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
         let channels = import::from_youtube_csv(file)?;
         self.import_channels(channels);
@@ -468,6 +529,7 @@ mod imp {
     use gdk::subclass::prelude::{DerivedObjectProperties, ObjectImpl, ObjectSubclass};
     use glib::{Properties, WeakRef};
     use gtk::glib;
+    use std::collections::HashSet;
     use std::{cell::RefCell, collections::HashMap, sync::Arc};
     use tokio::sync::Mutex;
 
@@ -492,6 +554,7 @@ mod imp {
         pub(super) watch_later_store: RefCell<WatchLaterStore>,
         #[property(get, set)]
         pub(super) filter_store: RefCell<FilterStore>,
+        pub(super) watched_store: RefCell<HashSet<pcore::VideoId>>,
 
         pub(super) settings: Settings,
     }
@@ -508,6 +571,7 @@ mod imp {
                 subscriptions_store: Default::default(),
                 watch_later_store: Default::default(),
                 filter_store: Default::default(),
+                watched_store: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
             }
         }
