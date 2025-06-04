@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New menu item for videos in the feed to filter out similar videos.
 - Filter to remove already watched videos from the feed.
 
+### Fixed
+
+- Bug where "hide videos from today" filter was wrong depending on the local timezone.
+
 ### Changed
 
 - UI change for adding filters from the filter management dialog.

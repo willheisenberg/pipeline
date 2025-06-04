@@ -179,8 +179,8 @@ mod imp {
 
             let matches_short =
                 obj.hide_shorts() && video.duration().is_some_and(|d| d < TimeDelta::minutes(1));
-            let matches_today =
-                obj.hide_today() && video.uploaded().date_naive() == Local::now().date_naive();
+            let matches_today = obj.hide_today()
+                && video.uploaded().with_timezone(&Local).date_naive() == Local::now().date_naive();
             let matches_requires_payment = obj.hide_requires_payment() && video.requires_payment();
             let matches_watched = obj.hide_watched() && video.watched();
 
