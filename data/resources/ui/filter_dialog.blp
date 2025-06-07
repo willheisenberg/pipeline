@@ -17,6 +17,11 @@ template $TFFilterDialog: Adw.PreferencesDialog {
     Adw.PreferencesGroup {
       title: _("General Filters");
 
+      Adw.SwitchRow switch_hide_watched {
+        title: _("Hide Watched Videos");
+        subtitle: _("Hide videos which you already watched.");
+      }
+
       Adw.SwitchRow switch_hide_shorts {
         title: _("Hide Short Videos");
         subtitle: _("Hide videos shorter than one minute.");
@@ -37,15 +42,6 @@ template $TFFilterDialog: Adw.PreferencesDialog {
       title: _("Custom Filters");
       description: _("Filter out videos that contain a given title and were uploaded by a given channel name");
 
-      ListBox custom_filter_box {
-        styles [
-          "boxed-list",
-        ]
-
-        selection-mode: none;
-        margin-bottom: 12;
-      }
-
       ListBox {
         styles [
           "boxed-list",
@@ -53,19 +49,20 @@ template $TFFilterDialog: Adw.PreferencesDialog {
 
         selection-mode: none;
 
-        Adw.EntryRow entry_title {
-          title: _("Video Title");
-        }
-
-        Adw.EntryRow entry_channel {
-          title: _("Channel Name");
-        }
-
         Adw.ButtonRow {
           title: _("Add Filter");
           start-icon-name: "list-add-symbolic";
           activated => $add_filter() swapped;
         }
+      }
+
+      ListBox custom_filter_box {
+        styles [
+          "boxed-list",
+        ]
+
+        selection-mode: none;
+        margin-top: 12;
       }
     }
   }

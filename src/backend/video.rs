@@ -131,6 +131,8 @@ mod imp {
 
         #[property(get, set)]
         watch_later: Cell<bool>,
+        #[property(get, set)]
+        watched: Cell<bool>,
 
         #[property(get, set, construct_only)]
         uploader: RefCell<Channel>,
@@ -170,6 +172,7 @@ mod imp {
                 }),
                 thumbnail: Default::default(),
                 watch_later: Default::default(),
+                watched: Default::default(),
                 uploader: RefCell::new(Channel::new(pcore::Channel {
                     id: pcore::ChannelId {
                         id: Default::default(),

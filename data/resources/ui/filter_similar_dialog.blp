@@ -1,0 +1,29 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFFilterSimilarDialog: Adw.AlertDialog {
+  heading: _("Filter out Videos");
+  body: _("Filter out videos, which contain a phrase in their title and which was uploaded by a specific channel.");
+  // Natural size of child is pretty small.
+  // As video titles can be quite long, made the window pretty wide.
+  follows-content-size: false;
+  content-width: 600;
+  presentation-mode: auto;
+
+  extra-child: Adw.PreferencesGroup {
+    Adw.EntryRow entry_title {
+      title: _("Video Title");
+    }
+
+    Adw.EntryRow entry_channel {
+      title: _("Channel Name");
+    }
+  };
+
+  default-response: "add-filter";
+
+  responses [
+    add-filter: _("Add Filter") suggested,
+    cancel: _("Cancel"),
+  ]
+}

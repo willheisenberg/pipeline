@@ -21,8 +21,10 @@ impl VideoItem {
 }
 
 pub mod imp {
+    use std::cell::Cell;
     use std::cell::RefCell;
 
+    use adw::prelude::AdwDialogExt;
     use gdk::gio;
     use gdk::gio::Settings;
     use gdk::gio::SimpleAction;
@@ -42,6 +44,7 @@ pub mod imp {
     use crate::backend::PlayType;
     use crate::backend::Video;
     use crate::config::BASE_ID;
+    use crate::gui::filter_similar_dialog::FilterSimilarDialog;
     use crate::gui::utility::Utility;
 
     #[derive(CompositeTemplate, Properties)]
@@ -53,6 +56,8 @@ pub mod imp {
 
         #[property(get, set)]
         video: RefCell<Option<Video>>,
+        #[property(get, set)]
+        filter_out_similar_enabled: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -64,6 +69,7 @@ pub mod imp {
         fn default() -> Self {
             Self {
                 popover_menu: Default::default(),
+                filter_out_similar_enabled: Default::default(),
                 video: Default::default(),
                 client: Default::default(),
                 settings: gtk::gio::Settings::new(BASE_ID),
@@ -118,12 +124,28 @@ pub mod imp {
                 }
             ));
 
+            let action_filter_out_similar = SimpleAction::new("filter-out-similar", None);
+            action_filter_out_similar.connect_activate(clone!(
+                #[strong]
+                obj,
+                move |_, _| {
+                    if let Some(video) = obj.video() {
+                        let dialog = FilterSimilarDialog::with_populated_fields_from_video(
+                            obj.client(),
+                            video,
+                        );
+                        dialog.present(Some(&obj));
+                    }
+                }
+            ));
+
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("video-item", Some(&actions));
             actions.add_action(&action_watch_later);
             actions.add_action(&action_play_external);
             actions.add_action(&action_copy_video_url);
             actions.add_action(&action_download);
+            actions.add_action(&action_filter_out_similar);
         }
 
         fn create_menu(&self) -> gio::Menu {
@@ -162,9 +184,12 @@ pub mod imp {
                 Some("video-item.download"),
             );
 
-            // TODO: Download
-            // TODO: Open in browser
-
+            if self.obj().filter_out_similar_enabled() {
+                menu.append(
+                    Some(&gettextrs::gettext("Filter out similar videos")),
+                    Some("video-item.filter-out-similar"),
+                );
+            }
             menu
         }
     }

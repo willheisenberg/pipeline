@@ -12,6 +12,27 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
       Adw.SwitchRow switch_reload_on_startup {
         title: _("Reload on Startup");
       }
+
+      Adw.SwitchRow switch_watch_history_enabled {
+        title: _("Keep Watch History");
+      }
+
+      // TODO: Switch to Adw.ButtonRow.
+      Adw.PreferencesRow {
+        Gtk.Button btn_clear_watch_history {
+          styles [
+            "destructive-action",
+            "flat",
+          ]
+
+          clicked => $clear_watch_history() swapped;
+
+          child: Adw.ButtonContent {
+            label: _("Clear Watch History");
+            icon-name: "user-trash-symbolic";
+          };
+        }
+      }
     }
 
     Adw.PreferencesGroup {

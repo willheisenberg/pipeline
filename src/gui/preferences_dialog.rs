@@ -1,4 +1,7 @@
 use gdk::glib::Object;
+use glib::subclass::types::ObjectSubclassIsExt;
+
+use crate::backend::Client;
 
 gtk::glib::wrapper! {
     pub struct PreferencesDialog(ObjectSubclass<imp::PreferencesDialog>)
@@ -7,20 +10,18 @@ gtk::glib::wrapper! {
             gtk::ConstraintTarget, gtk::Native, gtk::Root, gtk::ShortcutManager;
 }
 
-impl Default for PreferencesDialog {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 impl PreferencesDialog {
-    pub fn new() -> Self {
-        Object::builder().build()
+    pub fn new(client: Client) -> Self {
+        let s: Self = Object::builder().property("client", client).build();
+        // Requires client to be set up, therefore cannot be done in construction.
+        s.imp().init_watch_button_and_switch();
+        s
     }
 }
 
 pub mod imp {
     use std::cell::Cell;
+    use std::cell::RefCell;
     use std::rc::Rc;
 
     use adw::prelude::ActionRowExt;
@@ -45,6 +46,7 @@ pub mod imp {
     use glib::subclass::InitializingObject;
     use glib::types::StaticType;
     use glib::value::ToValue;
+    use glib::Properties;
     use gtk::glib;
     use gtk::prelude::ButtonExt;
     use gtk::prelude::EditableExt;
@@ -65,7 +67,10 @@ pub mod imp {
     use gtk::StateFlags;
     use url::Url;
 
-    #[derive(CompositeTemplate)]
+    use crate::backend::Client;
+
+    #[derive(CompositeTemplate, Properties)]
+    #[properties(wrapper_type = super::PreferencesDialog)]
     #[template(resource = "/ui/preferences_dialog.ui")]
     pub struct PreferencesDialog {
         #[template_child]
@@ -78,10 +83,17 @@ pub mod imp {
         #[template_child]
         switch_reload_on_startup: TemplateChild<SwitchRow>,
         #[template_child]
-        piped_api_urls: TemplateChild<ListBox>,
+        switch_watch_history_enabled: TemplateChild<SwitchRow>,
+        #[template_child]
+        btn_clear_watch_history: TemplateChild<Button>,
 
         #[template_child]
+        piped_api_urls: TemplateChild<ListBox>,
+        #[template_child]
         entry_peertube_search_api: TemplateChild<EntryRow>,
+
+        #[property(get, set)]
+        client: RefCell<Client>,
 
         settings: Settings,
     }
@@ -93,6 +105,14 @@ pub mod imp {
                 .bind(
                     "reload-on-startup",
                     &self.switch_reload_on_startup.get(),
+                    "active",
+                )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+            self.settings
+                .bind(
+                    "watch-history-enabled",
+                    &self.switch_watch_history_enabled.get(),
                     "active",
                 )
                 .flags(SettingsBindFlags::DEFAULT)
@@ -362,6 +382,24 @@ pub mod imp {
             }
         }
 
+        pub(super) fn init_watch_button_and_switch(&self) {
+            let client = self.client.borrow();
+            let obj = self.obj();
+            self.btn_clear_watch_history
+                .set_sensitive(client.has_watch_history());
+
+            self.switch_watch_history_enabled
+                .connect_active_notify(clone!(
+                    #[strong]
+                    obj,
+                    move |row| {
+                        if !row.is_active() {
+                            obj.imp().clear_watch_history();
+                        }
+                    }
+                ));
+        }
+
         #[template_callback]
         fn apply_external_player(&self) {
             let text = self.entry_external_player.text();
@@ -387,6 +425,12 @@ pub mod imp {
                 self.entry_external_downloader.add_css_class("error");
             }
         }
+
+        #[template_callback]
+        fn clear_watch_history(&self) {
+            self.client.borrow().delete_watch_history();
+            self.btn_clear_watch_history.set_sensitive(false);
+        }
     }
 
     #[glib::object_subclass]
@@ -401,8 +445,11 @@ pub mod imp {
                 entry_external_player: Default::default(),
                 entry_external_downloader: Default::default(),
                 switch_reload_on_startup: Default::default(),
+                switch_watch_history_enabled: Default::default(),
+                btn_clear_watch_history: Default::default(),
                 piped_api_urls: Default::default(),
                 entry_peertube_search_api: Default::default(),
+                client: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
             }
         }
@@ -417,6 +464,7 @@ pub mod imp {
         }
     }
 
+    #[glib::derived_properties]
     impl ObjectImpl for PreferencesDialog {
         fn constructed(&self) {
             self.parent_constructed();

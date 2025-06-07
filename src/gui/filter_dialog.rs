@@ -23,11 +23,12 @@ pub mod imp {
     use std::cell::RefCell;
 
     use adw::prelude::ActionRowExt;
+    use adw::prelude::AdwDialogExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
     use adw::ActionRow;
-    use adw::EntryRow;
     use adw::SwitchRow;
+    use gdk::gio::prelude::SettingsExt;
     use gdk::gio::Settings;
     use gdk::gio::SettingsBindFlags;
     use gdk::prelude::ListModelExt;
@@ -38,7 +39,6 @@ pub mod imp {
     use glib::Properties;
     use gtk::glib;
     use gtk::prelude::ButtonExt;
-    use gtk::prelude::EditableExt;
     use gtk::prelude::ObjectExt;
     use gtk::prelude::WidgetExt;
     use gtk::subclass::prelude::*;
@@ -49,7 +49,7 @@ pub mod imp {
     use gtk::ListBox;
 
     use crate::backend::Client;
-    use crate::backend::Filter;
+    use crate::gui::filter_similar_dialog::FilterSimilarDialog;
 
     #[derive(CompositeTemplate, Properties)]
     #[properties(wrapper_type = super::FilterDialog)]
@@ -59,16 +59,13 @@ pub mod imp {
         label_filters_disabled: TemplateChild<Label>,
 
         #[template_child]
+        switch_hide_watched: TemplateChild<SwitchRow>,
+        #[template_child]
         switch_hide_shorts: TemplateChild<SwitchRow>,
         #[template_child]
         switch_hide_today: TemplateChild<SwitchRow>,
         #[template_child]
         switch_hide_requires_payment: TemplateChild<SwitchRow>,
-
-        #[template_child]
-        entry_title: TemplateChild<EntryRow>,
-        #[template_child]
-        entry_channel: TemplateChild<EntryRow>,
 
         #[template_child]
         custom_filter_box: TemplateChild<ListBox>,
@@ -82,6 +79,16 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl FilterDialog {
         fn init_settings(&self) {
+            if self.settings.boolean("watch-history-enabled") {
+                self.settings
+                    .bind("remove-watched", &self.switch_hide_watched.get(), "active")
+                    .flags(SettingsBindFlags::DEFAULT)
+                    .build();
+            } else {
+                self.switch_hide_watched.set_active(false);
+                self.switch_hide_watched.set_sensitive(false);
+                self.switch_hide_watched.set_subtitle(&gettextrs::gettext("This filter is disabled due to your preference to not save your watch history. Enable the preference to allow for enabling this filter."));
+            }
             self.settings
                 .bind(
                     "remove-short-videos",
@@ -173,15 +180,8 @@ pub mod imp {
 
         #[template_callback]
         fn add_filter(&self) {
-            let title = self.entry_title.text();
-            let channel = self.entry_channel.text();
-
-            self.client
-                .borrow()
-                .toggle_filter(Filter::new("".into(), title, channel));
-
-            self.entry_title.set_text("");
-            self.entry_channel.set_text("");
+            let dialog = FilterSimilarDialog::new(self.obj().client());
+            dialog.present(Some(self.obj().as_ref()));
         }
     }
 
@@ -194,11 +194,10 @@ pub mod imp {
         fn new() -> Self {
             Self {
                 label_filters_disabled: Default::default(),
+                switch_hide_watched: Default::default(),
                 switch_hide_shorts: Default::default(),
                 switch_hide_today: Default::default(),
                 switch_hide_requires_payment: Default::default(),
-                entry_title: Default::default(),
-                entry_channel: Default::default(),
                 custom_filter_box: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
                 client: Default::default(),

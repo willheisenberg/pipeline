@@ -125,6 +125,16 @@ impl Store {
             M::up("ALTER TABLE videos ADD requires_payment BOOLEAN;")
                 .down("ALTER TABLE videos REMOVE requires_payment;")
                 .comment("Added a new 'requires payment' field."),
+            M::up(
+                "CREATE TABLE watch_history (
+                    platform TEXT NOT NULL,
+                    video_id TEXT NOT NULL,
+                    FOREIGN KEY (platform, video_id) REFERENCES videos (platform, id)
+                );
+                CREATE UNIQUE INDEX idx_watch_history ON watch_history (platform, video_id);",
+            )
+            .down("DROP TABLE watch_history; DROP INDEX idx_watch_history;")
+            .comment("Watch History"),
         ])
     }
 
@@ -231,6 +241,35 @@ impl Store {
                 dislikes: row.get(10)?,
                 is_live: row.get(11)?,
                 requires_payment: row.get(12)?,
+            })
+        })?;
+
+        Ok(videos.collect::<Result<_, _>>()?)
+    }
+
+    pub fn watched(&mut self, video: &VideoId) -> Result<(), Error> {
+        let transaction = self.connection.transaction()?;
+        transaction.execute(
+            "INSERT OR IGNORE INTO watch_history (platform, video_id) VALUES (?1, ?2)",
+            (&video.platform, &video.id),
+        )?;
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn delete_watch_history(&mut self) -> Result<(), Error> {
+        self.connection.execute("DELETE FROM watch_history;", ())?;
+        Ok(())
+    }
+
+    pub fn watch_history(&self) -> Result<Vec<VideoId>, Error> {
+        let mut statement = self
+            .connection
+            .prepare("SELECT platform, video_id FROM watch_history;")?;
+        let videos = statement.query_map([], |row| {
+            Ok(VideoId {
+                id: row.get(1)?,
+                platform: std::borrow::Cow::Owned(row.get(0)?),
             })
         })?;
 
