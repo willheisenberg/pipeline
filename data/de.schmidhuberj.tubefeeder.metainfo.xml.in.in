@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.4.0" date="2025-06-07">
+      <description translate="no">
+        <p>Added</p> <ul> <li>New menu item for videos in the feed to filter out similar videos.</li> <li>Filter to remove already watched videos from the feed.</li> </ul> <p>Fixed</p> <ul> <li>Bug where 'hide videos from today' filter was wrong depending on the local timezone.</li> </ul> <p>Changed</p> <ul> <li>UI change for adding filters from the filter management dialog.</li> </ul>
+      </description>
+    </release>
     <release version="2.3.0" date="2025-05-28">
       <description translate="no">
         <p>Added</p> <ul> <li>Option to hide videos which require payment; this is enabled by default as Pipeline cannot play those.</li> </ul> <p>Fixed</p> <ul> <li>Improved startup speed.</li> <li>Some extra information for YouTube videos not loading.</li> <li>Searches including YouTube videos with extremely many views not loading.</li> </ul> <p>Removed</p> <ul> <li>Support for importing data from versions earlier than 2.0.0.</li> </ul>
