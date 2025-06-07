@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-05-28 09:47+0200\n"
-"PO-Revision-Date: 2025-01-27 13:02+0000\n"
+"PO-Revision-Date: 2025-06-08 09:01+0000\n"
 "Last-Translator: maboroshin <maboroshin@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Japanese <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/ja/>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.10-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -132,7 +132,7 @@ msgstr "Piped API の URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Pipedのインスタンスを自動管理"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
@@ -152,7 +152,7 @@ msgstr "ショート動画を非表示にします。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "支払いが必要な動画を除去する"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Whether the filter is enabled."
@@ -179,10 +179,8 @@ msgid "Stores last speed value to apply on startup"
 msgstr "起動時に適用するため、最後の速度の値を保存"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:81
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
-msgstr "起動時に適用するため、最後の速度の値を保存"
+msgstr "起動時に適用するため、動画の適応的なビットレートの初期値を保存"
 
 #: data/resources/ui/channel_page.blp:86
 #, fuzzy
@@ -229,13 +227,11 @@ msgstr "1分以下の動画を非表示。"
 #, fuzzy
 #| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "ショート動画を非表示"
+msgstr "再生済みの動画を非表示"
 
 #: data/resources/ui/filter_dialog.blp:27
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "今日公開された動画を非表示"
+msgstr "支払いが必要な動画を非表示"
 
 #: data/resources/ui/filter_dialog.blp:31
 msgid "Hide Videos from Today"
@@ -275,10 +271,14 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"YouTubeから登録チャンネルをインポートするには、<a href="
+"\"https://takeout.google.com/settings/takeout/downloads\">Google "
+"Takeout</a>から登録チャンネルをCSVとしてエクスポートしてください。ダウンロー"
+"ドしたファイルを選択しPipelineにインポートします。"
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "YouTubeからインポート"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -286,10 +286,13 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"NewPipeから登録チャンネルをインポートするには、登録チャンネルをJSONファイルに"
+"エクスポートしてください。ダウンロードしたファイルを選択しPipelineにインポー"
+"トします。"
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "NewPipeからインポート"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -312,19 +315,10 @@ msgid "External Video Downloader"
 msgstr "外部の動画ダウンローダー"
 
 #: data/resources/ui/preferences_dialog.blp:40
-#, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
-msgstr "設定"
+msgstr "Piped の設定"
 
 #: data/resources/ui/preferences_dialog.blp:41
-#, fuzzy
-#| msgid ""
-#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
-#| "first instance will be primarily used, while the other instances are "
-#| "fallbacks in case the previous instances all failed. For a complete list "
-#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-#| "Instances\">Instances page</a>."
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -334,10 +328,13 @@ msgid ""
 "github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\">Instances page</a>."
 msgstr ""
-"Pipeline が YouTube の動画を取得するのに使う Piped インスタンスです。最初のイ"
-"ンスタンスが主に使われ、他のインスタンスは前のインスタンスがすべて失敗した場"
-"合の代替となります。公開APIの完全な一覧は、<a href=\"https://github.com/"
-"TeamPiped/Piped/wiki/Instances\">インスタンスのページ</a>をご覧ください。"
+"Pipeline が YouTube の動画を取得するのに使う Piped "
+"インスタンスです。Pipelineはこの一覧を自動管理でき、起動時に更新されます。使"
+"いたいPipedインスタンスがあれば、自由に変更できます。リクエストは一覧の全イン"
+"スタンスでバランスよく配置されます（仮訳: "
+"バランスの意味が不明）。公開APIの完全な一覧は、<a href=\"https://github.com/"
+"TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\""
+">インスタンスのページ</a>をご覧ください。"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "Peertube Preferences"
@@ -556,32 +553,24 @@ msgid_plural "{} subscribers"
 msgstr[0] "{} 人の登録者"
 
 #: src/gui/import_dialog.rs:61
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import YouTube Subscriptions"
-msgstr "登録チャンネルをインポート"
+msgstr "YouTube の登録チャンネルをインポート"
 
 #: src/gui/import_dialog.rs:75
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing YouTube subscriptions"
-msgstr "登録チャンネルのインポートに失敗"
+msgstr "YouTubeの登録チャンネルのインポートに失敗"
 
 #: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import NewPipe Subscriptions"
-msgstr "登録チャンネルをインポート"
+msgstr "NewPipe の登録チャンネルをインポート"
 
 #: src/gui/import_dialog.rs:111
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing NewPipe subscriptions"
-msgstr "登録チャンネルのインポートに失敗"
+msgstr "NewPipe の登録チャンネルのインポートに失敗"
 
 #: src/gui/preferences_dialog.rs:247
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "インスタンスを自動管理"
 
 #: src/gui/preferences_dialog.rs:267
 msgid "New Piped API"
