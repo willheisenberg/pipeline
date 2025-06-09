@@ -135,6 +135,15 @@ impl Store {
             )
             .down("DROP TABLE watch_history; DROP INDEX idx_watch_history;")
             .comment("Watch History"),
+            M::up(
+                "DROP TABLE watch_history; DROP INDEX IF EXISTS idx_watch_history;
+                CREATE TABLE watch_history (
+                    platform TEXT NOT NULL,
+                    video_id TEXT NOT NULL
+                );",
+            )
+            .down("DROP TABLE watch_history;")
+            .comment("Watch History; without foreigh key constraint."),
         ])
     }
 

@@ -186,7 +186,7 @@ pub mod imp {
 
             if self.obj().filter_out_similar_enabled() {
                 menu.append(
-                    Some(&gettextrs::gettext("Filter out similar videos")),
+                    Some(&gettextrs::gettext("Filter out Similar Videos")),
                     Some("video-item.filter-out-similar"),
                 );
             }

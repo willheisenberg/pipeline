@@ -24,6 +24,7 @@ pub mod imp {
 
     use adw::prelude::ActionRowExt;
     use adw::prelude::AdwDialogExt;
+    use adw::prelude::PreferencesRowExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
     use adw::ActionRow;
@@ -144,6 +145,7 @@ pub mod imp {
                     #[upgrade_or_panic]
                     move |filter| {
                         let row = ActionRow::new();
+                        row.set_use_markup(false);
                         filter
                             .bind_property("title", &row, "subtitle")
                             .sync_create()
