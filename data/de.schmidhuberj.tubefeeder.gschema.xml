@@ -73,6 +73,11 @@
       <default>false</default>
       <summary>Whether to play with the external player by default.</summary>
     </key>
+    <key name="show-splash" type="b">
+      <default>true</default>
+        <!-- Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash. -->
+      <summary>Whether to show the splash text when reloading the feed.</summary>
+    </key>
 
     <!-- Copied from https://github.com/Rafostar/clapper/blob/master/src/bin/clapper-app/data/glib-2.0/schemas/com.github.rafostar.Clapper.gschema.xml -->
     <key name="player-volume" type="d">

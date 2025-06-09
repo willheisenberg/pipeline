@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Random splash text when reloading the feed.
 - Debug information into the about window.
 
 ### Fixed
