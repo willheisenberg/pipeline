@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The watch history was not correctly persisted.
 - Filters which contained an ampersand where not correctly displayed in the UI.
 
 ## [2.4.0] - 2025-06-07
