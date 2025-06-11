@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Some buttons being hidden on the video page in a narrow layout.
+- Description of YouTube videos containing unescaped characters.
 
 ## [2.4.1] - 2025-06-09
 
