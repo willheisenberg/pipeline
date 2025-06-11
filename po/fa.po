@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-28 09:47+0200\n"
+"POT-Creation-Date: 2025-06-11 17:54+0200\n"
 "PO-Revision-Date: 2025-01-09 01:00+0000\n"
 "Last-Translator: mahdi155000 <mahdi155000@gmail.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -35,7 +35,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;یوتوب;یوتیوب;پیرتیوب;ویدیو;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:375
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -46,23 +46,23 @@ msgstr ""
 "تطبیقی آن به شما اجازه می‌دهد که از محتوا در هر اندازه صفحه‌نمایش لذت ببرید."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:380
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:395
 msgid "Pipeline allows you to:"
 msgstr "خط لوله می‌گذارد:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:386
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:401
 #, fuzzy
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "کانال‌های مورد علاقه‌ی خود رو جست‌وجو و دنبال کنید"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:388
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:403
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "تمام ویدیوهای اشتراک‌ها را در یک فید واحد تجمیع کنید."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -70,7 +70,7 @@ msgstr ""
 "موارد ناخواسته را از فید حذف کنید، مانند ویدیوهای کوتاه یا ویدیوهای یک سری."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:392
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:407
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -79,22 +79,22 @@ msgstr ""
 "انتخاب می‌کنید، پخش کنید."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:394
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:409
 msgid "Download videos for offline viewing."
 msgstr "ویدیوها را برای پخش افلاین بارگیری کنید."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:396
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:411
 msgid "Manage videos you want to watch later."
 msgstr "مدیریت ویدیوهایی که می‌خواهید بعداً ببینید."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:398
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:413
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "درون‌ریزی اشتراک‌هایتان از نیوپایپ یا یوتوب."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:415
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -102,11 +102,11 @@ msgstr ""
 "از یوتیوب و پیئر تیوب پشتیبانی می‌کند و امکان گسترش به سایر پلتفرم‌ها بر اساس "
 "درخواست وجود دارد."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:406
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:421
 msgid "Playing a Video"
 msgstr "پخش ویدیو"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
 msgid "Viewing Videos of a Channel"
 msgstr "دیدن ویدیوهای کانال"
 
@@ -159,30 +159,38 @@ msgid "Remove videos which require payment."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+msgid "Remove videos which have already been watched."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
 msgstr "این که پالایه به کار افتاده یا نه."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
+msgid "Whether the application keeps the history of watched videos."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
 msgstr "نوع پلتفرمی که آخرین اشتراک برای آن اضافه شده است."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
 msgid "Whether to reload when starting the application."
 msgstr "آیا هنگام راه‌اندازی برنامه بارگذاری مجدد شود یا خیر."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "Whether to play with the external player by default."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Stores last volume value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:81
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 
@@ -218,52 +226,56 @@ msgid "General Filters"
 msgstr "پالایه‌های عمومی"
 
 #: data/resources/ui/filter_dialog.blp:21
-msgid "Hide Short Videos"
+#, fuzzy
+#| msgid "Hide Short Videos"
+msgid "Hide Watched Videos"
 msgstr "نهفتن ویدیوهای کوتاه"
 
 #: data/resources/ui/filter_dialog.blp:22
+#, fuzzy
+#| msgid "Hide videos which came out today"
+msgid "Hide videos which you already watched."
+msgstr "نهفتن ویدیوهایی که امروز بیرون آمده‌اند"
+
+#: data/resources/ui/filter_dialog.blp:26
+msgid "Hide Short Videos"
+msgstr "نهفتن ویدیوهای کوتاه"
+
+#: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos shorter than one minute."
 msgstr "نهفتن همهٔ ویدیوهای کوتاه‌تر از ۱ دقیقه."
 
-#: data/resources/ui/filter_dialog.blp:26
+#: data/resources/ui/filter_dialog.blp:31
 #, fuzzy
 #| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
 msgstr "نهفتن ویدیوهای کوتاه"
 
-#: data/resources/ui/filter_dialog.blp:27
+#: data/resources/ui/filter_dialog.blp:32
 #, fuzzy
 #| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
 msgstr "نهفتن ویدیوهایی که امروز بیرون آمده‌اند"
 
-#: data/resources/ui/filter_dialog.blp:31
+#: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
 msgstr "نهفتن ویدیوهای امروز"
 
-#: data/resources/ui/filter_dialog.blp:32
+#: data/resources/ui/filter_dialog.blp:37
 msgid "Hide videos which came out today"
 msgstr "نهفتن ویدیوهایی که امروز بیرون آمده‌اند"
 
-#: data/resources/ui/filter_dialog.blp:37
+#: data/resources/ui/filter_dialog.blp:42
 msgid "Custom Filters"
 msgstr "پالایه‌های سفارشی"
 
-#: data/resources/ui/filter_dialog.blp:38
+#: data/resources/ui/filter_dialog.blp:43
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
 
-#: data/resources/ui/filter_dialog.blp:57
-msgid "Video Title"
-msgstr "عنوان ویدیو"
-
-#: data/resources/ui/filter_dialog.blp:61
-msgid "Channel Name"
-msgstr "نام کانال"
-
-#: data/resources/ui/filter_dialog.blp:65
+#: data/resources/ui/filter_dialog.blp:53
 msgid "Add Filter"
 msgstr "افزودن پالایه"
 
@@ -294,29 +306,37 @@ msgstr ""
 msgid "Reload on Startup"
 msgstr "بازخوانی هنگام آغاز"
 
-#: data/resources/ui/preferences_dialog.blp:18
+#: data/resources/ui/preferences_dialog.blp:17
+msgid "Keep Watch History"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:31
+msgid "Clear Watch History"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
 msgstr "برنامه‌های خارجی"
 
-#: data/resources/ui/preferences_dialog.blp:21
+#: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
 msgstr "پخش پیش‌گزیده با پخش کنندهٔ حارجی"
 
-#: data/resources/ui/preferences_dialog.blp:25
+#: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
 msgstr "پخش کنندهٔ ویدیوی خارجی"
 
-#: data/resources/ui/preferences_dialog.blp:32
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Downloader"
 msgstr "بارگیری ویدیوی خارجی"
 
-#: data/resources/ui/preferences_dialog.blp:40
+#: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
 #| msgid "Preferences"
 msgid "Piped Preferences"
 msgstr "ترجیحات"
 
-#: data/resources/ui/preferences_dialog.blp:41
+#: data/resources/ui/preferences_dialog.blp:62
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -327,11 +347,11 @@ msgid ""
 "index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:53
+#: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
 msgstr "ترجیحات پیرتیوب"
 
-#: data/resources/ui/preferences_dialog.blp:56
+#: data/resources/ui/preferences_dialog.blp:77
 msgid "Search Instance"
 msgstr "جست‌وجوی نمونه"
 
@@ -400,7 +420,7 @@ msgstr "گشودن فهرست"
 msgid "Video is Playing Externally"
 msgstr "ویدیو به صورت خارجی پخش می‌شود"
 
-#: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:161
+#: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:183
 msgid "Download"
 msgstr "بارگیری"
 
@@ -470,7 +490,7 @@ msgstr "بدون ویدیو"
 msgid "Try Reloading"
 msgstr "تلاش برای بازخوانی"
 
-#: data/resources/ui/window.blp:246 src/gui/video_item.rs:138
+#: data/resources/ui/window.blp:246 src/gui/video_item.rs:160
 msgid "Watch Later"
 msgstr "بعداً"
 
@@ -547,6 +567,12 @@ msgid_plural "{} subscribers"
 msgstr[0] "یک مشترک"
 msgstr[1] "{} مشترک"
 
+#: src/gui/filter_dialog.rs:91
+msgid ""
+"This filter is disabled due to your preference to not save your watch "
+"history. Enable the preference to allow for enabling this filter."
+msgstr ""
+
 #: src/gui/import_dialog.rs:61
 #, fuzzy
 #| msgid "Import Subscriptions"
@@ -571,11 +597,11 @@ msgstr "درون‌ریزی اشتراک‌ها"
 msgid "Error importing NewPipe subscriptions"
 msgstr "شکست در درون ریزی اشتراک‌ها"
 
-#: src/gui/preferences_dialog.rs:247
+#: src/gui/preferences_dialog.rs:267
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:267
+#: src/gui/preferences_dialog.rs:287
 msgid "New Piped API"
 msgstr "میانای برنامه‌نویسی پایپد جدید"
 
@@ -624,21 +650,25 @@ msgstr ""
 msgid "%Y-%m-%d"
 msgstr "%Oy-%Om-%Od"
 
-#: src/gui/video_item.rs:133
+#: src/gui/video_item.rs:155
 msgid "Remove from Watch Later"
 msgstr "برداشتن از بعداً"
 
-#: src/gui/video_item.rs:145
+#: src/gui/video_item.rs:167
 msgid "Play with Internal Player"
 msgstr "پخش با پخش کنندهٔ داخلی"
 
-#: src/gui/video_item.rs:150
+#: src/gui/video_item.rs:172
 msgid "Play with External Player"
 msgstr "پخش با پخش کنندهٔ خارجی"
 
-#: src/gui/video_item.rs:156
+#: src/gui/video_item.rs:178
 msgid "Copy Video URL"
 msgstr "رونوشت از نشانی ویدیو"
+
+#: src/gui/video_item.rs:189
+msgid "Filter out Similar Videos"
+msgstr ""
 
 #: src/gui/video_page.rs:70
 #, fuzzy
@@ -678,26 +708,32 @@ msgid_plural "{} Errors"
 msgstr[0] "یک خطا"
 msgstr[1] "{} خطا"
 
-#: src/gui/window.rs:376
+#: src/gui/window.rs:390
 msgid "Copied URL"
 msgstr "نشانی رونوشت شده"
 
-#: src/gui/window.rs:402
+#: src/gui/window.rs:416
 msgid "Started Download"
 msgstr "بارگیری آغاز شد"
 
-#: src/gui/window.rs:409
+#: src/gui/window.rs:423
 #, fuzzy
 msgid "Failed to spawn video downloader"
 msgstr "شکست در پخش ویدیو"
 
-#: src/gui/window.rs:414
+#: src/gui/window.rs:428
 msgid "Finished Download"
 msgstr "بارگیری پایان یافت"
 
-#: src/gui/window.rs:662
+#: src/gui/window.rs:676
 msgid "Failed to set up application"
 msgstr "شکست در برپایی برنامه"
+
+#~ msgid "Video Title"
+#~ msgstr "عنوان ویدیو"
+
+#~ msgid "Channel Name"
+#~ msgstr "نام کانال"
 
 #~ msgid "Piped APIs"
 #~ msgstr "APIهای پایپد"

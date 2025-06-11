@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-28 09:47+0200\n"
+"POT-Creation-Date: 2025-06-11 17:54+0200\n"
 "PO-Revision-Date: 2025-02-28 00:59+0000\n"
 "Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Kabyle <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -35,7 +35,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;tividyutin;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:375
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -43,61 +43,61 @@ msgid ""
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:380
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:395
 msgid "Pipeline allows you to:"
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:386
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:401
 msgid "Search for you favorite channels and subscribe to them."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:388
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:403
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:392
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:407
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:394
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:409
 msgid "Download videos for offline viewing."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:396
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:411
 msgid "Manage videos you want to watch later."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:398
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:413
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:415
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:406
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:421
 msgid "Playing a Video"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
 msgid "Viewing Videos of a Channel"
 msgstr ""
 
@@ -150,30 +150,38 @@ msgid "Remove videos which require payment."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
-msgid "Whether the filter is enabled."
+msgid "Remove videos which have already been watched."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
-msgid "The type of platform for which the last subscription was added."
+msgid "Whether the filter is enabled."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
-msgid "Whether to reload when starting the application."
+msgid "Whether the application keeps the history of watched videos."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+msgid "The type of platform for which the last subscription was added."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
+msgid "Whether to reload when starting the application."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "Whether to play with the external player by default."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Stores last volume value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:81
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 
@@ -207,48 +215,48 @@ msgid "General Filters"
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:21
-msgid "Hide Short Videos"
+msgid "Hide Watched Videos"
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:22
-msgid "Hide videos shorter than one minute."
+msgid "Hide videos which you already watched."
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:26
-msgid "Hide Payed Videos"
+msgid "Hide Short Videos"
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:27
-msgid "Hide videos which require a payment."
+msgid "Hide videos shorter than one minute."
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:31
-msgid "Hide Videos from Today"
+msgid "Hide Payed Videos"
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:32
-msgid "Hide videos which came out today"
+msgid "Hide videos which require a payment."
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:36
+msgid "Hide Videos from Today"
 msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:37
+msgid "Hide videos which came out today"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:42
 msgid "Custom Filters"
 msgstr ""
 
-#: data/resources/ui/filter_dialog.blp:38
+#: data/resources/ui/filter_dialog.blp:43
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
 
-#: data/resources/ui/filter_dialog.blp:57
-msgid "Video Title"
-msgstr "Azwel n tviyutt"
-
-#: data/resources/ui/filter_dialog.blp:61
-msgid "Channel Name"
-msgstr "Isem n ubadu"
-
-#: data/resources/ui/filter_dialog.blp:65
+#: data/resources/ui/filter_dialog.blp:53
 msgid "Add Filter"
 msgstr "Rnu imsizdeg"
 
@@ -279,29 +287,37 @@ msgstr ""
 msgid "Reload on Startup"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:18
+#: data/resources/ui/preferences_dialog.blp:17
+msgid "Keep Watch History"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:31
+msgid "Clear Watch History"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:21
+#: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:25
+#: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:32
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Downloader"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:40
+#: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
 #| msgid "Preferences"
 msgid "Piped Preferences"
 msgstr "Imenyafen"
 
-#: data/resources/ui/preferences_dialog.blp:41
+#: data/resources/ui/preferences_dialog.blp:62
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -312,11 +328,11 @@ msgid ""
 "index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:53
+#: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:56
+#: data/resources/ui/preferences_dialog.blp:77
 msgid "Search Instance"
 msgstr ""
 
@@ -385,7 +401,7 @@ msgstr "Ldi umuɣ"
 msgid "Video is Playing Externally"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:161
+#: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:183
 msgid "Download"
 msgstr "Zdem"
 
@@ -453,7 +469,7 @@ msgstr "Ula d yiwet n tvidyutt"
 msgid "Try Reloading"
 msgstr ""
 
-#: data/resources/ui/window.blp:246 src/gui/video_item.rs:138
+#: data/resources/ui/window.blp:246 src/gui/video_item.rs:160
 msgid "Watch Later"
 msgstr ""
 
@@ -530,6 +546,12 @@ msgid_plural "{} subscribers"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/gui/filter_dialog.rs:91
+msgid ""
+"This filter is disabled due to your preference to not save your watch "
+"history. Enable the preference to allow for enabling this filter."
+msgstr ""
+
 #: src/gui/import_dialog.rs:61
 #, fuzzy
 #| msgid "Subscriptions"
@@ -550,11 +572,11 @@ msgstr "Ijerriden"
 msgid "Error importing NewPipe subscriptions"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:247
+#: src/gui/preferences_dialog.rs:267
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:267
+#: src/gui/preferences_dialog.rs:287
 msgid "New Piped API"
 msgstr ""
 
@@ -603,20 +625,24 @@ msgstr "%a, %d. %B"
 msgid "%Y-%m-%d"
 msgstr "%d-%m-%Y"
 
-#: src/gui/video_item.rs:133
+#: src/gui/video_item.rs:155
 msgid "Remove from Watch Later"
 msgstr ""
 
-#: src/gui/video_item.rs:145
+#: src/gui/video_item.rs:167
 msgid "Play with Internal Player"
 msgstr ""
 
-#: src/gui/video_item.rs:150
+#: src/gui/video_item.rs:172
 msgid "Play with External Player"
 msgstr ""
 
-#: src/gui/video_item.rs:156
+#: src/gui/video_item.rs:178
 msgid "Copy Video URL"
+msgstr ""
+
+#: src/gui/video_item.rs:189
+msgid "Filter out Similar Videos"
 msgstr ""
 
 #: src/gui/video_page.rs:70
@@ -649,22 +675,28 @@ msgid_plural "{} Errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/window.rs:376
+#: src/gui/window.rs:390
 msgid "Copied URL"
 msgstr ""
 
-#: src/gui/window.rs:402
+#: src/gui/window.rs:416
 msgid "Started Download"
 msgstr ""
 
-#: src/gui/window.rs:409
+#: src/gui/window.rs:423
 msgid "Failed to spawn video downloader"
 msgstr ""
 
-#: src/gui/window.rs:414
+#: src/gui/window.rs:428
 msgid "Finished Download"
 msgstr ""
 
-#: src/gui/window.rs:662
+#: src/gui/window.rs:676
 msgid "Failed to set up application"
 msgstr ""
+
+#~ msgid "Video Title"
+#~ msgstr "Azwel n tviyutt"
+
+#~ msgid "Channel Name"
+#~ msgstr "Isem n ubadu"

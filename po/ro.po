@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-28 09:47+0200\n"
+"POT-Creation-Date: 2025-06-11 17:54+0200\n"
 "PO-Revision-Date: 2024-09-10 14:09+0000\n"
 "Last-Translator: CocolinoFan <arvamircea@gmail.com>\n"
 "Language-Team: Romanian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;videoclipuri;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:375
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,22 +47,22 @@ msgstr ""
 "adaptiv vă permite să vă bucurați de conținut pe ecran de orice dimensiune."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:380
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:395
 msgid "Pipeline allows you to:"
 msgstr "Pipeline vă permite să:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:386
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:401
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Căutați canalele preferate și abonați-vă la ele."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:388
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:403
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Agregați videoclipurile din toate abonamentele într-un singur flux."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -71,40 +71,40 @@ msgstr ""
 "videoclipurile dintr-o serie."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:392
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:407
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:394
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:409
 msgid "Download videos for offline viewing."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:396
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:411
 msgid "Manage videos you want to watch later."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:398
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:413
 #, fuzzy
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Importă abonamentele din datele exportate din NewPipe sau YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:415
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:406
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:421
 msgid "Playing a Video"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
 msgid "Viewing Videos of a Channel"
 msgstr ""
 
@@ -159,30 +159,38 @@ msgid "Remove videos which require payment."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
-msgid "Whether the filter is enabled."
+msgid "Remove videos which have already been watched."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
-msgid "The type of platform for which the last subscription was added."
+msgid "Whether the filter is enabled."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
-msgid "Whether to reload when starting the application."
+msgid "Whether the application keeps the history of watched videos."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+msgid "The type of platform for which the last subscription was added."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
+msgid "Whether to reload when starting the application."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "Whether to play with the external player by default."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Stores last volume value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:81
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 
@@ -222,60 +230,62 @@ msgstr "Niciun filtru"
 #: data/resources/ui/filter_dialog.blp:21
 #, fuzzy
 #| msgid "Remove Short Videos"
-msgid "Hide Short Videos"
+msgid "Hide Watched Videos"
 msgstr "Elimină videoclipurile scurte"
 
 #: data/resources/ui/filter_dialog.blp:22
 #, fuzzy
 #| msgid "Removes all videos shorter than 1 minute"
-msgid "Hide videos shorter than one minute."
+msgid "Hide videos which you already watched."
 msgstr "Elimină toate videoclipurile mai scurte de 1 minut"
 
 #: data/resources/ui/filter_dialog.blp:26
 #, fuzzy
 #| msgid "Remove Short Videos"
-msgid "Hide Payed Videos"
+msgid "Hide Short Videos"
 msgstr "Elimină videoclipurile scurte"
 
 #: data/resources/ui/filter_dialog.blp:27
 #, fuzzy
 #| msgid "Removes all videos shorter than 1 minute"
-msgid "Hide videos which require a payment."
+msgid "Hide videos shorter than one minute."
 msgstr "Elimină toate videoclipurile mai scurte de 1 minut"
 
 #: data/resources/ui/filter_dialog.blp:31
+#, fuzzy
+#| msgid "Remove Short Videos"
+msgid "Hide Payed Videos"
+msgstr "Elimină videoclipurile scurte"
+
+#: data/resources/ui/filter_dialog.blp:32
+#, fuzzy
+#| msgid "Removes all videos shorter than 1 minute"
+msgid "Hide videos which require a payment."
+msgstr "Elimină toate videoclipurile mai scurte de 1 minut"
+
+#: data/resources/ui/filter_dialog.blp:36
 #, fuzzy
 #| msgid "Show only Videos from Yesterday"
 msgid "Hide Videos from Today"
 msgstr "Arată doar videoclipurile de ieri"
 
-#: data/resources/ui/filter_dialog.blp:32
+#: data/resources/ui/filter_dialog.blp:37
 msgid "Hide videos which came out today"
 msgstr ""
 
-#: data/resources/ui/filter_dialog.blp:37
+#: data/resources/ui/filter_dialog.blp:42
 #, fuzzy
 #| msgid "No Filters"
 msgid "Custom Filters"
 msgstr "Niciun filtru"
 
-#: data/resources/ui/filter_dialog.blp:38
+#: data/resources/ui/filter_dialog.blp:43
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
 
-#: data/resources/ui/filter_dialog.blp:57
-#, fuzzy
-#| msgid "Title"
-msgid "Video Title"
-msgstr "Titlu"
-
-#: data/resources/ui/filter_dialog.blp:61
-msgid "Channel Name"
-msgstr "Numele canalului"
-
-#: data/resources/ui/filter_dialog.blp:65
+#: data/resources/ui/filter_dialog.blp:53
 msgid "Add Filter"
 msgstr "Adaugă un filtru"
 
@@ -306,31 +316,39 @@ msgstr ""
 msgid "Reload on Startup"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:18
+#: data/resources/ui/preferences_dialog.blp:17
+msgid "Keep Watch History"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:31
+msgid "Clear Watch History"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:39
 #, fuzzy
 #| msgid "Programs"
 msgid "External Programs"
 msgstr "Programe"
 
-#: data/resources/ui/preferences_dialog.blp:21
+#: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:25
+#: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:32
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Downloader"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:40
+#: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
 #| msgid "Preferences"
 msgid "Piped Preferences"
 msgstr "Preferințe"
 
-#: data/resources/ui/preferences_dialog.blp:41
+#: data/resources/ui/preferences_dialog.blp:62
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -341,13 +359,13 @@ msgid ""
 "index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:53
+#: data/resources/ui/preferences_dialog.blp:74
 #, fuzzy
 #| msgid "Preferences"
 msgid "Peertube Preferences"
 msgstr "Preferințe"
 
-#: data/resources/ui/preferences_dialog.blp:56
+#: data/resources/ui/preferences_dialog.blp:77
 msgid "Search Instance"
 msgstr ""
 
@@ -423,7 +441,7 @@ msgstr ""
 msgid "Video is Playing Externally"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:161
+#: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:183
 msgid "Download"
 msgstr "Descarcă"
 
@@ -506,7 +524,7 @@ msgstr "Niciun video"
 msgid "Try Reloading"
 msgstr "Reîncarcă"
 
-#: data/resources/ui/window.blp:246 src/gui/video_item.rs:138
+#: data/resources/ui/window.blp:246 src/gui/video_item.rs:160
 msgid "Watch Later"
 msgstr "Vizionează mai târziu"
 
@@ -603,6 +621,12 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
+#: src/gui/filter_dialog.rs:91
+msgid ""
+"This filter is disabled due to your preference to not save your watch "
+"history. Enable the preference to allow for enabling this filter."
+msgstr ""
+
 #: src/gui/import_dialog.rs:61
 #, fuzzy
 #| msgid "Import Subscriptions"
@@ -627,11 +651,11 @@ msgstr "Importă abonamente"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Nu s-a reușit importarea abonamentelor"
 
-#: src/gui/preferences_dialog.rs:247
+#: src/gui/preferences_dialog.rs:267
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:267
+#: src/gui/preferences_dialog.rs:287
 #, fuzzy
 #| msgid "Piped API"
 msgid "New Piped API"
@@ -683,25 +707,29 @@ msgstr ""
 msgid "%Y-%m-%d"
 msgstr ""
 
-#: src/gui/video_item.rs:133
+#: src/gui/video_item.rs:155
 #, fuzzy
 #| msgid "Watch Later"
 msgid "Remove from Watch Later"
 msgstr "Vizionează mai târziu"
 
-#: src/gui/video_item.rs:145
+#: src/gui/video_item.rs:167
 msgid "Play with Internal Player"
 msgstr ""
 
-#: src/gui/video_item.rs:150
+#: src/gui/video_item.rs:172
 msgid "Play with External Player"
 msgstr ""
 
-#: src/gui/video_item.rs:156
+#: src/gui/video_item.rs:178
 #, fuzzy
 #| msgid "No Videos Found"
 msgid "Copy Video URL"
 msgstr "Niciun video"
+
+#: src/gui/video_item.rs:189
+msgid "Filter out Similar Videos"
+msgstr ""
 
 #: src/gui/video_page.rs:70
 #, fuzzy
@@ -742,32 +770,40 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/gui/window.rs:376
+#: src/gui/window.rs:390
 msgid "Copied URL"
 msgstr ""
 
-#: src/gui/window.rs:402
+#: src/gui/window.rs:416
 #, fuzzy
 #| msgid "Download"
 msgid "Started Download"
 msgstr "Descarcă"
 
-#: src/gui/window.rs:409
+#: src/gui/window.rs:423
 #, fuzzy
 msgid "Failed to spawn video downloader"
 msgstr "Videoclipul nu a putut fi redat"
 
-#: src/gui/window.rs:414
+#: src/gui/window.rs:428
 #, fuzzy
 #| msgid "Download"
 msgid "Finished Download"
 msgstr "Descarcă"
 
-#: src/gui/window.rs:662
+#: src/gui/window.rs:676
 #, fuzzy
 #| msgid "Failed to add subscription"
 msgid "Failed to set up application"
 msgstr "Nu s-a putut adăuga abonamentul"
+
+#, fuzzy
+#~| msgid "Title"
+#~ msgid "Video Title"
+#~ msgstr "Titlu"
+
+#~ msgid "Channel Name"
+#~ msgstr "Numele canalului"
 
 #, fuzzy
 #~| msgid "Piped API"
