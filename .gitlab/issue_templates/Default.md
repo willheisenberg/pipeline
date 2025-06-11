@@ -1,19 +1,15 @@
 <!-- Before opening an issue, please check a few things:
 
 - Please check if a similar issue already exists.
-- Are YouTube subscriptions not working? This may be the fault of the Piped instance. Please check if setting another instance (in the settings) fixes your issue.
-- Is it an issue with the built-in video player? Please check if you can reproduce the issue with [Clapper](https://github.com/Rafostar/clapper); if yes, then open an issue with that project.
-
+- Is it an issue with the built-in video player? Please check if you can reproduce the issue with Clapper (https://github.com/Rafostar/clapper); if yes, then open an issue with that project.
 -->
 
 ## Description
 
 <!-- Insert description here -->
 
-## Additional information
+## Debug Information
 
-Installation method: <!-- Probably Flatpak -->
+<!-- Put the debug information from Pipeline in here, which can be found in the about window, troubleshooting then debugging information. -->
 
-Version: <!-- From the about page -->
-
-Additional information: <!-- Put any remaining information here -->
+<!-- If an error dialog popped up which you want to report, also paste the contents of the errors here. -->
