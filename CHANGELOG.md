@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Debug information into the about window.
+
 ### Fixed
 
 - Some buttons being hidden on the video page in a narrow layout.

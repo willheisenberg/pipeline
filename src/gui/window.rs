@@ -1,4 +1,5 @@
 use adw::prelude::GtkApplicationExt;
+use gdk::gio::prelude::SettingsExtManual;
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use gtk::glib::Object;
 use gtk::prelude::GtkWindowExt;
@@ -57,6 +58,66 @@ impl Window {
         if is_maximized {
             self.maximize();
         }
+    }
+
+    fn debug_info(&self) -> String {
+        let settings = &self.imp().settings;
+        let mut lines = vec![];
+        lines.push("- Versions:".to_string());
+        lines.push(format!(
+            "    - Version: {} ({}; {})",
+            env!("CARGO_PKG_VERSION"),
+            if crate::config::FLATPAK {
+                "Flatpak"
+            } else {
+                "Not Flatpak"
+            },
+            if crate::config::PROFILE == "Devel" {
+                "Development Version"
+            } else {
+                "Release Version"
+            }
+        ));
+        lines.push(format!(
+            "    - GTK version: {}.{}.{}",
+            gtk::major_version(),
+            gtk::minor_version(),
+            gtk::micro_version()
+        ));
+        lines.push(format!(
+            "    - Libadwaita version: {}.{}.{}",
+            adw::major_version(),
+            adw::minor_version(),
+            adw::micro_version()
+        ));
+
+        lines.push("- Preferences:".to_string());
+        lines.push(format!(
+            "    - Piped instances managed automatically: {}",
+            settings.boolean("piped-automatically-manage-instances")
+        ));
+        lines.push("    - Piped instances:".to_string());
+        for instance in settings.get::<Vec<String>>("piped-api-urls") {
+            lines.push(format!("        - {}", instance));
+        }
+        lines.push(format!(
+            "    - Peertube search API: {}",
+            settings.string("peertube-search-api")
+        ));
+        lines.push(format!(
+            "    - External player by default: {}",
+            settings.boolean("play-external-default")
+        ));
+        lines.push(format!(
+            "    - External player: {}",
+            settings.string("player")
+        ));
+        lines.push(format!(
+            "    - External downloader: {}",
+            settings.string("downloader")
+        ));
+
+        lines.join("\n")
     }
 
     pub fn display_error(&self, text: String, error: Box<dyn std::error::Error>) {
@@ -472,6 +533,7 @@ pub mod imp {
                         &(env!("CARGO_PKG_AUTHORS").split(':').collect::<Vec<&str>>()),
                     );
                     about_dialog.set_artists(&["David Lapshin <ddaudix@gmail.com>"]);
+                    about_dialog.set_debug_info(&obj.debug_info());
                     about_dialog.present(Some(&obj));
                 }
             ));
