@@ -8,29 +8,31 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-11 17:54+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2025-06-13 21:01+0000\n"
+"Last-Translator: Ibai Oihanguren Sala <ibaios@disroot.org>\n"
+"Language-Team: Basque <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/eu/>\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:9 src/gui/video_page.rs:327
 msgid "Pipeline"
-msgstr ""
+msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "Jarraitu bideo sortzaileei"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;bideoak;sortzaileak;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:390
@@ -39,21 +41,25 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
+"Pipelinek YouTube eta PeerTube zerbitzuetako bideoak ikusi eta deskargatzeko "
+"aukera ematen dizu, webgune ezberdinak arakatzen aritu beharrik gabe. "
+"Diseinu moldagarriari esker edozein tamainatako pantailetan goza dezakezu "
+"edukiaz."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:395
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipelinek honakoa ahalbidetzen dizu:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:401
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Bilatu zure kanal gogokoenak eta harpidetu berauetara."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:403
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Gehitu harpidetza guztietako bideoak jario bakarrera."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
@@ -61,6 +67,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Iragazi jariotik nahi ez dituzun elementuak, hala nola bideo motzak edo sail "
+"bateko bideoak."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:407
@@ -68,21 +76,23 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Erreproduzitu bideoak barneko bideo-erreproduzitzailea edo nahi duzun "
+"kanpoko bat erabiliz."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:409
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Deskargatu bideoak lineaz kanpo ikusteko."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:411
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Kudeatu geroago ikusi nahi dituzun bideoak."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:413
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
+msgstr "Inportatu harpidetzak NewPipe edo YouTubetik."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:415
@@ -90,173 +100,179 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Hasieratik YouTube eta PeerTuberentzako euskarria dakar, hala eskatuz gero "
+"beste plataforma batzuetara hedatzeko aukerarekin."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:421
 msgid "Playing a Video"
-msgstr ""
+msgstr "Bideoa erreproduzitzen"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Kanal bateko bideoak ikusten"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "Leihoaren zabalera"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "Leihoaren garaiera"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr ""
+msgstr "Leihoaren maximizatze egoera"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr ""
+msgstr "Erabili beharreko erreproduzitzailea"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
-msgstr ""
+msgstr "Erabili beharreko deskargatzailea"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The piped api url"
-msgstr ""
+msgstr "Piped APIaren URLa"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Kudeatu Piped instantziak automatikoki."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
-msgstr ""
+msgstr "Piped APIen URLak"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The peertube api used for searches"
-msgstr ""
+msgstr "Bilaketetarako erabilitako Peertube APIa"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Only show videos of yesterday."
-msgstr ""
+msgstr "Erakutsi atzoko bideoak soilik."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Remove short videos."
-msgstr ""
+msgstr "Kendu bideo laburrak."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Kendu ordaindu beharreko bideoak."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Kendu dagoeneko ikusitako bideoak."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
-msgstr ""
+msgstr "Iragazkia gaituta dagoen edo ez."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Aplikazioak ikusitako bideoen historia mantenduko duen edo ez."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
-msgstr ""
+msgstr "Gehitutako azken harpidetzaren plataforma mota."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:70
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Aplikazioa abiatzean birkargatu behar den edo ez."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Defektuz kanpoko erreproduzitzailea erabili behar den edo ez."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Stores last volume value to apply on startup"
-msgstr ""
+msgstr "Bolumenaren azken balioa gordetzen du abioan aplikatzeko"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Stores last speed value to apply on startup"
-msgstr ""
+msgstr "Abiaduraren azken balioa gordetzen du abioan aplikatzeko"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
+"Jarioaren hasierako bit-tasa moldagarria gordetzen du abioan aplikatzeko"
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
-msgstr ""
+msgstr "Deskribapena"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Erroreak"
 
 #: data/resources/ui/error_dialog.blp:20
 msgid "Clear Errors"
-msgstr ""
+msgstr "Garbitu erroreak"
 
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:47
 msgid "General"
-msgstr ""
+msgstr "Orokorra"
 
 #: data/resources/ui/filter_dialog.blp:13
 msgid ""
 "Filters are currently disabled. Those settings will not have an effect until "
 "you enable filters again."
 msgstr ""
+"Une honetan iragazkiak desgaituta daude. Ezarpen horiek ez dute eraginik "
+"izango iragazkiak berriro gaitu arte."
 
 #: data/resources/ui/filter_dialog.blp:18
 msgid "General Filters"
-msgstr ""
+msgstr "Iragazki orokorrak"
 
 #: data/resources/ui/filter_dialog.blp:21
 msgid "Hide Watched Videos"
-msgstr ""
+msgstr "Ezkutatu ikusitako bideoak"
 
 #: data/resources/ui/filter_dialog.blp:22
 msgid "Hide videos which you already watched."
-msgstr ""
+msgstr "Ezkutatu dagoeneko ikusi dituzun bideoak."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
-msgstr ""
+msgstr "Ezkutatu bideo laburrak"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos shorter than one minute."
-msgstr ""
+msgstr "Ezkutatu minutu bat baino laburragoak diren bideoak."
 
 #: data/resources/ui/filter_dialog.blp:31
 msgid "Hide Payed Videos"
-msgstr ""
+msgstr "Ezkutatu ordainpeko bideoak"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Hide videos which require a payment."
-msgstr ""
+msgstr "Ezkutatu ordaindu beharreko bideoak."
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
-msgstr ""
+msgstr "Ezkutatu gaurko bideoak"
 
 #: data/resources/ui/filter_dialog.blp:37
 msgid "Hide videos which came out today"
-msgstr ""
+msgstr "Ezkutatu gaur argitaratu diren bideoak"
 
 #: data/resources/ui/filter_dialog.blp:42
 msgid "Custom Filters"
-msgstr ""
+msgstr "Iragazki pertsonalizatuak"
 
 #: data/resources/ui/filter_dialog.blp:43
 msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
+"Iragazi izenburu jakin bat duten eta kanal jakin batera igo ziren bideoak"
 
 #: data/resources/ui/filter_dialog.blp:53
 msgid "Add Filter"
-msgstr ""
+msgstr "Gehitu iragazkia"
 
 #: data/resources/ui/import_dialog.blp:33
 msgid ""
@@ -265,10 +281,15 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"YouTubetik harpidetzak inportatzeko, aurrena harpidetzak CSV gisa esportatu "
+"behar dituzu <a href="
+"\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</a> "
+"erabilita. Ondoren, hautatu deskargatutako fitxategia Pipelinera "
+"inportatzeko."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Inportatu YouTubetik"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -276,42 +297,45 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"NewPipetik harpidetzak inportatzeko, aurrena harpidetzak JSON fitxategi gisa "
+"esportatu behar dituzu. Ondoren, hautatu deskargatutako fitxategia "
+"Pipelinera inportatzeko."
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Inportatu NewPipetik"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Birkargatu abioan"
 
 #: data/resources/ui/preferences_dialog.blp:17
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Mantendu ikusitakoen historia"
 
 #: data/resources/ui/preferences_dialog.blp:31
 msgid "Clear Watch History"
-msgstr ""
+msgstr "Garbitu ikusitakoen historia"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
-msgstr ""
+msgstr "Kanpoko programak"
 
 #: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Erreproduzitu kanpoko erreproduzitzailearekin defektuz"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
-msgstr ""
+msgstr "Kanpoko bideo-erreproduzitzailea"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Kanpoko bideo-deskargatzailea"
 
 #: data/resources/ui/preferences_dialog.blp:61
 msgid "Piped Preferences"
-msgstr ""
+msgstr "Pipeden hobespenak"
 
 #: data/resources/ui/preferences_dialog.blp:62
 msgid ""
@@ -323,366 +347,375 @@ msgid ""
 "github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\">Instances page</a>."
 msgstr ""
+"Pipelinek YouTubeko bideoak eskuratzeko erabili dituen Piped instantziak. "
+"Pipelinek zerrenda hau automatikoki manten dezake, abioan beti eguneratuko "
+"delarik. Zerrenda hau libreki aldatzeko aukera ere baduzu, erabili nahi "
+"dituzun Piped instantzia propioak badituzu. Eskaerak zerrendako instantzia "
+"guztien artean oreka bilatuz egingo dira. API publikoen zerrenda osatua "
+"lortzeko, ikusi <a href=\"https://github.com/TeamPiped/documentation/blob/"
+"main/content/docs/public-instances/index.md\">instantzien orria</a>."
 
 #: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
-msgstr ""
+msgstr "Peertuberen hobespenak"
 
 #: data/resources/ui/preferences_dialog.blp:77
 msgid "Search Instance"
-msgstr ""
+msgstr "Bilatu instantzia"
 
 #: data/resources/ui/shortcuts.blp:8
 msgid "Application"
-msgstr ""
+msgstr "Aplikazioa"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Bookmark Video or Subscribe to Channel"
-msgstr ""
+msgstr "Egin bideoaren laster-marka edo harpidetu kanalera"
 
 #: data/resources/ui/shortcuts.blp:17
 msgid "Reload Video Feed or Channel Page"
-msgstr ""
+msgstr "Birkargatu bideo-jarioa edo kanalaren orria"
 
 #: data/resources/ui/shortcuts.blp:22
 msgid "Play or Pause the Video"
-msgstr ""
+msgstr "Erreproduzitu edo pausatu bideoa"
 
 #: data/resources/ui/shortcuts.blp:23
 msgid "Only when the video page is in focus"
-msgstr ""
+msgstr "Bideoaren orriak fokua duenean soilik"
 
 #: data/resources/ui/shortcuts.blp:28
 msgid "Pages"
-msgstr ""
+msgstr "Orriak"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Switch to Feed Page"
-msgstr ""
+msgstr "Aldatu jarioaren orrira"
 
 #: data/resources/ui/shortcuts.blp:37
 msgid "Switch to Watch-Later Page"
-msgstr ""
+msgstr "Aldatu geroago ikusteko orrira"
 
 #: data/resources/ui/shortcuts.blp:42
 msgid "Switch to Subscriptions Page"
-msgstr ""
+msgstr "Aldatu harpidetzen orrira"
 
 #: data/resources/ui/shortcuts.blp:51 data/resources/ui/window.blp:140
 #: data/resources/ui/window.blp:296
 msgid "Search"
-msgstr ""
+msgstr "Bilatu"
 
 #: data/resources/ui/shortcuts.blp:56 data/resources/ui/window.blp:41
 msgid "Go Back"
-msgstr ""
+msgstr "Atzera"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Quit"
-msgstr ""
+msgstr "Irten"
 
 #: data/resources/ui/shortcuts.blp:66
 msgid "Show Shortcuts"
-msgstr ""
+msgstr "Erakutsi laster-teklak"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Show Preferences"
-msgstr ""
+msgstr "Erakutsi hobespenak"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Open Menu"
-msgstr ""
+msgstr "Ireki menua"
 
 #: data/resources/ui/video_page.blp:48
 msgid "Video is Playing Externally"
-msgstr ""
+msgstr "Bideoa kanpoan ari da erreproduzitzen"
 
 #: data/resources/ui/video_page.blp:197 src/gui/video_item.rs:183
 msgid "Download"
-msgstr ""
+msgstr "Deskargatu"
 
 #: data/resources/ui/video_page.blp:218
 msgid "Copy Video Link"
-msgstr ""
+msgstr "Kopiatu bideoaren esteka"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:31
 msgid "Main Page"
-msgstr ""
+msgstr "Orri nagusia"
 
 #: data/resources/ui/window.blp:58 data/resources/ui/window.blp:124
 msgid "Reload"
-msgstr ""
+msgstr "Birkargatu"
 
 #: data/resources/ui/window.blp:80
 msgid "Video"
-msgstr ""
+msgstr "Bideoa"
 
 #: data/resources/ui/window.blp:92
 msgid "Channel"
-msgstr ""
+msgstr "Kanala"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:107
 msgid "Sidebar"
-msgstr ""
+msgstr "Alboko barra"
 
 #: data/resources/ui/window.blp:147
 msgctxt "accessibility"
 msgid "Primary menu"
-msgstr ""
+msgstr "Menu nagusia"
 
 #: data/resources/ui/window.blp:151
 msgctxt "tooltip"
 msgid "Primary menu"
-msgstr ""
+msgstr "Menu nagusia"
 
 #: data/resources/ui/window.blp:177
 msgid "Search for Videos and Channels"
-msgstr ""
+msgstr "Bilatu bideoak eta kanalak"
 
 #: data/resources/ui/window.blp:194
 msgid "Feed"
-msgstr ""
+msgstr "Jarioa"
 
 #: data/resources/ui/window.blp:221 data/resources/ui/window.blp:279
 msgid "No Subscriptions Yet"
-msgstr ""
+msgstr "Oraindik ez dago harpidetzarik"
 
 #: data/resources/ui/window.blp:222 data/resources/ui/window.blp:280
 msgid "Subscribe to channels first"
-msgstr ""
+msgstr "Aurrena kanaletara harpidetu behar zara"
 
 #: data/resources/ui/window.blp:229
 msgid "Loading Videos"
-msgstr ""
+msgstr "Bideoak kargatzen"
 
 #: data/resources/ui/window.blp:236 data/resources/ui/window.blp:263
 msgid "No Videos"
-msgstr ""
+msgstr "Bideorik ez"
 
 #: data/resources/ui/window.blp:237
 msgid "Try Reloading"
-msgstr ""
+msgstr "Saiatu birkargatzen"
 
 #: data/resources/ui/window.blp:246 src/gui/video_item.rs:160
 msgid "Watch Later"
-msgstr ""
+msgstr "Ikusi geroago"
 
 #: data/resources/ui/window.blp:264
 msgid "Add videos to your watch later list to display them here"
-msgstr ""
+msgstr "Gehitu bideoak geroago ikusteko zerrendara hemen ager daitezen"
 
 #: data/resources/ui/window.blp:272
 msgid "Subscriptions"
-msgstr ""
+msgstr "Harpidetzak"
 
 #: data/resources/ui/window.blp:324
 msgid "Searching"
-msgstr ""
+msgstr "Bilatzen"
 
 #: data/resources/ui/window.blp:335
 msgid "Show"
-msgstr ""
+msgstr "Erakutsi"
 
 #: data/resources/ui/window.blp:342
 msgid "Manage Filters"
-msgstr ""
+msgstr "Kudeatu iragazkiak"
 
 #: data/resources/ui/window.blp:348
 msgid "Toggle Filters"
-msgstr ""
+msgstr "Gaitu/ezgaitu iragazkiak"
 
 #: data/resources/ui/window.blp:356 src/gui/import_dialog.rs:59
 #: src/gui/import_dialog.rs:95
 msgid "Import"
-msgstr ""
+msgstr "Inportatu"
 
 #: data/resources/ui/window.blp:361
 msgid "Preferences"
-msgstr ""
+msgstr "Hobespenak"
 
 #: data/resources/ui/window.blp:366
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Lasterbideak"
 
 #: data/resources/ui/window.blp:371
 msgid "About Pipeline"
-msgstr ""
+msgstr "Pipelineri buruz"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
-msgstr ""
+msgstr "Kanal ezezaguna"
 
 #: src/backend/search_stream.rs:96
 msgid "Error searching one platform"
-msgstr ""
+msgstr "Errorea plataforma batean bilatzean"
 
 #: src/backend/video_fetcher_stream.rs:130
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Errorea kanal batean bilatzean"
+msgstr[1] "Errorea {} kanaletan bilatzean"
 
 #: src/gui/channel_item.rs:86 src/gui/channel_page.rs:263
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Eten harpidetza"
 
 #: src/gui/channel_item.rs:91 src/gui/channel_page.rs:266
 msgid "Subscribe"
-msgstr ""
+msgstr "Harpidetu"
 
 #: src/gui/channel_page.rs:34
 msgid "Failed to load channel data"
-msgstr ""
+msgstr "Huts egin du kanaleko datuak kargatzean"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:228
 msgid "one subscriber"
 msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "harpidedun bat"
+msgstr[1] "{} harpidedun"
 
 #: src/gui/filter_dialog.rs:91
 msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"Iragazki hau ezgaitua dago, hobespenetan ikusitakoen historia ez gordetzea "
+"aukeratu baituzu. Gaitu hobespena iragazki hau gaitzeko aukera izateko."
 
 #: src/gui/import_dialog.rs:61
 msgid "Import YouTube Subscriptions"
-msgstr ""
+msgstr "Inportatu YouTubeko harpidetzak"
 
 #: src/gui/import_dialog.rs:75
 msgid "Error importing YouTube subscriptions"
-msgstr ""
+msgstr "Errorea YouTubeko harpidetzak inportatzean"
 
 #: src/gui/import_dialog.rs:97
 msgid "Import NewPipe Subscriptions"
-msgstr ""
+msgstr "Inportatu NewPipeko harpidetzak"
 
 #: src/gui/import_dialog.rs:111
 msgid "Error importing NewPipe subscriptions"
-msgstr ""
+msgstr "Errorea NewPipeko harpidetzak inportatzean"
 
 #: src/gui/preferences_dialog.rs:267
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "Kudeatu instantziak automatikoki"
 
 #: src/gui/preferences_dialog.rs:287
 msgid "New Piped API"
-msgstr ""
+msgstr "Piped API berria"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:59
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr ""
+msgstr "{}B"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:63
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr ""
+msgstr "{}M"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:67
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr ""
+msgstr "{}K"
 
 #: src/gui/utility.rs:85
 msgid "{title} uploaded by {channel} on {date}"
-msgstr ""
+msgstr "{title} bideoa {channel} kanalera igo da {date}(e)an"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:98
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:100
 msgid "Tomorrow"
-msgstr ""
+msgstr "Bihar"
 
 #: src/gui/utility.rs:102
 msgid "Yesterday"
-msgstr ""
+msgstr "Atzo"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:105
 msgid "%a, %d. %B"
-msgstr ""
+msgstr "%a, %Bk %e"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:108
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%Y-%m-%d"
 
 #: src/gui/video_item.rs:155
 msgid "Remove from Watch Later"
-msgstr ""
+msgstr "Kendu geroago ikusteko zerrendatik"
 
 #: src/gui/video_item.rs:167
 msgid "Play with Internal Player"
-msgstr ""
+msgstr "Erreproduzitu barneko erreproduzitzailearekin"
 
 #: src/gui/video_item.rs:172
 msgid "Play with External Player"
-msgstr ""
+msgstr "Erreproduzitu kanpoko erreproduzitzailearekin"
 
 #: src/gui/video_item.rs:178
 msgid "Copy Video URL"
-msgstr ""
+msgstr "Kopiatu bideoaren URLa"
 
 #: src/gui/video_item.rs:189
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Iragazi antzeko bideoak"
 
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
-msgstr ""
+msgstr "Huts egin du bideo-erreproduzitzailea abiaraztean"
 
 #: src/gui/video_page.rs:193
 msgid "Failed to populate video information"
-msgstr ""
+msgstr "Huts egin du bideoaren informazioa betetzean"
 
 #: src/gui/video_page.rs:204
 msgid "Failed to fetch channel information"
-msgstr ""
+msgstr "Huts egin du kanalaren informazioa eskuratzean"
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
-msgstr ""
+msgstr "{} igo da"
 
 #: src/gui/video_page.rs:288
 msgid "Remove video from Watch Later"
-msgstr ""
+msgstr "Kendu bideoa geroago ikusteko zerrendatik"
 
 #: src/gui/video_page.rs:290
 msgid "Add video to Watch Later"
-msgstr ""
+msgstr "Gehitu bideoa geroago ikusteko zerrendara"
 
 #: src/gui/window.rs:78
 msgid "One Error"
 msgid_plural "{} Errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Errore bat"
+msgstr[1] "{} errore"
 
 #: src/gui/window.rs:390
 msgid "Copied URL"
-msgstr ""
+msgstr "URLa kopiatu da"
 
 #: src/gui/window.rs:416
 msgid "Started Download"
-msgstr ""
+msgstr "Deskarga hasi da"
 
 #: src/gui/window.rs:423
 msgid "Failed to spawn video downloader"
-msgstr ""
+msgstr "Huts egin du bideo-deskargatzailea abiaraztean"
 
 #: src/gui/window.rs:428
 msgid "Finished Download"
-msgstr ""
+msgstr "Deskarga amaitu da"
 
 #: src/gui/window.rs:676
 msgid "Failed to set up application"
-msgstr ""
+msgstr "Huts egin du aplikazioa konfiguratzean"
