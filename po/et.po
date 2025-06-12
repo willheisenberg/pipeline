@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-11 17:54+0200\n"
-"PO-Revision-Date: 2025-05-29 22:38+0000\n"
+"PO-Revision-Date: 2025-06-12 20:43+0000\n"
 "Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/et/>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -160,10 +160,8 @@ msgid "Remove videos which require payment."
 msgstr "Eemalda tasulised videod."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
-#, fuzzy
-#| msgid "Remove videos which require payment."
 msgid "Remove videos which have already been watched."
-msgstr "Eemalda tasulised videod."
+msgstr "Eemalda juba vaadatud videod."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
@@ -171,7 +169,7 @@ msgstr "Kas filter on kasutusel."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Kas rakendus salvestab vaadatud videote ajaloo."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
@@ -233,16 +231,12 @@ msgid "General Filters"
 msgstr "Üldfiltrid"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Hide Payed Videos"
 msgid "Hide Watched Videos"
-msgstr "Peida tasutud videod"
+msgstr "Peida vaadatud videod"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Hide videos which require a payment."
 msgid "Hide videos which you already watched."
-msgstr "Peida tasulised videod."
+msgstr "Peida videod, mida oled juba vaadanud."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
@@ -317,11 +311,11 @@ msgstr "Laadi andmed rakenduse käivitamisel uuesti"
 
 #: data/resources/ui/preferences_dialog.blp:17
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Säilita vaatamiste ajalugu"
 
 #: data/resources/ui/preferences_dialog.blp:31
 msgid "Clear Watch History"
-msgstr ""
+msgstr "Kustuta vaatamiste ajalugu"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
@@ -584,6 +578,8 @@ msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"See filter pole kasutusel, kuna sa oled otsustanud vaatamiste ajalugu mitte "
+"salvestada. Palun muuda vastavat eelistust ja saad seda filtrit kasutada."
 
 #: src/gui/import_dialog.rs:61
 msgid "Import YouTube Subscriptions"
@@ -672,7 +668,7 @@ msgstr "Kopeeri video veebiaadress"
 
 #: src/gui/video_item.rs:189
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Eralda sarnased videod"
 
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
