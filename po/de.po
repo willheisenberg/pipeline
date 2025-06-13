@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-11 17:54+0200\n"
-"PO-Revision-Date: 2025-06-13 21:01+0000\n"
+"PO-Revision-Date: 2025-06-14 11:00+0000\n"
 "Last-Translator: Yannick Krüssel <yannick@sequencode.dev>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/de/>\n"
@@ -245,16 +245,12 @@ msgid "Hide videos shorter than one minute."
 msgstr "Versteckt alle Videos kürzer als eine Minute."
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Verstecke Kurzvideos"
+msgstr "Zahlungspflichtige Videos ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Blende heute veröffentlichte Videos aus"
+msgstr "Blende zahlungspflichtige Videos aus"
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
@@ -339,19 +335,10 @@ msgid "External Video Downloader"
 msgstr "Externer Video Downloader"
 
 #: data/resources/ui/preferences_dialog.blp:61
-#, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
-msgstr "Einstellungen"
+msgstr "Piped Einstellungen"
 
 #: data/resources/ui/preferences_dialog.blp:62
-#, fuzzy
-#| msgid ""
-#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
-#| "first instance will be primarily used, while the other instances are "
-#| "fallbacks in case the previous instances all failed. For a complete list "
-#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-#| "Instances\">Instances page</a>."
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -361,11 +348,13 @@ msgid ""
 "github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\">Instances page</a>."
 msgstr ""
-"Die Piped Instanzen welche Pipeline verwendet um YouTube Videos zu laden. "
-"Grundsätzlich wird die erste Instanz verwendet, während auf die weiteren "
-"Instanzen im Falle von Problemen zurückgegriffen wird. Für eine komplette "
-"Liste von öffentlichen APIs, wirf einen Blick auf: <a href=\"https://github."
-"com/TeamPiped/Piped/wiki/Instances\">Instances page</a>."
+"Pipeline nutzt Piped-Instanzen, um YouTube-Videos abzurufen. Pipeline kann "
+"diese Liste automatisch verwalten und bei jedem Start aktualisieren. Die "
+"Liste lässt sich jedoch auch jederzeit anpassen, falls eigene Piped-"
+"Instanzen verwendet werden sollen. Anfragen werden gleichmäßig auf alle "
+"gelisteten Instanzen verteilt. Eine vollständige Liste der öffentlichen APIs "
+"kann <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/"
+"docs/public-instances/index.md\">hier</a> gefunden werden."
 
 #: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
@@ -445,10 +434,8 @@ msgid "Download"
 msgstr "Herunterladen"
 
 #: data/resources/ui/video_page.blp:218
-#, fuzzy
-#| msgid "Copy Video URL"
 msgid "Copy Video Link"
-msgstr "Kopiere Video URL"
+msgstr "Kopiere Video Link"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:31
