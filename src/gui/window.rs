@@ -808,6 +808,10 @@ pub mod imp {
                 log::warn!("Failed to save window state, {}", &err);
             }
 
+            if let Some(video) = self.video_page.video() {
+                self.obj().client().watched(video);
+            }
+
             let _ = obj.client().cleanup();
 
             self.parent_close_request()

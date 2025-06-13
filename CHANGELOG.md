@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Some buttons being hidden on the video page in a narrow layout.
 - Description of YouTube videos containing unescaped characters.
+- Add videos to the watched list when closing the video while it is still being displayed.
 
 ## [2.4.1] - 2025-06-09
 
