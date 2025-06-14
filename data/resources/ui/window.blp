@@ -16,6 +16,15 @@ template $TFWindow: Adw.ApplicationWindow {
     }
   }
 
+  // Hide splash text if height is too small and the text could maybe overlap with the status page text.
+  Adw.Breakpoint {
+    condition ("max-height: 450sp")
+
+    setters {
+      label_splash.visible: false;
+    }
+  }
+
   content: Adw.ToastOverlay toast_overlay {
     child: Adw.NavigationSplitView split_view {
       collapsed: bind $or(template.breakpoint_collapsed, $and($is_none(video_page.video) as <bool>, $is_none(channel_page.channel) as <bool>) as <bool>, video_page.fullscreened) as <bool>;
@@ -201,6 +210,7 @@ Adw.NavigationPage sidebar_page {
               "osd",
             ]
 
+            valign: start;
             fraction: bind video_list.model as <$TFVideoFetcherStream>.loaded-fraction;
             visible: bind video_list.model as <$TFVideoFetcherStream>.loading;
           }
@@ -223,11 +233,27 @@ Adw.NavigationPage sidebar_page {
               icon-name: "library-artists-symbolic";
             }
 
-            Adw.StatusPage {
+            Gtk.Overlay overlay_videos {
               visible: bind $and(video_list.model as <$TFVideoFetcherStream>.loading, video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
-              hexpand: true;
-              title: _("Loading Videos");
-              icon-name: "view-refresh-symbolic";
+
+              Adw.StatusPage {
+                hexpand: true;
+                title: _("Loading Videos");
+                icon-name: "view-refresh-symbolic";
+              }
+
+              [overlay]
+              Gtk.Label label_splash {
+                valign: end;
+                halign: center;
+                use-markup: true;
+                wrap: true;
+                natural-wrap-mode: none;
+                margin-bottom: 12;
+                margin-start: 6;
+                margin-end: 6;
+                justify: center;
+              }
             }
 
             Adw.StatusPage {

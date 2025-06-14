@@ -11,6 +11,7 @@ use self::config::{APP_ID, GETTEXT_PACKAGE, LOCALEDIR, RESOURCES_BYTES, RESOURCE
 
 mod backend;
 mod gui;
+mod splashes;
 mod store;
 
 pub static TOKIO_RUNTIME: Lazy<tokio::runtime::Runtime> =

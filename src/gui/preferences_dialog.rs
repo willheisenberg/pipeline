@@ -76,6 +76,8 @@ pub mod imp {
         #[template_child]
         switch_external_default: TemplateChild<SwitchRow>,
         #[template_child]
+        switch_show_splash: TemplateChild<SwitchRow>,
+        #[template_child]
         entry_external_player: TemplateChild<EntryRow>,
         #[template_child]
         entry_external_downloader: TemplateChild<EntryRow>,
@@ -107,6 +109,10 @@ pub mod imp {
                     &self.switch_reload_on_startup.get(),
                     "active",
                 )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+            self.settings
+                .bind("show-splash", &self.switch_show_splash.get(), "active")
                 .flags(SettingsBindFlags::DEFAULT)
                 .build();
             self.settings
@@ -442,6 +448,7 @@ pub mod imp {
         fn new() -> Self {
             Self {
                 switch_external_default: Default::default(),
+                switch_show_splash: Default::default(),
                 entry_external_player: Default::default(),
                 entry_external_downloader: Default::default(),
                 switch_reload_on_startup: Default::default(),

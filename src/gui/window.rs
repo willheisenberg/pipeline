@@ -171,12 +171,12 @@ pub mod imp {
 
     use adw::prelude::AdwDialogExt;
     use adw::{NavigationSplitView, Toast, ToastOverlay, ViewStack, ViewStackPage, WindowTitle};
-    use gdk::gio::{SimpleAction, SimpleActionGroup};
+    use gdk::gio::{SettingsBindFlags, SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
     use glib::{clone, Properties, Variant};
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
-    use gtk::{glib, Builder, SearchEntry, ShortcutsWindow};
+    use gtk::{glib, Builder, Label, Overlay, SearchEntry, ShortcutsWindow};
     use gtk::{prelude::*, SearchBar};
 
     use adw::subclass::prelude::AdwApplicationWindowImpl;
@@ -217,6 +217,11 @@ pub mod imp {
         search_page: TemplateChild<ViewStackPage>,
 
         #[template_child]
+        label_splash: TemplateChild<Label>,
+        #[template_child]
+        overlay_videos: TemplateChild<Overlay>,
+
+        #[template_child]
         pub(super) toast_overlay: TemplateChild<ToastOverlay>,
         #[template_child]
         pub(super) toast_error: TemplateChild<Toast>,
@@ -247,6 +252,8 @@ pub mod imp {
                 search_entry: Default::default(),
                 search_bar: Default::default(),
                 search_list: Default::default(),
+                label_splash: Default::default(),
+                overlay_videos: Default::default(),
                 toast_overlay: Default::default(),
                 toast_error: Default::default(),
 
@@ -490,6 +497,29 @@ pub mod imp {
                             .build();
                         s.toast_overlay.add_toast(toast);
                     }
+                }
+            ));
+        }
+
+        fn set_splash(&self) {
+            use crate::splashes::*;
+            let splash = Splash::random();
+            self.label_splash.set_label(&splash.label());
+        }
+
+        fn setup_splashes(&self) {
+            let obj = self.obj();
+
+            self.settings
+                .bind("show-splash", &self.label_splash.get(), "visible")
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+
+            self.overlay_videos.connect_visible_notify(clone!(
+                #[strong]
+                obj,
+                move |_| {
+                    obj.imp().set_splash();
                 }
             ));
         }
@@ -787,6 +817,7 @@ pub mod imp {
             self.parent_constructed();
             self.setup_search();
             self.setup_actions(&self.obj());
+            self.setup_splashes();
 
             self.setup_client();
             self.main_child_changed();
