@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.5.0" date="2025-06-14">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Random splash text when reloading the feed.</li> <li>Debug information into the about window.</li> </ul> <p>Fixed</p> <ul> <li>Some buttons being hidden on the video page in a narrow layout.</li> <li>Description of YouTube videos containing unescaped characters.</li> <li>Add videos to the watched list when closing the video while it is still being displayed.</li> </ul>
+      </description>
+    </release>
     <release version="2.4.1" date="2025-06-09">
       <description translate="no">
         <p>Fixed</p> <ul> <li>The watch history was not correctly persisted.</li> <li>Filters which contained an ampersand where not correctly displayed in the UI.</li> </ul>
