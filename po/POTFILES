@@ -36,6 +36,7 @@ src/gui/channel_item.rs
 src/gui/channel_page.rs
 src/gui/error_dialog.rs
 src/gui/filter_dialog.rs
+src/gui/filter_similar_dialog.rs
 src/gui/import_dialog.rs
 src/gui/mod.rs
 src/gui/preferences_dialog.rs
@@ -49,6 +50,7 @@ src/gui/video_page.rs
 src/gui/watch_later_list.rs
 src/gui/window.rs
 src/main.rs
+src/splashes.rs
 src/store/cache.rs
 src/store/error.rs
 src/store/import/mod.rs
