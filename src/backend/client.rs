@@ -190,6 +190,10 @@ impl Client {
 
     async fn update_internal(&self) {
         log::trace!("Updating the internal providers");
+        self.imp()
+            .setup_finished_watch_channel
+            .send_modify(|b: &mut bool| *b = false);
+
         let settings = &self.imp().settings;
         let client = self
             .imp()
@@ -219,6 +223,10 @@ impl Client {
 
         internal.register(piped);
         internal.register(peertube);
+
+        self.imp()
+            .setup_finished_watch_channel
+            .send_modify(|b: &mut bool| *b = true);
     }
 
     async fn internal(&self) -> MutexGuard<'_, papi::PipelineApi> {
@@ -358,14 +366,17 @@ impl Client {
     }
 
     pub async fn videos_for_channels(&self, channel_ids: &[ChannelId]) -> VideoFetcherStream {
+        self.await_setup_finished().await;
         VideoFetcherStream::new(self.internal().await.videos_for_channels(channel_ids), self)
     }
 
     pub async fn search(&self, query: &str) -> SearchStream {
+        self.await_setup_finished().await;
         SearchStream::new(self.internal().await.search(query), self)
     }
 
     pub async fn populate_video_information(&self, video_id: &VideoId) -> Result<(), pcore::Error> {
+        self.await_setup_finished().await;
         let internal = self.imp().internal.clone();
         let video_id = video_id.clone();
         let core_video =
@@ -381,6 +392,7 @@ impl Client {
         &self,
         channel_id: &ChannelId,
     ) -> Result<(), pcore::Error> {
+        self.await_setup_finished().await;
         let internal = self.imp().internal.clone();
         let channel_id = channel_id.clone();
         let core_channel =
@@ -526,6 +538,14 @@ impl Client {
             let _ = store.subscribe(&channel.channel());
         }
     }
+
+    async fn await_setup_finished(&self) {
+        let mut receiver = self.imp().setup_finished_watch_channel.subscribe();
+        receiver
+            .wait_for(|b| *b)
+            .await
+            .expect("Failed to await setup finished");
+    }
 }
 
 mod imp {
@@ -561,6 +581,8 @@ mod imp {
         pub(super) filter_store: RefCell<FilterStore>,
         pub(super) watched_store: RefCell<HashSet<pcore::VideoId>>,
 
+        pub(super) setup_finished_watch_channel: tokio::sync::watch::Sender<bool>,
+
         pub(super) settings: Settings,
     }
 
@@ -577,6 +599,7 @@ mod imp {
                 watch_later_store: Default::default(),
                 filter_store: Default::default(),
                 watched_store: Default::default(),
+                setup_finished_watch_channel: tokio::sync::watch::channel(false).0,
                 settings: Settings::new(crate::config::BASE_ID),
             }
         }
