@@ -172,6 +172,11 @@ impl Client {
                 .await
                 .expect("Failed to spawn tokio")
         {
+            if instances.is_empty() {
+                log::warn!("Got an empty list of Piped instances. Keeping the old instance list");
+                return;
+            }
+
             let instances_string = instances.iter().map(|u| u.as_str()).collect::<Vec<_>>();
             log::info!(
                 "Updating the Piped instance list to: {:?}.",
