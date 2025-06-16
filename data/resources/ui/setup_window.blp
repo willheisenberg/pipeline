@@ -1,0 +1,109 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFSetupWindow: Adw.Dialog {
+  can-focus: true;
+  content-height: 600;
+  content-width: 450;
+
+  Adw.NavigationView content {
+    vexpand: true;
+
+    Adw.NavigationPage page_welcome {
+      title: _("Welcome to Pipeline");
+
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+          title-widget: Adw.WindowTitle {
+            title: _("Welcome to Pipeline");
+          };
+        }
+
+        [bottom]
+        Gtk.Box {
+          styles [
+            "toolbar",
+          ]
+
+          hexpand: true;
+
+          Gtk.Button {
+            label: _("Import Subscriptions");
+            halign: end;
+            hexpand: true;
+            clicked => $handle_import() swapped;
+          }
+
+          Gtk.Button {
+            styles [
+              "suggested-action",
+            ]
+
+            label: _("Start using Pipeline");
+            halign: end;
+            hexpand: true;
+            clicked => $handle_start() swapped;
+          }
+        }
+
+        Adw.StatusPage {
+          icon-name: "icon";
+          title: _("Pipeline");
+
+          child: Gtk.Box {
+            margin-top: 0;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+            spacing: 12;
+            orientation: vertical;
+
+            Gtk.Label {
+              label: _("Follow video creators");
+              wrap: true;
+              use-markup: false;
+              halign: center;
+            }
+
+            Gtk.Label {
+              styles [
+                "heading",
+              ]
+
+              label: _("Privacy");
+              wrap: true;
+              xalign: 0;
+              use-markup: false;
+            }
+
+            Gtk.Label {
+              label: _("Note that Pipeline at the moment directly connects to YouTube and PeerTube when playing videos. Please use a VPN or similar technology, or another application, if you are not comfortable with that.");
+              wrap: true;
+              xalign: 0;
+              use-markup: false;
+            }
+
+            Gtk.Label {
+              styles [
+                "heading",
+              ]
+
+              label: _("Import");
+              wrap: true;
+              xalign: 0;
+              use-markup: false;
+            }
+
+            Gtk.Label {
+              label: _("Already have a list of subscriptions from either NewPipe or YouTube? You can import your subscriptions from those platforms to get started.");
+              wrap: true;
+              xalign: 0;
+              use-markup: false;
+            }
+          };
+        }
+      };
+    }
+  }
+}
