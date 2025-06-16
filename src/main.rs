@@ -23,6 +23,10 @@ macro_rules! gspawn {
         let ctx = glib::MainContext::default();
         ctx.spawn_local($future);
     };
+    ($future:expr, $priority:expr) => {{
+        let ctx = gtk::glib::MainContext::default();
+        ctx.spawn_local_with_priority($priority, $future)
+    }};
 }
 #[macro_export]
 macro_rules! gspawn_global {
