@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-14 12:57+0200\n"
-"PO-Revision-Date: 2025-06-15 21:01+0000\n"
+"PO-Revision-Date: 2025-06-17 04:39+0000\n"
 "Last-Translator: Yannick Krüssel <yannick@sequencode.dev>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/de/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 5.12.1\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -318,12 +318,12 @@ msgstr "Neuladen beim Start"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr ""
+msgstr "Splash-Text anzeigen"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr ""
+msgstr "Beim Neuladen des Feeds wird ein zufälliger Splash-Text angezeigt."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
@@ -599,26 +599,20 @@ msgstr ""
 "Filter zu benutzen."
 
 #: src/gui/import_dialog.rs:61
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import YouTube Subscriptions"
-msgstr "Abonnements importieren"
+msgstr "Youtube-Abonnements importieren"
 
 #: src/gui/import_dialog.rs:75
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing YouTube subscriptions"
-msgstr "Konnte Abonnements nicht importieren"
+msgstr "Fehler beim Importieren von YouTube-Abonnements"
 
 #: src/gui/import_dialog.rs:97
 msgid "Import NewPipe Subscriptions"
 msgstr "NewPipe-Abonnements importieren"
 
 #: src/gui/import_dialog.rs:111
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing NewPipe subscriptions"
-msgstr "Konnte Abonnements nicht importieren"
+msgstr "Fehler beim Importieren von NewPipe-Abonnements"
 
 #: src/gui/preferences_dialog.rs:273
 msgid "Automatically Manage Instances"
@@ -702,26 +696,20 @@ msgid "Failed to populate video information"
 msgstr "Konnte Video Information nicht einpflegen"
 
 #: src/gui/video_page.rs:204
-#, fuzzy
-#| msgid "Failed to channel information"
 msgid "Failed to fetch channel information"
-msgstr "Konnte Kanalinformation nicht hinzufügen"
+msgstr "Kanalinformationen konnten nicht abgerufen werden"
 
 #: src/gui/video_page.rs:237
 msgid "Uploaded {}"
 msgstr "Hinaufgeladen {}"
 
 #: src/gui/video_page.rs:288
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove video from Watch Later"
-msgstr "Entferne von Später-Ansehen"
+msgstr "Video aus Später ansehen entfernen"
 
 #: src/gui/video_page.rs:290
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Add video to Watch Later"
-msgstr "Entferne von Später-Ansehen"
+msgstr "Video zu „Später ansehen“ hinzufügen"
 
 #: src/gui/window.rs:139
 msgid "One Error"
@@ -760,31 +748,33 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
+"Pipeline wurde primär für mobile Linux-Geräte wie das PinePhone konzipiert, "
+"funktioniert aber auch auf Desktops wunderbar."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
-msgstr ""
+msgstr "Der erste Commit von Pipeline erfolgte vor {} Tagen."
 
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
-msgstr ""
+msgstr "Es wird Commit-Nummer {} von Pipeline verwendet."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "Es wird Release-Nummer {} von Pipeline verwendet."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "Pipeline besteht aus {} Zeilen Rust-Code."
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
+msgstr "Pipeline wurde mit {} Zeilen Blueprint UI Markup entwickelt."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
@@ -805,6 +795,8 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
+"Pipeline wird von {translators} Übersetzern in {languages} verschiedene "
+"Sprachen übersetzt"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
@@ -855,15 +847,17 @@ msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
+"Für die Entwicklung dieser Anwendung musste kein Tier leiden. Zwei Katzen "
+"durften sich stattdessen über Streicheleinheiten freuen."
 
 #: src/splashes.rs:148
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
-msgstr "Füge Videos deiner Später-Ansehen Liste hinzu, um sie hier zu sehen"
+msgstr ""
+"Füge Videos zur \"Später ansehen\"-Liste über das Kontextmenü oder direkt "
+"beim Ansehen hinzu."
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
@@ -871,6 +865,8 @@ msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
+"Gibt es etwas, das nicht gefällt? Videos können aus dem Feed ausgeblendet "
+"werden, basierend auf Titel und Uploader des Videos."
 
 #: src/splashes.rs:154
 msgctxt "Displayed as a splash text"
@@ -878,12 +874,16 @@ msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters in the primary menu."
 msgstr ""
+"Bereits gesehene Videos lassen sich ausblenden. Dies wird durch die "
+"Verwaltung der Filter im Hauptmenü aktiviert."
 
 #: src/splashes.rs:159
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
 msgstr ""
+"Filter im Feed können schnell über das Hauptmenü aktiviert und deaktiviert "
+"werden."
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
@@ -899,6 +899,9 @@ msgid ""
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
 msgstr ""
+"Es besteht die Möglichkeit, einen externen Videoplayer anstelle des "
+"integrierten zu verwenden. Dieser kann in den Einstellungen festgelegt "
+"werden, damit Pipeline ihn standardmäßig nutzt."
 
 #: src/splashes.rs:177
 msgctxt "Displayed as a splash text"
@@ -906,6 +909,8 @@ msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
+"Möchte man ein angesehenes Video behalten? Dieses kann direkt von der "
+"Videoseite heruntergeladen werden."
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
@@ -913,6 +918,8 @@ msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
+"Soll ein Video geteilt werden? Dessen URL kann direkt von der Videoseite in "
+"die Zwischenablage kopiert werden."
 
 #: src/splashes.rs:189
 msgctxt "Displayed as a splash text"
@@ -920,12 +927,16 @@ msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
+"Soll eine selbst gehostete Piped-Instanz genutzt werden? Diese lässt sich "
+"über die Einstellungen für Pipeline festlegen."
 
 #: src/splashes.rs:196
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr ""
+"Kein Interesse an den Splash-Texten? Diese lassen sich in den Einstellungen "
+"deaktivieren."
 
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
@@ -938,6 +949,8 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
+"Wird etwas bestimmtes gesucht? Pipeline kann dabei helfen und auf YouTube "
+"und Peertube nach Kanälen und Videos suchen."
 
 #: src/splashes.rs:223
 msgctxt "Displayed as a splash text"
@@ -947,13 +960,13 @@ msgstr ""
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
-msgstr ""
+msgstr "Ziemlich sicher wird {} das Jahr des Linux-Desktops."
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:235
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
-msgstr ""
+msgstr "Ach ja, Ich funktioniere auch auf Arch."
 
 #: src/splashes.rs:253
 msgid "Did you know?"
@@ -961,11 +974,11 @@ msgstr ""
 
 #: src/splashes.rs:254
 msgid "Feature Spotlight:"
-msgstr ""
+msgstr "Besondere Funktion:"
 
 #: src/splashes.rs:255
 msgid "Also try:"
-msgstr ""
+msgstr "Probier auch:"
 
 #~ msgid "Video Title"
 #~ msgstr "Video Titel"
