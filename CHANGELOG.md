@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Keyboard shortcuts for changing volume and playback speed when playing a video.
+
 ## [2.5.0] - 2025-06-14
 
 ### Added
