@@ -142,6 +142,9 @@ pub mod imp {
         #[property(get, set = Self::set_video, nullable)]
         video: RefCell<Option<Video>>,
 
+        #[template_child]
+        billboard: TemplateChild<clapper_gtk::Billboard>,
+
         #[property(get, set)]
         fullscreened: Cell<bool>,
 
@@ -159,6 +162,7 @@ pub mod imp {
             Self {
                 clapper: Default::default(),
                 video: Default::default(),
+                billboard: Default::default(),
                 fullscreened: Default::default(),
                 external: Default::default(),
                 client: Default::default(),
@@ -294,6 +298,7 @@ pub mod imp {
         fn setup(&self) {
             let obj = self.obj();
             let settings = &self.settings;
+            let billboard = &self.billboard;
 
             let shortcut_escape = Shortcut::new(
                 Some(
@@ -341,6 +346,24 @@ pub mod imp {
             // Set up player settings
             settings.bind("player-volume", &player, "volume").build();
             settings.bind("player-speed", &player, "speed").build();
+
+            // Display billboard upon volume or speed change
+            player.connect_volume_notify(clone!(
+                #[weak]
+                billboard,
+                move |_| {
+                    billboard.announce_volume();
+                }
+            ));
+
+            player.connect_speed_notify(clone!(
+                #[weak]
+                billboard,
+                move |_| {
+                    billboard.announce_speed();
+                }
+            ));
+
             // Set initial bit rate from last observed bit rate.
             // Very crude approximation, but is simple to implement.
             // A more involved implementation could look at the history of bitrates.
@@ -362,6 +385,7 @@ pub mod imp {
 
         fn class_init(klass: &mut Self::Class) {
             clapper_gtk::Video::ensure_type();
+            clapper_gtk::Billboard::ensure_type();
             Self::bind_template(klass);
             Self::bind_template_callbacks(klass);
             Utility::bind_template_callbacks(klass);
