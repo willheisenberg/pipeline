@@ -5,45 +5,6 @@ ShortcutsWindow help_overlay {
 
   ShortcutsSection {
     ShortcutsGroup {
-      title: _("Application");
-
-      ShortcutsShortcut {
-        accelerator: '<Control>d';
-        title: _("Bookmark Video or Subscribe to Channel");
-      }
-
-      ShortcutsShortcut {
-        accelerator: '<Control>r F5';
-        title: _("Reload Video Feed or Channel Page");
-      }
-
-      ShortcutsShortcut {
-        accelerator: 'space';
-        title: _("Play or Pause the Video");
-        subtitle: _("Only when the video page is in focus");
-      }
-    }
-
-    ShortcutsGroup {
-      title: _("Pages");
-
-      ShortcutsShortcut {
-        accelerator: '<Control>1';
-        title: _("Switch to Feed Page");
-      }
-
-      ShortcutsShortcut {
-        accelerator: '<Control>2';
-        title: _("Switch to Watch-Later Page");
-      }
-
-      ShortcutsShortcut {
-        accelerator: '<Control>3';
-        title: _("Switch to Subscriptions Page");
-      }
-    }
-
-    ShortcutsGroup {
       title: _("General");
 
       ShortcutsShortcut {
@@ -74,6 +35,74 @@ ShortcutsWindow help_overlay {
       ShortcutsShortcut {
         accelerator: 'F10';
         title: _("Open Menu");
+      }
+    }
+
+    ShortcutsGroup {
+      title: _("Pages");
+
+      ShortcutsShortcut {
+        accelerator: '<Control>1';
+        title: _("Switch to Feed Page");
+      }
+
+      ShortcutsShortcut {
+        accelerator: '<Control>2';
+        title: _("Switch to Watch-Later Page");
+      }
+
+      ShortcutsShortcut {
+        accelerator: '<Control>3';
+        title: _("Switch to Subscriptions Page");
+      }
+    }
+
+    ShortcutsGroup {
+      title: _("Playback");
+
+      ShortcutsShortcut {
+        accelerator: 'space';
+        title: _("Play or Pause the Video");
+        subtitle: _("Only when the video page is in focus");
+      }
+
+      ShortcutsShortcut {
+        accelerator: 'greater';
+        title: _("Increase Speed");
+      }
+
+      ShortcutsShortcut {
+        accelerator: 'less';
+        title: _("Decrease Speed");
+      }
+
+      ShortcutsShortcut {
+        accelerator: 'Up';
+        title: _("Increase Volume");
+      }
+
+      ShortcutsShortcut {
+        accelerator: 'Down';
+        title: _("Decrease Volume");
+      }
+
+      ShortcutsShortcut {
+        accelerator: 'm';
+        title: _("Toggle Mute");
+      }
+    }
+
+    ShortcutsGroup {
+      title: _("Application");
+
+      ShortcutsShortcut {
+        accelerator: '<Control>d';
+        title: _("Bookmark Video or Subscribe to Channel");
+      }
+
+      ShortcutsShortcut {
+        accelerator: '<Control>r F5';
+        title: _("Reload Video Feed or Channel Page");
       }
     }
   }

@@ -9,5 +9,6 @@ data/resources/ui/about.blp
 screenshot-aux
 .nixos-test-history
 result
+.vscode
 
 /subprojects/blueprint-compiler

@@ -30,6 +30,36 @@ template $TFVideoPage: Adw.Bin {
       [overlay]
       ClapperGtk.Billboard billboard {}
 
+      ShortcutController {
+        scope: local;
+        propagation-phase: capture;
+
+        Shortcut {
+          trigger: "greater";
+          action: "action(video.speed-up)";
+        }
+
+        Shortcut {
+          trigger: "less";
+          action: "action(video.speed-down)";
+        }
+
+        Shortcut {
+          trigger: "Up";
+          action: "action(video.volume-up)";
+        }
+
+        Shortcut {
+          trigger: "Down";
+          action: "action(video.volume-down)";
+        }
+
+        Shortcut {
+          trigger: "m";
+          action: "action(video.toggle-mute)";
+        }
+      }
+
       toggle-fullscreen => $toggle_fullscreen() swapped;
     }
 
