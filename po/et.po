@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-14 12:57+0200\n"
-"PO-Revision-Date: 2025-06-12 20:43+0000\n"
+"PO-Revision-Date: 2025-06-18 21:01+0000\n"
 "Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/et/>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 5.12.1\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -186,7 +186,7 @@ msgstr "Kas vaikimisi peaksime videoid vaatama välise rakendusega."
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:79
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "Kas peaksime meediavoo laadimise ajal kuvama vaheteadete lehte."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:85
 msgid "Stores last volume value to apply on startup"
@@ -253,11 +253,11 @@ msgstr "Peida videod kestusega alla ühe minuti."
 
 #: data/resources/ui/filter_dialog.blp:31
 msgid "Hide Payed Videos"
-msgstr "Peida tasutud videod"
+msgstr "Peida tasulised videod"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Hide videos which require a payment."
-msgstr "Peida tasulised videod."
+msgstr "Peida videod, mille vaatamine on tasuline."
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
@@ -317,12 +317,12 @@ msgstr "Laadi andmed rakenduse käivitamisel uuesti"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr ""
+msgstr "Näita vaheteadete lehte"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr ""
+msgstr "Meediavoo laadimise ajal kuvame lehe juhusliku vaheteatega."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
@@ -738,7 +738,7 @@ msgstr "Rakenduse ettevalmistamine ei õnnestunud"
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "Pipeline'i varasem nimi oli Tubefeeder."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -746,36 +746,42 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
+"Pipeline oli algselt loodud Linuxipõhistele nutitelefonidele, nagu "
+"PinePhone. Et tegemist on ka korraliku töölauarakendusega, oli lihtsalt "
+"pisikene kõrvamõju."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
-msgstr ""
+msgstr "Esimene sissekanne Pipeline'i lähtekoodi tehti {} päeva tagasi."
 
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
 msgstr ""
+"Hetkel on sul kasutusel Pipeline'i lähtekoodi sissekandest {} kompileeritud "
+"versioon."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "Hetkel on sul kasutusel Pipeline'i versioon {}."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "Pipeline on kompileeritud Rustis kirjutatud lähtekoodi {}-st reast."
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
 msgstr ""
+"Pipeline on kompileeritud Blueprint UI märgendikeele lähtekoodi {}-st reast."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
-msgstr ""
+msgstr "Kokku on siin rakenduses {} erinevat vaheteadet."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -784,49 +790,51 @@ msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
+"Olemuslikult peaksid {} korda uuesti laadima, et iga vaheteadet vähemalt ühe "
+"korra näha."
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
-msgstr ""
+msgstr "{translators} tõlkijat on tõlkinud Pipeline'i kokku {languages} keelde"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
 msgid "You can help translate Pipeline using <a href="
-msgstr ""
+msgstr "Pipeline'i saad tõlkida siin: <a href="
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
 msgid "The source code of Pipeline is hosted on <a href="
-msgstr ""
+msgstr "Pipeline'i lähtekood leidub siin: <a href="
 
 #: src/splashes.rs:101
 msgctxt "Displayed as a splash text"
 msgid "We have a <a href="
-msgstr ""
+msgstr "Meil on: <a href="
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
 msgid "Pipeline has a <a href="
-msgstr ""
+msgstr "Pipeline'il on <a href="
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
 msgid "You can get Pipeline on <a href="
-msgstr ""
+msgstr "Pipeline on saadaval: <a href="
 
 #: src/splashes.rs:119 src/splashes.rs:125
 msgctxt "Displayed as a splash text"
 msgid "We use <a href="
-msgstr ""
+msgstr "Meil on kasutusel: <a href="
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
 msgid ""
 "The creator of Pipeline has also built other applications, like <a href="
-msgstr ""
+msgstr "Pipeline'i autor on teinud ka teisi rakendusi, nagu näiteks <a href="
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -834,6 +842,8 @@ msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
 "to fetch your subscriptions. So consider <a href="
 msgstr ""
+"Mida rohkem on Pipedi avalikke servereid, seda kiiremini suudab Pipeline "
+"sinu tellimusi laadida. Seega: <a href="
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -841,15 +851,17 @@ msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
+"Selle rakenduse tegemisel ei saanud viga ükski loom. Küll aga silitati "
+"hoolega kahte kassi."
 
 #: src/splashes.rs:148
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
-msgstr "Lisa siia loendisse videod hilisemaks vaatamiseks"
+msgstr ""
+"Lisa videoid hilisema vaatamise loendisse kas video kontekstimenüüst või "
+"otse vaatamise ajal."
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
@@ -857,6 +869,8 @@ msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
+"Näed midagi, mis sulle ei meeldi? Soovi korral saad pealkirja ja üleslaadija "
+"alusel videoid oma meediavoost välistada."
 
 #: src/splashes.rs:154
 msgctxt "Displayed as a splash text"
@@ -864,12 +878,13 @@ msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters in the primary menu."
 msgstr ""
+"Võid juba vaadatud videod peita - seda saad seadistada põhimenüü filtritest."
 
 #: src/splashes.rs:159
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
-msgstr ""
+msgstr "Põhimenüüst saad meediavoo filtreid kergesti sisse-välja lülitada."
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
@@ -877,6 +892,8 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into NewPipe."
 msgstr ""
+"Soovid säilitada oma YouTube'i või NewPipe'i tellimusi? Sa võid neid "
+"NewPipe'i importida."
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
@@ -885,6 +902,9 @@ msgid ""
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
 msgstr ""
+"Soovid kasutada mõnda muud meediaesitajat, mitte Pipeline'i enda oma? "
+"Seadistustest saad hallata välise meediarakenduse tingimusi, sealhulgas tema "
+"vaikimisi kasutamist."
 
 #: src/splashes.rs:177
 msgctxt "Displayed as a splash text"
@@ -892,6 +912,7 @@ msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
+"Soovid säilitada vaadatud videot? Saad teda otse videovaatest alla laadida."
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
@@ -899,6 +920,8 @@ msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
+"Soovid videot jagada? Videovaatest saad tema võrguaadressi kopeerida "
+"lõikelauale."
 
 #: src/splashes.rs:189
 msgctxt "Displayed as a splash text"
@@ -906,17 +929,18 @@ msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
+"Sul on oma Piped'i server? Võid ta Pipeline'i seadistustest võtta kasutusele."
 
 #: src/splashes.rs:196
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
-msgstr ""
+msgstr "Sind ei huvita need infoteated? Lihtsalt lülita nad seadistusest välja."
 
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
 msgid "Don't like YouTube anymore? Pipeline also works with <a href="
-msgstr ""
+msgstr "Sulle YouTube enam ei meeldi? Pipeline'is toimib ka <a href="
 
 #: src/splashes.rs:208
 msgctxt "Displayed as a splash text"
@@ -924,34 +948,40 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
+"Otsid midagi? Pipeline oskab leida videoid ja kanaleid nii YouTube'ist, kui "
+"Peertube'ist."
 
 #: src/splashes.rs:223
 msgctxt "Displayed as a splash text"
 msgid "Have ideas for further splash text? Tell us on <a href="
 msgstr ""
+"Sul on hea idee täiendava infoteate lisamiseks? Anna meile teada siin: <a "
+"href="
 
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
 msgstr ""
+"On üsna kindel, et {year}. aasta saab lõpuks olema Linuxi läbimurdeaasta "
+"töölaual."
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:235
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
-msgstr ""
+msgstr "Muide, see rakendus leidub ka Archis."
 
 #: src/splashes.rs:253
 msgid "Did you know?"
-msgstr ""
+msgstr "Kas sa teadsid?"
 
 #: src/splashes.rs:254
 msgid "Feature Spotlight:"
-msgstr ""
+msgstr "Täna tõstame esile:"
 
 #: src/splashes.rs:255
 msgid "Also try:"
-msgstr ""
+msgstr "Proovi ka:"
 
 #~ msgid "Video Title"
 #~ msgstr "Video pealkiri"
