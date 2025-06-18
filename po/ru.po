@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-14 12:57+0200\n"
-"PO-Revision-Date: 2024-11-23 02:14+0000\n"
-"Last-Translator: Richard Balzac <q00f71dx1@mozmail.com>\n"
-"Language-Team: Russian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/ru/>\n"
+"PO-Revision-Date: 2025-06-18 21:01+0000\n"
+"Last-Translator: WENEMOUS TURNIP <novus.lordo.seclorum@gmail.com>\n"
+"Language-Team: Russian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.9-dev\n"
+"X-Generator: Weblate 5.12.1\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -29,7 +29,7 @@ msgstr "Pipeline"
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr "Смотреть видео"
+msgstr "Подписывайтесь на авторов видео"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
@@ -43,8 +43,8 @@ msgid ""
 "allows you to enjoy content on any screen size."
 msgstr ""
 "Pipeline позволяет вам смотреть и загружать видео с YouTube и PeerTube, без "
-"необходимости перемещаться по разным веб-сайтам. Его адаптивный дизайн "
-"позволяет наслаждаться контентом на экране любого размера."
+"необходимости перемещаться по разным сайтам. Его адаптивный дизайн позволяет "
+"наслаждаться контентом на экране любого размера."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
@@ -59,7 +59,7 @@ msgstr "Искать ваши любимые каналы и подписыва�
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:408
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr "Собирать видео со всех подписок в одну ленту."
+msgstr "Собирать видео со всех ваших подписок в одну ленту."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
@@ -67,8 +67,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
-"Отфильтровывать из ленты ненужные элементы, такие как шортсы или серийные "
-"видео."
+"Отфильтровывать из ленты ненужные элементы, такие как шортсы или "
+"многосерийные видео."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:412
@@ -76,23 +76,23 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
-"Смотреть эти видео во встроенном плеере, или в любом другом плеере по вашему "
-"выбору."
+"Смотреть видео во встроенном плеере, или в любом другом выбранном вами "
+"плеере."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:414
 msgid "Download videos for offline viewing."
-msgstr "Скачивать видео для просмотра оффлайн."
+msgstr "Скачивать видео для оффлайн просмотра."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:416
 msgid "Manage videos you want to watch later."
-msgstr "Управляйте видео для просмотра позже."
+msgstr "Добавлять видео для просмотра позже."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr "Импортируйте ваши подписки из NewPipe или Youtube."
+msgstr "Импортировать ваши подписки из NewPipe или Youtube."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
@@ -100,12 +100,12 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
-"Поддержка YouTube и PeerTube c возможностью расширения на другие платформы "
-"по запросу."
+"Поддерживает YouTube и PeerTube c возможностью расширения на другие "
+"платформы."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
 msgid "Playing a Video"
-msgstr "Воспроизведение видео"
+msgstr "Воспроизводить видео"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid "Viewing Videos of a Channel"
@@ -125,7 +125,7 @@ msgstr "Состояние развёрнутого окна"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr "Используемый проигрыватель"
+msgstr "Какой плеер использовать"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
@@ -133,15 +133,15 @@ msgstr "Используемый загрузчик"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The piped api url"
-msgstr "Переданная ссылка на API"
+msgstr "Ссылка Piped API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Автоматическое обновление инстанций Piped."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
-msgstr "URL-адресы Piped API"
+msgstr "Ссылки Piped API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The peertube api used for searches"
@@ -157,11 +157,11 @@ msgstr "Скрыть короткие видео."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Убрать платные видео."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Убрать просмотренные видео."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
@@ -169,7 +169,7 @@ msgstr "Включён ли фильтр."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Хранить ли приложению историю просмотренных видео."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
@@ -186,7 +186,7 @@ msgstr "Проигрывать ли через внешний проигрыва
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:79
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "Отображать ли всплывающие сообщения при перезагрузке ленты."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:85
 msgid "Stores last volume value to apply on startup"
@@ -197,10 +197,8 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Сохраняет последнее значение скорости для применения при запуске"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:94
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
-msgstr "Сохраняет последнее значение скорости для применения при запуске"
+msgstr "Сохраняет начальный адаптивный потоковый битрейт для видео при запуске"
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
@@ -234,16 +232,12 @@ msgid "General Filters"
 msgstr "Общие фильтры"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Watched Videos"
-msgstr "Скрыть короткие видео"
+msgstr "Скрыть просмотренные видео"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which you already watched."
-msgstr "Скрыть видео, вышедшие сегодня"
+msgstr "Скрывает уже просмотренные вами видео."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
@@ -251,27 +245,23 @@ msgstr "Скрыть короткие видео"
 
 #: data/resources/ui/filter_dialog.blp:27
 msgid "Hide videos shorter than one minute."
-msgstr "Скрыть все видео короче минуты."
+msgstr "Скрывает все видео короче минуты."
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Скрыть короткие видео"
+msgstr "Скрыть платные видео"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Скрыть видео, вышедшие сегодня"
+msgstr "Скрывает видео требующие оплаты."
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
-msgstr "Скрыть видео за сегодня"
+msgstr "Скрыть сегоодняшние видео"
 
 #: data/resources/ui/filter_dialog.blp:37
 msgid "Hide videos which came out today"
-msgstr "Скрыть видео, вышедшие сегодня"
+msgstr "Скрывает опубликованные сегодня видео."
 
 #: data/resources/ui/filter_dialog.blp:42
 msgid "Custom Filters"
@@ -282,7 +272,7 @@ msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
-"Отфильтровать видео с определённым названием и загруженые определённым "
+"Позволяет скрыть видео с определённым названием или загруженые определённым "
 "каналом"
 
 #: data/resources/ui/filter_dialog.blp:53
@@ -296,10 +286,14 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Чтобы импортировать свои подписки из YouTube, вам нужно экспортировать их в "
+"формате CSV из <a href="
+"\"https://takeout.google.com/settings/takeout/downloads\">Google Архиватора</"
+"a>. После этого выберите скачанный вами файл для импорта в Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Импорт из YouTube"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -307,10 +301,13 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Чтобы импортировать свои подписки из NewPipe, вам нужно экспортировать их в "
+"формате JSON. После этого выберите скачанный вами файл для импорта в "
+"Pipeline."
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Импорт из NewPipe"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -319,51 +316,42 @@ msgstr "Перезагрузить при запуске"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr ""
+msgstr "Отображать всплывающие сообщения"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr ""
+msgstr "Всплывающие сообщения отображаются при перезагрузке ленты."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Хранить историю просмотров"
 
 #: data/resources/ui/preferences_dialog.blp:38
 msgid "Clear Watch History"
-msgstr ""
+msgstr "Очистить историю просмотров"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "External Programs"
-msgstr "Внешние программы"
+msgstr "Сторонние программы"
 
 #: data/resources/ui/preferences_dialog.blp:49
 msgid "Play with External Player by Default"
-msgstr "Проигрывать внешним проигрывателем по умолчанию"
+msgstr "Использовать сторонний видеоплеер по умолчанию"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Player"
-msgstr "Внешний проигрыватель видео"
+msgstr "Сторонний видеоплеер"
 
 #: data/resources/ui/preferences_dialog.blp:60
 msgid "External Video Downloader"
-msgstr "Внешний загрузчик видео"
+msgstr "Сторонний видео-загрузчик"
 
 #: data/resources/ui/preferences_dialog.blp:68
-#, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
-msgstr "Предпочтения"
+msgstr "Параметры Piped"
 
 #: data/resources/ui/preferences_dialog.blp:69
-#, fuzzy
-#| msgid ""
-#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
-#| "first instance will be primarily used, while the other instances are "
-#| "fallbacks in case the previous instances all failed. For a complete list "
-#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-#| "Instances\">Instances page</a>."
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -373,15 +361,17 @@ msgid ""
 "github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\">Instances page</a>."
 msgstr ""
-"Инстанция Piped, которую будет использовать Pipeline для сбора видео с "
-"YouTube. Обычно будет использована первая инстанция, а другие будут "
-"запасными для случаев, когда предыдущие инстанции не работают. Для полного "
-"списка публичных API, посмотрите <a href=\"https://github.com/TeamPiped/"
-"Piped/wiki/Instances\">Инстанции</a>."
+"Инстанции Piped которые Pipeline будет использовать для загрузки видео с "
+"YouTube. Pipeline по умолчанию автоматически обновляет этот список при "
+"запуске. Вы можете свободно изменять этот список если у вас есть свои "
+"инстанции для Piped. Все указанные инстанции будут использоваться в равной "
+"степени. С полным списком публичных инстанций вы можете ознакомиться <a href="
+"\"https://github.com/TeamPiped/documentation/blob/main/content/docs/"
+"public-instances/index.md\">здесь</a>."
 
 #: data/resources/ui/preferences_dialog.blp:81
 msgid "Peertube Preferences"
-msgstr "Предпочтения Peertube"
+msgstr "Параметры Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:84
 msgid "Search Instance"
@@ -442,7 +432,7 @@ msgstr "Показать комбинации клавиш"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Show Preferences"
-msgstr "Показать предпочтения"
+msgstr "Показать параметры"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Open Menu"
@@ -450,7 +440,7 @@ msgstr "Открыть меню"
 
 #: data/resources/ui/video_page.blp:48
 msgid "Video is Playing Externally"
-msgstr "Видео проигрывается во внешнем плеере"
+msgstr "Видео проигрывается в стороннем видеоплеере"
 
 #: data/resources/ui/video_page.blp:185 src/gui/video_item.rs:183
 msgid "Download"
@@ -542,24 +532,24 @@ msgstr "Показать"
 
 #: data/resources/ui/window.blp:368
 msgid "Manage Filters"
-msgstr "Управлять фильтрами"
+msgstr "Настройки фильтров"
 
 #: data/resources/ui/window.blp:374
 msgid "Toggle Filters"
-msgstr "Переключать фильтры"
+msgstr "Использовать фильтры"
 
 #: data/resources/ui/window.blp:382 src/gui/import_dialog.rs:59
 #: src/gui/import_dialog.rs:95
 msgid "Import"
-msgstr "Импортировать"
+msgstr "Импортировать подписки"
 
 #: data/resources/ui/window.blp:387
 msgid "Preferences"
-msgstr "Предпочтения"
+msgstr "Параметры"
 
 #: data/resources/ui/window.blp:392
 msgid "Keyboard Shortcuts"
-msgstr "Назначения клавиатуры"
+msgstr "Комбинации клавиш"
 
 #: data/resources/ui/window.blp:397
 msgid "About Pipeline"
@@ -604,34 +594,28 @@ msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"Этот фильтр недоступен, так как вы отключили историю просмотров. Включите её "
+"в настройках, если хотите использовать этот фильтр."
 
 #: src/gui/import_dialog.rs:61
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import YouTube Subscriptions"
-msgstr "Подписки"
+msgstr "Импортировать подписки из YouTube"
 
 #: src/gui/import_dialog.rs:75
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing YouTube subscriptions"
-msgstr "Не удалось импортировать подписки"
+msgstr "Ошибка импорта подписок из YouTube"
 
 #: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import NewPipe Subscriptions"
-msgstr "Подписки"
+msgstr "Импортировать подписки из NewPipe"
 
 #: src/gui/import_dialog.rs:111
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing NewPipe subscriptions"
-msgstr "Не удалось импортировать подписки"
+msgstr "Ошибка импорта подписок из NewPipe"
 
 #: src/gui/preferences_dialog.rs:273
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "Автоматическое обновление инстанций"
 
 #: src/gui/preferences_dialog.rs:293
 msgid "New Piped API"
@@ -692,15 +676,15 @@ msgstr "Открыть во внутреннем проигрывателе"
 
 #: src/gui/video_item.rs:172
 msgid "Play with External Player"
-msgstr "Открыть во внешнем проигрывателе"
+msgstr "Открыть в стороннем видеоплеере"
 
 #: src/gui/video_item.rs:178
 msgid "Copy Video URL"
-msgstr "Скопировать URL-адрес видео"
+msgstr "Скопировать ссылку на видео"
 
 #: src/gui/video_item.rs:189
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Отфильтровать похожие видео"
 
 #: src/gui/video_page.rs:70
 msgid "Failed to spawn video player"
@@ -735,7 +719,7 @@ msgstr[2] "{} ошибок"
 
 #: src/gui/window.rs:458
 msgid "Copied URL"
-msgstr "Скопирована ссылка"
+msgstr "Ссылка скопирована"
 
 #: src/gui/window.rs:484
 msgid "Started Download"
@@ -756,7 +740,7 @@ msgstr "Не удалось настроить приложение"
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "Pipeline когда-то назывался Tubefeeder."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -764,36 +748,39 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
+"Pipeline изначально создавался для мобильных устройств, таких как PinePhone. "
+"То, что он работает на настольных компьютерах — это лишь приятный побочный "
+"эффект."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
-msgstr ""
+msgstr "Первый коммит в Pipeline был сделан {} дней назад."
 
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
-msgstr ""
+msgstr "Сейчас у вас Pipeline с номером коммита {}."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "Вы используете Pipeline версии {}."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "Pipeline состоит из {} строк кода на Rust."
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
+msgstr "Pipeline состоит из {} строк разметки Blueprint."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
-msgstr ""
+msgstr "На этом месте могут отображаться {} различных сообщений."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -802,6 +789,8 @@ msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
+"Ожидается, что вам придется перезагрузить ленту {} раз, чтобы увидеть все "
+"всплывающие сообщения хотя бы один раз."
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
@@ -809,42 +798,45 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
+"Pipeline переведён на {languages} языков, благодаря стараниями {translators} "
+"переводчиков"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
 msgid "You can help translate Pipeline using <a href="
-msgstr ""
+msgstr "Вы можете помочь перевести Pipeline используя <a href="
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
 msgid "The source code of Pipeline is hosted on <a href="
-msgstr ""
+msgstr "Исходный код Pipeline размещён на <a href="
 
 #: src/splashes.rs:101
 msgctxt "Displayed as a splash text"
 msgid "We have a <a href="
-msgstr ""
+msgstr "У нас есть <a href="
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
 msgid "Pipeline has a <a href="
-msgstr ""
+msgstr "Pipeline имеет <a href="
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
 msgid "You can get Pipeline on <a href="
-msgstr ""
+msgstr "Вы можете получить Pipeline на <a href="
 
 #: src/splashes.rs:119 src/splashes.rs:125
 msgctxt "Displayed as a splash text"
 msgid "We use <a href="
-msgstr ""
+msgstr "Мы используем <a href="
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
 msgid ""
 "The creator of Pipeline has also built other applications, like <a href="
 msgstr ""
+"Создатели Pipeline так же работают над другими проектами, например <a href="
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -852,6 +844,8 @@ msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
 "to fetch your subscriptions. So consider <a href="
 msgstr ""
+"Чем больше инстанций Piped в списке, с тем более высокой скоростью Pipeline "
+"будет загружать ваши подписки. Больше информации <a href="
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -859,15 +853,17 @@ msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
+"Ни одно животное не постардало при создании этого приложения. Но двух кошек "
+"погладили."
 
 #: src/splashes.rs:148
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
-msgstr "Добавьте видео в список \"Смотреть позже\", чтобы они отображались тут"
+msgstr ""
+"Добавьте видео в список \"Смотреть позже\" через контекстное меню, чтобы они "
+"отображались тут."
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
@@ -875,6 +871,8 @@ msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
+"Увидели что-то что вам не нравится? Вы можете скрывать видео из ленты на "
+"основе названия или автора."
 
 #: src/splashes.rs:154
 msgctxt "Displayed as a splash text"
@@ -882,12 +880,16 @@ msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters in the primary menu."
 msgstr ""
+"Вы можете включить скрытие уже просмотренных видео в разделе фильтров в "
+"главном меню."
 
 #: src/splashes.rs:159
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
 msgstr ""
+"Вы можете быстро включать или выключать фильтры для ленты прямо из главного "
+"меню."
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
@@ -895,6 +897,8 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into NewPipe."
 msgstr ""
+"Хотите сохранить свои подписки из YouTube или NewPipe? Вы можете "
+"импортировать их в NewPipe."
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
@@ -903,6 +907,9 @@ msgid ""
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
 msgstr ""
+"Хотите использовать собственный видеоплеер заместо встроенного? Вы можете "
+"настроить использование стороннего плеера по умолчанию, в настройках "
+"Pipeline."
 
 #: src/splashes.rs:177
 msgctxt "Displayed as a splash text"
@@ -910,6 +917,8 @@ msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
+"Хотите сохранить просмотренное видео? Вы можете скачать его напрямую со "
+"страницы видео."
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
@@ -917,6 +926,8 @@ msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
+"Хотите поделиться видео? Вы можете скопировать ссылку на него напрямую со "
+"страницы видео."
 
 #: src/splashes.rs:189
 msgctxt "Displayed as a splash text"
@@ -924,17 +935,20 @@ msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
+"У вас имеется своя инстанция для Piped? Вы можете указать её в настройках "
+"Pipeline."
 
 #: src/splashes.rs:196
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr ""
+"Не интересуют эти всплывающие сообщения? Вы можете отключить их в настройках."
 
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
 msgid "Don't like YouTube anymore? Pipeline also works with <a href="
-msgstr ""
+msgstr "Вам больше не нравится YouTube? Pipeline так же работает с <a href="
 
 #: src/splashes.rs:208
 msgctxt "Displayed as a splash text"
@@ -942,34 +956,36 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
+"Что-то ищите? Pipeline может помочь вам с поиском среди каналов и видео на "
+"YouTube и Peertube."
 
 #: src/splashes.rs:223
 msgctxt "Displayed as a splash text"
 msgid "Have ideas for further splash text? Tell us on <a href="
-msgstr ""
+msgstr "Есть идеи для всплывающих сообщений? Расскажите нам на <a href="
 
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
-msgstr ""
+msgstr "Почти уверен, что {year} станет годом Linux для настольных компьютеров."
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:235
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
-msgstr ""
+msgstr "Меня можно использовать на Arch btw."
 
 #: src/splashes.rs:253
 msgid "Did you know?"
-msgstr ""
+msgstr "Вы знали?"
 
 #: src/splashes.rs:254
 msgid "Feature Spotlight:"
-msgstr ""
+msgstr "Обзор функций:"
 
 #: src/splashes.rs:255
 msgid "Also try:"
-msgstr ""
+msgstr "Так же попробуйте:"
 
 #~ msgid "Video Title"
 #~ msgstr "Название видео"
