@@ -4,6 +4,7 @@ use gdk::subclass::prelude::ObjectSubclassIsExt;
 use gtk::glib::Object;
 use gtk::prelude::GtkWindowExt;
 use gtk::prelude::SettingsExt;
+use gtk::prelude::ToggleButtonExt;
 
 gtk::glib::wrapper! {
     pub struct Window(ObjectSubclass<imp::Window>)
@@ -144,6 +145,23 @@ impl Window {
 
         imp.toast_overlay.add_toast(imp.toast_error.get());
     }
+
+    pub fn toggle_sidebar(&self) {
+        let imp = self.imp();
+        let current = self.breakpoint_collapsed();
+        let new_collapsed = !current;
+        self.set_breakpoint_collapsed(new_collapsed);
+
+        let new_tooltip = if current {
+            gettextrs::gettext("Hide Sidebar")
+        } else {
+            gettextrs::gettext("Show Sidebar")
+        };
+
+        self.set_sidebar_tooltip(new_tooltip);
+
+        imp.sidebar_toggle_button.get().set_active(!new_collapsed);
+    }
 }
 
 pub mod imp {
@@ -235,6 +253,11 @@ pub mod imp {
         breakpoint_collapsed: Cell<bool>,
 
         pub settings: gtk::gio::Settings,
+
+        #[property(get, set)]
+        pub sidebar_tooltip: RefCell<String>,
+        #[template_child]
+        pub(super) sidebar_toggle_button: TemplateChild<gtk::ToggleButton>,
     }
 
     impl Default for Window {
@@ -263,12 +286,22 @@ pub mod imp {
 
                 breakpoint_collapsed: Default::default(),
                 client: Default::default(),
+                sidebar_tooltip: RefCell::new(gettextrs::gettext("Hide Sidebar")),
+                sidebar_toggle_button: Default::default(),
             }
         }
     }
 
     #[gtk::template_callbacks]
     impl Window {
+        #[template_callback]
+        fn on_splitview_collapsed(&self) {
+            self.obj()
+                .set_sidebar_tooltip(gettextrs::gettext("Hide Sidebar").to_owned());
+
+            self.sidebar_toggle_button.get().set_active(true);
+        }
+
         #[template_callback(function)]
         fn reload_button_visible(page: Option<&str>) -> bool {
             page == Some("feed")
@@ -710,6 +743,14 @@ pub mod imp {
                     dialog.present(Some(&obj));
                 }
             ));
+            let action_toggle_sidebar = SimpleAction::new("toggle-sidebar", None);
+            action_toggle_sidebar.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.toggle_sidebar();
+                }
+            ));
 
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("win", Some(&actions));
@@ -730,6 +771,7 @@ pub mod imp {
             actions.add_action(&action_tab_watch_later);
             actions.add_action(&action_tab_subscriptions);
             actions.add_action(&action_import);
+            actions.add_action(&action_toggle_sidebar);
 
             let action_feed_reload = SimpleAction::new("reload", None);
             action_feed_reload.connect_activate(clone!(
