@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Error when Piped does not report any working instances.
 - Avatars of channels being unset if no video was watched from this channel in a while.
+- Multi-line video titles displaying weirdly.
 
 ## [2.5.0] - 2025-06-14
 

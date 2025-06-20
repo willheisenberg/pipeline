@@ -110,7 +110,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::Video)]
     pub struct Video {
-        #[property(name = "title", member = title, type = String, get)]
+        #[property(name = "title", type = String, get = |d: &Self| d.video.borrow().title.lines().next().unwrap().to_owned())]
         #[property(name = "uploaded-unix", type = i64, get = |d: &Self| d.video.borrow().uploaded.timestamp())]
         #[property(name = "uploaded-label", type = String, get = |d: &Self| Utility::format_date_human(&d.video.borrow().uploaded))]
         #[property(name = "duration-label", type = String, get = |d: &Self| d.video.borrow().duration.map(Utility::format_duration_human).unwrap_or_default())]
