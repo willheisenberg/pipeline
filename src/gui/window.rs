@@ -180,6 +180,7 @@ pub mod imp {
     use crate::gui::import_dialog::ImportDialog;
     use crate::gui::preferences_dialog::PreferencesDialog;
     use crate::gui::search_list::SearchList;
+    use crate::gui::setup_window::SetupWindow;
     use crate::gui::subscriptions_list::SubscriptionsList;
     use crate::gui::utility::Utility;
     use crate::gui::video_item::VideoItem;
@@ -825,6 +826,13 @@ pub mod imp {
         fn setup_search(&self) {
             self.search_bar.connect_entry(&self.search_entry.get());
         }
+
+        fn show_setup_window(&self) {
+            let obj = self.obj();
+            let setup_window = SetupWindow::new(obj.client());
+            setup_window.present(Some(&*obj));
+            let _ = self.settings.set_boolean("setup-window-shown", true);
+        }
     }
 
     #[glib::object_subclass]
@@ -870,6 +878,10 @@ pub mod imp {
                 obj.add_css_class("devel");
             }
             obj.load_window_size();
+
+            if !self.settings.boolean("setup-window-shown") {
+                self.show_setup_window();
+            }
         }
     }
 

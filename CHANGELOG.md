@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Keyboard shortcuts for changing volume and playback speed when playing a video.
 - Toggle to hide the sidebar.
+- Setup window to inform about Pipeline privacy and to import subscriptions.
 
 ## [2.5.0] - 2025-06-14
 
