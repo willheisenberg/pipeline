@@ -13,6 +13,7 @@ template $TFWindow: Adw.ApplicationWindow {
 
     setters {
       template.breakpoint_collapsed: true;
+      sidebar_toggle_button.visible: false;
     }
   }
 
@@ -29,6 +30,7 @@ template $TFWindow: Adw.ApplicationWindow {
     child: Adw.NavigationSplitView split_view {
       collapsed: bind $or(template.breakpoint_collapsed, $and($is_none(video_page.video) as <bool>, $is_none(channel_page.channel) as <bool>) as <bool>, video_page.fullscreened) as <bool>;
       notify::show-content => $split_view_show_content() swapped;
+      notify::collapsed => $on_splitview_collapsed() swapped;
       content: main_page;
       sidebar: sidebar_page;
     };
@@ -44,6 +46,13 @@ Adw.NavigationPage main_page {
     Adw.HeaderBar main_headerbar {
       visible: bind video_page.fullscreened inverted;
       show-back-button: false;
+
+      [start]
+      Gtk.ToggleButton sidebar_toggle_button {
+        tooltip-text: bind template.sidebar_tooltip;
+        action-name: "win.toggle-sidebar";
+        icon-name: "sidebar-show-symbolic";
+      }
 
       [start]
       Gtk.Button {

@@ -27,6 +27,7 @@
     <file preprocess="xml-stripblanks" alias="scalable/actions/thumbs-down-symbolic.svg">../icons/thumbs-down-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/bookmark-toggled-symbolic.svg">../icons/bookmark-toggled-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/bookmark-untoggled-symbolic.svg">../icons/bookmark-untoggled-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="scalable/actions/sidebar-show-symbolic.svg">../icons/sidebar-show-symbolic.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/platforms">
     <file preprocess="xml-stripblanks" alias="peertube.svg">../icons/platforms/peertube.svg</file>
