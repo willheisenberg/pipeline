@@ -46,7 +46,7 @@ license-files = []
 multiple-versions = "allow"
 
 [sources]
-allow-git = ["https://gitlab.gnome.org/JanGernert/clapper-rs.git"]
+allow-git = ["https://gitlab.gnome.org/JanGernert/clapper-rs.git", "https://gitlab.gnome.org/Schmiddiii/clapper-rs.git"]
 
 [sources.allow-org]
 gitlab = ["schmiddi-on-mobile"]

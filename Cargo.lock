@@ -258,7 +258,7 @@ dependencies = [
 [[package]]
 name = "clapper"
 version = "0.1.0"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=28caa15b7875dbd71698afd84dd2dc2ef06a9a1d#28caa15b7875dbd71698afd84dd2dc2ef06a9a1d"
+source = "git+https://gitlab.gnome.org/Schmiddiii/clapper-rs.git?rev=f571714365d085f7172fab9d5afcd8825d53049f#f571714365d085f7172fab9d5afcd8825d53049f"
 dependencies = [
  "bitflags",
  "clapper-sys",
@@ -271,7 +271,7 @@ dependencies = [
 [[package]]
 name = "clapper-gtk"
 version = "0.1.0"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=28caa15b7875dbd71698afd84dd2dc2ef06a9a1d#28caa15b7875dbd71698afd84dd2dc2ef06a9a1d"
+source = "git+https://gitlab.gnome.org/Schmiddiii/clapper-rs.git?rev=f571714365d085f7172fab9d5afcd8825d53049f#f571714365d085f7172fab9d5afcd8825d53049f"
 dependencies = [
  "bitflags",
  "clapper",
@@ -286,7 +286,7 @@ dependencies = [
 [[package]]
 name = "clapper-gtk-sys"
 version = "0.0.1"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=28caa15b7875dbd71698afd84dd2dc2ef06a9a1d#28caa15b7875dbd71698afd84dd2dc2ef06a9a1d"
+source = "git+https://gitlab.gnome.org/Schmiddiii/clapper-rs.git?rev=f571714365d085f7172fab9d5afcd8825d53049f#f571714365d085f7172fab9d5afcd8825d53049f"
 dependencies = [
  "clapper-sys",
  "gio-sys",
@@ -299,7 +299,7 @@ dependencies = [
 [[package]]
 name = "clapper-sys"
 version = "0.0.1"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=28caa15b7875dbd71698afd84dd2dc2ef06a9a1d#28caa15b7875dbd71698afd84dd2dc2ef06a9a1d"
+source = "git+https://gitlab.gnome.org/Schmiddiii/clapper-rs.git?rev=f571714365d085f7172fab9d5afcd8825d53049f#f571714365d085f7172fab9d5afcd8825d53049f"
 dependencies = [
  "gio-sys",
  "glib-sys",
