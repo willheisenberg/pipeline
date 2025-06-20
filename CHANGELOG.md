@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Keyboard shortcuts for changing volume and playback speed when playing a video.
+- Toggle to hide the sidebar.
 
 ## [2.5.0] - 2025-06-14
 
