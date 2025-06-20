@@ -305,7 +305,9 @@ pub mod imp {
             self.obj().add_actions();
             self.setup();
 
-            self.obj().reload();
+            // Set the video stream to some empty dummy.
+            // If it would be set to None, UI elements would not be able to check whether it is empty, and therefore display the wrong status pages.
+            self.set_model(VideoFetcherStream::empty());
         }
 
         fn signals() -> &'static [Signal] {

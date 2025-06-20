@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Toggle to hide the sidebar.
 - Setup window to inform about Pipeline privacy and to import subscriptions.
 
+### Fixed
+
+- Error when Piped does not report any working instances.
+- Avatars of channels being unset if no video was watched from this channel in a while.
+- Multi-line video titles displaying weirdly.
+- Status page that there are no subscriptions being displayed even if there are videos in the feed.
+
 ## [2.5.0] - 2025-06-14
 
 ### Added

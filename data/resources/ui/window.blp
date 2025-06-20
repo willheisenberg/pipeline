@@ -9,7 +9,7 @@ template $TFWindow: Adw.ApplicationWindow {
   title: _("Pipeline");
 
   Adw.Breakpoint {
-    condition ("max-width: 800sp")
+    condition ("max-width: 1000sp")
 
     setters {
       template.breakpoint_collapsed: true;
@@ -235,7 +235,7 @@ Adw.NavigationPage sidebar_page {
             }
 
             Adw.StatusPage {
-              visible: bind template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty;
+              visible: bind $and(template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty, video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
               hexpand: true;
               title: _("No Subscriptions Yet");
               description: _("Subscribe to channels first");

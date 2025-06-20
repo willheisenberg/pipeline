@@ -172,6 +172,11 @@ impl Client {
                 .await
                 .expect("Failed to spawn tokio")
         {
+            if instances.is_empty() {
+                log::warn!("Got an empty list of Piped instances. Keeping the old instance list");
+                return;
+            }
+
             let instances_string = instances.iter().map(|u| u.as_str()).collect::<Vec<_>>();
             log::info!(
                 "Updating the Piped instance list to: {:?}.",
@@ -185,6 +190,10 @@ impl Client {
 
     async fn update_internal(&self) {
         log::trace!("Updating the internal providers");
+        self.imp()
+            .setup_finished_watch_channel
+            .send_modify(|b: &mut bool| *b = false);
+
         let settings = &self.imp().settings;
         let client = self
             .imp()
@@ -214,6 +223,10 @@ impl Client {
 
         internal.register(piped);
         internal.register(peertube);
+
+        self.imp()
+            .setup_finished_watch_channel
+            .send_modify(|b: &mut bool| *b = true);
     }
 
     async fn internal(&self) -> MutexGuard<'_, papi::PipelineApi> {
@@ -241,48 +254,32 @@ impl Client {
         Pixbuf::from_stream(&stream, None::<&Cancellable>).ok()
     }
 
-    fn populate_avatar(&self, channel: &Channel) {
-        gspawn!(clone!(
-            #[strong]
-            channel,
-            #[strong(rename_to = s)]
-            self,
-            async move {
-                if let Some(url) = channel.avatar_url() {
-                    let cache = s.imp().cache.borrow().clone();
-                    if let Some(pixbuf) = cache
-                        .as_ref()
-                        .expect("Cache to be set up")
-                        .get_or_fetch(url, |u| async { s.pixbuf_for_url(u).await })
-                        .await
-                    {
-                        channel.set_avatar(pixbuf);
-                    }
-                }
+    async fn populate_avatar(&self, channel: &Channel) {
+        if let Some(url) = channel.avatar_url() {
+            let cache = self.imp().cache.borrow().clone();
+            if let Some(pixbuf) = cache
+                .as_ref()
+                .expect("Cache to be set up")
+                .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
+                .await
+            {
+                channel.set_avatar(pixbuf);
             }
-        ));
+        }
     }
 
-    fn populate_thumbnail(&self, video: &Video) {
-        gspawn!(clone!(
-            #[strong]
-            video,
-            #[strong(rename_to = s)]
-            self,
-            async move {
-                if let Some(url) = video.thumbnail_url() {
-                    let cache = s.imp().cache.borrow().clone();
-                    if let Some(pixbuf) = cache
-                        .as_ref()
-                        .expect("Cache to be set up")
-                        .get_or_fetch(url, |u| async { s.pixbuf_for_url(u).await })
-                        .await
-                    {
-                        video.set_thumbnail(pixbuf);
-                    }
-                }
+    async fn populate_thumbnail(&self, video: &Video) {
+        if let Some(url) = video.thumbnail_url() {
+            let cache = self.imp().cache.borrow().clone();
+            if let Some(pixbuf) = cache
+                .as_ref()
+                .expect("Cache to be set up")
+                .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
+                .await
+            {
+                video.set_thumbnail(pixbuf);
             }
-        ));
+        }
     }
 
     pub(super) fn construct_channel(&self, channel: pcore::Channel) -> Channel {
@@ -299,7 +296,18 @@ impl Client {
                 let _ = store.update_channel_if_exists(&cached.channel());
 
                 if requires_avatar_update {
-                    self.populate_avatar(&cached);
+                    gspawn!(
+                        clone!(
+                            #[strong(rename_to = s)]
+                            self,
+                            #[strong]
+                            cached,
+                            async move {
+                                s.populate_avatar(&cached).await;
+                            }
+                        ),
+                        glib::Priority::LOW
+                    );
                 }
             }
 
@@ -307,8 +315,32 @@ impl Client {
         } else {
             let id = channel.id.clone();
             let object = Channel::new(channel);
-            cache.insert(id, object.downgrade());
-            self.populate_avatar(&object);
+            cache.insert(id.clone(), object.downgrade());
+
+            gspawn!(
+                clone!(
+                    #[strong(rename_to = s)]
+                    self,
+                    #[strong]
+                    object,
+                    async move {
+                        s.populate_avatar(&object).await;
+                        // If the channel was cached, it could be that the avatar URL is not valid anymore after loading from the store.
+                        // Retry setting that information later.
+                        if object.avatar().is_none() {
+                            if let Err(e) = s.populate_channel_information(&id).await {
+                                log::warn!(
+                                    "Failed to populate channel information for channel '{}': {}",
+                                    object.name(),
+                                    e
+                                );
+                            };
+                        }
+                    }
+                ),
+                glib::Priority::LOW
+            );
+
             object
         }
     }
@@ -327,7 +359,18 @@ impl Client {
                 let _ = store.update_video_if_exists(&cached.video());
 
                 if requires_thumbnail_update {
-                    self.populate_thumbnail(&cached);
+                    gspawn!(
+                        clone!(
+                            #[strong(rename_to = s)]
+                            self,
+                            #[strong]
+                            cached,
+                            async move {
+                                s.populate_thumbnail(&cached).await;
+                            }
+                        ),
+                        glib::Priority::LOW
+                    );
                 }
             }
 
@@ -339,8 +382,32 @@ impl Client {
             if self.imp().watched_store.borrow().contains(&id) {
                 object.set_watched(true);
             }
-            cache.insert(id, object.downgrade());
-            self.populate_thumbnail(&object);
+            cache.insert(id.clone(), object.downgrade());
+
+            gspawn!(
+                clone!(
+                    #[strong(rename_to = s)]
+                    self,
+                    #[strong]
+                    object,
+                    async move {
+                        s.populate_thumbnail(&object).await;
+                        // If the video was cached, it could be that the thumbnail URL is not valid anymore after loading from the store.
+                        // Retry setting that information later.
+                        if object.thumbnail().is_none() {
+                            if let Err(e) = s.populate_video_information(&id).await {
+                                log::warn!(
+                                    "Failed to populate video information for video '{}': {}",
+                                    object.title(),
+                                    e
+                                );
+                            };
+                        }
+                    }
+                ),
+                glib::Priority::LOW
+            );
+
             object
         }
     }
@@ -353,20 +420,27 @@ impl Client {
     }
 
     pub async fn videos_for_channels(&self, channel_ids: &[ChannelId]) -> VideoFetcherStream {
+        self.await_setup_finished().await;
         VideoFetcherStream::new(self.internal().await.videos_for_channels(channel_ids), self)
     }
 
     pub async fn search(&self, query: &str) -> SearchStream {
+        self.await_setup_finished().await;
         SearchStream::new(self.internal().await.search(query), self)
     }
 
     pub async fn populate_video_information(&self, video_id: &VideoId) -> Result<(), pcore::Error> {
+        self.await_setup_finished().await;
         let internal = self.imp().internal.clone();
         let video_id = video_id.clone();
-        let core_video =
-            tspawn!(async move { internal.lock().await.video_information(&video_id).await })
-                .await
-                .expect("Failed to spawn tokio")?;
+        let core_video = tspawn!(async move {
+            let internal = internal.lock().await;
+            let info = internal.video_information(&video_id);
+            drop(internal);
+            info.await
+        })
+        .await
+        .expect("Failed to spawn tokio")?;
         // Already in cache
         self.construct_video(core_video);
         Ok(())
@@ -376,12 +450,17 @@ impl Client {
         &self,
         channel_id: &ChannelId,
     ) -> Result<(), pcore::Error> {
+        self.await_setup_finished().await;
         let internal = self.imp().internal.clone();
         let channel_id = channel_id.clone();
-        let core_channel =
-            tspawn!(async move { internal.lock().await.channel_information(&channel_id).await })
-                .await
-                .expect("Failed to spawn tokio")?;
+        let core_channel = tspawn!(async move {
+            let internal = internal.lock().await;
+            let info = internal.channel_information(&channel_id);
+            drop(internal);
+            info.await
+        })
+        .await
+        .expect("Failed to spawn tokio")?;
         // Already in cache
         self.construct_channel(core_channel);
         Ok(())
@@ -521,6 +600,14 @@ impl Client {
             let _ = store.subscribe(&channel.channel());
         }
     }
+
+    async fn await_setup_finished(&self) {
+        let mut receiver = self.imp().setup_finished_watch_channel.subscribe();
+        receiver
+            .wait_for(|b| *b)
+            .await
+            .expect("Failed to await setup finished");
+    }
 }
 
 mod imp {
@@ -556,6 +643,8 @@ mod imp {
         pub(super) filter_store: RefCell<FilterStore>,
         pub(super) watched_store: RefCell<HashSet<pcore::VideoId>>,
 
+        pub(super) setup_finished_watch_channel: tokio::sync::watch::Sender<bool>,
+
         pub(super) settings: Settings,
     }
 
@@ -572,6 +661,7 @@ mod imp {
                 watch_later_store: Default::default(),
                 filter_store: Default::default(),
                 watched_store: Default::default(),
+                setup_finished_watch_channel: tokio::sync::watch::channel(false).0,
                 settings: Settings::new(crate::config::BASE_ID),
             }
         }
