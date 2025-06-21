@@ -50,6 +50,39 @@ impl VideoPage {
         }
     }
 
+    fn seek_by(&self, dt: f64) {
+        let player = self.imp().clapper.player();
+        if let Some(player) = player {
+            if let Some(duration) = player
+                .queue()
+                .and_then(|q| q.current_item())
+                .map(|i| i.duration())
+            {
+                let mut pending_position = player.position() + dt;
+                if pending_position < 0.0 {
+                    pending_position = 0.0;
+                } else if pending_position > duration {
+                    pending_position = duration;
+                }
+                player.seek(pending_position);
+            }
+        }
+    }
+
+    fn seek_to_percent(&self, percent: f64) {
+        let player = self.imp().clapper.player();
+        if let Some(player) = player {
+            if let Some(duration) = player
+                .queue()
+                .and_then(|q| q.current_item())
+                .map(|i| i.duration())
+            {
+                let pending_position = percent * duration;
+                player.seek(pending_position);
+            }
+        }
+    }
+
     pub fn play_external(&self) {
         self.pause();
         self.set_external(true);
@@ -110,6 +143,8 @@ pub mod imp {
 
     use adw::subclass::bin::BinImpl;
     use clapper::Mpris;
+    use gdk::gio::SimpleAction;
+    use gdk::gio::SimpleActionGroup;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
@@ -285,6 +320,64 @@ pub mod imp {
             }
         }
 
+        fn setup_actions(&self) {
+            let obj = self.obj();
+            let action_play_pause = SimpleAction::new("play-pause", None);
+            action_play_pause.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.play_pause();
+                }
+            ));
+            let action_seek_forward = SimpleAction::new("seek-forward", None);
+            action_seek_forward.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    // TODO: Maybe configurable duration.
+                    obj.seek_by(10.0);
+                }
+            ));
+
+            let action_seek_backward = SimpleAction::new("seek-backward", None);
+            action_seek_backward.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    // TODO: Maybe configurable duration.
+                    obj.seek_by(-10.0);
+                }
+            ));
+
+            let action_seek_percentile =
+                SimpleAction::new("seek-percentile", Some(&i32::static_variant_type()));
+            action_seek_percentile.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, parameter| {
+                    let parameter: i32 = parameter.unwrap().get().unwrap();
+                    obj.seek_to_percent((parameter as f64) / 10.0)
+                }
+            ));
+
+            self.clapper.connect_seek_request(clone!(
+                #[weak]
+                obj,
+                move |_, forward| {
+                    // TODO: Maybe configurable duration.
+                    obj.seek_by(if forward { 10.0 } else { -10.0 });
+                }
+            ));
+
+            let actions = SimpleActionGroup::new();
+            obj.insert_action_group("video", Some(&actions));
+            actions.add_action(&action_play_pause);
+            actions.add_action(&action_seek_forward);
+            actions.add_action(&action_seek_backward);
+            actions.add_action(&action_seek_percentile);
+        }
+
         fn setup(&self) {
             let obj = self.obj();
             let settings = &self.settings;
@@ -379,16 +472,6 @@ pub mod imp {
             Self::bind_template(klass);
             Self::bind_template_callbacks(klass);
             Utility::bind_template_callbacks(klass);
-
-            klass.add_shortcut(&Shortcut::new(
-                Some(ShortcutTrigger::parse_string("space").expect("Space to be a valid shortcut")),
-                Some(CallbackAction::new(|obj, _| {
-                    let obj: &super::VideoPage =
-                        obj.dynamic_cast_ref().expect("Widget to be a VideoPage");
-                    obj.play_pause();
-                    Propagation::Stop
-                })),
-            ))
         }
 
         fn instance_init(obj: &InitializingObject<Self>) {
@@ -401,6 +484,7 @@ pub mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             self.setup();
+            self.setup_actions();
         }
 
         fn signals() -> &'static [Signal] {
