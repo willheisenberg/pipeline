@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Keyboard shortcuts for changing volume and playback speed when playing a video.
+- Keyboard shortcuts for seeking forward or backward, as well as to specific percentiles of a video.
 - Toggle to hide the sidebar.
 - Setup window to inform about Pipeline privacy and to import subscriptions.
 

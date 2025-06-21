@@ -58,6 +58,82 @@ template $TFVideoPage: Adw.Bin {
           trigger: "m";
           action: "action(video.toggle-mute)";
         }
+
+        Shortcut {
+          trigger: "space";
+          action: "action(video.play-pause)";
+        }
+
+        Shortcut {
+          trigger: "Right";
+          action: "action(video.seek-forward)";
+        }
+
+        Shortcut {
+          trigger: "Left";
+          action: "action(video.seek-backward)";
+        }
+
+        // TODO: Maybe do that programmatically, instead of listing everything.
+        Shortcut {
+          trigger: "0";
+          action: "action(video.seek-percentile)";
+          arguments: "0";
+        }
+
+        Shortcut {
+          trigger: "1";
+          action: "action(video.seek-percentile)";
+          arguments: "1";
+        }
+
+        Shortcut {
+          trigger: "2";
+          action: "action(video.seek-percentile)";
+          arguments: "2";
+        }
+
+        Shortcut {
+          trigger: "3";
+          action: "action(video.seek-percentile)";
+          arguments: "3";
+        }
+
+        Shortcut {
+          trigger: "4";
+          action: "action(video.seek-percentile)";
+          arguments: "4";
+        }
+
+        Shortcut {
+          trigger: "5";
+          action: "action(video.seek-percentile)";
+          arguments: "5";
+        }
+
+        Shortcut {
+          trigger: "6";
+          action: "action(video.seek-percentile)";
+          arguments: "6";
+        }
+
+        Shortcut {
+          trigger: "7";
+          action: "action(video.seek-percentile)";
+          arguments: "7";
+        }
+
+        Shortcut {
+          trigger: "8";
+          action: "action(video.seek-percentile)";
+          arguments: "8";
+        }
+
+        Shortcut {
+          trigger: "9";
+          action: "action(video.seek-percentile)";
+          arguments: "9";
+        }
       }
 
       toggle-fullscreen => $toggle_fullscreen() swapped;
