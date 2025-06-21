@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="2.6.0" date="2025-06-21">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Keyboard shortcuts for changing volume and playback speed when playing a video.</li> <li>Keyboard shortcuts for seeking forward or backward, as well as to specific percentiles of a video.</li> <li>Toggle to hide the sidebar.</li> <li>Setup window to inform about Pipeline privacy and to import subscriptions.</li> </ul> <p>Fixed</p> <ul> <li>Error when Piped does not report any working instances.</li> <li>Avatars of channels being unset if no video was watched from this channel in a while.</li> <li>Multi-line video titles displaying weirdly.</li> <li>Status page that there are no subscriptions being displayed even if there are videos in the feed.</li> </ul>
+      </description>
+    </release>
     <release version="2.5.0" date="2025-06-14">
       <description translate="no">
         <p>Added</p> <ul> <li>Random splash text when reloading the feed.</li> <li>Debug information into the about window.</li> </ul> <p>Fixed</p> <ul> <li>Some buttons being hidden on the video page in a narrow layout.</li> <li>Description of YouTube videos containing unescaped characters.</li> <li>Add videos to the watched list when closing the video while it is still being displayed.</li> </ul>
