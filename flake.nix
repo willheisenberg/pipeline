@@ -23,12 +23,12 @@
                 lockFile = ./Cargo.lock;
 
                 outputHashes = {
-                  "clapper-0.1.0" = "sha256-IFFqfSq2OpzfopQXSYfnJ68HGLY+rvcLqk7NTdDd+28=";
-                  "pipeline-api-0.1.0" = "sha256-h094ZAJOqX9QC1EUAtzIVztudhndXglkYLcFbH/mpqQ=";
-                  "pipeline-core-0.1.0" = "sha256-h094ZAJOqX9QC1EUAtzIVztudhndXglkYLcFbH/mpqQ=";
-                  "pipeline-provider-piped-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
-                  "pipeline-provider-peertube-0.1.0" = "sha256-xMcYShrapusoICvZDiUuPLlu7HqYT2+P97oyWHSrLco=";
-                  "piped-openapi-sdk-1.0.0" = "sha256-UFzMYYqCzO6KyJvjvK/hBJtz3FOuSC2gWjKp72WFEGk=";
+                  "clapper-0.1.0" = "sha256-WDvME6aKcv7QYbBvrzVXgV3s+lSlJ4e+Mv1H2qvrtzg=";
+                  "pipeline-api-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
+                  "pipeline-core-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
+                  "pipeline-provider-piped-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
+                  "pipeline-provider-peertube-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
+                  "piped-openapi-sdk-1.0.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
                 };
               };
               src = let fs = lib.fileset; in fs.toSource {
@@ -139,10 +139,12 @@
 
                       environment.systemPackages = [
                         self.packages.${system}.default
+                        pkgs.clapper-unwrapped pkgs.clapper-enhancers pkgs.yt-dlp
                       ];
 
                       environment.sessionVariables = {
                         RUST_LOG="tubefeeder=trace";
+                        CLAPPER_ENHANCERS_PATH = "${pkgs.clapper-enhancers}/${pkgs.clapper-enhancers.passthru.pluginPath}";
                       };
 
                       systemd.user.services = {
@@ -171,12 +173,38 @@
                       sleep = duration: "machine.sleep(${toString duration})";
 
                       execution = [
-                        (sleep 60)
+                        (key "esc")
+                        (key "tab")
+                        (key "tab")
+                        (key "right")
+                        (key "right")
+                        (key "ret")
+                        (key "tab")
+                        (key "tab")
+                        (key "ret")
+                        (sleep 5)
                         (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
                         "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-channel.png\")"
                         "machine.copy_from_vm(\"screenshot-channel.png\", \".\")"
 
-                        (sleep 60)
+                        (key "tab")
+                        (key "left")
+                        (key "ret")
+                        (key "shift-tab")
+                        (key "down")
+                        (key "down")
+                        (key "down")
+                        (key "down")
+                        (key "down")
+                        (key "down")
+                        (key "ret")
+                        (sleep 120) # XXX: Staring a video inside the VM takes ages for some reason. Maybe due to missing hardware acceleration.
+                        (key "spc")
+                        (key "0")
+                        (key "right")
+                        (key "right")
+                        (key "right")
+
                         (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
                         "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-video.png\")"
                         "machine.copy_from_vm(\"screenshot-video.png\", \".\")"
