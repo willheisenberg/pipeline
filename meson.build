@@ -65,6 +65,12 @@ meson.add_dist_script(
   meson.project_source_root()
 )
 
+meson.add_dist_script(
+  'build-aux/dist-splashes.sh',
+  meson.project_build_root() / 'meson-dist' / meson.project_name() + '-' + version,
+  meson.project_source_root()
+)
+
 subdir('data')
 subdir('po')
 subdir('src')
