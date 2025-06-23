@@ -32,6 +32,10 @@ impl SearchStream {
         s
     }
 
+    pub fn empty() -> Self {
+        Self::new(Box::pin(futures::stream::empty()), &Client::new())
+    }
+
     pub fn load_more(&self, num_items: usize) {
         gspawn!(clone!(
             #[strong(rename_to = s)]

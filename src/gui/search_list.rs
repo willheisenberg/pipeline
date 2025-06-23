@@ -284,6 +284,10 @@ pub mod imp {
             self.parent_constructed();
             self.obj().add_actions();
             self.setup();
+
+            // Set the search stream to some empty dummy.
+            // If it would be set to None, UI elements would not be able to check whether it is empty, and therefore display the wrong status pages.
+            self.set_model(SearchStream::empty());
         }
 
         fn signals() -> &'static [Signal] {

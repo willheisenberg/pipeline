@@ -4,442 +4,498 @@ using ClapperGtk 0.0;
 using Gdk 4.0;
 
 template $TFVideoPage: Adw.Bin {
-  Gtk.Box {
-    orientation: vertical;
-    valign: fill;
-    vexpand: bind template.fullscreened;
-    // The player for playing internally.
-    ClapperGtk.Video clapper {
-      focusable: true;
-      auto-inhibit: true;
-      visible: bind template.external inverted;
-      valign: fill;
-      vexpand: bind template.fullscreened;
-
-      [fading-overlay]
-      ClapperGtk.TitleHeader {
-        valign: start;
-        visible: bind template.fullscreened;
-      }
-
-      [fading-overlay]
-      ClapperGtk.SimpleControls {
-        valign: end;
-      }
-
-      [overlay]
-      ClapperGtk.Billboard billboard {}
-
-      ShortcutController {
-        scope: local;
-        propagation-phase: capture;
-
-        Shortcut {
-          trigger: "greater";
-          action: "action(video.speed-up)";
-        }
-
-        Shortcut {
-          trigger: "less";
-          action: "action(video.speed-down)";
-        }
-
-        Shortcut {
-          trigger: "Up";
-          action: "action(video.volume-up)";
-        }
-
-        Shortcut {
-          trigger: "Down";
-          action: "action(video.volume-down)";
-        }
-
-        Shortcut {
-          trigger: "m";
-          action: "action(video.toggle-mute)";
-        }
-
-        Shortcut {
-          trigger: "space";
-          action: "action(video.play-pause)";
-        }
-
-        Shortcut {
-          trigger: "Right";
-          action: "action(video.seek-forward)";
-        }
-
-        Shortcut {
-          trigger: "Left";
-          action: "action(video.seek-backward)";
-        }
-
-        // TODO: Maybe do that programmatically, instead of listing everything.
-        Shortcut {
-          trigger: "0";
-          action: "action(video.seek-percentile)";
-          arguments: "0";
-        }
-
-        Shortcut {
-          trigger: "1";
-          action: "action(video.seek-percentile)";
-          arguments: "1";
-        }
-
-        Shortcut {
-          trigger: "2";
-          action: "action(video.seek-percentile)";
-          arguments: "2";
-        }
-
-        Shortcut {
-          trigger: "3";
-          action: "action(video.seek-percentile)";
-          arguments: "3";
-        }
-
-        Shortcut {
-          trigger: "4";
-          action: "action(video.seek-percentile)";
-          arguments: "4";
-        }
-
-        Shortcut {
-          trigger: "5";
-          action: "action(video.seek-percentile)";
-          arguments: "5";
-        }
-
-        Shortcut {
-          trigger: "6";
-          action: "action(video.seek-percentile)";
-          arguments: "6";
-        }
-
-        Shortcut {
-          trigger: "7";
-          action: "action(video.seek-percentile)";
-          arguments: "7";
-        }
-
-        Shortcut {
-          trigger: "8";
-          action: "action(video.seek-percentile)";
-          arguments: "8";
-        }
-
-        Shortcut {
-          trigger: "9";
-          action: "action(video.seek-percentile)";
-          arguments: "9";
-        }
-      }
-
-      toggle-fullscreen => $toggle_fullscreen() swapped;
-    }
-
-    // The image for playing externally
-    Overlay {
-      visible: bind template.external;
-      valign: start;
-
-      [overlay]
-      Label {
-        styles [
-          "osd",
-          "title-1",
-        ]
-
-        label: _("Video is Playing Externally");
-        valign: fill;
-        halign: fill;
-      }
-
-      [overlay]
-      Button {
-        valign: fill;
-        halign: fill;
-        clicked => $play_external() swapped;
-      }
-
-      Picture thumbnail {
-        halign: fill;
-        valign: start;
-        hexpand: true;
-        vexpand: true;
-        paintable: bind $pixbuf_to_paintable(template.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
-      }
-    }
-
-    ScrolledWindow scrolled_window {
-      hscrollbar-policy: never;
-      valign: fill;
-      vexpand: true;
-      propagate-natural-height: false;
-      min-content-height: 150;
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
       visible: bind template.fullscreened inverted;
 
-      Adw.Clamp {
-        maximum-size: 850;
-        margin-top: 18;
-        margin-bottom: 12;
-        margin-start: 6;
-        margin-end: 6;
+      [start]
+      Gtk.ToggleButton main_toggle_sidebar {
+        visible: bind template.show-sidebar-visible;
+        tooltip-text: _("Show Sidebar");
+        action-name: "win.toggle-sidebar";
+        icon-name: "sidebar-show-symbolic";
+      }
 
-        Box {
-          orientation: vertical;
-          spacing: 12;
+      [end]
+      MenuButton primary_menu_button {
+        visible: bind template.primary-menu-visible;
 
-          Label label_title {
-            styles [
-              "title-1",
-            ]
+        accessibility {
+          label: C_("accessibility", "Primary menu");
+        }
 
-            label: bind template.video as <$TFVideo>.title;
-            selectable: true;
-            ellipsize: end;
-            wrap: true;
-            wrap-mode: word;
-            lines: 2;
-            justify: left;
-            valign: start;
-            xalign: 0;
+        primary: true;
+        menu-model: menubar;
+        tooltip-text: C_("tooltip", "Primary menu");
+        icon-name: 'open-menu-symbolic';
+      }
+
+      title-widget: Adw.WindowTitle main_title {};
+    }
+
+    Gtk.Box {
+      orientation: vertical;
+      valign: fill;
+      vexpand: bind template.fullscreened;
+      // The player for playing internally.
+      ClapperGtk.Video clapper {
+        focusable: true;
+        auto-inhibit: true;
+        visible: bind template.external inverted;
+        valign: fill;
+        vexpand: bind template.fullscreened;
+
+        [fading-overlay]
+        ClapperGtk.TitleHeader {
+          valign: start;
+          visible: bind template.fullscreened;
+        }
+
+        [fading-overlay]
+        ClapperGtk.SimpleControls {
+          valign: end;
+        }
+
+        [overlay]
+        ClapperGtk.Billboard billboard {}
+
+        ShortcutController {
+          scope: local;
+          propagation-phase: capture;
+
+          Shortcut {
+            trigger: "greater";
+            action: "action(video.speed-up)";
           }
 
-          Gtk.FlowBox box {
-            orientation: horizontal;
-            column-spacing: 6;
-            row-spacing: 6;
-            max-children-per-line: 2;
-            selection-mode: none;
+          Shortcut {
+            trigger: "less";
+            action: "action(video.speed-down)";
+          }
 
-            Gtk.Button {
+          Shortcut {
+            trigger: "Up";
+            action: "action(video.volume-up)";
+          }
+
+          Shortcut {
+            trigger: "Down";
+            action: "action(video.volume-down)";
+          }
+
+          Shortcut {
+            trigger: "m";
+            action: "action(video.toggle-mute)";
+          }
+
+          Shortcut {
+            trigger: "space";
+            action: "action(video.play-pause)";
+          }
+
+          Shortcut {
+            trigger: "Right";
+            action: "action(video.seek-forward)";
+          }
+
+          Shortcut {
+            trigger: "Left";
+            action: "action(video.seek-backward)";
+          }
+
+          // TODO: Maybe do that programmatically, instead of listing everything.
+          Shortcut {
+            trigger: "0";
+            action: "action(video.seek-percentile)";
+            arguments: "0";
+          }
+
+          Shortcut {
+            trigger: "1";
+            action: "action(video.seek-percentile)";
+            arguments: "1";
+          }
+
+          Shortcut {
+            trigger: "2";
+            action: "action(video.seek-percentile)";
+            arguments: "2";
+          }
+
+          Shortcut {
+            trigger: "3";
+            action: "action(video.seek-percentile)";
+            arguments: "3";
+          }
+
+          Shortcut {
+            trigger: "4";
+            action: "action(video.seek-percentile)";
+            arguments: "4";
+          }
+
+          Shortcut {
+            trigger: "5";
+            action: "action(video.seek-percentile)";
+            arguments: "5";
+          }
+
+          Shortcut {
+            trigger: "6";
+            action: "action(video.seek-percentile)";
+            arguments: "6";
+          }
+
+          Shortcut {
+            trigger: "7";
+            action: "action(video.seek-percentile)";
+            arguments: "7";
+          }
+
+          Shortcut {
+            trigger: "8";
+            action: "action(video.seek-percentile)";
+            arguments: "8";
+          }
+
+          Shortcut {
+            trigger: "9";
+            action: "action(video.seek-percentile)";
+            arguments: "9";
+          }
+        }
+
+        toggle-fullscreen => $toggle_fullscreen() swapped;
+      }
+
+      // The image for playing externally
+      Overlay {
+        visible: bind template.external;
+        valign: start;
+
+        [overlay]
+        Label {
+          styles [
+            "osd",
+            "title-1",
+          ]
+
+          label: _("Video is Playing Externally");
+          valign: fill;
+          halign: fill;
+        }
+
+        [overlay]
+        Button {
+          valign: fill;
+          halign: fill;
+          clicked => $play_external() swapped;
+        }
+
+        Picture thumbnail {
+          halign: fill;
+          valign: start;
+          hexpand: true;
+          vexpand: true;
+          paintable: bind $pixbuf_to_paintable(template.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
+        }
+      }
+
+      ScrolledWindow scrolled_window {
+        hscrollbar-policy: never;
+        valign: fill;
+        vexpand: true;
+        propagate-natural-height: false;
+        min-content-height: 150;
+        visible: bind template.fullscreened inverted;
+
+        Adw.Clamp {
+          maximum-size: 850;
+          margin-top: 18;
+          margin-bottom: 12;
+          margin-start: 6;
+          margin-end: 6;
+
+          Box {
+            orientation: vertical;
+            spacing: 12;
+
+            Label label_title {
               styles [
-                "circular",
+                "title-1",
               ]
 
-              halign: start;
-              clicked => $display_channel() swapped;
+              label: bind template.video as <$TFVideo>.title;
+              selectable: true;
+              ellipsize: end;
+              wrap: true;
+              wrap-mode: word;
+              lines: 2;
+              justify: left;
+              valign: start;
+              xalign: 0;
+            }
 
-              Box {
-                margin-top: 6;
-                margin-bottom: 6;
-                margin-start: 6;
-                margin-end: 12;
-                spacing: 12;
+            Gtk.FlowBox box {
+              orientation: horizontal;
+              column-spacing: 6;
+              row-spacing: 6;
+              max-children-per-line: 2;
+              selection-mode: none;
 
-                Adw.Avatar {
-                  custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
-                  text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-                  size: 32;
-                }
+              Gtk.Button {
+                styles [
+                  "circular",
+                ]
+
+                halign: start;
+                clicked => $display_channel() swapped;
 
                 Box {
-                  orientation: vertical;
+                  margin-top: 6;
+                  margin-bottom: 6;
+                  margin-start: 6;
+                  margin-end: 12;
+                  spacing: 12;
 
-                  Label label_author {
-                    label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-                    single-line-mode: true;
-                    ellipsize: end;
-                    max-width-chars: 30;
-                    justify: left;
-                    valign: center;
-                    halign: start;
+                  Adw.Avatar {
+                    custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
+                    text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                    size: 32;
                   }
 
                   Box {
-                    orientation: horizontal;
+                    orientation: vertical;
 
-                    Gtk.Image {
-                      resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
-                      height-request: 12;
-                      width-request: 12;
+                    Label label_author {
+                      label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+                      single-line-mode: true;
+                      ellipsize: end;
+                      max-width-chars: 30;
+                      justify: left;
                       valign: center;
-                      margin-end: 6;
+                      halign: start;
                     }
 
-                    Label label_subscribers {
+                    Box {
+                      orientation: horizontal;
+
+                      Gtk.Image {
+                        resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
+                        height-request: 12;
+                        width-request: 12;
+                        valign: center;
+                        margin-end: 6;
+                      }
+
+                      Label label_subscribers {
+                        styles [
+                          "caption",
+                          "dim-label",
+                        ]
+
+                        visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
+                        label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
+                        single-line-mode: true;
+                        justify: left;
+                        valign: start;
+                        halign: start;
+                        ellipsize: end;
+                      }
+                    }
+                  }
+                }
+              }
+
+              Box button_box {
+                valign: center;
+                hexpand: true;
+                halign: end;
+                spacing: 6;
+
+                Gtk.Button {
+                  styles [
+                    "pill",
+                  ]
+
+                  icon-name: "folder-download-symbolic";
+                  tooltip-text: _("Download");
+                  clicked => $download() swapped;
+                }
+
+                Gtk.ToggleButton {
+                  styles [
+                    "pill",
+                  ]
+
+                  action-name: "win.watch-later";
+                  tooltip-text: bind $watch_later_tooltip_text(template.video as <$TFVideo>.watch-later) as <string>;
+                  icon-name: bind $watch_later_icon_name(template.video as <$TFVideo>.watch-later) as <string>;
+                  active: bind template.video as <$TFVideo>.watch-later;
+                }
+
+                Gtk.Button {
+                  styles [
+                    "pill",
+                  ]
+
+                  icon-name: "edit-copy-symbolic";
+                  tooltip-text: _("Copy Video Link");
+                  clicked => $copy_to_clipboard() swapped;
+                }
+              }
+            }
+
+            Gtk.Box {
+              orientation: vertical;
+              spacing: 5;
+
+              styles [
+                "card",
+                "video-description",
+              ]
+
+              Adw.BreakpointBin {
+                width-request: 300;
+                height-request: 19;
+
+                Adw.Breakpoint {
+                  condition ("max-width: 400sp")
+
+                  setters {
+                    box_info.orientation: vertical;
+                    box_numbers.halign: start;
+                  }
+                }
+
+                Gtk.Box box_info {
+                  spacing: 6;
+
+                  Label label_uploaded {
+                    label: bind $format_uploaded(template.video as <$TFVideo>.uploaded-label) as <string>;
+                    selectable: true;
+                    single-line-mode: true;
+                    justify: left;
+                    halign: start;
+                    ellipsize: start;
+
+                    styles [
+                      "heading",
+                    ]
+                  }
+
+                  Box box_numbers {
+                    spacing: 12;
+                    halign: end;
+                    hexpand: true;
+
+                    Box box_views {
                       styles [
-                        "caption",
                         "dim-label",
                       ]
 
-                      visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
-                      label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
-                      single-line-mode: true;
-                      justify: left;
-                      valign: start;
-                      halign: start;
-                      ellipsize: end;
-                    }
-                  }
-                }
-              }
-            }
+                      visible: bind template.video as <$TFVideo>.has-views;
+                      spacing: 6;
 
-            Box button_box {
-              valign: center;
-              hexpand: true;
-              halign: end;
-              spacing: 6;
+                      Image {
+                        icon-name: "eye-open-negative-filled-symbolic";
+                      }
 
-              Gtk.Button {
-                styles [
-                  "pill",
-                ]
+                      Label label_views {
+                        label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
 
-                icon-name: "folder-download-symbolic";
-                tooltip-text: _("Download");
-                clicked => $download() swapped;
-              }
-
-              Gtk.ToggleButton {
-                styles [
-                  "pill",
-                ]
-
-                action-name: "win.watch-later";
-                tooltip-text: bind $watch_later_tooltip_text(template.video as <$TFVideo>.watch-later) as <string>;
-                icon-name: bind $watch_later_icon_name(template.video as <$TFVideo>.watch-later) as <string>;
-                active: bind template.video as <$TFVideo>.watch-later;
-              }
-
-              Gtk.Button {
-                styles [
-                  "pill",
-                ]
-
-                icon-name: "edit-copy-symbolic";
-                tooltip-text: _("Copy Video Link");
-                clicked => $copy_to_clipboard() swapped;
-              }
-            }
-          }
-
-          Gtk.Box {
-            orientation: vertical;
-            spacing: 5;
-
-            styles [
-              "card",
-              "video-description",
-            ]
-
-            Adw.BreakpointBin {
-              width-request: 300;
-              height-request: 19;
-
-              Adw.Breakpoint {
-                condition ("max-width: 400sp")
-
-                setters {
-                  box_info.orientation: vertical;
-                  box_numbers.halign: start;
-                }
-              }
-
-              Gtk.Box box_info {
-                spacing: 6;
-
-                Label label_uploaded {
-                  label: bind $format_uploaded(template.video as <$TFVideo>.uploaded-label) as <string>;
-                  selectable: true;
-                  single-line-mode: true;
-                  justify: left;
-                  halign: start;
-                  ellipsize: start;
-
-                  styles [
-                    "heading",
-                  ]
-                }
-
-                Box box_numbers {
-                  spacing: 12;
-                  halign: end;
-                  hexpand: true;
-
-                  Box box_views {
-                    styles [
-                      "dim-label",
-                    ]
-
-                    visible: bind template.video as <$TFVideo>.has-views;
-                    spacing: 6;
-
-                    Image {
-                      icon-name: "eye-open-negative-filled-symbolic";
+                        styles [
+                          "heading",
+                        ]
+                      }
                     }
 
-                    Label label_views {
-                      label: bind $format_number_compact(template.video as <$TFVideo>.views) as <string>;
-
+                    Box box_likes {
                       styles [
-                        "heading",
+                        "dim-label",
                       ]
+
+                      visible: bind template.video as <$TFVideo>.has-likes;
+                      spacing: 6;
+
+                      Image {
+                        icon-name: "thumbs-up-symbolic";
+                      }
+
+                      Label label_likes {
+                        label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
+
+                        styles [
+                          "heading",
+                        ]
+                      }
                     }
-                  }
 
-                  Box box_likes {
-                    styles [
-                      "dim-label",
-                    ]
-
-                    visible: bind template.video as <$TFVideo>.has-likes;
-                    spacing: 6;
-
-                    Image {
-                      icon-name: "thumbs-up-symbolic";
-                    }
-
-                    Label label_likes {
-                      label: bind $format_number_compact(template.video as <$TFVideo>.likes) as <string>;
-
+                    Box box_dislikes {
                       styles [
-                        "heading",
+                        "dim-label",
                       ]
-                    }
-                  }
 
-                  Box box_dislikes {
-                    styles [
-                      "dim-label",
-                    ]
+                      visible: bind template.video as <$TFVideo>.has-dislikes;
+                      spacing: 6;
 
-                    visible: bind template.video as <$TFVideo>.has-dislikes;
-                    spacing: 6;
+                      Image {
+                        icon-name: "thumbs-down-symbolic";
+                      }
 
-                    Image {
-                      icon-name: "thumbs-down-symbolic";
-                    }
+                      Label label_dislikes {
+                        label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
 
-                    Label label_dislikes {
-                      label: bind $format_number_compact(template.video as <$TFVideo>.dislikes) as <string>;
-
-                      styles [
-                        "heading",
-                      ]
+                        styles [
+                          "heading",
+                        ]
+                      }
                     }
                   }
                 }
               }
-            }
 
-            Label label_description {
-              use-markup: true;
-              label: bind $escape_description(template.video as <$TFVideo>.description) as <string>;
-              selectable: true;
-              wrap: true;
-              wrap-mode: word_char;
-              halign: start;
-              justify: left;
-              valign: start;
-              xalign: 0.0;
+              Label label_description {
+                use-markup: true;
+                label: bind $escape_description(template.video as <$TFVideo>.description) as <string>;
+                selectable: true;
+                wrap: true;
+                wrap-mode: word_char;
+                halign: start;
+                justify: left;
+                valign: start;
+                xalign: 0.0;
+              }
             }
           }
         }
       }
+    }
+  }
+}
+
+// Keep up-to-date with window.blp.
+menu menubar {
+  section {
+    item {
+      label: _("Import");
+      action: 'win.import';
+    }
+
+    item {
+      label: _("Preferences");
+      action: 'win.settings';
+    }
+
+    item {
+      label: _("Keyboard Shortcuts");
+      action: 'win.show-help-overlay';
+    }
+
+    item {
+      label: _("About Pipeline");
+      action: 'win.about';
     }
   }
 }

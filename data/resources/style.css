@@ -28,3 +28,17 @@ clapper-gtk-seek-bar scale trough highlight {
 .background-view {
   background-color: transparent;
 }
+
+/* From Tuba: https://github.com/GeopJr/Tuba/blob/6e142155eb7ec5f4ac35c4ba9768972c58d1d21d/data/style.css#L600 */
+.sidebar-item {
+	padding: 3px 14px;
+}
+
+/* From Tuba: https://github.com/GeopJr/Tuba/blob/6e142155eb7ec5f4ac35c4ba9768972c58d1d21d/data/style.css#L1 */
+.search.rounded {
+	border-radius: 999px;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 3px;
+	padding-bottom: 3px;
+}
