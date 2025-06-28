@@ -26,6 +26,17 @@ template $TFWindow: Adw.ApplicationWindow {
     }
   }
 
+  // There can only be one breakpoint active at a time (always the last one), therefore combine the above two breakpoints.
+  Adw.Breakpoint {
+    condition ("max-width: 800sp and max-height: 450sp")
+
+    setters {
+      template.breakpoint_collapsed: true;
+      sidebar_toggle_button.visible: false;
+      label_splash.visible: false;
+    }
+  }
+
   content: Adw.ToastOverlay toast_overlay {
     child: Adw.NavigationSplitView split_view {
       collapsed: bind $or(template.breakpoint_collapsed, $and($is_none(video_page.video) as <bool>, $is_none(channel_page.channel) as <bool>) as <bool>, video_page.fullscreened) as <bool>;
