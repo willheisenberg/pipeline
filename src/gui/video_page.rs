@@ -127,7 +127,7 @@ impl VideoPage {
             "peertube" => {
                 // This would be better expressed as `Url::set_scheme`, but this would error as `http(s)` is "special" and `peertube` is not.
                 if let Some((_, rest)) = url.split_once("://") {
-                    format!("peertube://{}", rest)
+                    format!("peertube://{rest}")
                 } else {
                     url
                 }
@@ -226,7 +226,7 @@ pub mod imp {
                     async move {
                         let result = client.populate_video_information(&video.id()).await;
                         if let Err(e) = result {
-                            log::error!("Failed to populate video information: {}", e);
+                            log::error!("Failed to populate video information: {e}");
                             obj.window().display_error(
                                 gettextrs::gettext("Failed to populate video information"),
                                 Box::new(e),
@@ -237,7 +237,7 @@ pub mod imp {
                             .populate_channel_information(&video.uploader().id())
                             .await;
                         if let Err(e) = result {
-                            log::error!("Failed to populate channel information: {}", e);
+                            log::error!("Failed to populate channel information: {e}");
                             obj.window().display_error(
                                 gettextrs::gettext("Failed to fetch channel information"),
                                 Box::new(e),

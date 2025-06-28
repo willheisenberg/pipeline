@@ -78,7 +78,7 @@ impl Utility {
 
     #[template_callback]
     fn resource_for_platform(platform: Option<String>) -> Option<String> {
-        platform.map(|p| format!("/de/schmidhuberj/tubefeeder/icons/platforms/{}.svg", p))
+        platform.map(|p| format!("/de/schmidhuberj/tubefeeder/icons/platforms/{p}.svg"))
     }
 
     pub fn accessible_description_for_video(video: Video) -> String {
@@ -132,7 +132,7 @@ impl Utility {
     ) -> Result<(), Box<dyn std::error::Error + Sync + Send>> {
         let mut command = command.as_ref().to_string();
         if crate::config::FLATPAK {
-            command = format!("flatpak-spawn --host {}", command);
+            command = format!("flatpak-spawn --host {command}");
         }
 
         tspawn!(async move {

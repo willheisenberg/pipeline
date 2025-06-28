@@ -178,10 +178,7 @@ impl Client {
             }
 
             let instances_string = instances.iter().map(|u| u.as_str()).collect::<Vec<_>>();
-            log::info!(
-                "Updating the Piped instance list to: {:?}.",
-                instances_string
-            );
+            log::info!("Updating the Piped instance list to: {instances_string:?}.",);
             let _ = settings.set("piped-api-urls", instances_string);
         } else {
             log::warn!("Failed to fetch Piped the instance list. Using the previously saved instance list.");
@@ -241,7 +238,7 @@ impl Client {
             .borrow()
             .clone()
             .expect("Client to be set up");
-        log::trace!("Fetching data for url {}", url);
+        log::trace!("Fetching data for url {url}");
         tspawn!(async move { client.get(url).send().await?.bytes().await })
             .await
             .expect("Failed to spawn tokio")

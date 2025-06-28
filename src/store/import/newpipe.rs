@@ -63,7 +63,7 @@ pub fn from_newpipe_json(file: File) -> Result<Vec<Channel>, Box<dyn std::error:
                 ) {
                     Some(Channel {
                         id: ChannelId {
-                            id: format!("{}@{}", id, host),
+                            id: format!("{id}@{host}"),
                             platform: ppeertube::PeertubeProvider::platform_id(),
                         },
                         name: subscription.name,
