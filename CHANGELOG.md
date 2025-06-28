@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.1] - 2025-06-28
+
 ### Fixed
 
 - Some splash texts containing wrong information.
@@ -302,7 +304,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.0...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.1...master
+[2.6.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.0...2.6.1
 [2.6.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.5.0...2.6.0
 [2.5.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.4.1...2.5.0
 [2.4.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.4.0...2.4.1
