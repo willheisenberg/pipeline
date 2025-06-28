@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-14 12:57+0200\n"
-"PO-Revision-Date: 2025-06-17 04:39+0000\n"
+"PO-Revision-Date: 2025-06-29 08:14+0000\n"
 "Last-Translator: Yannick Krüssel <yannick@sequencode.dev>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/de/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.1\n"
+"X-Generator: Weblate 5.13-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -66,8 +66,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
-"Filtere ungewollte Elemente vom Feed weg, wie Kurzvideos oder Videos aus "
-"Serien."
+"Filter unerwünschte Elemente aus dem Feed heraus, zum Beispiel kurze Videos "
+"oder Videos aus einer Serie."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:412
@@ -274,8 +274,8 @@ msgid ""
 "Filter out videos that contain a given title and were uploaded by a given "
 "channel name"
 msgstr ""
-"Filtere Videos weg, welche einen bestimmten Titel enthalten oder von einem "
-"bestimmten Kanalnamen hochgeladen wurden"
+"Videos können herausgefiltert werden, die einen bestimmten Titel enthalten "
+"und von einem bestimmten Kanal hochgeladen wurden"
 
 #: data/resources/ui/filter_dialog.blp:53
 msgid "Add Filter"
@@ -740,7 +740,7 @@ msgstr "Konnte Anwendung nicht vorbereiten"
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "Pipeline hieß früher mal Tubefeeder."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -779,7 +779,7 @@ msgstr "Pipeline wurde mit {} Zeilen Blueprint UI Markup entwickelt."
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
-msgstr ""
+msgstr "Hier können {} verschiedene Splash-Texte angezeigt werden."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -788,6 +788,8 @@ msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
+"Im Durchschnitt sind {} Neuladungen nötig, um alle Splash-Texte mindestens "
+"einmal zu sehen."
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
@@ -801,38 +803,40 @@ msgstr ""
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
 msgid "You can help translate Pipeline using <a href="
-msgstr ""
+msgstr "Hilf mit, Pipeline zu übersetzen, über <a href="
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
 msgid "The source code of Pipeline is hosted on <a href="
-msgstr ""
+msgstr "Der Quellcode von Pipeline wird gehostet auf <a href="
 
 #: src/splashes.rs:101
 msgctxt "Displayed as a splash text"
 msgid "We have a <a href="
-msgstr ""
+msgstr "Wir haben ein <a href="
 
 #: src/splashes.rs:107
+#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid "Pipeline has a <a href="
-msgstr ""
+msgstr "Pipeline hat ein <a href="
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
 msgid "You can get Pipeline on <a href="
-msgstr ""
+msgstr "Pipeline ist erhältlich auf <a href="
 
 #: src/splashes.rs:119 src/splashes.rs:125
 msgctxt "Displayed as a splash text"
 msgid "We use <a href="
-msgstr ""
+msgstr "Wir benutzen <a href="
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
 msgid ""
 "The creator of Pipeline has also built other applications, like <a href="
 msgstr ""
+"Weitere Anwendungen vom Entwickler von Pipeline sind zum Beispiel <a href="
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -840,6 +844,8 @@ msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
 "to fetch your subscriptions. So consider <a href="
 msgstr ""
+"Je mehr öffentliche Piped-Instanzen verfügbar sind, desto schneller kann "
+"Pipeline deine Abonnements abrufen. Also erwäge <a href="
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -891,6 +897,8 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into NewPipe."
 msgstr ""
+"Um deine Abonnements von YouTube oder NewPipe zu behalten, kannst du sie in "
+"NewPipe importieren."
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
@@ -941,7 +949,7 @@ msgstr ""
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
 msgid "Don't like YouTube anymore? Pipeline also works with <a href="
-msgstr ""
+msgstr "Keine Lust mehr auf YouTube? Pipeline funktioniert auch mit <a href="
 
 #: src/splashes.rs:208
 msgctxt "Displayed as a splash text"
@@ -955,7 +963,7 @@ msgstr ""
 #: src/splashes.rs:223
 msgctxt "Displayed as a splash text"
 msgid "Have ideas for further splash text? Tell us on <a href="
-msgstr ""
+msgstr "Ideen für zukünftige Splash-Texte? Teile sie uns mit auf <a href="
 
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
@@ -970,7 +978,7 @@ msgstr "Ach ja, Ich funktioniere auch auf Arch."
 
 #: src/splashes.rs:253
 msgid "Did you know?"
-msgstr ""
+msgstr "Wusstest du schon?"
 
 #: src/splashes.rs:254
 msgid "Feature Spotlight:"
