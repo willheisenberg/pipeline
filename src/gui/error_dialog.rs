@@ -25,8 +25,8 @@ impl ErrorDialog {
     fn add(&self, title: &String, error: &dyn std::error::Error) {
         let error_box = &self.imp().error_box;
 
-        let display = format!("{}", error);
-        let debug = format!("{:#?}", error);
+        let display = format!("{error}");
+        let debug = format!("{error:#?}");
 
         let error_label = Label::builder()
             .label(&debug)
@@ -49,7 +49,7 @@ impl ErrorDialog {
             title,
             move |_| {
                 let clipboard = s.display().clipboard();
-                clipboard.set_text(&format!("{}\n\n{}\n\n{}", title, display, debug));
+                clipboard.set_text(&format!("{title}\n\n{display}\n\n{debug}"));
             }
         ));
 

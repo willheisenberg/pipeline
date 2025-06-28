@@ -99,7 +99,8 @@ impl VideoFetcherStream {
         } {
             match next_item {
                 pcore::VideoFetcherStreamResult::Loading(new_channels) => {
-                    log::trace!("Loading {} channels", new_channels.len());
+                    let num_channels = new_channels.len();
+                    log::trace!("Loading {num_channels} channels");
                     let mut channels = self.imp().channels.borrow_mut();
                     let mut loaded = self.imp().loaded.borrow_mut();
 
@@ -113,7 +114,8 @@ impl VideoFetcherStream {
                     self.notify("loaded-fraction");
                 }
                 pcore::VideoFetcherStreamResult::Loaded(new_channels) => {
-                    log::trace!("Loaded {} channels", new_channels.len());
+                    let num_channels = new_channels.len();
+                    log::trace!("Loaded {num_channels} channels");
                     let mut loaded = self.imp().loaded.borrow_mut();
                     loaded.extend(new_channels);
                     drop(loaded);
@@ -121,7 +123,7 @@ impl VideoFetcherStream {
                 }
                 pcore::VideoFetcherStreamResult::ErrorLoading(new_channels, error) => {
                     let num_channels = new_channels.len();
-                    log::trace!("Error on {} channels", num_channels);
+                    log::trace!("Error on {num_channels} channels");
                     let mut error_loading = self.imp().error_loading.borrow_mut();
                     error_loading.extend(new_channels);
                     drop(error_loading);

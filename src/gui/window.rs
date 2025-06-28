@@ -99,7 +99,7 @@ impl Window {
         ));
         lines.push("    - Piped instances:".to_string());
         for instance in settings.get::<Vec<String>>("piped-api-urls") {
-            lines.push(format!("        - {}", instance));
+            lines.push(format!("        - {instance}"));
         }
         lines.push(format!(
             "    - Peertube search API: {}",
@@ -124,7 +124,7 @@ impl Window {
     pub fn display_error(&self, text: String, error: Box<dyn std::error::Error>) {
         // Ignore an error which happens whenever a YouTube video is opened and which therefore is very annoying.
         // See the upstream error: https://github.com/TeamPiped/Piped/issues/3658.
-        if format!("{:?}", error).contains("Sign in to confirm that you're not a bot") {
+        if format!("{error:?}").contains("Sign in to confirm that you're not a bot") {
             return;
         }
 
@@ -807,7 +807,7 @@ pub mod imp {
             let res = client.setup();
 
             if let Err(e) = res {
-                log::error!("Error setting up the client: {}", e);
+                log::error!("Error setting up the client: {e}");
                 obj.display_error(gettextrs::gettext("Failed to set up application"), e);
             }
 

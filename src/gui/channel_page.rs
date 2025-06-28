@@ -29,7 +29,7 @@ impl ChannelPage {
                 async move {
                     let result = client.populate_channel_information(&channel.id()).await;
                     if let Err(e) = result {
-                        log::error!("Failed to populate channel information: {}", e);
+                        log::error!("Failed to populate channel information: {e}");
                         s.window().display_error(
                             gettextrs::gettext("Failed to load channel data"),
                             Box::new(e),

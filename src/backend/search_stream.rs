@@ -65,7 +65,7 @@ impl SearchStream {
         } {
             match next_item {
                 pcore::SearchStreamResult::Loading(platform) => {
-                    log::trace!("Loading {}", platform);
+                    log::trace!("Loading {platform}");
                     let mut platforms = self.imp().platforms.borrow_mut();
                     let mut loaded = self.imp().loaded.borrow_mut();
 
@@ -77,14 +77,14 @@ impl SearchStream {
                     self.notify("loaded-fraction");
                 }
                 pcore::SearchStreamResult::Loaded(platform) => {
-                    log::trace!("Loaded {}", platform);
+                    log::trace!("Loaded {platform}");
                     let mut loaded = self.imp().loaded.borrow_mut();
                     loaded.insert(platform);
                     drop(loaded);
                     self.notify("loaded-fraction");
                 }
                 pcore::SearchStreamResult::ErrorLoading(platform, error) => {
-                    log::trace!("Error loading {} ", platform);
+                    log::trace!("Error loading {platform} ");
                     let mut error_loading = self.imp().error_loading.borrow_mut();
                     error_loading.insert(platform);
                     drop(error_loading);

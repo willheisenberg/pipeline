@@ -67,7 +67,7 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
             let num_reloads: f64 = (num_splashes as f64) * harmonic_to_num;
             // Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
             gettextrs::pgettext("Displayed as a splash text", "In expectation, you will need to reload {} times to have seen all splash texts at least once.")
-                .replace("{}", &format!("{:.2}", num_reloads))
+                .replace("{}", &format!("{num_reloads:.2}"))
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
