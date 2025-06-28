@@ -30,6 +30,7 @@ pub mod imp {
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
     use adw::ActionRow;
+    use adw::ButtonRow;
     use adw::EntryRow;
     use adw::SwitchRow;
     use gdk::gio::Settings;
@@ -87,7 +88,7 @@ pub mod imp {
         #[template_child]
         switch_watch_history_enabled: TemplateChild<SwitchRow>,
         #[template_child]
-        btn_clear_watch_history: TemplateChild<Button>,
+        btn_clear_watch_history: TemplateChild<ButtonRow>,
 
         #[template_child]
         piped_api_urls: TemplateChild<ListBox>,
