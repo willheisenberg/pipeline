@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Some splash texts containing wrong information.
+- The wide layout was used for windows with small height disregarding the width.
 
 ## [2.6.0] - 2025-06-21
 
