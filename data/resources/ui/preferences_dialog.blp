@@ -24,21 +24,14 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         title: _("Keep Watch History");
       }
 
-      // TODO: Switch to Adw.ButtonRow.
-      Adw.PreferencesRow {
-        Gtk.Button btn_clear_watch_history {
-          styles [
-            "destructive-action",
-            "flat",
-          ]
+      Adw.ButtonRow btn_clear_watch_history {
+        title: "Clear Watch History";
+        start-icon-name: "user-trash-symbolic";
+        activated => $clear_watch_history() swapped;
 
-          clicked => $clear_watch_history() swapped;
-
-          child: Adw.ButtonContent {
-            label: _("Clear Watch History");
-            icon-name: "user-trash-symbolic";
-          };
-        }
+        styles [
+          "destructive-action",
+        ]
       }
     }
 
