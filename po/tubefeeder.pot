@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-14 12:57+0200\n"
+"POT-Creation-Date: 2025-06-29 10:11+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:327
+#: data/resources/ui/window.blp:9 src/gui/video_page.rs:415
 msgid "Pipeline"
 msgstr ""
 
@@ -34,7 +34,7 @@ msgid "youtube;peertube;video;"
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:395
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -42,61 +42,61 @@ msgid ""
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
 msgid "Pipeline allows you to:"
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:406
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:416
 msgid "Search for you favorite channels and subscribe to them."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:408
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:412
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:422
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:414
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:424
 msgid "Download videos for offline viewing."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:416
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
 msgid "Manage videos you want to watch later."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:428
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
 msgid "Playing a Video"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
 msgid "Viewing Videos of a Channel"
 msgstr ""
 
@@ -177,15 +177,19 @@ msgstr ""
 msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:85
-msgid "Stores last volume value to apply on startup"
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:83
+msgid "Whether the setup window was already shown."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
+msgid "Stores last volume value to apply on startup"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:94
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:98
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 
@@ -204,7 +208,7 @@ msgstr ""
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:47
+#: data/resources/ui/shortcuts.blp:8
 msgid "General"
 msgstr ""
 
@@ -305,31 +309,27 @@ msgstr ""
 msgid "Keep Watch History"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:38
-msgid "Clear Watch History"
-msgstr ""
-
-#: data/resources/ui/preferences_dialog.blp:46
+#: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:49
+#: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:53
+#: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:60
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Downloader"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:68
+#: data/resources/ui/preferences_dialog.blp:61
 msgid "Piped Preferences"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:69
+#: data/resources/ui/preferences_dialog.blp:62
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -340,189 +340,233 @@ msgid ""
 "index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:81
+#: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:84
+#: data/resources/ui/preferences_dialog.blp:77
 msgid "Search Instance"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:8
-msgid "Application"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:12
-msgid "Bookmark Video or Subscribe to Channel"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:17
-msgid "Reload Video Feed or Channel Page"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:22
-msgid "Play or Pause the Video"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:23
-msgid "Only when the video page is in focus"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:28
-msgid "Pages"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:32
-msgid "Switch to Feed Page"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:37
-msgid "Switch to Watch-Later Page"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:42
-msgid "Switch to Subscriptions Page"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:51 data/resources/ui/window.blp:149
-#: data/resources/ui/window.blp:322
+#: data/resources/ui/shortcuts.blp:12 data/resources/ui/window.blp:169
+#: data/resources/ui/window.blp:342
 msgid "Search"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:56 data/resources/ui/window.blp:50
+#: data/resources/ui/shortcuts.blp:17 data/resources/ui/window.blp:70
 msgid "Go Back"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:61
+#: data/resources/ui/shortcuts.blp:22
 msgid "Quit"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:66
+#: data/resources/ui/shortcuts.blp:27
 msgid "Show Shortcuts"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:71
+#: data/resources/ui/shortcuts.blp:32
 msgid "Show Preferences"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:76
+#: data/resources/ui/shortcuts.blp:37
 msgid "Open Menu"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:48
+#: data/resources/ui/shortcuts.blp:42
+msgid "Pages"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:46
+msgid "Switch to Feed Page"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:51
+msgid "Switch to Watch-Later Page"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:56
+msgid "Switch to Subscriptions Page"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:61
+msgid "Playback"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:65
+msgid "Play or Pause the Video"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:66
+msgid "Only when the video page is in focus"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:71
+msgid "Increase Speed"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:76
+msgid "Decrease Speed"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:81
+msgid "Increase Volume"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:86
+msgid "Decrease Volume"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:91
+msgid "Seek Backward"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:92
+msgid "Or double tap (left side)"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:97
+msgid "Seek Forward"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:98
+msgid "Or double tap (right side)"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:103
+msgid "Seek to Percentage"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:108
+msgid "Toggle Mute"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:113
+msgid "Application"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:117
+msgid "Bookmark Video or Subscribe to Channel"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:122
+msgid "Reload Video Feed or Channel Page"
+msgstr ""
+
+#: data/resources/ui/video_page.blp:154
 msgid "Video is Playing Externally"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:185 src/gui/video_item.rs:183
+#: data/resources/ui/video_page.blp:293 src/gui/video_item.rs:183
 msgid "Download"
 msgstr ""
 
-#: data/resources/ui/video_page.blp:206
+#: data/resources/ui/video_page.blp:314
 msgid "Copy Video Link"
 msgstr ""
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:40
+#: data/resources/ui/window.blp:53
 msgid "Main Page"
 msgstr ""
 
-#: data/resources/ui/window.blp:67 data/resources/ui/window.blp:133
+#: data/resources/ui/window.blp:87 data/resources/ui/window.blp:153
 msgid "Reload"
 msgstr ""
 
-#: data/resources/ui/window.blp:89
+#: data/resources/ui/window.blp:109
 msgid "Video"
 msgstr ""
 
-#: data/resources/ui/window.blp:101
+#: data/resources/ui/window.blp:121
 msgid "Channel"
 msgstr ""
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:116
+#: data/resources/ui/window.blp:136
 msgid "Sidebar"
 msgstr ""
 
-#: data/resources/ui/window.blp:156
+#: data/resources/ui/window.blp:176
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr ""
 
-#: data/resources/ui/window.blp:160
+#: data/resources/ui/window.blp:180
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr ""
 
-#: data/resources/ui/window.blp:186
+#: data/resources/ui/window.blp:206
 msgid "Search for Videos and Channels"
 msgstr ""
 
-#: data/resources/ui/window.blp:203
+#: data/resources/ui/window.blp:223
 msgid "Feed"
 msgstr ""
 
-#: data/resources/ui/window.blp:231 data/resources/ui/window.blp:305
+#: data/resources/ui/window.blp:251 data/resources/ui/window.blp:325
 msgid "No Subscriptions Yet"
 msgstr ""
 
-#: data/resources/ui/window.blp:232 data/resources/ui/window.blp:306
+#: data/resources/ui/window.blp:252 data/resources/ui/window.blp:326
 msgid "Subscribe to channels first"
 msgstr ""
 
-#: data/resources/ui/window.blp:241
+#: data/resources/ui/window.blp:261
 msgid "Loading Videos"
 msgstr ""
 
-#: data/resources/ui/window.blp:262 data/resources/ui/window.blp:289
+#: data/resources/ui/window.blp:282 data/resources/ui/window.blp:309
 msgid "No Videos"
 msgstr ""
 
-#: data/resources/ui/window.blp:263
+#: data/resources/ui/window.blp:283
 msgid "Try Reloading"
 msgstr ""
 
-#: data/resources/ui/window.blp:272 src/gui/video_item.rs:160
+#: data/resources/ui/window.blp:292 src/gui/video_item.rs:160
 msgid "Watch Later"
 msgstr ""
 
-#: data/resources/ui/window.blp:290
+#: data/resources/ui/window.blp:310
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
 
-#: data/resources/ui/window.blp:298
+#: data/resources/ui/window.blp:318
 msgid "Subscriptions"
 msgstr ""
 
-#: data/resources/ui/window.blp:350
+#: data/resources/ui/window.blp:370
 msgid "Searching"
 msgstr ""
 
-#: data/resources/ui/window.blp:361
+#: data/resources/ui/window.blp:381
 msgid "Show"
 msgstr ""
 
-#: data/resources/ui/window.blp:368
+#: data/resources/ui/window.blp:388
 msgid "Manage Filters"
 msgstr ""
 
-#: data/resources/ui/window.blp:374
+#: data/resources/ui/window.blp:394
 msgid "Toggle Filters"
 msgstr ""
 
-#: data/resources/ui/window.blp:382 src/gui/import_dialog.rs:59
+#: data/resources/ui/window.blp:402 src/gui/import_dialog.rs:59
 #: src/gui/import_dialog.rs:95
 msgid "Import"
 msgstr ""
 
-#: data/resources/ui/window.blp:387
+#: data/resources/ui/window.blp:407
 msgid "Preferences"
 msgstr ""
 
-#: data/resources/ui/window.blp:392
+#: data/resources/ui/window.blp:412
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:417
 msgid "About Pipeline"
 msgstr ""
 
@@ -534,7 +578,7 @@ msgstr ""
 msgid "Error searching one platform"
 msgstr ""
 
-#: src/backend/video_fetcher_stream.rs:130
+#: src/backend/video_fetcher_stream.rs:136
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
 msgstr[0] ""
@@ -552,7 +596,7 @@ msgstr ""
 msgid "Failed to load channel data"
 msgstr ""
 
-#: src/gui/channel_page.rs:252 src/gui/video_page.rs:228
+#: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
 msgid "one subscriber"
 msgid_plural "{} subscribers"
 msgstr[0] ""
@@ -580,11 +624,11 @@ msgstr ""
 msgid "Error importing NewPipe subscriptions"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:273
+#: src/gui/preferences_dialog.rs:274
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:293
+#: src/gui/preferences_dialog.rs:294
 msgid "New Piped API"
 msgstr ""
 
@@ -653,53 +697,61 @@ msgstr ""
 msgid "Filter out Similar Videos"
 msgstr ""
 
-#: src/gui/video_page.rs:70
+#: src/gui/video_page.rs:103
 msgid "Failed to spawn video player"
 msgstr ""
 
-#: src/gui/video_page.rs:193
+#: src/gui/video_page.rs:231
 msgid "Failed to populate video information"
 msgstr ""
 
-#: src/gui/video_page.rs:204
+#: src/gui/video_page.rs:242
 msgid "Failed to fetch channel information"
 msgstr ""
 
-#: src/gui/video_page.rs:237
+#: src/gui/video_page.rs:266
 msgid "Uploaded {}"
 msgstr ""
 
-#: src/gui/video_page.rs:288
+#: src/gui/video_page.rs:317
 msgid "Remove video from Watch Later"
 msgstr ""
 
-#: src/gui/video_page.rs:290
+#: src/gui/video_page.rs:319
 msgid "Add video to Watch Later"
 msgstr ""
 
-#: src/gui/window.rs:139
+#: src/gui/window.rs:140
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/window.rs:458
+#: src/gui/window.rs:156 src/gui/window.rs:290 src/gui/window.rs:301
+msgid "Hide Sidebar"
+msgstr ""
+
+#: src/gui/window.rs:158
+msgid "Show Sidebar"
+msgstr ""
+
+#: src/gui/window.rs:492
 msgid "Copied URL"
 msgstr ""
 
-#: src/gui/window.rs:484
+#: src/gui/window.rs:518
 msgid "Started Download"
 msgstr ""
 
-#: src/gui/window.rs:491
+#: src/gui/window.rs:525
 msgid "Failed to spawn video downloader"
 msgstr ""
 
-#: src/gui/window.rs:496
+#: src/gui/window.rs:530
 msgid "Finished Download"
 msgstr ""
 
-#: src/gui/window.rs:768
+#: src/gui/window.rs:811
 msgid "Failed to set up application"
 msgstr ""
 
@@ -762,45 +814,67 @@ msgstr ""
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
-msgid "You can help translate Pipeline using <a href="
+msgid ""
+"You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
+"engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
-msgid "The source code of Pipeline is hosted on <a href="
+msgid ""
+"The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
+"schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
 
 #: src/splashes.rs:101
+#, c-format
 msgctxt "Displayed as a splash text"
-msgid "We have a <a href="
+msgid ""
+"We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
+"room</a> where you can come and talk with us."
 msgstr ""
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
-msgid "Pipeline has a <a href="
+msgid ""
+"Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
+"a>."
 msgstr ""
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
-msgid "You can get Pipeline on <a href="
+msgid ""
+"You can get Pipeline on <a href=\"https://flathub.org/apps/de.schmidhuberj."
+"tubefeeder\">Flathub</a>."
 msgstr ""
 
-#: src/splashes.rs:119 src/splashes.rs:125
+#: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
-msgid "We use <a href="
+msgid ""
+"We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
+"video player."
+msgstr ""
+
+#: src/splashes.rs:125
+msgctxt "Displayed as a splash text"
+msgid ""
+"We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
 msgid ""
-"The creator of Pipeline has also built other applications, like <a href="
+"The creator of Pipeline has also built other applications, like <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
 msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
-"to fetch your subscriptions. So consider <a href="
+"to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/"
+"docs/self-hosting/\">hosting Piped</a> and making it available for everyone."
 msgstr ""
 
 #: src/splashes.rs:143
@@ -881,7 +955,9 @@ msgstr ""
 
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
-msgid "Don't like YouTube anymore? Pipeline also works with <a href="
+msgid ""
+"Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
+"joinpeertube.org\">PeerTube</a>."
 msgstr ""
 
 #: src/splashes.rs:208
@@ -892,8 +968,11 @@ msgid ""
 msgstr ""
 
 #: src/splashes.rs:223
+#, c-format
 msgctxt "Displayed as a splash text"
-msgid "Have ideas for further splash text? Tell us on <a href="
+msgid ""
+"Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
+"%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
 
 #: src/splashes.rs:229

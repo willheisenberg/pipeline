@@ -86,55 +86,55 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"You can help translate Pipeline using <a href="https://hosted.weblate.org/engage/schmiddi-on-mobile/">Weblate</a>."#,
+                "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/engage/schmiddi-on-mobile/\">Weblate</a>.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"The source code of Pipeline is hosted on <a href="https://gitlab.com/schmiddi-on-mobile/pipeline">GitLab</a>."#,
+                "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/schmiddi-on-mobile/pipeline\">GitLab</a>.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"We have a <a href="https://matrix.to/#/%23pipelineapp:matrix.org">Matrix room</a> where you can come and talk with us."#,
+                "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix room</a> where you can come and talk with us.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"Pipeline has a <a href="https://mobile.schmidhuberj.de/pipeline">website</a>."#,
+                "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</a>.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"You can get Pipeline on <a href="https://flathub.org/apps/de.schmidhuberj.tubefeeder">Flathub</a>."#,
+                "You can get Pipeline on <a href=\"https://flathub.org/apps/de.schmidhuberj.tubefeeder\">Flathub</a>.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"We use <a href="https://github.com/Rafostar/clapper">Clapper</a> as the video player."#,
+                "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the video player.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"We use <a href="https://piped.video/">Piped</a> to get data from YouTube."#,
+                "We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"The creator of Pipeline has also built other applications, like <a href="https://flathub.org/apps/de.schmidhuberj.DieBahn">Railway</a> and <a href="https://flathub.org/apps/de.schmidhuberj.Flare">Flare</a>."#,
+                "The creator of Pipeline has also built other applications, like <a href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>.",
             )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"The more public Piped instances there are, the faster Pipeline will be able to fetch your subscriptions. So consider <a href="https://docs.piped.video/docs/self-hosting/">hosting Piped</a> and making it available for everyone."#,
+                "The more public Piped instances there are, the faster Pipeline will be able to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it available for everyone.",
             )
         }),
         Splash::did_you_know(|| {
@@ -199,7 +199,7 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
         Splash::feature(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"Don't like YouTube anymore? Pipeline also works with <a href="https://joinpeertube.org">PeerTube</a>."#,
+                "Don't like YouTube anymore? Pipeline also works with <a href=\"https://joinpeertube.org\">PeerTube</a>.",
             )
         }),
         Splash::feature(|| {
@@ -209,18 +209,18 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
             )
         }),
         // Other YouTube applications (and other video sharing platforms).
-        Splash::also_try(|| r#"<a href="https://newpipe.net/">NewPipe</a>."#.into()),
-        Splash::also_try(|| r#"<a href="https://invidious.io/">Invidious</a>."#.into()),
-        Splash::also_try(|| r#"<a href="https://piped.video/">Piped</a>."#.into()),
-        Splash::also_try(|| r#"<a href="https://freetubeapp.io/">FreeTube</a>."#.into()),
-        Splash::also_try(|| r#"<a href="https://github.com/yattee/yattee">Yattee</a>."#.into()),
-        Splash::also_try(|| r#"<a href="https://libretube.dev/">LibreTube</a>."#.into()),
-        Splash::also_try(|| r#"<a href="https://joinpeertube.org">PeerTube</a>."#.into()),
+        Splash::also_try(|| "<a href=\"https://newpipe.net/\">NewPipe</a>.".into()),
+        Splash::also_try(|| "<a href=\"https://invidious.io/\">Invidious</a>.".into()),
+        Splash::also_try(|| "<a href=\"https://piped.video/\">Piped</a>.".into()),
+        Splash::also_try(|| "<a href=\"https://freetubeapp.io/\">FreeTube</a>.".into()),
+        Splash::also_try(|| "<a href=\"https://github.com/yattee/yattee\">Yattee</a>.".into()),
+        Splash::also_try(|| "<a href=\"https://libretube.dev/\">LibreTube</a>.".into()),
+        Splash::also_try(|| "<a href=\"https://joinpeertube.org\">PeerTube</a>.".into()),
         // Miscellaneous
         Splash::unspecified(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                r#"Have ideas for further splash text? Tell us on <a href="https://matrix.to/#/%23pipelineapp:matrix.org">Matrix</a>."#,
+                "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix</a>.",
             )
         }),
         Splash::unspecified(|| {
