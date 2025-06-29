@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-14 12:57+0200\n"
+"POT-Creation-Date: 2025-06-29 10:11+0200\n"
 "PO-Revision-Date: 2025-06-18 21:01+0000\n"
 "Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/"
-"schmiddi-on-mobile/pipeline/et/>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:327
+#: data/resources/ui/window.blp:9 src/gui/video_page.rs:415
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -35,7 +35,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;muusikavideo;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:395
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,22 +47,22 @@ msgstr ""
 "arvutites ja nutiseadmetes."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:400
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
 msgid "Pipeline allows you to:"
 msgstr "Pipeline annab võimaluse sul:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:406
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:416
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Otsida lemmikkanaleid ja neid tellida/jälgida."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:408
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Koondada kõikide tellimuste videod ühte meediavoogu."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -71,7 +71,7 @@ msgstr ""
 "seriaalide sisu."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:412
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:422
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -79,23 +79,23 @@ msgstr ""
 "Vaadata videoid kas rakenduse sees või sulle sobiva välise meediamängijaga."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:414
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:424
 msgid "Download videos for offline viewing."
 msgstr ""
 "Laadida videoid alla vallasrežiimis (ehk ilma võrguühenduseta) vaatamiseks."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:416
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
 msgid "Manage videos you want to watch later."
 msgstr "Hallata hiljemvaadatavaid videoid."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:428
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Importida oma tellimusi YouTube'i ja PeerTube'i teenustest."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -103,11 +103,11 @@ msgstr ""
 "Toetab YouTube'i ja PeerTube'i teenuseid, aga huviliste korral saab lisada "
 "teisi sarnaseid teenuseid."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
 msgid "Playing a Video"
 msgstr "Esitame videot"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
 msgid "Viewing Videos of a Channel"
 msgstr "Vaatame kanali videoid"
 
@@ -188,17 +188,23 @@ msgstr "Kas vaikimisi peaksime videoid vaatama välise rakendusega."
 msgid "Whether to show the splash text when reloading the feed."
 msgstr "Kas peaksime meediavoo laadimise ajal kuvama vaheteadete lehte."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:85
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:83
+#, fuzzy
+#| msgid "Whether the filter is enabled."
+msgid "Whether the setup window was already shown."
+msgstr "Kas filter on kasutusel."
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
 msgstr ""
 "Salvestame viimatikasutatud helivaljuse kasutamiseks järgmisel käivitusel"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 "Salvestame viimatikasutatud esituskiiruse kasutamiseks järgmisel käivitusel"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:94
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:98
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 "Salvestame voogedastuse kohanduva bitikiiruse kasutamiseks järgmisel "
@@ -219,7 +225,7 @@ msgstr "Eemalda vead"
 #: data/resources/ui/filter_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:47
+#: data/resources/ui/shortcuts.blp:8
 msgid "General"
 msgstr "Üldised seadistused"
 
@@ -328,31 +334,27 @@ msgstr "Meediavoo laadimise ajal kuvame lehe juhusliku vaheteatega."
 msgid "Keep Watch History"
 msgstr "Säilita vaatamiste ajalugu"
 
-#: data/resources/ui/preferences_dialog.blp:38
-msgid "Clear Watch History"
-msgstr "Kustuta vaatamiste ajalugu"
-
-#: data/resources/ui/preferences_dialog.blp:46
+#: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
 msgstr "Välised rakendused"
 
-#: data/resources/ui/preferences_dialog.blp:49
+#: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
 msgstr "Vaikimisi esita videoid välise meediamängijaga"
 
-#: data/resources/ui/preferences_dialog.blp:53
+#: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
 msgstr "Väline meediamängija"
 
-#: data/resources/ui/preferences_dialog.blp:60
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Downloader"
 msgstr "Väline meediaallalaadija"
 
-#: data/resources/ui/preferences_dialog.blp:68
+#: data/resources/ui/preferences_dialog.blp:61
 msgid "Piped Preferences"
 msgstr "Piped'i Eelistused"
 
-#: data/resources/ui/preferences_dialog.blp:69
+#: data/resources/ui/preferences_dialog.blp:62
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -370,189 +372,235 @@ msgstr ""
 "href=\"https://github.com/TeamPiped/Piped/wiki/Instances\">leiad siit "
 "lehelt</a>."
 
-#: data/resources/ui/preferences_dialog.blp:81
+#: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
 msgstr "Peertube'i eelistused"
 
-#: data/resources/ui/preferences_dialog.blp:84
+#: data/resources/ui/preferences_dialog.blp:77
 msgid "Search Instance"
 msgstr "Otsi serverit"
 
-#: data/resources/ui/shortcuts.blp:8
-msgid "Application"
-msgstr "Rakendus"
-
-#: data/resources/ui/shortcuts.blp:12
-msgid "Bookmark Video or Subscribe to Channel"
-msgstr "Lisa videole järjehoidja või kanalile tellimus"
-
-#: data/resources/ui/shortcuts.blp:17
-msgid "Reload Video Feed or Channel Page"
-msgstr "Laadi videovoog või kanali leht"
-
-#: data/resources/ui/shortcuts.blp:22
-msgid "Play or Pause the Video"
-msgstr "Esita videot või peata esitamine"
-
-#: data/resources/ui/shortcuts.blp:23
-msgid "Only when the video page is in focus"
-msgstr "Vaid siis kui videovaade on fookuses"
-
-#: data/resources/ui/shortcuts.blp:28
-msgid "Pages"
-msgstr "Lehed"
-
-#: data/resources/ui/shortcuts.blp:32
-msgid "Switch to Feed Page"
-msgstr "Lülita meediavoo lehele"
-
-#: data/resources/ui/shortcuts.blp:37
-msgid "Switch to Watch-Later Page"
-msgstr "Lülita hilisemate vaatamiste lehele"
-
-#: data/resources/ui/shortcuts.blp:42
-msgid "Switch to Subscriptions Page"
-msgstr "Lülita tellimuste lehele"
-
-#: data/resources/ui/shortcuts.blp:51 data/resources/ui/window.blp:149
-#: data/resources/ui/window.blp:322
+#: data/resources/ui/shortcuts.blp:12 data/resources/ui/window.blp:169
+#: data/resources/ui/window.blp:342
 msgid "Search"
 msgstr "Otsing"
 
-#: data/resources/ui/shortcuts.blp:56 data/resources/ui/window.blp:50
+#: data/resources/ui/shortcuts.blp:17 data/resources/ui/window.blp:70
 msgid "Go Back"
 msgstr "Mine tagasi"
 
-#: data/resources/ui/shortcuts.blp:61
+#: data/resources/ui/shortcuts.blp:22
 msgid "Quit"
 msgstr "Välju"
 
-#: data/resources/ui/shortcuts.blp:66
+#: data/resources/ui/shortcuts.blp:27
 msgid "Show Shortcuts"
 msgstr "Näita kiirklahve"
 
-#: data/resources/ui/shortcuts.blp:71
+#: data/resources/ui/shortcuts.blp:32
 msgid "Show Preferences"
 msgstr "Näita eelistusi"
 
-#: data/resources/ui/shortcuts.blp:76
+#: data/resources/ui/shortcuts.blp:37
 msgid "Open Menu"
 msgstr "Ava menüü"
 
-#: data/resources/ui/video_page.blp:48
+#: data/resources/ui/shortcuts.blp:42
+msgid "Pages"
+msgstr "Lehed"
+
+#: data/resources/ui/shortcuts.blp:46
+msgid "Switch to Feed Page"
+msgstr "Lülita meediavoo lehele"
+
+#: data/resources/ui/shortcuts.blp:51
+msgid "Switch to Watch-Later Page"
+msgstr "Lülita hilisemate vaatamiste lehele"
+
+#: data/resources/ui/shortcuts.blp:56
+msgid "Switch to Subscriptions Page"
+msgstr "Lülita tellimuste lehele"
+
+#: data/resources/ui/shortcuts.blp:61
+msgid "Playback"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:65
+msgid "Play or Pause the Video"
+msgstr "Esita videot või peata esitamine"
+
+#: data/resources/ui/shortcuts.blp:66
+msgid "Only when the video page is in focus"
+msgstr "Vaid siis kui videovaade on fookuses"
+
+#: data/resources/ui/shortcuts.blp:71
+msgid "Increase Speed"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:76
+msgid "Decrease Speed"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:81
+msgid "Increase Volume"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:86
+msgid "Decrease Volume"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:91
+msgid "Seek Backward"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:92
+msgid "Or double tap (left side)"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:97
+msgid "Seek Forward"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:98
+msgid "Or double tap (right side)"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:103
+msgid "Seek to Percentage"
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:108
+#, fuzzy
+#| msgid "Toggle Filters"
+msgid "Toggle Mute"
+msgstr "Lülita filtrid sisse/välja"
+
+#: data/resources/ui/shortcuts.blp:113
+msgid "Application"
+msgstr "Rakendus"
+
+#: data/resources/ui/shortcuts.blp:117
+msgid "Bookmark Video or Subscribe to Channel"
+msgstr "Lisa videole järjehoidja või kanalile tellimus"
+
+#: data/resources/ui/shortcuts.blp:122
+msgid "Reload Video Feed or Channel Page"
+msgstr "Laadi videovoog või kanali leht"
+
+#: data/resources/ui/video_page.blp:154
 msgid "Video is Playing Externally"
 msgstr "Video on esitamisel välise rakendusega"
 
-#: data/resources/ui/video_page.blp:185 src/gui/video_item.rs:183
+#: data/resources/ui/video_page.blp:293 src/gui/video_item.rs:183
 msgid "Download"
 msgstr "Laadi alla"
 
-#: data/resources/ui/video_page.blp:206
+#: data/resources/ui/video_page.blp:314
 msgid "Copy Video Link"
 msgstr "Kopeeri video link"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:40
+#: data/resources/ui/window.blp:53
 msgid "Main Page"
 msgstr "Põhivaade"
 
-#: data/resources/ui/window.blp:67 data/resources/ui/window.blp:133
+#: data/resources/ui/window.blp:87 data/resources/ui/window.blp:153
 msgid "Reload"
 msgstr "Laadi uuesti"
 
-#: data/resources/ui/window.blp:89
+#: data/resources/ui/window.blp:109
 msgid "Video"
 msgstr "Video"
 
-#: data/resources/ui/window.blp:101
+#: data/resources/ui/window.blp:121
 msgid "Channel"
 msgstr "Kanal"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:116
+#: data/resources/ui/window.blp:136
 msgid "Sidebar"
 msgstr "Külgriba"
 
-#: data/resources/ui/window.blp:156
+#: data/resources/ui/window.blp:176
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Põhimenüü"
 
-#: data/resources/ui/window.blp:160
+#: data/resources/ui/window.blp:180
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Põhimenüü"
 
-#: data/resources/ui/window.blp:186
+#: data/resources/ui/window.blp:206
 msgid "Search for Videos and Channels"
 msgstr "Otsi videoid ja kanaleid"
 
-#: data/resources/ui/window.blp:203
+#: data/resources/ui/window.blp:223
 msgid "Feed"
 msgstr "Meediavoog"
 
-#: data/resources/ui/window.blp:231 data/resources/ui/window.blp:305
+#: data/resources/ui/window.blp:251 data/resources/ui/window.blp:325
 msgid "No Subscriptions Yet"
 msgstr "Tellimusi veel pole"
 
-#: data/resources/ui/window.blp:232 data/resources/ui/window.blp:306
+#: data/resources/ui/window.blp:252 data/resources/ui/window.blp:326
 msgid "Subscribe to channels first"
 msgstr "Esmalt telli mõni kanal"
 
-#: data/resources/ui/window.blp:241
+#: data/resources/ui/window.blp:261
 msgid "Loading Videos"
 msgstr "Laadime videoid"
 
-#: data/resources/ui/window.blp:262 data/resources/ui/window.blp:289
+#: data/resources/ui/window.blp:282 data/resources/ui/window.blp:309
 msgid "No Videos"
 msgstr "Videoid pole"
 
-#: data/resources/ui/window.blp:263
+#: data/resources/ui/window.blp:283
 msgid "Try Reloading"
 msgstr "Proovi uuesti laadimist"
 
-#: data/resources/ui/window.blp:272 src/gui/video_item.rs:160
+#: data/resources/ui/window.blp:292 src/gui/video_item.rs:160
 msgid "Watch Later"
 msgstr "Vaata hiljem"
 
-#: data/resources/ui/window.blp:290
+#: data/resources/ui/window.blp:310
 msgid "Add videos to your watch later list to display them here"
 msgstr "Lisa siia loendisse videod hilisemaks vaatamiseks"
 
-#: data/resources/ui/window.blp:298
+#: data/resources/ui/window.blp:318
 msgid "Subscriptions"
 msgstr "Tellimused"
 
-#: data/resources/ui/window.blp:350
+#: data/resources/ui/window.blp:370
 msgid "Searching"
 msgstr "Otsime"
 
-#: data/resources/ui/window.blp:361
+#: data/resources/ui/window.blp:381
 msgid "Show"
 msgstr "Näita"
 
-#: data/resources/ui/window.blp:368
+#: data/resources/ui/window.blp:388
 msgid "Manage Filters"
 msgstr "Halda filtreid"
 
-#: data/resources/ui/window.blp:374
+#: data/resources/ui/window.blp:394
 msgid "Toggle Filters"
 msgstr "Lülita filtrid sisse/välja"
 
-#: data/resources/ui/window.blp:382 src/gui/import_dialog.rs:59
+#: data/resources/ui/window.blp:402 src/gui/import_dialog.rs:59
 #: src/gui/import_dialog.rs:95
 msgid "Import"
 msgstr "Impordi"
 
-#: data/resources/ui/window.blp:387
+#: data/resources/ui/window.blp:407
 msgid "Preferences"
 msgstr "Eelistused"
 
-#: data/resources/ui/window.blp:392
+#: data/resources/ui/window.blp:412
 msgid "Keyboard Shortcuts"
 msgstr "Klaviatuuri kiirklahvid"
 
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:417
 msgid "About Pipeline"
 msgstr "Rakenduse teave"
 
@@ -564,7 +612,7 @@ msgstr "Tundmatu kanal"
 msgid "Error searching one platform"
 msgstr "Viga ühest teenusest otsimisel"
 
-#: src/backend/video_fetcher_stream.rs:130
+#: src/backend/video_fetcher_stream.rs:136
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
 msgstr[0] "Viga ühe kanali laadimisel"
@@ -582,7 +630,7 @@ msgstr "Telli"
 msgid "Failed to load channel data"
 msgstr "Kanali andmete laadimine ei õnnestunud"
 
-#: src/gui/channel_page.rs:252 src/gui/video_page.rs:228
+#: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
 msgid "one subscriber"
 msgid_plural "{} subscribers"
 msgstr[0] "üks tellija"
@@ -612,11 +660,11 @@ msgstr "Impordi NewPipe'i tellimusi"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Viga NewPipe'i videote importimisel"
 
-#: src/gui/preferences_dialog.rs:273
+#: src/gui/preferences_dialog.rs:274
 msgid "Automatically Manage Instances"
 msgstr "Halda servereid automaatselt"
 
-#: src/gui/preferences_dialog.rs:293
+#: src/gui/preferences_dialog.rs:294
 msgid "New Piped API"
 msgstr "Uus Piped'i API"
 
@@ -685,53 +733,65 @@ msgstr "Kopeeri video veebiaadress"
 msgid "Filter out Similar Videos"
 msgstr "Eralda sarnased videod"
 
-#: src/gui/video_page.rs:70
+#: src/gui/video_page.rs:103
 msgid "Failed to spawn video player"
 msgstr "Meediamängija protsessi käivitamine ei õnnestunud"
 
-#: src/gui/video_page.rs:193
+#: src/gui/video_page.rs:231
 msgid "Failed to populate video information"
 msgstr "Video teabe lisamine ei õnnestunud"
 
-#: src/gui/video_page.rs:204
+#: src/gui/video_page.rs:242
 msgid "Failed to fetch channel information"
 msgstr "Kanali teabe laadimine ei õnnestunud"
 
-#: src/gui/video_page.rs:237
+#: src/gui/video_page.rs:266
 msgid "Uploaded {}"
 msgstr "Üleslaaditud {}"
 
-#: src/gui/video_page.rs:288
+#: src/gui/video_page.rs:317
 msgid "Remove video from Watch Later"
 msgstr "Eemalda video hilisemate vaatamiste loendist"
 
-#: src/gui/video_page.rs:290
+#: src/gui/video_page.rs:319
 msgid "Add video to Watch Later"
 msgstr "Lisa video hiljem vaatamiseks"
 
-#: src/gui/window.rs:139
+#: src/gui/window.rs:140
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "Üks viga"
 msgstr[1] "{} viga"
 
-#: src/gui/window.rs:458
+#: src/gui/window.rs:156 src/gui/window.rs:290 src/gui/window.rs:301
+#, fuzzy
+#| msgid "Sidebar"
+msgid "Hide Sidebar"
+msgstr "Külgriba"
+
+#: src/gui/window.rs:158
+#, fuzzy
+#| msgid "Sidebar"
+msgid "Show Sidebar"
+msgstr "Külgriba"
+
+#: src/gui/window.rs:492
 msgid "Copied URL"
 msgstr "Veebiaadress on kopeeritud"
 
-#: src/gui/window.rs:484
+#: src/gui/window.rs:518
 msgid "Started Download"
 msgstr "Allalaadimine algas"
 
-#: src/gui/window.rs:491
+#: src/gui/window.rs:525
 msgid "Failed to spawn video downloader"
 msgstr "Video allalaadija protsessi käivitamine ei õnnestunud"
 
-#: src/gui/window.rs:496
+#: src/gui/window.rs:530
 msgid "Finished Download"
 msgstr "Allalaadimine lõppes"
 
-#: src/gui/window.rs:768
+#: src/gui/window.rs:811
 msgid "Failed to set up application"
 msgstr "Rakenduse ettevalmistamine ei õnnestunud"
 
@@ -802,45 +862,75 @@ msgstr "{translators} tõlkijat on tõlkinud Pipeline'i kokku {languages} keelde
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
-msgid "You can help translate Pipeline using <a href="
-msgstr "Pipeline'i saad tõlkida siin: <a href="
+msgid ""
+"You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
+"engage/schmiddi-on-mobile/\">Weblate</a>."
+msgstr ""
 
 #: src/splashes.rs:95
+#, fuzzy
+#| msgctxt "Displayed as a splash text"
+#| msgid "The source code of Pipeline is hosted on <a href="
 msgctxt "Displayed as a splash text"
-msgid "The source code of Pipeline is hosted on <a href="
+msgid ""
+"The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
+"schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr "Pipeline'i lähtekood leidub siin: <a href="
 
 #: src/splashes.rs:101
+#, c-format
 msgctxt "Displayed as a splash text"
-msgid "We have a <a href="
-msgstr "Meil on: <a href="
+msgid ""
+"We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
+"room</a> where you can come and talk with us."
+msgstr ""
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
-msgid "Pipeline has a <a href="
-msgstr "Pipeline'il on <a href="
+msgid ""
+"Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
+"a>."
+msgstr ""
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
-msgid "You can get Pipeline on <a href="
-msgstr "Pipeline on saadaval: <a href="
+msgid ""
+"You can get Pipeline on <a href=\"https://flathub.org/apps/de.schmidhuberj."
+"tubefeeder\">Flathub</a>."
+msgstr ""
 
-#: src/splashes.rs:119 src/splashes.rs:125
+#: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
-msgid "We use <a href="
-msgstr "Meil on kasutusel: <a href="
+msgid ""
+"We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
+"video player."
+msgstr ""
+
+#: src/splashes.rs:125
+msgctxt "Displayed as a splash text"
+msgid ""
+"We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
+msgstr ""
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
 msgid ""
-"The creator of Pipeline has also built other applications, like <a href="
-msgstr "Pipeline'i autor on teinud ka teisi rakendusi, nagu näiteks <a href="
+"The creator of Pipeline has also built other applications, like <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
+msgstr ""
 
 #: src/splashes.rs:137
+#, fuzzy
+#| msgctxt "Displayed as a splash text"
+#| msgid ""
+#| "The more public Piped instances there are, the faster Pipeline will be "
+#| "able to fetch your subscriptions. So consider <a href="
 msgctxt "Displayed as a splash text"
 msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
-"to fetch your subscriptions. So consider <a href="
+"to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/"
+"docs/self-hosting/\">hosting Piped</a> and making it available for everyone."
 msgstr ""
 "Mida rohkem on Pipedi avalikke servereid, seda kiiremini suudab Pipeline "
 "sinu tellimusi laadida. Seega: <a href="
@@ -935,11 +1025,17 @@ msgstr ""
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
-msgstr "Sind ei huvita need infoteated? Lihtsalt lülita nad seadistusest välja."
+msgstr ""
+"Sind ei huvita need infoteated? Lihtsalt lülita nad seadistusest välja."
 
 #: src/splashes.rs:202
+#, fuzzy
+#| msgctxt "Displayed as a splash text"
+#| msgid "Don't like YouTube anymore? Pipeline also works with <a href="
 msgctxt "Displayed as a splash text"
-msgid "Don't like YouTube anymore? Pipeline also works with <a href="
+msgid ""
+"Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
+"joinpeertube.org\">PeerTube</a>."
 msgstr "Sulle YouTube enam ei meeldi? Pipeline'is toimib ka <a href="
 
 #: src/splashes.rs:208
@@ -952,8 +1048,13 @@ msgstr ""
 "Peertube'ist."
 
 #: src/splashes.rs:223
+#, fuzzy, c-format
+#| msgctxt "Displayed as a splash text"
+#| msgid "Have ideas for further splash text? Tell us on <a href="
 msgctxt "Displayed as a splash text"
-msgid "Have ideas for further splash text? Tell us on <a href="
+msgid ""
+"Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
+"%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
 "Sul on hea idee täiendava infoteate lisamiseks? Anna meile teada siin: <a "
 "href="
@@ -982,6 +1083,35 @@ msgstr "Täna tõstame esile:"
 #: src/splashes.rs:255
 msgid "Also try:"
 msgstr "Proovi ka:"
+
+#~ msgid "Clear Watch History"
+#~ msgstr "Kustuta vaatamiste ajalugu"
+
+#~ msgctxt "Displayed as a splash text"
+#~ msgid "You can help translate Pipeline using <a href="
+#~ msgstr "Pipeline'i saad tõlkida siin: <a href="
+
+#~ msgctxt "Displayed as a splash text"
+#~ msgid "We have a <a href="
+#~ msgstr "Meil on: <a href="
+
+#~ msgctxt "Displayed as a splash text"
+#~ msgid "Pipeline has a <a href="
+#~ msgstr "Pipeline'il on <a href="
+
+#~ msgctxt "Displayed as a splash text"
+#~ msgid "You can get Pipeline on <a href="
+#~ msgstr "Pipeline on saadaval: <a href="
+
+#~ msgctxt "Displayed as a splash text"
+#~ msgid "We use <a href="
+#~ msgstr "Meil on kasutusel: <a href="
+
+#~ msgctxt "Displayed as a splash text"
+#~ msgid ""
+#~ "The creator of Pipeline has also built other applications, like <a href="
+#~ msgstr ""
+#~ "Pipeline'i autor on teinud ka teisi rakendusi, nagu näiteks <a href="
 
 #~ msgid "Video Title"
 #~ msgstr "Video pealkiri"
