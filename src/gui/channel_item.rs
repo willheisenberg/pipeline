@@ -61,6 +61,25 @@ pub mod imp {
             self.popover_menu.popup();
         }
 
+        #[template_callback(function)]
+        fn format_subscribers(subscribers: u64) -> String {
+            gettextrs::ngettext(
+                "One Subscriber",
+                "{} Subscribers",
+                subscribers.try_into().unwrap_or_default(),
+            )
+            .replace("{}", &Utility::format_number_compact(subscribers))
+        }
+
+        #[template_callback(function)]
+        fn format_platform(platform: &str) -> &str {
+            match platform {
+                "youtube" => "YouTube",
+                "peertube" => "Peertube",
+                _ => "",
+            }
+        }
+
         fn setup_actions(&self) {
             let obj = self.obj();
             let action_subscribe = SimpleAction::new("subscribe", None);

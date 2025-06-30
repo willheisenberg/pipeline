@@ -275,8 +275,8 @@ pub mod imp {
         #[template_callback(function)]
         fn format_subscribers(subscribers: u64) -> String {
             gettextrs::ngettext(
-                "one subscriber",
-                "{} subscribers",
+                "One Subscriber",
+                "{} Subscribers",
                 subscribers.try_into().unwrap_or_default(),
             )
             .replace("{}", &Utility::format_number_compact(subscribers))
