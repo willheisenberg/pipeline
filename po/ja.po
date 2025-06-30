@@ -181,13 +181,13 @@ msgstr "最初からで外部プレーヤーで再生するか。"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:79
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "動画一覧の再読み込み時にヒントを表示するかどうか。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
 #, fuzzy
 #| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
-msgstr ""
+msgstr "セットアップウィンドウが表示されているかどうか。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
@@ -325,7 +325,7 @@ msgstr "ヒントを表示"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr "動画一覧の再読み込み時に、ランダムでヒントが表示されます。"
+msgstr "動画一覧の再読み込み時に、ヒントがランダムに表示されます。"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
@@ -832,8 +832,8 @@ msgctxt "Displayed as a splash text"
 msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
-msgstr "すべてのヒントを最低でも一回は見るには、少なくとも{}回リロードしないといけな"
-"い。"
+msgstr "すべてのヒントを最低でも一回は見るには、少なくとも{}回再読み込みしないといけ"
+"ない。"
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
