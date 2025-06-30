@@ -935,14 +935,15 @@ msgstr ""
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
-msgstr ""
+msgstr "メインメニューから、フィードの絞り込みのオンフを素早く切り替えできます。"
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into NewPipe."
-msgstr ""
+msgstr "YouTubeやNewPipeの登録チャンネルを維持したいですか？NewPipeにインポートできま"
+"す。"
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
@@ -950,14 +951,15 @@ msgid ""
 "Want to bring your own video player instead of the one built-in? You can "
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
-msgstr ""
+msgstr "内蔵の動画プレーヤーではなく、好きなプレーヤーを使いたいですか？外部のプレー"
+"ヤーをPipelineから使用する設定ができます。"
 
 #: src/splashes.rs:177
 msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
-msgstr "視聴した動画を保存したいですか？動画のページから直接ダウンロードできます。"
+msgstr "視聴した動画を保存したい？動画のページから直接ダウンロードできます。"
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
