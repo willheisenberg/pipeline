@@ -806,7 +806,7 @@ msgstr ""
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "パイプラインのリリース番号{}を実行中です。"
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
@@ -816,7 +816,7 @@ msgstr "パイプラインは{}行のRustコードから構築されてます。
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr "パイプラインは {} 行のブループリント UI マークアップから構築されます。"
+msgstr "パイプラインは {} 行のブループリント UI マークアップから構築されてます。"
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
