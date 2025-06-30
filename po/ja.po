@@ -1010,7 +1010,7 @@ msgstr "独自のPipedインスタンスをホストしていれば、Pipeline�
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
-msgstr ""
+msgstr "このヒントに興味がない？設定で無効にできます。"
 
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
@@ -1035,6 +1035,9 @@ msgid ""
 "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
+"表示されるヒントのアイデアがありますか？<a href="
+"\"https://matrix.to/#/%23pipelineapp:matrix.org\""
+">Matrix</a>から教えてください。"
 
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
