@@ -3,15 +3,10 @@ using Adw 1;
 using Gdk 4.0;
 
 template $TFVideoItem: Box {
-  width-request: 300;
-  orientation: horizontal;
-  spacing: 8;
-  hexpand: true;
-  halign: fill;
-  margin-end: 5;
-  margin-start: 5;
-  margin-top: 5;
-  margin-bottom: 5;
+  margin-end: 6;
+  margin-start: 6;
+  margin-top: 6;
+  margin-bottom: 6;
   tooltip-text: bind template.video as <$TFVideo>.title;
 
   GestureClick {
@@ -26,113 +21,105 @@ template $TFVideoItem: Box {
     pressed => $handle_right_clicked() swapped;
   }
 
-  Gtk.Box {
-    orientation: vertical;
+  Adw.Clamp {
+    maximum-size: 288;
 
-    Overlay {
-      height-request: 72;
-      width-request: 128;
+    child: Gtk.Box {
+      orientation: vertical;
+      spacing: 6;
 
-      [overlay]
-      Label {
-        styles [
-          "osd",
-          "duration-osd",
-          "numeric",
-          "caption",
-        ]
+      Overlay {
+        height-request: 162;
+        width-request: 288;
 
-        label: bind template.video as <$TFVideo>.duration-label;
-        valign: end;
-        halign: end;
-        margin-bottom: 5;
-        margin-end: 5;
+        [overlay]
+        Box {
+          styles [
+            "osd",
+            "duration-osd",
+            "numeric",
+          ]
+
+          valign: end;
+          halign: end;
+          margin-bottom: 5;
+          margin-end: 5;
+          spacing: 3;
+
+          Label {
+            label: bind template.video as <$TFVideo>.duration-label;
+          }
+
+          Image {
+            resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
+          }
+        }
+
+        Picture thumbnail {
+          styles [
+            "card",
+          ]
+
+          paintable: bind $pixbuf_to_paintable(template.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
+        }
       }
 
-      Picture thumbnail {
-        halign: start;
-        valign: start;
-        hexpand: false;
-        vexpand: false;
+      Box box_info {
+        orientation: vertical;
+        spacing: 5;
 
-        styles [
-          "card",
-        ]
+        Label label_title {
+          styles [
+            "title-4",
+          ]
 
-        paintable: bind $pixbuf_to_paintable(template.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
+          label: bind template.video as <$TFVideo>.title;
+          wrap: true;
+          wrap-mode: word_char;
+          ellipsize: end;
+          lines: 2;
+          xalign: 0;
+        }
+
+        Box {
+          spacing: 6;
+
+          Adw.Avatar {
+            styles [
+              "card",
+              "avatar-card",
+            ]
+
+            custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
+            text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+            size: 24;
+          }
+
+          Label label_author {
+            styles [
+              "dimmed",
+            ]
+
+            label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
+            ellipsize: end;
+            lines: 1;
+            halign: start;
+            hexpand: true;
+            margin-end: 6;
+          }
+
+          Label label_date {
+            styles [
+              "dimmed",
+            ]
+
+            label: bind template.video as <$TFVideo>.uploaded-label;
+            ellipsize: end;
+            lines: 1;
+          }
+        }
       }
-    }
-  }
-
-  Box box_info {
-    orientation: vertical;
-    vexpand: true;
-    hexpand: true;
-    spacing: 5;
-
-    Label label_title {
-      label: bind template.video as <$TFVideo>.title;
-      ellipsize: end;
-      wrap: true;
-      wrap-mode: word_char;
-      lines: 2;
-      justify: left;
-      halign: fill;
-      hexpand: true;
-      xalign: 0;
-    }
-
-    Box {
-      orientation: horizontal;
-
-      Adw.Avatar {
-        custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
-        text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-        size: 24;
-        margin-end: 6;
-      }
-
-      Label label_author {
-        styles [
-          "caption",
-        ]
-
-        label: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
-        ellipsize: end;
-        wrap: true;
-        wrap-mode: word_char;
-        lines: 2;
-        justify: left;
-        halign: start;
-        valign: center;
-      }
-    }
-
-    Box {
-      orientation: horizontal;
-
-      Gtk.Image {
-        resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
-        height-request: 12;
-        width-request: 12;
-        valign: center;
-        margin-end: 6;
-      }
-
-      Label label_date {
-        styles [
-          "caption",
-        ]
-
-        label: bind template.video as <$TFVideo>.uploaded-label;
-        ellipsize: end;
-        wrap: true;
-        wrap-mode: word;
-        lines: 2;
-        justify: left;
-        halign: start;
-      }
-    }
+    };
   }
 
   PopoverMenu popover_menu {}
