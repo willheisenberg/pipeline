@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-29 10:11+0200\n"
-"PO-Revision-Date: 2025-06-30 09:02+0000\n"
+"PO-Revision-Date: 2025-06-30 17:55+0000\n"
 "Last-Translator: maboroshin <maboroshin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/ja/>\n"
@@ -132,7 +132,7 @@ msgstr "Piped API の URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Automatically manage Piped instances."
-msgstr "Pipedのインスタンスを自動管理"
+msgstr "Pipedのインスタンスを自動管理。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
@@ -152,11 +152,11 @@ msgstr "ショート動画を非表示にします。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr "支払いが必要な動画を除去する"
+msgstr "支払いが必要な動画を除去する。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove videos which have already been watched."
-msgstr "視聴済みの動画を除去する"
+msgstr "視聴済みの動画を除去する。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
@@ -240,7 +240,7 @@ msgstr "視聴済みの動画を非表示"
 
 #: data/resources/ui/filter_dialog.blp:22
 msgid "Hide videos which you already watched."
-msgstr "視聴済みの動画を非表示"
+msgstr "視聴済みの動画を非表示。"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
@@ -258,7 +258,7 @@ msgstr "再生済みの動画を非表示"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Hide videos which require a payment."
-msgstr "支払いが必要な動画を非表示"
+msgstr "支払いが必要な動画を非表示。"
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
