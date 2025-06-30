@@ -2,10 +2,14 @@ use std::borrow::Borrow;
 
 use clapper::MediaItem;
 use gdk::prelude::SettingsExt;
-use glib::{clone, object::Cast, subclass::types::ObjectSubclassIsExt};
+use glib::{clone, object::Cast, subclass::types::ObjectSubclassIsExt, Object};
 use gtk::prelude::WidgetExt;
 
-use crate::{backend::Video, gspawn, gui::utility::Utility};
+use crate::{
+    backend::{Client, Video},
+    gspawn,
+    gui::utility::Utility,
+};
 
 use super::window::Window;
 
@@ -17,6 +21,13 @@ gtk::glib::wrapper! {
 }
 
 impl VideoPage {
+    pub fn new(video: &Video, client: &Client) -> Self {
+        Object::builder()
+            .property("video", video)
+            .property("client", client)
+            .build()
+    }
+
     pub fn play(&self) {
         self.set_external(false);
         if let Some(video) = self.video() {
@@ -181,6 +192,10 @@ pub mod imp {
 
         #[property(get, set)]
         fullscreened: Cell<bool>,
+        #[property(get, set)]
+        show_sidebar_visible: Cell<bool>,
+        #[property(get, set)]
+        primary_menu_visible: Cell<bool>,
 
         #[property(get, set)]
         external: Cell<bool>,
@@ -198,6 +213,8 @@ pub mod imp {
                 video: Default::default(),
                 billboard: Default::default(),
                 fullscreened: Default::default(),
+                show_sidebar_visible: Default::default(),
+                primary_menu_visible: Default::default(),
                 external: Default::default(),
                 client: Default::default(),
                 settings: gtk::gio::Settings::new(BASE_ID),

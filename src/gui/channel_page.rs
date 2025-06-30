@@ -1,13 +1,16 @@
-use glib::{clone, object::Cast};
+use glib::{clone, object::Cast, Object};
 use gtk::prelude::WidgetExt;
 
-use crate::gspawn;
+use crate::{
+    backend::{Channel, Client},
+    gspawn,
+};
 
 use super::window::Window;
 
 gtk::glib::wrapper! {
     pub struct ChannelPage(ObjectSubclass<imp::ChannelPage>)
-        @extends gtk::Box, gtk::Widget,
+        @extends adw::Bin, gtk::Widget,
         @implements gtk::gio::ActionGroup, gtk::gio::ActionMap, gtk::Accessible, gtk::Buildable,
             gtk::ConstraintTarget;
 }
@@ -15,6 +18,13 @@ gtk::glib::wrapper! {
 const LOAD_COUNT: usize = 10;
 
 impl ChannelPage {
+    pub fn new(channel: &Channel, client: &Client) -> Self {
+        Object::builder::<Self>()
+            .property("channel", channel)
+            .property("client", client)
+            .build()
+    }
+
     pub fn reload(&self) {
         if let Some(channel) = self.channel() {
             let client = self.client();
@@ -51,8 +61,10 @@ impl ChannelPage {
 }
 
 pub mod imp {
+    use std::cell::Cell;
     use std::cell::RefCell;
 
+    use adw::subclass::bin::BinImpl;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
     use glib::clone;
@@ -94,6 +106,11 @@ pub mod imp {
 
         #[property(get, set = Self::set_channel, nullable)]
         channel: RefCell<Option<Channel>>,
+
+        #[property(get, set)]
+        show_sidebar_visible: Cell<bool>,
+        #[property(get, set)]
+        primary_menu_visible: Cell<bool>,
 
         #[property(get, set = Self::set_model)]
         model: RefCell<Option<VideoFetcherStream>>,
@@ -247,6 +264,15 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl ChannelPage {
         #[template_callback(function)]
+        fn refresh_button_visible_child_name(loading: bool) -> &'static str {
+            if loading {
+                "spinner"
+            } else {
+                "button"
+            }
+        }
+
+        #[template_callback(function)]
         fn format_subscribers(subscribers: u64) -> String {
             gettextrs::ngettext(
                 "one subscriber",
@@ -283,7 +309,7 @@ pub mod imp {
     impl ObjectSubclass for ChannelPage {
         const NAME: &'static str = "TFChannelPage";
         type Type = super::ChannelPage;
-        type ParentType = gtk::Box;
+        type ParentType = adw::Bin;
 
         fn class_init(klass: &mut Self::Class) {
             Self::bind_template(klass);
@@ -323,5 +349,5 @@ pub mod imp {
     }
 
     impl WidgetImpl for ChannelPage {}
-    impl BoxImpl for ChannelPage {}
+    impl BinImpl for ChannelPage {}
 }

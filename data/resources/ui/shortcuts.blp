@@ -8,11 +8,6 @@ ShortcutsWindow help_overlay {
       title: _("General");
 
       ShortcutsShortcut {
-        accelerator: '<Ctrl>F F3';
-        title: _("Search");
-      }
-
-      ShortcutsShortcut {
         accelerator: '<Alt>Left';
         title: _("Go Back");
       }
@@ -47,12 +42,17 @@ ShortcutsWindow help_overlay {
       }
 
       ShortcutsShortcut {
-        accelerator: '<Control>2';
-        title: _("Switch to Watch-Later Page");
+        accelerator: '<Control>2 <Ctrl>F F3';
+        title: _("Search");
       }
 
       ShortcutsShortcut {
         accelerator: '<Control>3';
+        title: _("Switch to Watch-Later Page");
+      }
+
+      ShortcutsShortcut {
+        accelerator: '<Control>4';
         title: _("Switch to Subscriptions Page");
       }
     }

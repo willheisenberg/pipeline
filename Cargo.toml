@@ -16,7 +16,7 @@ debug = false
 [dependencies]
 gtk = { version = "0.9.5", package = "gtk4", features = ["v4_14"] }
 gdk = { version = "0.9.5", package = "gdk4" }
-adw = { version = "0.7.1", package = "libadwaita", features = ["v1_6"] }
+adw = { version = "0.7.1", package = "libadwaita", features = ["v1_7"] }
 glib = "0.20.7"
 
 tokio = { version = "1.43.0", features = ["full"] }

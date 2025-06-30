@@ -4,7 +4,6 @@ use gdk::subclass::prelude::ObjectSubclassIsExt;
 use gtk::glib::Object;
 use gtk::prelude::GtkWindowExt;
 use gtk::prelude::SettingsExt;
-use gtk::prelude::ToggleButtonExt;
 
 gtk::glib::wrapper! {
     pub struct Window(ObjectSubclass<imp::Window>)
@@ -18,15 +17,14 @@ impl Window {
         app.set_accels_for_action("win.settings", &["<Control>comma"]);
         app.set_accels_for_action("win.about", &["F1"]);
         app.set_accels_for_action("win.show-help-overlay", &["<Control>question"]);
-        app.set_accels_for_action("win.go-back", &["<Alt>Left"]);
-        app.set_accels_for_action("win.search", &["<Ctrl>f", "F3"]);
+        app.set_accels_for_action("win.search", &["<Ctrl>f", "F3", "<Control>2"]);
         app.set_accels_for_action("win.subscribe-or-watch-later", &["<Ctrl>d"]);
         app.set_accels_for_action("window.close", &["<Control>q", "<Control>w"]);
         app.set_accels_for_action("win.reload", &["<Control>r", "F5"]);
 
         app.set_accels_for_action("win.tab-feed", &["<Control>1"]);
-        app.set_accels_for_action("win.tab-watch-later", &["<Control>2"]);
-        app.set_accels_for_action("win.tab-subscriptions", &["<Control>3"]);
+        app.set_accels_for_action("win.tab-watch-later", &["<Control>3"]);
+        app.set_accels_for_action("win.tab-subscriptions", &["<Control>4"]);
 
         Object::builder::<Self>()
             .property("application", app)
@@ -145,28 +143,10 @@ impl Window {
 
         imp.toast_overlay.add_toast(imp.toast_error.get());
     }
-
-    pub fn toggle_sidebar(&self) {
-        let imp = self.imp();
-        let current = self.breakpoint_collapsed();
-        let new_collapsed = !current;
-        self.set_breakpoint_collapsed(new_collapsed);
-
-        let new_tooltip = if current {
-            gettextrs::gettext("Hide Sidebar")
-        } else {
-            gettextrs::gettext("Show Sidebar")
-        };
-
-        self.set_sidebar_tooltip(new_tooltip);
-
-        imp.sidebar_toggle_button.get().set_active(!new_collapsed);
-    }
 }
 
 pub mod imp {
     use std::cell::{Cell, RefCell};
-    use std::time::Duration;
 
     use crate::backend::{
         Channel, Client, PlayType, SearchStream, SubscriptionsStore, Video, VideoFetcherStream,
@@ -188,15 +168,18 @@ pub mod imp {
     use crate::gui::video_page::VideoPage;
     use crate::gui::watch_later_list::WatchLaterList;
 
-    use adw::prelude::AdwDialogExt;
-    use adw::{NavigationSplitView, Toast, ToastOverlay, ViewStack, ViewStackPage, WindowTitle};
-    use gdk::gio::{SettingsBindFlags, SimpleAction, SimpleActionGroup};
+    use adw::prelude::{AdwApplicationWindowExt, AdwDialogExt, NavigationPageExt};
+    use adw::{
+        NavigationPage, NavigationView, OverlaySplitView, Toast, ToastOverlay, ViewStack,
+        ViewStackPage, ViewSwitcherBar, WindowTitle,
+    };
+    use gdk::gio::{MenuModel, SettingsBindFlags, SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
     use glib::{clone, Properties, Variant};
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
-    use gtk::{glib, Builder, Label, Overlay, SearchEntry, ShortcutsWindow};
-    use gtk::{prelude::*, SearchBar};
+    use gtk::{glib, Builder, Label, ListBox, ListBoxRow, Overlay, SearchEntry, ShortcutsWindow};
+    use gtk::{prelude::*, Image, Orientation};
 
     use adw::subclass::prelude::AdwApplicationWindowImpl;
     use adw::subclass::prelude::AdwWindowImpl;
@@ -209,27 +192,24 @@ pub mod imp {
         #[template_child]
         main_stack: TemplateChild<ViewStack>,
         #[template_child]
-        sidebar_stack: TemplateChild<ViewStack>,
+        sidebar_list: TemplateChild<ListBox>,
 
         #[template_child]
         main_title: TemplateChild<WindowTitle>,
         #[template_child]
-        sidebar_title: TemplateChild<WindowTitle>,
+        main_navigation: TemplateChild<NavigationView>,
+        #[template_child]
+        main_page: TemplateChild<NavigationPage>,
+        #[template_child]
+        view_switcher: TemplateChild<ViewSwitcherBar>,
 
         #[template_child]
-        split_view: TemplateChild<NavigationSplitView>,
+        split_view: TemplateChild<OverlaySplitView>,
         #[template_child]
         video_list: TemplateChild<VideoList>,
 
         #[template_child]
-        video_page: TemplateChild<VideoPage>,
-        #[template_child]
-        channel_page: TemplateChild<ChannelPage>,
-
-        #[template_child]
         search_entry: TemplateChild<SearchEntry>,
-        #[template_child]
-        search_bar: TemplateChild<SearchBar>,
         #[template_child]
         search_list: TemplateChild<SearchList>,
         #[template_child]
@@ -241,6 +221,9 @@ pub mod imp {
         overlay_videos: TemplateChild<Overlay>,
 
         #[template_child]
+        menubar: TemplateChild<MenuModel>,
+
+        #[template_child]
         pub(super) toast_overlay: TemplateChild<ToastOverlay>,
         #[template_child]
         pub(super) toast_error: TemplateChild<Toast>,
@@ -250,59 +233,49 @@ pub mod imp {
         #[property(get)]
         client: RefCell<Client>,
 
-        #[property(get, set)]
+        #[property(get, set = Self::set_breakpoint_collapsed)]
         breakpoint_collapsed: Cell<bool>,
 
-        pub settings: gtk::gio::Settings,
-
         #[property(get, set)]
-        pub sidebar_tooltip: RefCell<String>,
-        #[template_child]
-        pub(super) sidebar_toggle_button: TemplateChild<gtk::ToggleButton>,
+        main_show_sidebar_visible: Cell<bool>,
+
+        pub settings: gtk::gio::Settings,
     }
 
     impl Default for Window {
         fn default() -> Self {
             Self {
                 main_stack: Default::default(),
-                sidebar_stack: Default::default(),
+                sidebar_list: Default::default(),
                 main_title: Default::default(),
-                sidebar_title: Default::default(),
+                main_navigation: Default::default(),
+                main_page: Default::default(),
                 split_view: Default::default(),
+                view_switcher: Default::default(),
                 video_list: Default::default(),
-                video_page: Default::default(),
-                channel_page: Default::default(),
                 search_page: Default::default(),
                 search_entry: Default::default(),
-                search_bar: Default::default(),
                 search_list: Default::default(),
                 label_splash: Default::default(),
                 overlay_videos: Default::default(),
                 toast_overlay: Default::default(),
                 toast_error: Default::default(),
+                menubar: Default::default(),
 
                 errors: Default::default(),
 
                 settings: gtk::gio::Settings::new(BASE_ID),
 
                 breakpoint_collapsed: Default::default(),
+                main_show_sidebar_visible: Default::default(),
+
                 client: Default::default(),
-                sidebar_tooltip: RefCell::new(gettextrs::gettext("Hide Sidebar")),
-                sidebar_toggle_button: Default::default(),
             }
         }
     }
 
     #[gtk::template_callbacks]
     impl Window {
-        #[template_callback]
-        fn on_splitview_collapsed(&self) {
-            self.obj()
-                .set_sidebar_tooltip(gettextrs::gettext("Hide Sidebar").to_owned());
-
-            self.sidebar_toggle_button.get().set_active(true);
-        }
-
         #[template_callback(function)]
         fn reload_button_visible(page: Option<&str>) -> bool {
             page == Some("feed")
@@ -328,107 +301,208 @@ pub mod imp {
         }
 
         #[template_callback]
-        fn split_view_show_content(&self) {
-            if !self.split_view.shows_content() {
-                self.video_page.pause();
-                gspawn!(clone!(
-                    #[strong(rename_to=video_page)]
-                    self.video_page,
-                    async move {
-                        // Add timeout, otherwise segfault.
-                        glib::timeout_future(Duration::from_millis(100)).await;
-                        video_page.set_fullscreened(false);
-                    }
-                ));
-            }
-        }
-
-        #[template_callback]
-        fn go_back(&self) {
-            if let Some(video) = self.video_page.video() {
-                self.obj().client().watched(video);
-            }
-
-            let has_video = self.video_page.video().is_some();
-            let has_channel = self.channel_page.channel().is_some();
-            let currently_displaying_video =
-                self.main_stack.visible_child_name() == Some("video-page".into());
-            let currently_displaying_channel =
-                self.main_stack.visible_child_name() == Some("channel-page".into());
-
-            if !(has_video && has_channel) {
-                // Only one thing displayed, going back closes the main dialog.
-                self.video_page.set_video(None::<Video>);
-                self.video_page.pause();
-                self.channel_page.set_channel(None::<Channel>);
-                self.split_view.set_show_content(false);
-            } else if currently_displaying_channel {
-                // Went from a video to a channel, go back to only displaying the video.
-                self.channel_page.set_channel(None::<Channel>);
-                self.main_stack.set_visible_child_name("video-page");
-            } else if currently_displaying_video {
-                // Went from a channel to a video, go back to only displaying the channel.
-                self.video_page.set_video(None::<Video>);
-                self.video_page.pause();
-                self.main_stack.set_visible_child_name("channel-page");
-            } else {
-                log::warn!("Not sure how to go back; closing the main dialog");
-                self.video_page.set_video(None::<Video>);
-                self.video_page.pause();
-                self.channel_page.set_channel(None::<Channel>);
-                self.split_view.set_show_content(false);
-            }
-        }
-
-        #[template_callback]
         fn play_video(&self, video: Video, play_type: PlayType) {
-            if let Some(video) = self.video_page.video() {
-                self.obj().client().watched(video);
-            }
+            let obj = self.obj();
 
-            self.channel_page.set_channel(None::<Channel>);
-            self.play_video_from_channel(video, play_type);
-        }
+            let video_page = VideoPage::new(&video, &obj.client());
+            let page = NavigationPage::new(&video_page, &video.title());
+            self.main_navigation_pre_push();
+            self.main_navigation.push(&page);
 
-        #[template_callback]
-        fn play_video_from_channel(&self, video: Video, play_type: PlayType) {
-            self.video_page.set_video(Some(video));
-            self.split_view.set_show_content(true);
-            self.main_stack.set_visible_child_name("video-page");
+            obj.bind_property(
+                "main-show-sidebar-visible",
+                &video_page,
+                "show-sidebar-visible",
+            )
+            .sync_create()
+            .build();
 
-            self.video_page.grab_focus();
+            self.split_view
+                .bind_property("show-sidebar", &video_page, "primary-menu-visible")
+                .sync_create()
+                .invert_boolean()
+                .build();
+
+            video_page.connect_local(
+                "display-channel",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let channel: Channel = args[1]
+                            .get()
+                            .expect("display-channel argument to be of type Channel");
+                        obj.imp().display_channel(channel);
+                        None
+                    }
+                ),
+            );
+
+            video_page.connect_local(
+                "download-video",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let video: Video = args[1]
+                            .get()
+                            .expect("download-video argument to be of type Video");
+                        obj.imp().download(video);
+                        None
+                    }
+                ),
+            );
+
+            video_page.connect_local(
+                "copy-video-url-to-clipboard",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let video: Video = args[1]
+                            .get()
+                            .expect("copy-video-url-to-clipboard argument to be of type Video");
+                        obj.imp().copy_video_url(video);
+                        None
+                    }
+                ),
+            );
+
+            video_page.connect_fullscreened_notify(clone!(
+                #[strong]
+                obj,
+                move |page| {
+                    let fullscreen = page.fullscreened();
+                    obj.set_fullscreened(fullscreen);
+                    if fullscreen {
+                        obj.imp().split_view.set_show_sidebar(false);
+                        obj.imp().view_switcher.set_reveal(false);
+                    } else if obj.current_breakpoint().is_some() {
+                        obj.imp().split_view.set_show_sidebar(true);
+                        obj.imp().view_switcher.set_reveal(true);
+                    } else {
+                        obj.imp().split_view.set_show_sidebar(true);
+                        obj.imp().view_switcher.set_reveal(false);
+                    }
+                }
+            ));
+
+            video_page.grab_focus();
 
             let play_is_default = play_type == PlayType::Default;
             let play_external_default = self.settings.boolean("play-external-default");
 
             if play_is_default ^ play_external_default {
-                self.video_page.play();
+                video_page.play();
             } else {
-                self.video_page.play_external();
+                video_page.play_external();
             }
         }
 
         #[template_callback]
         fn display_channel(&self, channel: Channel) {
-            if let Some(video) = self.video_page.video() {
-                self.obj().client().watched(video);
-            }
-            self.channel_page.set_channel(Some(channel));
-            self.video_page.pause();
-            self.video_page.set_video(None::<Video>);
-            self.split_view.set_show_content(true);
-            self.main_stack.set_visible_child_name("channel-page");
+            let obj = self.obj();
+
+            let channel_page = ChannelPage::new(&channel, &obj.client());
+            channel_page.reload();
+            let page = NavigationPage::new(&channel_page, &channel.name());
+            self.main_navigation_pre_push();
+            self.main_navigation.push(&page);
+
+            obj.bind_property(
+                "main-show-sidebar-visible",
+                &channel_page,
+                "show-sidebar-visible",
+            )
+            .sync_create()
+            .build();
+
+            self.split_view
+                .bind_property("show-sidebar", &channel_page, "primary-menu-visible")
+                .sync_create()
+                .invert_boolean()
+                .build();
+
+            channel_page.connect_local(
+                "play-video",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let video: Video = args[1]
+                            .get()
+                            .expect("play-video argument to be of type Video");
+                        let play_type: PlayType = args[2]
+                            .get()
+                            .expect("play-video 2nd argument to be of type PlayType");
+                        obj.imp().play_video(video, play_type);
+                        None
+                    }
+                ),
+            );
+
+            channel_page.connect_local(
+                "download",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let video: Video = args[1]
+                            .get()
+                            .expect("download-video argument to be of type Video");
+                        obj.imp().download(video);
+                        None
+                    }
+                ),
+            );
+
+            channel_page.connect_local(
+                "copy-video-url",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let video: Video = args[1]
+                            .get()
+                            .expect("copy-video-url-to-clipboard argument to be of type Video");
+                        obj.imp().copy_video_url(video);
+                        None
+                    }
+                ),
+            );
         }
 
-        #[template_callback]
-        fn display_channel_from_video(&self, channel: Channel) {
-            if let Some(video) = self.video_page.video() {
-                self.obj().client().watched(video);
+        fn visible_video_page(&self) -> Option<VideoPage> {
+            let page = self.main_navigation.visible_page();
+            let child = page.and_then(|p| p.child());
+            child.and_dynamic_cast::<VideoPage>().ok()
+        }
+
+        fn visible_channel_page(&self) -> Option<ChannelPage> {
+            let page = self.main_navigation.visible_page();
+            let child = page.and_then(|p| p.child());
+            child.and_dynamic_cast::<ChannelPage>().ok()
+        }
+
+        fn main_navigation_pre_push(&self) {
+            if let Some(video_page) = self.visible_video_page() {
+                video_page.pause();
+                if let Some(video) = video_page.video() {
+                    self.obj().client().watched(video);
+                }
             }
-            self.channel_page.set_channel(Some(channel));
-            self.video_page.pause();
-            self.split_view.set_show_content(true);
-            self.main_stack.set_visible_child_name("channel-page");
         }
 
         #[template_callback]
@@ -439,7 +513,6 @@ pub mod imp {
                 async move {
                     let s = obj.imp();
                     let text = s.search_entry.text();
-                    s.sidebar_stack.set_visible_child_name("search");
                     s.search_list.set_model(obj.client().search(&text).await);
                 }
             ));
@@ -447,26 +520,13 @@ pub mod imp {
 
         #[template_callback]
         fn sidebar_child_changed(&self) {
-            let is_search_page = self.sidebar_stack.visible_child_name() == Some("search".into());
-            let is_feed_page = self.sidebar_stack.visible_child_name() == Some("feed".into());
-            self.search_page.set_visible(is_search_page);
-            self.search_bar.set_search_mode(is_search_page);
+            let is_search_page = self.main_stack.visible_child_name() == Some("search".into());
+            let is_feed_page = self.main_stack.visible_child_name() == Some("feed".into());
 
-            self.sidebar_title.set_title(
-                &self
-                    .sidebar_stack
-                    .page(&self.sidebar_stack.visible_child().unwrap())
-                    .title()
-                    .unwrap(),
-            );
+            if is_search_page {
+                self.search_entry.grab_focus();
+            }
 
-            let obj = self.obj();
-            obj.action_set_enabled("win.filter-enabled", is_feed_page);
-            obj.action_set_enabled("win.filter-dialog", is_feed_page);
-        }
-
-        #[template_callback]
-        fn main_child_changed(&self) {
             self.main_title.set_title(
                 &self
                     .main_stack
@@ -474,12 +534,28 @@ pub mod imp {
                     .title()
                     .unwrap(),
             );
+
+            self.main_navigation.pop_to_tag("root");
+
+            let obj = self.obj();
+            obj.action_set_enabled("win.filter-enabled", is_feed_page);
+            obj.action_set_enabled("win.filter-dialog", is_feed_page);
         }
 
         #[template_callback]
-        fn copy_video_url_from_video_page(&self) {
-            if let Some(video) = self.video_page.video() {
-                self.copy_video_url(video);
+        fn navigation_popped(&self) {
+            if let Some(video_page) = self.visible_video_page() {
+                video_page.pause();
+                if let Some(video) = video_page.video() {
+                    self.obj().client().watched(video);
+                }
+            }
+
+            if self.main_navigation.visible_page_tag().as_deref() == Some("root") {
+                let is_feed_page = self.main_stack.visible_child_name() == Some("feed".into());
+                let obj = self.obj();
+                obj.action_set_enabled("win.filter-enabled", is_feed_page);
+                obj.action_set_enabled("win.filter-dialog", is_feed_page);
             }
         }
 
@@ -492,13 +568,6 @@ pub mod imp {
                 .title(gettextrs::gettext("Copied URL"))
                 .build();
             self.toast_overlay.add_toast(toast);
-        }
-
-        #[template_callback]
-        fn download_from_video_page(&self) {
-            if let Some(video) = self.video_page.video() {
-                self.download(video);
-            }
         }
 
         #[template_callback]
@@ -535,6 +604,40 @@ pub mod imp {
             ));
         }
 
+        fn set_breakpoint_collapsed(&self, value: bool) {
+            let obj = self.obj();
+            if !obj.is_fullscreen() {
+                self.split_view.set_show_sidebar(!value);
+                self.view_switcher.set_reveal(value);
+            }
+            self.breakpoint_collapsed.set(value);
+        }
+
+        fn compute_main_show_sidebar_visible(&self) {
+            let obj = self.obj();
+            obj.set_main_show_sidebar_visible(
+                !self.split_view.shows_sidebar() && !self.view_switcher.reveals(),
+            );
+        }
+
+        fn setup_compute_properties(&self) {
+            let obj = self.obj();
+            self.split_view.connect_show_sidebar_notify(clone!(
+                #[strong]
+                obj,
+                move |_| {
+                    obj.imp().compute_main_show_sidebar_visible();
+                }
+            ));
+            self.view_switcher.connect_reveal_notify(clone!(
+                #[strong]
+                obj,
+                move |_| {
+                    obj.imp().compute_main_show_sidebar_visible();
+                }
+            ));
+        }
+
         fn set_splash(&self) {
             use crate::splashes::*;
             let splash = Splash::random();
@@ -556,6 +659,82 @@ pub mod imp {
                     obj.imp().set_splash();
                 }
             ));
+        }
+
+        fn setup_sidebar(&self) {
+            let stack = self.main_stack.clone();
+            let list = self.sidebar_list.clone();
+
+            let pages = stack.pages();
+            let n_pages = pages.n_items();
+
+            let mut page_names = Vec::with_capacity(n_pages.try_into().unwrap());
+
+            for i in 0..n_pages {
+                let page: ViewStackPage = pages.item(i).unwrap().downcast().unwrap();
+                let page_name = page.name().expect("Page to have a name");
+                page_names.push(page_name.clone());
+
+                // TODO: Maybe put this in a blueprint file and in its own widget; code is pretty ugly.
+                let icon = Image::builder()
+                    .icon_name(
+                        page.icon_name()
+                            .expect("ViewStackPage to have an icon-name"),
+                    )
+                    .build();
+                let label = Label::builder()
+                    .label(page.title().expect("ViewStackPage to have a title"))
+                    .build();
+                let bx = gtk::Box::builder()
+                    .spacing(12)
+                    .orientation(Orientation::Horizontal)
+                    .build();
+
+                let row = ListBoxRow::builder().activatable(true).build();
+
+                row.add_css_class("sidebar-item");
+
+                bx.append(&icon);
+                bx.append(&label);
+                row.set_child(Some(&bx));
+                list.append(&row);
+            }
+
+            list.connect_row_activated(clone!(
+                #[strong]
+                page_names,
+                #[strong]
+                stack,
+                move |_, row| {
+                    let page_name = &page_names[row.index() as usize];
+                    stack.set_visible_child_name(page_name);
+                }
+            ));
+
+            stack.connect_visible_child_name_notify(clone!(
+                #[strong]
+                page_names,
+                #[strong]
+                list,
+                move |stack| {
+                    let name = stack
+                        .visible_child_name()
+                        .expect("Stack to have a visible child");
+                    let index = page_names
+                        .iter()
+                        .position(|p| p == &name)
+                        .expect("Visible child name of stack in page names");
+                    let row = list.row_at_index(index.try_into().unwrap());
+                    list.select_row(row.as_ref());
+                }
+            ));
+
+            // Select the correct row on startup.
+            list.select_row(list.row_at_index(0).as_ref());
+        }
+
+        fn setup_main_navigation(&self) {
+            self.main_navigation.push(&self.main_page.get());
         }
 
         fn setup_actions(&self, obj: &super::Window) {
@@ -639,7 +818,7 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    if let Some(video) = obj.imp().video_page.video() {
+                    if let Some(video) = obj.imp().visible_video_page().and_then(|p| p.video()) {
                         obj.client().toggle_watch_later(video);
                     }
                 }
@@ -649,7 +828,9 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    if let Some(channel) = obj.imp().channel_page.channel() {
+                    if let Some(channel) =
+                        obj.imp().visible_channel_page().and_then(|p| p.channel())
+                    {
                         obj.client().toggle_subscription(channel);
                     }
                 }
@@ -660,31 +841,18 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    let s = obj.imp();
-                    let current_page = s.main_stack.visible_child_name();
-                    if self::Window::is_channel_visible(current_page.as_deref()) {
-                        let _ = WidgetExt::activate_action(&obj, "win.subscribe", None::<&Variant>);
-                    } else if self::Window::is_video_visible(current_page.as_deref()) {
-                        let _ =
-                            WidgetExt::activate_action(&obj, "win.watch-later", None::<&Variant>);
-                    }
+                    // Just try both. In case e.g. the topmost stack element is not a channel, subscribing will do nothing.
+                    let _ = WidgetExt::activate_action(&obj, "win.subscribe", None::<&Variant>);
+                    let _ = WidgetExt::activate_action(&obj, "win.watch-later", None::<&Variant>);
                 }
             ));
 
-            let action_go_back = SimpleAction::new("go-back", None);
-            action_go_back.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |_, _| {
-                    obj.imp().go_back();
-                }
-            ));
             let action_search = SimpleAction::new("search", None);
             action_search.connect_activate(clone!(
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp().search_bar.set_search_mode(true);
+                    obj.imp().main_stack.set_visible_child_name("search");
                 }
             ));
             let action_reload = SimpleAction::new("reload", None);
@@ -692,16 +860,10 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    let s = obj.imp();
-                    let current_page = s.main_stack.visible_child_name();
-                    if self::Window::is_channel_visible(current_page.as_deref()) {
-                        let _ = WidgetExt::activate_action(
-                            &obj,
-                            "channel-page.reload",
-                            None::<&Variant>,
-                        );
+                    if let Some(channel_page) = obj.imp().visible_channel_page() {
+                        channel_page.reload();
                     } else {
-                        let _ = WidgetExt::activate_action(&obj, "feed.reload", None::<&Variant>);
+                        obj.imp().video_list.reload();
                     }
                 }
             ));
@@ -711,7 +873,7 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp().sidebar_stack.set_visible_child_name("feed");
+                    obj.imp().main_stack.set_visible_child_name("feed");
                 }
             ));
             let action_tab_watch_later = SimpleAction::new("tab-watch-later", None);
@@ -719,9 +881,7 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp()
-                        .sidebar_stack
-                        .set_visible_child_name("watch-later");
+                    obj.imp().main_stack.set_visible_child_name("watch-later");
                 }
             ));
             let action_tab_subscriptions = SimpleAction::new("tab-subscriptions", None);
@@ -729,9 +889,7 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.imp()
-                        .sidebar_stack
-                        .set_visible_child_name("subscriptions");
+                    obj.imp().main_stack.set_visible_child_name("subscriptions");
                 }
             ));
 
@@ -749,7 +907,9 @@ pub mod imp {
                 #[weak]
                 obj,
                 move |_, _| {
-                    obj.toggle_sidebar();
+                    let imp = obj.imp();
+                    imp.split_view
+                        .set_show_sidebar(!imp.split_view.shows_sidebar());
                 }
             ));
 
@@ -765,7 +925,6 @@ pub mod imp {
             actions.add_action(&action_watch_later);
             actions.add_action(&action_subscribe);
             actions.add_action(&action_subscribe_or_watch_later);
-            actions.add_action(&action_go_back);
             actions.add_action(&action_search);
             actions.add_action(&action_reload);
             actions.add_action(&action_tab_feed);
@@ -773,32 +932,6 @@ pub mod imp {
             actions.add_action(&action_tab_subscriptions);
             actions.add_action(&action_import);
             actions.add_action(&action_toggle_sidebar);
-
-            let action_feed_reload = SimpleAction::new("reload", None);
-            action_feed_reload.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |_, _| {
-                    obj.imp().video_list.reload();
-                }
-            ));
-
-            let action_channel_page_reload = SimpleAction::new("reload", None);
-            action_channel_page_reload.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |_, _| {
-                    obj.imp().channel_page.reload();
-                }
-            ));
-
-            let actions_feed = SimpleActionGroup::new();
-            obj.insert_action_group("feed", Some(&actions_feed));
-            actions_feed.add_action(&action_feed_reload);
-
-            let actions_channel_page = SimpleActionGroup::new();
-            obj.insert_action_group("channel-page", Some(&actions_channel_page));
-            actions_channel_page.add_action(&action_channel_page_reload);
         }
 
         fn setup_client(&self) {
@@ -821,10 +954,6 @@ pub mod imp {
                     }
                 }
             ));
-        }
-
-        fn setup_search(&self) {
-            self.search_bar.connect_entry(&self.search_entry.get());
         }
 
         fn show_setup_window(&self) {
@@ -865,12 +994,13 @@ pub mod imp {
     impl ObjectImpl for Window {
         fn constructed(&self) {
             self.parent_constructed();
-            self.setup_search();
             self.setup_actions(&self.obj());
             self.setup_splashes();
+            self.setup_sidebar();
+            self.setup_main_navigation();
+            self.setup_compute_properties();
 
             self.setup_client();
-            self.main_child_changed();
             self.sidebar_child_changed();
 
             let obj = self.obj();
@@ -893,9 +1023,8 @@ pub mod imp {
                 log::warn!("Failed to save window state, {}", &err);
             }
 
-            if let Some(video) = self.video_page.video() {
-                self.obj().client().watched(video);
-            }
+            // In particular, this marks all videos currently in the navigation as watched.
+            self.main_navigation.pop_to_tag("root");
 
             let _ = obj.client().cleanup();
 
