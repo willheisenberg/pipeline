@@ -811,17 +811,17 @@ msgstr ""
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "パイプラインは{}行のRustコードから構築されてます。"
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
+msgstr "パイプラインは {} 行のブループリント UI マークアップから構築されます。"
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
-msgstr ""
+msgstr "ここに表示されるヒントは{}種類です。"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -829,7 +829,8 @@ msgctxt "Displayed as a splash text"
 msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
-msgstr ""
+msgstr "すべてのヒントを最低でも一回は見るには、少なくとも{}回リロードしないといけな"
+"い。"
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
@@ -837,7 +838,7 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr "Pipeline は {languages} の様々な言語に {translators} "
-"人の翻訳者により翻訳されてる。"
+"人の翻訳者により翻訳されてる"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
