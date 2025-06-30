@@ -664,10 +664,12 @@ msgid "Failed to load channel data"
 msgstr "Video downloaden mislukt"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
+#, fuzzy
+#| msgid "Subscribe"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
+msgstr[0] "Abonneren"
+msgstr[1] "Abonneren"
 
 #: src/gui/filter_dialog.rs:91
 msgid ""

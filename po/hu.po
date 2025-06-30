@@ -658,10 +658,12 @@ msgid "Failed to load channel data"
 msgstr "A videó letöltése sikertelen"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
+#, fuzzy
+#| msgid "Subscriptions"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
+msgstr[0] "Feliratkozások"
+msgstr[1] "Feliratkozások"
 
 #: src/gui/filter_dialog.rs:91
 msgid ""

@@ -625,8 +625,11 @@ msgid "Failed to load channel data"
 msgstr "شکست در بار کردن داده‌های کانال"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
+#, fuzzy
+#| msgid "one subscriber"
+#| msgid_plural "{} subscribers"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
 msgstr[0] "یک مشترک"
 msgstr[1] "{} مشترک"
 

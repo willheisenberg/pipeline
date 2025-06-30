@@ -634,8 +634,11 @@ msgid "Failed to load channel data"
 msgstr "تعذَّر تحميل معلومات القناة"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
+#, fuzzy
+#| msgid "one subscriber"
+#| msgid_plural "{} subscribers"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
 msgstr[0] "لا مشتركين"
 msgstr[1] "مشترك واحد"
 msgstr[2] "مشتركان"

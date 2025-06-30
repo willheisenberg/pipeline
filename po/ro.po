@@ -676,11 +676,13 @@ msgid "Failed to load channel data"
 msgstr "Nu s-a reușit descărcarea videoclipului"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+#, fuzzy
+#| msgid "Subscriptions"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
+msgstr[0] "Abonamente"
+msgstr[1] "Abonamente"
+msgstr[2] "Abonamente"
 
 #: src/gui/filter_dialog.rs:91
 msgid ""

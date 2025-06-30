@@ -600,10 +600,12 @@ msgid "Failed to load channel data"
 msgstr ""
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
-msgstr[0] ""
-msgstr[1] ""
+#, fuzzy
+#| msgid "Unsubscribe"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
+msgstr[0] "Ffeɣ seg ujerred"
+msgstr[1] "Ffeɣ seg ujerred"
 
 #: src/gui/filter_dialog.rs:91
 msgid ""

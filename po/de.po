@@ -632,8 +632,11 @@ msgid "Failed to load channel data"
 msgstr "Konnte Kanaldaten nicht herunterladen"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
+#, fuzzy
+#| msgid "one subscriber"
+#| msgid_plural "{} subscribers"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
 msgstr[0] "ein Abonnent"
 msgstr[1] "{} Abonnenten"
 

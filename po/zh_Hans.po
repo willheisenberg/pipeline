@@ -625,8 +625,11 @@ msgid "Failed to load channel data"
 msgstr "加载频道数据失败"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "one subscriber"
-msgid_plural "{} subscribers"
+#, fuzzy
+#| msgid "one subscriber"
+#| msgid_plural "{} subscribers"
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
 msgstr[0] "{}位订阅者"
 
 #: src/gui/filter_dialog.rs:91
