@@ -196,62 +196,52 @@ Adw.ViewStack main_stack {
     title: _("Search");
     icon-name: "system-search-symbolic";
 
-    child: Gtk.Overlay search_page_overlay {
-      [overlay]
-      Gtk.ProgressBar {
-        styles [
-          "osd",
-        ]
+    child: Gtk.Box {
+      orientation: vertical;
 
-        fraction: bind search_list.model as <$TFSearchStream>.loaded-fraction;
-        visible: bind search_list.model as <$TFSearchStream>.loading;
-        valign: start;
+      Adw.Clamp {
+        Gtk.SearchEntry search_entry {
+          styles [
+            "search",
+            "rounded",
+          ]
+
+          activate => $search() swapped;
+          placeholder-text: _("Explore videos and creators");
+          hexpand: true;
+          margin-top: 6;
+          margin-bottom: 6;
+          margin-start: 6;
+          margin-end: 6;
+        }
       }
 
-      Gtk.Box {
-        orientation: vertical;
+      $TFSearchList search_list {
+        client: bind template.client;
+        visible: bind $not(search_list.model as <$TFSearchStream>.is-empty) as <bool>;
+        play-video => $play_video() swapped;
+        copy-video-url => $copy_video_url() swapped;
+        download => $download() swapped;
+        display-channel => $display_channel() swapped;
+      }
 
-        Adw.Clamp {
-          Gtk.SearchEntry search_entry {
-            styles [
-              "search",
-              "rounded",
-            ]
+      Adw.StatusPage status_search {
+        visible: bind $and(search_list.model as <$TFSearchStream>.loading, search_list.model as <$TFSearchStream>.is-empty) as <bool>;
+        hexpand: true;
+        vexpand: true;
+        title: _("Searching");
 
-            activate => $search() swapped;
-            placeholder-text: _("Explore videos and creators");
-            hexpand: true;
-            margin-top: 6;
-            margin-bottom: 6;
-            margin-start: 6;
-            margin-end: 6;
-          }
-        }
+        paintable: Adw.SpinnerPaintable {
+          widget: status_search;
+        };
+      }
 
-        $TFSearchList search_list {
-          client: bind template.client;
-          visible: bind $not(search_list.model as <$TFSearchStream>.is-empty) as <bool>;
-          play-video => $play_video() swapped;
-          copy-video-url => $copy_video_url() swapped;
-          download => $download() swapped;
-          display-channel => $display_channel() swapped;
-        }
-
-        Adw.StatusPage {
-          visible: bind $and(search_list.model as <$TFSearchStream>.loading, search_list.model as <$TFSearchStream>.is-empty) as <bool>;
-          hexpand: true;
-          vexpand: true;
-          title: _("Searching");
-          icon-name: "system-search-symbolic";
-        }
-
-        Adw.StatusPage {
-          visible: bind $and($not(search_list.model as <$TFSearchStream>.loading) as <bool>, search_list.model as <$TFSearchStream>.is-empty) as <bool>;
-          hexpand: true;
-          vexpand: true;
-          title: _("Search");
-          icon-name: "system-search-symbolic";
-        }
+      Adw.StatusPage {
+        visible: bind $and($not(search_list.model as <$TFSearchStream>.loading) as <bool>, search_list.model as <$TFSearchStream>.is-empty) as <bool>;
+        hexpand: true;
+        vexpand: true;
+        title: _("Search");
+        icon-name: "system-search-symbolic";
       }
     };
   }

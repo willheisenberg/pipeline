@@ -157,7 +157,16 @@ template $TFChannelPage: Adw.Bin {
         };
       }
 
+      Adw.StatusPage {
+        visible: bind $and(template.model as <$TFVideoFetcherStream>.loading, template.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+        hexpand: true;
+        vexpand: true;
+        title: _("Loading Videos");
+        icon-name: "view-refresh-symbolic";
+      }
+
       ScrolledWindow scrolled_window {
+        visible: bind $not(template.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
         hscrollbar-policy: never;
         valign: start;
         propagate-natural-height: true;
