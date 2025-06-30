@@ -633,8 +633,8 @@ msgstr[0] "{} 人の登録者"
 msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
-msgstr "視聴履歴を保存しない設定のため、このフィルターは無効になっています。有効にす"
-"るには、設定からこのフィルターを有効にしてください。"
+msgstr "視聴履歴を保存しない設定のため、この検索除外は無効になっています。有効にする"
+"には、設定からこの検索除外を有効にしてください。"
 
 #: src/gui/import_dialog.rs:61
 msgid "Import YouTube Subscriptions"
