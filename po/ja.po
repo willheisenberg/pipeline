@@ -957,21 +957,21 @@ msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
-msgstr ""
+msgstr "視聴した動画を保存したいですか？動画のページから直接ダウンロードできます。"
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
-msgstr ""
+msgstr "動画を共有したい？動画のページから直接クリップボードにURLをコピーできます。"
 
 #: src/splashes.rs:189
 msgctxt "Displayed as a splash text"
 msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
-msgstr ""
+msgstr "独自のPipedインスタンスをホストしていれば、Pipelineで使うように設定できます。"
 
 #: src/splashes.rs:196
 msgctxt "Displayed as a splash text"
@@ -985,13 +985,15 @@ msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
+"YouTubeはもうイヤだ？Pipelineは<a href=\"https://joinpeertube.org\""
+">PeerTube</a>も探せるよ。"
 
 #: src/splashes.rs:208
 msgctxt "Displayed as a splash text"
 msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
-msgstr ""
+msgstr "何か探してる？Pipelineで、YouTubeやPeertubeの動画やチャンネルを探せるよ。"
 
 #: src/splashes.rs:223
 #, c-format
@@ -1004,7 +1006,7 @@ msgstr ""
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
-msgstr ""
+msgstr "{year}年がLinuxデスクトップの年になるのは間違いない。"
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:235
@@ -1014,7 +1016,7 @@ msgstr "ちなみにArchでも使えるよ。"
 
 #: src/splashes.rs:253
 msgid "Did you know?"
-msgstr "ご存じですか？"
+msgstr "知ってる？"
 
 #: src/splashes.rs:254
 msgid "Feature Spotlight:"
