@@ -325,7 +325,7 @@ msgstr "ヒントを表示"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr "動画一覧の再読み込み時に、ランダムなヒントが表示されます。"
+msgstr "動画一覧の再読み込み時に、ランダムでヒントが表示されます。"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
