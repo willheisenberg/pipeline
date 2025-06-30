@@ -320,12 +320,12 @@ msgstr "起動時に再読込"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr ""
+msgstr "ヒントを表示"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr ""
+msgstr "動画一覧の再読み込み時に、ランダムなヒントが表示されます。"
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
@@ -451,7 +451,7 @@ msgstr "後ろへシーク"
 
 #: data/resources/ui/shortcuts.blp:92
 msgid "Or double tap (left side)"
-msgstr ""
+msgstr "またはダブルタップ (左側)"
 
 #: data/resources/ui/shortcuts.blp:97
 msgid "Seek Forward"
@@ -459,11 +459,11 @@ msgstr "前へシーク"
 
 #: data/resources/ui/shortcuts.blp:98
 msgid "Or double tap (right side)"
-msgstr ""
+msgstr "またはダブルタップ (右側)"
 
 #: data/resources/ui/shortcuts.blp:103
 msgid "Seek to Percentage"
-msgstr ""
+msgstr "比率へシーク"
 
 #: data/resources/ui/shortcuts.blp:108
 msgid "Toggle Mute"
