@@ -52,6 +52,22 @@ impl Utility {
         })
     }
 
+    #[template_callback(function)]
+    fn format_subscribers(subscribers: u64) -> String {
+        // Use an empty string if the number of subscribers is unknown.
+        // GTK does not have any `Option<u64>` and uses `0` instead.
+        if subscribers != 0 {
+            gettextrs::ngettext(
+                "One Subscriber",
+                "{} Subscribers",
+                subscribers.try_into().unwrap_or_default(),
+            )
+            .replace("{}", &Utility::format_number_compact(subscribers))
+        } else {
+            "".to_string()
+        }
+    }
+
     #[template_callback]
     pub fn format_number_compact(number: u64) -> String {
         if number > 1_000_000_000 {

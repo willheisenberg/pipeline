@@ -269,16 +269,6 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl VideoPage {
         #[template_callback(function)]
-        fn format_subscribers(subscribers: u64) -> String {
-            gettextrs::ngettext(
-                "One Subscriber",
-                "{} Subscribers",
-                subscribers.try_into().unwrap_or_default(),
-            )
-            .replace("{}", &Utility::format_number_compact(subscribers))
-        }
-
-        #[template_callback(function)]
         fn format_uploaded(uploaded: String) -> String {
             gettextrs::gettext("Uploaded {}").replace("{}", &uploaded)
         }

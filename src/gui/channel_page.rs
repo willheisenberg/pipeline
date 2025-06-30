@@ -272,16 +272,6 @@ pub mod imp {
             }
         }
 
-        #[template_callback(function)]
-        fn format_subscribers(subscribers: u64) -> String {
-            gettextrs::ngettext(
-                "One Subscriber",
-                "{} Subscribers",
-                subscribers.try_into().unwrap_or_default(),
-            )
-            .replace("{}", &Utility::format_number_compact(subscribers))
-        }
-
         #[template_callback]
         fn subscribe_label(&self, subscribed: bool) -> String {
             if subscribed {
