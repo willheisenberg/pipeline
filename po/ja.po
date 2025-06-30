@@ -58,14 +58,14 @@ msgstr "好きなチャンネルを探し、チャンネル登録。"
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr "すべてのチャンネルの動画をひとつフィードに集約。"
+msgstr "すべてのチャンネルの動画をひとつの新着動画フィードに集約。"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
-msgstr "ショート動画やシリーズの動画など、フィードに不要な項目を条件で除外。"
+msgstr "ショート動画やシリーズの動画など、新着動画に不要な項目を条件で除外。"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:422
@@ -922,20 +922,22 @@ msgctxt "Displayed as a splash text"
 msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
-msgstr ""
+msgstr "お気に召さない動画があった？動画の題名やアップロード者を、動画一覧から非表示"
+"にできます。"
 
 #: src/splashes.rs:154
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters in the primary menu."
-msgstr ""
+msgstr "視聴済みの動画を非表示にできます。メインメニューで絞込みを管理することで有効"
+"になります。"
 
 #: src/splashes.rs:159
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
-msgstr "メインメニューから、フィードの絞り込みのオンフを素早く切り替えできます。"
+msgstr "メインメニューから、新着動画の絞り込みのオンフを素早く切り替えできます。"
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
