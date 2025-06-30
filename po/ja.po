@@ -836,7 +836,8 @@ msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
-msgstr ""
+msgstr "Pipeline は {languages} の様々な言語に {translators} "
+"人の翻訳者により翻訳されてる。"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
@@ -844,6 +845,9 @@ msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
+"Pipeline の翻訳には <a href="
+"\"https://hosted.weblate.org/engage/schmiddi-on-mobile/\""
+">Weblate</a>を使ってるよ。"
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
@@ -851,6 +855,9 @@ msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
+"Pipeline のソースコードは、<a href="
+"\"https://gitlab.com/schmiddi-on-mobile/pipeline\""
+">GitLab</a>でホストされてるよ。"
 
 #: src/splashes.rs:101
 #, c-format
@@ -859,6 +866,8 @@ msgid ""
 "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
 "room</a> where you can come and talk with us."
 msgstr ""
+"Pipelineの<a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\""
+">Matrixのルーム</a>でみんなとお話できます。"
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
@@ -866,6 +875,8 @@ msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
+"Pipelineの<a href=\"https://mobile.schmidhuberj.de/pipeline\""
+">サイト</a>があるよ。"
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
@@ -873,6 +884,8 @@ msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/de.schmidhuberj."
 "tubefeeder\">Flathub</a>."
 msgstr ""
+"<a href=\"https://flathub.org/apps/de.schmidhuberj.tubefeeder\""
+">Flathub</a>からPipelineを入手できるよ。"
 
 #: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
@@ -880,12 +893,15 @@ msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
+"動画プレーヤーに<a href=\"https://github.com/Rafostar/clapper\">Clapper</a> "
+"を使ってます。"
 
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
-msgstr ""
+msgstr "YouTubeからのデータ取得に <a href=\"https://piped.video/\""
+">Piped</a>を使ってます。"
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
@@ -894,6 +910,10 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
+"Pipelineの開発者は、<a href="
+"\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a>や<a href="
+"\"https://flathub.org/apps/de.schmidhuberj.Flare\""
+">Flare</a>のような他のアプリも開発してる。"
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -902,20 +922,25 @@ msgid ""
 "to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/"
 "docs/self-hosting/\">hosting Piped</a> and making it available for everyone."
 msgstr ""
+"Piped の公開インスタンスが多いほど、Pipeline "
+"はより速くチャンネルから一覧を取得できます。そのため、<a href="
+"\"https://docs.piped.video/docs/self-hosting/\""
+">Pipedをホスティングし</a>、みんなが利用できるよう検討してください。"
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
 msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
-msgstr ""
+msgstr "アプリの開発中に苦痛を与えられた動物はいません。でも2匹の猫が可愛がられたよ。"
 
 #: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
-msgstr ""
+msgstr "動画のコンテキストメニューを表示するか、動画を視聴中に直接、動画を「後で見る"
+"」リストに追加できます。"
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
@@ -937,7 +962,7 @@ msgstr "視聴済みの動画を非表示にできます。メインメニュー
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
-msgstr "メインメニューから、新着動画の絞り込みのオンフを素早く切り替えできます。"
+msgstr "メインメニューから、動画一覧の絞り込みのオンフを素早く切り替えできます。"
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
