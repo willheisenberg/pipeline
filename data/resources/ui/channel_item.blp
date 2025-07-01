@@ -41,6 +41,7 @@ template $TFChannelItem: Box {
         custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
         text: bind template.channel as <$TFChannel>.name;
         size: 96;
+        margin-bottom: 12;
       }
 
       Label label_author {
