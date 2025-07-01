@@ -18,6 +18,7 @@
     <file preprocess="xml-stripblanks">ui/error_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/import_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/setup_window.ui</file>
+    <file preprocess="xml-stripblanks">ui/subscription_item.ui</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/">
     <file alias="icon.svg">../icons/de.schmidhuberj.tubefeeder.svg</file>

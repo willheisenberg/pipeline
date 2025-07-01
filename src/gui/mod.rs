@@ -8,6 +8,7 @@ mod preferences_dialog;
 mod search_list;
 mod search_list_item;
 mod setup_window;
+mod subscription_item;
 mod subscriptions_list;
 pub mod utility;
 mod video_item;

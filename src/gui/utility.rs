@@ -43,6 +43,15 @@ impl Utility {
     }
 
     #[template_callback(function)]
+    fn format_platform(platform: &str) -> &str {
+        match platform {
+            "youtube" => "YouTube",
+            "peertube" => "Peertube",
+            _ => "",
+        }
+    }
+
+    #[template_callback(function)]
     fn format_subscribers(subscribers: u64) -> String {
         // Use an empty string if the number of subscribers is unknown.
         // GTK does not have any `Option<u64>` and uses `0` instead.
