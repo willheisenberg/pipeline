@@ -277,7 +277,7 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl Window {
         #[template_callback(function)]
-        fn reload_button_visible(page: Option<&str>) -> bool {
+        fn feed_visible(page: Option<&str>) -> bool {
             page == Some("feed")
         }
 

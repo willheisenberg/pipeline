@@ -76,7 +76,7 @@ Adw.NavigationPage main_page {
       [start]
       Gtk.Stack {
         transition-type: crossfade;
-        visible: bind $reload_button_visible(main_stack.visible-child-name) as <bool>;
+        visible: bind $feed_visible(main_stack.visible-child-name) as <bool>;
         visible-child-name: bind $refresh_button_visible_child_name(video_list.model as <$TFVideoFetcherStream>.loading) as <string>;
 
         StackPage {
@@ -111,6 +111,14 @@ Adw.NavigationPage main_page {
         tooltip-text: C_("tooltip", "Primary menu");
         menu-model: menubar;
         icon-name: 'open-menu-symbolic';
+      }
+
+      [end]
+      MenuButton {
+        visible: bind $feed_visible(main_stack.visible-child-name) as <bool>;
+        menu-model: filters;
+        tooltip-text: _("Filters");
+        icon-name: "funnel-symbolic";
       }
 
       title-widget: Adw.WindowTitle main_title {};
@@ -346,22 +354,22 @@ Adw.Toast toast_error {
   action-name: "win.show-errors";
 }
 
-// Keep up-to-date with video_page.blp.
-menu menubar {
-  section {
-    item {
-      label: _("Manage Filters");
-      action: 'win.filter-dialog';
-      hidden-when: "action-disabled";
-    }
-
-    item {
-      label: _("Toggle Filters");
-      action: 'win.filter-enabled';
-      hidden-when: "action-disabled";
-    }
+menu filters {
+  item {
+    label: _("Manage Filters");
+    action: 'win.filter-dialog';
+    hidden-when: "action-disabled";
   }
 
+  item {
+    label: _("Toggle Filters");
+    action: 'win.filter-enabled';
+    hidden-when: "action-disabled";
+  }
+}
+
+// Keep up-to-date with video_page.blp.
+menu menubar {
   section {
     item {
       label: _("Import");
