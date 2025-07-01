@@ -52,20 +52,44 @@ impl Utility {
         })
     }
 
+    #[template_callback(function)]
+    fn format_subscribers(subscribers: u64) -> String {
+        // Use an empty string if the number of subscribers is unknown.
+        // GTK does not have any `Option<u64>` and uses `0` instead.
+        if subscribers != 0 {
+            gettextrs::ngettext(
+                "One Subscriber",
+                "{} Subscribers",
+                subscribers.try_into().unwrap_or_default(),
+            )
+            .replace("{}", &Utility::format_number_compact(subscribers))
+        } else {
+            "".to_string()
+        }
+    }
+
+    pub fn format_decimal(number: f64) -> String {
+        if number >= 10.0 {
+            format!("{number:.0}")
+        } else {
+            format!("{number:.2}")
+        }
+    }
+
     #[template_callback]
     pub fn format_number_compact(number: u64) -> String {
         if number > 1_000_000_000 {
             // Note to translators: Format numbers compactly. For numbers at least one billion.
             gettextrs::pgettext("number-formatting", "{}B")
-                .replace("{}", &format!("{:.2}", (number as f64) / 1e9))
+                .replace("{}", &Utility::format_decimal((number as f64) / 1e9))
         } else if number > 1_000_000 {
             // Note to translators: Format numbers compactly. For numbers at least one million.
             gettextrs::pgettext("number-formatting", "{}M")
-                .replace("{}", &format!("{:.2}", (number as f64) / 1e6))
+                .replace("{}", &Utility::format_decimal((number as f64) / 1e6))
         } else if number > 1_000 {
             // Note to translators: Format numbers compactly. For numbers at least one thousand.
             gettextrs::pgettext("number-formatting", "{}K")
-                .replace("{}", &format!("{:.2}", (number as f64) / 1e3))
+                .replace("{}", &Utility::format_decimal((number as f64) / 1e3))
         } else {
             number.to_string()
         }
