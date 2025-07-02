@@ -58,6 +58,8 @@ pub mod imp {
         video: RefCell<Option<Video>>,
         #[property(get, set)]
         filter_out_similar_enabled: Cell<bool>,
+        #[property(get, set)]
+        compact: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -70,6 +72,7 @@ pub mod imp {
             Self {
                 popover_menu: Default::default(),
                 filter_out_similar_enabled: Default::default(),
+                compact: Default::default(),
                 video: Default::default(),
                 client: Default::default(),
                 settings: gtk::gio::Settings::new(BASE_ID),

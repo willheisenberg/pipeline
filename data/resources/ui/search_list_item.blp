@@ -8,11 +8,13 @@ template $TFSearchListItem: Box {
     copy-video-url => $copy_video_url() swapped;
     download => $download() swapped;
     client: bind template.client;
+    compact: bind template.compact;
   }
 
   $TFChannelItem {
     channel: bind template.item as <$TFSearchItem>.channel;
     visible: bind $is_some(template.item as <$TFSearchItem>.channel) as <bool>;
     client: bind template.client;
+    compact: bind template.compact;
   }
 }

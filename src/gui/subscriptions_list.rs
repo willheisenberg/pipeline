@@ -17,6 +17,7 @@ pub mod imp {
     use gtk::GridView;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
+    use std::cell::Cell;
     use std::cell::RefCell;
     use std::sync::LazyLock;
 
@@ -38,6 +39,8 @@ pub mod imp {
         model: RefCell<Option<SubscriptionsStore>>,
         #[property(get, set, nullable)]
         selected: RefCell<Option<Channel>>,
+        #[property(get, set)]
+        compact: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -70,6 +73,8 @@ pub mod imp {
                     );
                     obj.property_expression("client")
                         .bind(&channel_item, "client", Widget::NONE);
+                    obj.property_expression("compact")
+                        .bind(&channel_item, "compact", Widget::NONE);
                 }
             ));
             self.list.set_factory(Some(&factory));

@@ -21,6 +21,7 @@ impl SearchListItem {
 }
 
 pub mod imp {
+    use std::cell::Cell;
     use std::cell::RefCell;
 
     use glib::subclass::InitializingObject;
@@ -45,6 +46,8 @@ pub mod imp {
         #[property(get, set)]
         item: RefCell<Option<SearchItem>>,
 
+        #[property(get, set)]
+        compact: Cell<bool>,
         #[property(get, set)]
         client: RefCell<Client>,
     }
