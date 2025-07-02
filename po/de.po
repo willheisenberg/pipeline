@@ -168,7 +168,7 @@ msgstr "Ob der Filter angewandt ist."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr "Videos lassen sich ausblenden, die schon angesehen wurden."
+msgstr "Ob die Anwendung den Verlauf der angesehenen Videos speichert."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
@@ -189,10 +189,8 @@ msgid "Whether to show the splash text when reloading the feed."
 msgstr "Ob beim Neuladen des Feeds der Begrüßungstext angezeigt werden soll."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
-msgstr "Ob der Filter angewandt ist."
+msgstr "Ob das Einrichtungsfenster bereits angezeigt wurde."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
@@ -203,10 +201,10 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Speichert den letzten Geschwindigkeitswert für den Start"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:98
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
-msgstr "Speichert den letzten Geschwindigkeitswert für den Start"
+msgstr ""
+"Speichert die anfängliche adaptive Streaming-Bitrate, die beim Start "
+"angewendet werden soll."
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
