@@ -42,16 +42,6 @@ impl Utility {
         value.is_some()
     }
 
-    #[template_callback]
-    fn escape_description(description: Option<String>) -> Option<String> {
-        // YouTube allows some tags in the description, which are not supported by GTK by default.
-        description.map(|d| {
-            d.replace("<br>", "\n")
-                .replace("&nbsp;", "\u{00A0}")
-                .replace('&', "&amp;")
-        })
-    }
-
     #[template_callback(function)]
     fn format_subscribers(subscribers: u64) -> String {
         // Use an empty string if the number of subscribers is unknown.

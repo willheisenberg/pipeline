@@ -458,8 +458,8 @@ template $TFVideoPage: Adw.Bin {
               }
 
               Label label_description {
-                use-markup: true;
-                label: bind $escape_description(template.video as <$TFVideo>.description) as <string>;
+                use-markup: false;
+                label: bind template.video as <$TFVideo>.description;
                 selectable: true;
                 wrap: true;
                 wrap-mode: word_char;

@@ -143,8 +143,8 @@ template $TFChannelPage: Adw.Bin {
         margin-bottom: 6;
 
         child: Label label_description {
-          use-markup: true;
-          label: bind $escape_description(template.channel as <$TFChannel>.description) as <string>;
+          use-markup: false;
+          label: bind template.channel as <$TFChannel>.description;
           selectable: true;
           wrap: true;
           wrap-mode: word_char;
