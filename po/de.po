@@ -204,7 +204,7 @@ msgstr "Speichert den letzten Geschwindigkeitswert für den Start"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 "Speichert die anfängliche adaptive Streaming-Bitrate, die beim Start "
-"angewendet werden soll."
+"angewendet werden soll"
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
@@ -422,7 +422,7 @@ msgstr "Wechsle zur Abonnement Seite"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Playback"
-msgstr ""
+msgstr "Wiedergabe"
 
 #: data/resources/ui/shortcuts.blp:65
 msgid "Play or Pause the Video"
@@ -434,27 +434,27 @@ msgstr "Nur wenn die Videoseite fokussiert ist"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Increase Speed"
-msgstr ""
+msgstr "Geschwindigkeit erhöhen"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Decrease Speed"
-msgstr ""
+msgstr "Geschwindigkeit verringern"
 
 #: data/resources/ui/shortcuts.blp:81
 msgid "Increase Volume"
-msgstr ""
+msgstr "Lautstärke erhöhen"
 
 #: data/resources/ui/shortcuts.blp:86
 msgid "Decrease Volume"
-msgstr ""
+msgstr "Lautstärke verringern"
 
 #: data/resources/ui/shortcuts.blp:91
 msgid "Seek Backward"
-msgstr ""
+msgstr "Zurückspringen"
 
 #: data/resources/ui/shortcuts.blp:92
 msgid "Or double tap (left side)"
-msgstr ""
+msgstr "Oder doppelt tippen (linke Seite)."
 
 #: data/resources/ui/shortcuts.blp:97
 msgid "Seek Forward"
