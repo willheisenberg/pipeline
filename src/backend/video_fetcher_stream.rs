@@ -190,13 +190,13 @@ mod imp {
     use gtk::glib;
     use gtk::prelude::SelectionModelExt;
     use gtk::subclass::selection_model::SelectionModelImpl;
-    use once_cell::sync::Lazy;
     use pcore::ChannelId;
     use std::cell::{Cell, RefCell};
     use std::collections::HashSet;
     use std::marker::PhantomData;
     use std::pin::Pin;
     use std::sync::Arc;
+    use std::sync::LazyLock;
     use tokio::sync::Mutex;
 
     use gdk::subclass::prelude::{DerivedObjectProperties, ListModelImpl};
@@ -273,7 +273,7 @@ mod imp {
     #[glib::derived_properties]
     impl ObjectImpl for VideoFetcherStream {
         fn signals() -> &'static [Signal] {
-            static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
+            static SIGNALS: LazyLock<Vec<Signal>> = LazyLock::new(|| {
                 vec![Signal::builder("error")
                     .param_types([BoxedAnyObject::static_type()])
                     .build()]

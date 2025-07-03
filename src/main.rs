@@ -4,7 +4,7 @@ use gdk::{
 };
 use glib::object::IsA;
 use gtk::{prelude::GtkWindowExt, prelude::RootExt, CssProvider};
-use once_cell::sync::Lazy;
+use std::sync::LazyLock;
 
 mod config;
 use self::config::{APP_ID, GETTEXT_PACKAGE, LOCALEDIR, RESOURCES_BYTES, RESOURCES_PATH};
@@ -14,8 +14,8 @@ mod gui;
 mod splashes;
 mod store;
 
-pub static TOKIO_RUNTIME: Lazy<tokio::runtime::Runtime> =
-    Lazy::new(|| tokio::runtime::Runtime::new().unwrap());
+pub static TOKIO_RUNTIME: LazyLock<tokio::runtime::Runtime> =
+    LazyLock::new(|| tokio::runtime::Runtime::new().unwrap());
 
 #[macro_export]
 macro_rules! gspawn {

@@ -2612,7 +2612,6 @@ dependencies = [
  "gtk4",
  "libadwaita",
  "log",
- "once_cell",
  "pipeline-api",
  "pipeline-core",
  "pipeline-provider-peertube",
