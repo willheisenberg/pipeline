@@ -246,14 +246,12 @@ msgid "Hide videos shorter than one minute."
 msgstr "Sakrij videa koji su kraći od jedne minute."
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Sakrij kratka videa"
+msgstr "Sakrij naplativa videa"
 
 #: data/resources/ui/filter_dialog.blp:32
 msgid "Hide videos which require a payment."
-msgstr "Sakrij naplativa videa."
+msgstr "Sakrij videa koja treba platiti."
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
@@ -325,26 +323,20 @@ msgid "External Programs"
 msgstr "Eksterni programi"
 
 #: data/resources/ui/preferences_dialog.blp:42
-#, fuzzy
-#| msgid "Play with External Player"
 msgid "Play with External Player by Default"
-msgstr "Reproduciraj s eksternim playerom"
+msgstr "Standardno reproduciraj s eksternim playerom"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
 msgstr "Eksterni video player"
 
 #: data/resources/ui/preferences_dialog.blp:53
-#, fuzzy
-#| msgid "External Video Player"
 msgid "External Video Downloader"
-msgstr "Eksterni video player"
+msgstr "Eksterni preuzimač videa"
 
 #: data/resources/ui/preferences_dialog.blp:61
-#, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
-msgstr "Postavke"
+msgstr "Piped postavke"
 
 #: data/resources/ui/preferences_dialog.blp:62
 msgid ""
@@ -392,21 +384,19 @@ msgstr "Otvori izbornik"
 
 #: data/resources/ui/shortcuts.blp:42
 msgid "Pages"
-msgstr ""
+msgstr "Stranice"
 
 #: data/resources/ui/shortcuts.blp:46
 msgid "Switch to Feed Page"
-msgstr ""
+msgstr "Idi na stranicu feedova"
 
 #: data/resources/ui/shortcuts.blp:51
 msgid "Switch to Watch-Later Page"
-msgstr ""
+msgstr "Idi na stranicu „Gledaj kasnije”"
 
 #: data/resources/ui/shortcuts.blp:56
-#, fuzzy
-#| msgid "No Subscriptions Yet"
 msgid "Switch to Subscriptions Page"
-msgstr "Još nema pretplata"
+msgstr "Idi na stranicu pretplata"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Playback"
