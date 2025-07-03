@@ -375,8 +375,9 @@ pub mod imp {
             );
 
             video_page.connect_fullscreened_notify(clone!(
-                #[strong]
+                #[weak]
                 obj,
+                #[upgrade_or_default]
                 move |page| {
                     let fullscreen = page.fullscreened();
                     obj.set_fullscreened(fullscreen);
@@ -508,7 +509,7 @@ pub mod imp {
         #[template_callback]
         fn search(&self) {
             gspawn!(clone!(
-                #[strong(rename_to = obj)]
+                #[weak(rename_to = obj)]
                 self.obj(),
                 async move {
                     let s = obj.imp();
@@ -527,7 +528,7 @@ pub mod imp {
                 // Cannot focus search bar right now, as sometimes focus is set to other widgets in the code, e.g. to the widget that was actually clicked in the sidebar on bottom bar.
                 // I'm not sure whether we can fix that in some other way, but waiting a bit before moving focus works.
                 gspawn!(clone!(
-                    #[strong(rename_to=search_entry)]
+                    #[weak(rename_to=search_entry)]
                     self.search_entry,
                     async move {
                         glib::timeout_future(std::time::Duration::from_millis(50)).await;
@@ -587,7 +588,7 @@ pub mod imp {
             let downloader = self.settings.string("downloader");
 
             gspawn!(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 async move {
                     let s = obj.imp();
@@ -632,14 +633,14 @@ pub mod imp {
         fn setup_compute_properties(&self) {
             let obj = self.obj();
             self.split_view.connect_show_sidebar_notify(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_| {
                     obj.imp().compute_main_show_sidebar_visible();
                 }
             ));
             self.view_switcher.connect_reveal_notify(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_| {
                     obj.imp().compute_main_show_sidebar_visible();
@@ -662,7 +663,7 @@ pub mod imp {
                 .build();
 
             self.overlay_videos.connect_visible_notify(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_| {
                     obj.imp().set_splash();
@@ -722,7 +723,7 @@ pub mod imp {
                 list.append(&row);
 
                 toggle.connect_toggled(clone!(
-                    #[strong]
+                    #[weak]
                     stack,
                     #[strong]
                     page_name,
@@ -746,7 +747,7 @@ pub mod imp {
             stack.connect_visible_child_name_notify(clone!(
                 #[strong]
                 page_names,
-                #[strong]
+                #[weak]
                 list,
                 move |stack| {
                     let name = stack

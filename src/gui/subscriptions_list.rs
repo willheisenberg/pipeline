@@ -56,7 +56,7 @@ pub mod imp {
 
             let factory = SignalListItemFactory::new();
             factory.connect_setup(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, list_item| {
                     let list_item = list_item.downcast_ref::<gtk::ListItem>().unwrap();
@@ -76,7 +76,7 @@ pub mod imp {
 
             self.list.set_single_click_activate(true);
             self.list.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |list_view, position| {
                     let model = list_view.model().expect("The model has to exist.");

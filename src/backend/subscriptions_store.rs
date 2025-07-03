@@ -51,7 +51,7 @@ impl SubscriptionsStore {
 
         if let Err(index) = channels.binary_search_by(|v| Self::compare_channels(v, &channel)) {
             let handler = channel.connect_name_notify(clone!(
-                #[strong(rename_to = s)]
+                #[weak(rename_to = s)]
                 self,
                 move |channel| {
                     // Reorder by removing and adding the channel again.

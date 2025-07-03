@@ -30,7 +30,7 @@ impl VideoList {
     fn add_actions(&self) {
         let action_more = SimpleAction::new("more", None);
         action_more.connect_activate(clone!(
-            #[strong(rename_to = s)]
+            #[weak(rename_to = s)]
             self,
             move |_, _| {
                 if let Some(model) = s.model() {
@@ -40,7 +40,7 @@ impl VideoList {
         ));
         let action_reload = SimpleAction::new("reload", None);
         action_reload.connect_activate(clone!(
-            #[strong(rename_to = s)]
+            #[weak(rename_to = s)]
             self,
             move |_, _| {
                 s.reload();
@@ -61,9 +61,9 @@ impl VideoList {
             .map(|c| c.id())
             .collect::<Vec<_>>();
         gspawn!(clone!(
-            #[strong(rename_to = s)]
+            #[weak(rename_to = s)]
             self,
-            #[strong]
+            #[weak]
             client,
             #[strong]
             subscriptions,
@@ -190,7 +190,7 @@ pub mod imp {
 
             let factory = SignalListItemFactory::new();
             factory.connect_setup(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, list_item| {
                     let list_item = list_item.downcast_ref::<gtk::ListItem>().unwrap();
@@ -215,7 +215,7 @@ pub mod imp {
                         "play-video",
                         false,
                         closure_local!(
-                            #[strong]
+                            #[weak]
                             obj,
                             move |_: VideoItem, video: Video, play_type: PlayType| {
                                 obj.emit_by_name::<()>("play-video", &[&video, &play_type]);
@@ -226,7 +226,7 @@ pub mod imp {
                         "copy-video-url",
                         false,
                         closure_local!(
-                            #[strong]
+                            #[weak]
                             obj,
                             move |_: VideoItem, video: Video| {
                                 obj.emit_by_name::<()>("copy-video-url", &[&video]);
@@ -237,7 +237,7 @@ pub mod imp {
                         "download",
                         false,
                         closure_local!(
-                            #[strong]
+                            #[weak]
                             obj,
                             move |_: VideoItem, video: Video| {
                                 obj.emit_by_name::<()>("download", &[&video]);
@@ -250,7 +250,7 @@ pub mod imp {
 
             self.feed_list.set_single_click_activate(true);
             self.feed_list.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |list_view, position| {
                     let model = list_view.model().expect("The model has to exist.");

@@ -38,7 +38,7 @@ impl SearchStream {
 
     pub fn load_more(&self, num_items: usize) {
         gspawn!(clone!(
-            #[strong(rename_to = s)]
+            #[weak(rename_to = s)]
             self,
             async move { s.load_more_async(num_items).await }
         ));
