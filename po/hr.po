@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-29 10:11+0200\n"
-"PO-Revision-Date: 2024-11-11 13:00+0000\n"
+"PO-Revision-Date: 2025-07-04 23:01+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
-"Language-Team: Croatian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/hr/>\n"
+"Language-Team: Croatian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/hr/>\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 5.13-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -37,17 +37,14 @@ msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
-#, fuzzy
-#| msgid ""
-#| "Pipeline lets you watch and download videos from YouTube and PeerTube, "
-#| "all without needing to navigate through different websites."
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
 "Pipeline omogućuje gledanje i preuzimanje videa s YouTubea i PeerTubea bez "
-"potrebe za navigacijom kroz različite web stranice."
+"potrebe za navigacijom kroz različite web stranice. Prilagodljiv dizajn "
+"omogućuje uživanje u sadržaju na bilo kojoj veličini ekrana."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
@@ -101,16 +98,12 @@ msgid ""
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
-#, fuzzy
-#| msgid "Loading Videos"
 msgid "Playing a Video"
-msgstr "Učitavanje videa"
+msgstr "Reprodukcija videa"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
-#, fuzzy
-#| msgid "Search for Videos and Channels"
 msgid "Viewing Videos of a Channel"
-msgstr "Traži videa i kanale"
+msgstr "Gledanje videa s jednog kanala"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -190,10 +183,8 @@ msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
-msgstr "Je li filtar aktiviran."
+msgstr "Je li prozor postavljanja već bio prikazan."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
@@ -208,10 +199,8 @@ msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 
 #: data/resources/ui/channel_page.blp:86
-#, fuzzy
-#| msgid "Subscriptions"
 msgid "Description"
-msgstr "Pretplate"
+msgstr "Opis"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -241,16 +230,12 @@ msgid "General Filters"
 msgstr "Opći filtri"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Watched Videos"
-msgstr "Sakrij kratka videa"
+msgstr "Sakrij gledana videa"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which you already watched."
-msgstr "Sakrij videa koji su danas izašli"
+msgstr "Sakrij već gledana videa."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
@@ -267,10 +252,8 @@ msgid "Hide Payed Videos"
 msgstr "Sakrij kratka videa"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Sakrij videa koji su danas izašli"
+msgstr "Sakrij naplativa videa."
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
@@ -595,10 +578,8 @@ msgstr "Uključi/Isključi filtre"
 
 #: data/resources/ui/window.blp:402 src/gui/import_dialog.rs:59
 #: src/gui/import_dialog.rs:95
-#, fuzzy
-#| msgid "Import…"
 msgid "Import"
-msgstr "Uvezi …"
+msgstr "Uvezi"
 
 #: data/resources/ui/window.blp:407
 msgid "Preferences"
@@ -967,13 +948,13 @@ msgid ""
 msgstr ""
 
 #: src/splashes.rs:148
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
-msgstr "Dodaj videa u tvoj popis „Gledaj kasnije” da bi se ovdje prikazali"
+msgstr ""
+"Dodaj videa u tvoj popis „Gledaj kasnije” putem kontekstnog izbornika ili "
+"izravno tijekom gledanja videa."
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
