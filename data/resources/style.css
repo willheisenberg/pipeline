@@ -37,10 +37,6 @@ clapper-gtk-seek-bar scale trough highlight {
   padding: 12px 12px 36px;
 }
 
-/* From Tuba: https://github.com/GeopJr/Tuba/blob/6e142155eb7ec5f4ac35c4ba9768972c58d1d21d/data/style.css#L600 */
-.sidebar-item {
-  padding: 3px 14px;
-}
 
 /* From Tuba: https://github.com/GeopJr/Tuba/blob/6e142155eb7ec5f4ac35c4ba9768972c58d1d21d/data/style.css#L1 */
 .search.rounded {
@@ -49,4 +45,17 @@ clapper-gtk-seek-bar scale trough highlight {
   padding-right: 12px;
   padding-top: 3px;
   padding-bottom: 3px;
+}
+
+/* Inspired From Tuba: https://github.com/GeopJr/Tuba/blob/6e142155eb7ec5f4ac35c4ba9768972c58d1d21d/data/style.css#L600. For some reason need bigger padding, no reason why. */
+.sidebar-item > .toggle {
+  padding: 9px 14px;
+}
+
+.sidebar-item {
+    padding: 0pt;
+}
+
+.sidebar-item label {
+  font-weight: 400;
 }
