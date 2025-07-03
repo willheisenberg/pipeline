@@ -524,7 +524,16 @@ pub mod imp {
             let is_feed_page = self.main_stack.visible_child_name() == Some("feed".into());
 
             if is_search_page {
-                self.search_entry.grab_focus();
+                // Cannot focus search bar right now, as sometimes focus is set to other widgets in the code, e.g. to the widget that was actually clicked in the sidebar on bottom bar.
+                // I'm not sure whether we can fix that in some other way, but waiting a bit before moving focus works.
+                gspawn!(clone!(
+                    #[strong(rename_to=search_entry)]
+                    self.search_entry,
+                    async move {
+                        glib::timeout_future(std::time::Duration::from_millis(50)).await;
+                        search_entry.grab_focus();
+                    }
+                ));
             }
 
             self.main_title.set_title(
@@ -670,6 +679,8 @@ pub mod imp {
 
             let mut page_names = Vec::with_capacity(n_pages.try_into().unwrap());
 
+            let mut toggle_group: Option<gtk::ToggleButton> = None;
+
             for i in 0..n_pages {
                 let page: ViewStackPage = pages.item(i).unwrap().downcast().unwrap();
                 let page_name = page.name().expect("Page to have a name");
@@ -690,26 +701,47 @@ pub mod imp {
                     .orientation(Orientation::Horizontal)
                     .build();
 
+                let toggle = gtk::ToggleButton::new();
+                toggle.set_child(Some(&bx));
+                toggle.add_css_class("flat");
+                toggle.set_focusable(false);
+
+                if let Some(toggle_group) = toggle_group.as_ref() {
+                    toggle.set_group(Some(toggle_group));
+                } else {
+                    toggle_group = Some(toggle.clone());
+                }
+
                 let row = ListBoxRow::builder().activatable(true).build();
 
                 row.add_css_class("sidebar-item");
 
                 bx.append(&icon);
                 bx.append(&label);
-                row.set_child(Some(&bx));
+                row.set_child(Some(&toggle));
                 list.append(&row);
+
+                toggle.connect_toggled(clone!(
+                    #[strong]
+                    stack,
+                    #[strong]
+                    page_name,
+                    move |toggle| {
+                        if toggle.is_active() {
+                            stack.set_visible_child_name(&page_name);
+                        }
+                    }
+                ));
             }
 
-            list.connect_row_activated(clone!(
-                #[strong]
-                page_names,
-                #[strong]
-                stack,
-                move |_, row| {
-                    let page_name = &page_names[row.index() as usize];
-                    stack.set_visible_child_name(page_name);
-                }
-            ));
+            list.connect_row_activated(move |_, row| {
+                let toggle = row
+                    .child()
+                    .expect("ListBoxRow of sidebar to have a child")
+                    .dynamic_cast::<gtk::ToggleButton>()
+                    .expect("Child of sidebar to be a toggle");
+                toggle.set_active(true);
+            });
 
             stack.connect_visible_child_name_notify(clone!(
                 #[strong]
@@ -724,13 +756,17 @@ pub mod imp {
                         .iter()
                         .position(|p| p == &name)
                         .expect("Visible child name of stack in page names");
-                    let row = list.row_at_index(index.try_into().unwrap());
-                    list.select_row(row.as_ref());
+                    let row = list
+                        .row_at_index(index.try_into().unwrap())
+                        .expect("Sidebar to have a row at bottom bar selected index");
+                    row.activate();
                 }
             ));
 
-            // Select the correct row on startup.
-            list.select_row(list.row_at_index(0).as_ref());
+            // Select the first row on startup.
+            toggle_group
+                .expect("There is at least one elemnt in the sidebar")
+                .set_active(true);
         }
 
         fn setup_main_navigation(&self) {
