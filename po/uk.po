@@ -167,7 +167,7 @@ msgstr "Чи увімкнено фільтр."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr "Ч"
+msgstr "Чи зберігати історію переглядів."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
@@ -244,10 +244,8 @@ msgid "Hide Watched Videos"
 msgstr "Приховати короткі відео"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which you already watched."
-msgstr "Приховати відео, що вийшли сьогодні"
+msgstr "Приховати вже переглянуті відео"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
@@ -258,16 +256,12 @@ msgid "Hide videos shorter than one minute."
 msgstr "Приховати відео тривалістю менше однієї хвилини."
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Приховати короткі відео"
+msgstr "Приховати оплачені відео"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Приховати відео, що вийшли сьогодні"
+msgstr "Приховати відео, що вимагають оплати"
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
@@ -279,7 +273,7 @@ msgstr "Приховати відео, що вийшли сьогодні"
 
 #: data/resources/ui/filter_dialog.blp:42
 msgid "Custom Filters"
-msgstr "Користувальницькі фільтри"
+msgstr "Індивідуальні фільтри"
 
 #: data/resources/ui/filter_dialog.blp:43
 msgid ""
@@ -301,7 +295,7 @@ msgstr ""
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Імпортувати з YouTube"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -330,7 +324,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Зберігати історію переглядів"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
@@ -428,7 +422,7 @@ msgstr "Перейти до сторінки підписок"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Playback"
-msgstr ""
+msgstr "Відтворити"
 
 #: data/resources/ui/shortcuts.blp:65
 msgid "Play or Pause the Video"
