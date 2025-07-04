@@ -162,7 +162,7 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
         Splash::feature(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                "Want to keep your subscriptions from YouTube or NewPipe? You can import those into NewPipe.",
+                "Want to keep your subscriptions from YouTube or NewPipe? You can import those into Pipeline.",
             )
         }),
         Splash::feature(|| {
