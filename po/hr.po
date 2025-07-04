@@ -194,11 +194,11 @@ msgstr "Je li prozor postavljanja već bio prikazan."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
-msgstr "Sprema zadnju vrijednost glasnoće koja će se primijeniti pri pokretanju"
+msgstr "Sprema zadnju vrijednost glasnoće koja se primjenjuje pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last speed value to apply on startup"
-msgstr "Sprema zadnju vrijednost brzine koja će se primijeniti pri pokretanju"
+msgstr "Sprema zadnju vrijednost brzine koja se primjenjuje pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:98
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
@@ -314,12 +314,13 @@ msgstr "Ponovo učitaj pri pokretanju"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr ""
+msgstr "Prikaži iskočni tekst"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
 msgstr ""
+"Prilikom ponovnog učitavanja feeda prikazuje se nasumični iskočni tekst."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
@@ -791,32 +792,32 @@ msgstr ""
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
-msgstr ""
+msgstr "Prvi commit Pipelinea bio je prije {} dana."
 
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
-msgstr ""
+msgstr "Pokrećeš commit broj {} Pipelinea."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "Pokrećeš izdanje broj {} Pipelinea."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "Pipeline se sastoji od {} redaka Rust koda."
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
+msgstr "Pipeline se sastoji od {} redaka Blueprint UI markupa."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
-msgstr ""
+msgstr "Ovdje se može prikazati {} različitih iskočnih tekstova."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -825,6 +826,8 @@ msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
+"U prosjeku ćeš morati {} puta ponovo učitati da bi se prikazali svi iskočni "
+"tekstovi barem jednom."
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
@@ -832,6 +835,7 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
+"Pipeline je preveden na {languages} jezika od {translators} prevoditelja."
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
