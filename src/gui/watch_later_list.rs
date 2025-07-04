@@ -61,7 +61,7 @@ pub mod imp {
 
             let factory = SignalListItemFactory::new();
             factory.connect_setup(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, list_item| {
                     let list_item = list_item.downcast_ref::<gtk::ListItem>().unwrap();
@@ -85,7 +85,7 @@ pub mod imp {
                         "play-video",
                         false,
                         closure_local!(
-                            #[strong]
+                            #[weak]
                             obj,
                             move |_: VideoItem, video: Video, play_type: PlayType| {
                                 obj.emit_by_name::<()>("play-video", &[&video, &play_type]);
@@ -96,7 +96,7 @@ pub mod imp {
                         "copy-video-url",
                         false,
                         closure_local!(
-                            #[strong]
+                            #[weak]
                             obj,
                             move |_: VideoItem, video: Video| {
                                 obj.emit_by_name::<()>("copy-video-url", &[&video]);
@@ -107,7 +107,7 @@ pub mod imp {
                         "download",
                         false,
                         closure_local!(
-                            #[strong]
+                            #[weak]
                             obj,
                             move |_: VideoItem, video: Video| {
                                 obj.emit_by_name::<()>("download", &[&video]);
@@ -120,7 +120,7 @@ pub mod imp {
 
             self.list.set_single_click_activate(true);
             self.list.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |list_view, position| {
                     let model = list_view.model().expect("The model has to exist.");

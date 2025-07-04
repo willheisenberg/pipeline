@@ -295,9 +295,9 @@ impl Client {
                 if requires_avatar_update {
                     gspawn!(
                         clone!(
-                            #[strong(rename_to = s)]
+                            #[weak(rename_to = s)]
                             self,
-                            #[strong]
+                            #[weak]
                             cached,
                             async move {
                                 s.populate_avatar(&cached).await;
@@ -316,9 +316,9 @@ impl Client {
 
             gspawn!(
                 clone!(
-                    #[strong(rename_to = s)]
+                    #[weak(rename_to = s)]
                     self,
-                    #[strong]
+                    #[weak]
                     object,
                     async move {
                         s.populate_avatar(&object).await;
@@ -358,9 +358,9 @@ impl Client {
                 if requires_thumbnail_update {
                     gspawn!(
                         clone!(
-                            #[strong(rename_to = s)]
+                            #[weak(rename_to = s)]
                             self,
-                            #[strong]
+                            #[weak]
                             cached,
                             async move {
                                 s.populate_thumbnail(&cached).await;
@@ -383,9 +383,9 @@ impl Client {
 
             gspawn!(
                 clone!(
-                    #[strong(rename_to = s)]
+                    #[weak(rename_to = s)]
                     self,
-                    #[strong]
+                    #[weak]
                     object,
                     async move {
                         s.populate_thumbnail(&object).await;

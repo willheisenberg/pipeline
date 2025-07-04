@@ -51,7 +51,7 @@ impl WatchLaterStore {
                 // As the uploaded time can be inaccurate in the case of YouTube (they only say e.g. "1 day ago"), the uploaded date can vary over time in the watch later list.
                 // Add a handler to reinsert the element in the watch later list when that happens.
                 let handler = video.connect_uploaded_unix_notify(clone!(
-                    #[strong(rename_to=s)]
+                    #[weak(rename_to=s)]
                     self,
                     move |video| {
                         log::trace!("Video uploaded changed; reinserting into watch later list");

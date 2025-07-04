@@ -74,7 +74,7 @@ pub mod imp {
             let obj = self.obj();
             let action_subscribe = SimpleAction::new("subscribe", None);
             action_subscribe.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, _| {
                     if let Some(channel) = obj.channel() {

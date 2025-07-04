@@ -105,7 +105,7 @@ impl VideoPage {
             let player = imp.settings.string("player");
 
             gspawn!(clone!(
-                #[strong(rename_to = s)]
+                #[weak(rename_to = s)]
                 self,
                 async move {
                     let res = Utility::run_command_on_url(player, url).await;
@@ -234,11 +234,11 @@ pub mod imp {
 
                 // Load additional data
                 gspawn!(clone!(
-                    #[strong]
+                    #[weak]
                     obj,
-                    #[strong]
+                    #[weak]
                     client,
-                    #[strong]
+                    #[weak]
                     video,
                     async move {
                         let result = client.populate_video_information(&video.id()).await;

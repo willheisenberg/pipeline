@@ -176,7 +176,7 @@ pub mod imp {
             drag_source.connect_prepare(clone!(
                 #[weak]
                 row,
-                #[strong]
+                #[weak]
                 xy,
                 #[upgrade_or_default]
                 move |_, x, y| {
@@ -188,7 +188,7 @@ pub mod imp {
             drag_source.connect_drag_begin(clone!(
                 #[weak]
                 row,
-                #[strong]
+                #[weak]
                 xy,
                 move |_, drag| {
                     let drag_widget = ListBox::new();
@@ -397,7 +397,7 @@ pub mod imp {
 
             self.switch_watch_history_enabled
                 .connect_active_notify(clone!(
-                    #[strong]
+                    #[weak]
                     obj,
                     move |row| {
                         if !row.is_active() {

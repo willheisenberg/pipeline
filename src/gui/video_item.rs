@@ -89,7 +89,7 @@ pub mod imp {
             let obj = self.obj();
             let action_watch_later = SimpleAction::new("watch-later", None);
             action_watch_later.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, _| {
                     if let Some(video) = obj.video() {
@@ -100,7 +100,7 @@ pub mod imp {
 
             let action_play_external = SimpleAction::new("play-inverted", None);
             action_play_external.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, _| {
                     obj.emit_by_name::<()>("play-video", &[&obj.video(), &PlayType::Inverted]);
@@ -109,7 +109,7 @@ pub mod imp {
 
             let action_copy_video_url = SimpleAction::new("copy-video-url", None);
             action_copy_video_url.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, _| {
                     obj.emit_by_name::<()>("copy-video-url", &[&obj.video()]);
@@ -117,7 +117,7 @@ pub mod imp {
             ));
             let action_download = SimpleAction::new("download", None);
             action_download.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, _| {
                     obj.emit_by_name::<()>("download", &[&obj.video()]);
@@ -126,7 +126,7 @@ pub mod imp {
 
             let action_filter_out_similar = SimpleAction::new("filter-out-similar", None);
             action_filter_out_similar.connect_activate(clone!(
-                #[strong]
+                #[weak]
                 obj,
                 move |_, _| {
                     if let Some(video) = obj.video() {

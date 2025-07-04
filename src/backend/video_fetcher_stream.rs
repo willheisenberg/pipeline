@@ -49,7 +49,7 @@ impl VideoFetcherStream {
 
     pub fn load_more(&self, num_videos: usize) {
         gspawn!(clone!(
-            #[strong(rename_to = s)]
+            #[weak(rename_to = s)]
             self,
             async move { s.load_more_async(num_videos).await }
         ));
