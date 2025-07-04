@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-29 10:11+0200\n"
-"PO-Revision-Date: 2025-07-04 23:01+0000\n"
+"PO-Revision-Date: 2025-07-04 23:02+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/hr/>\n"
@@ -194,7 +194,7 @@ msgstr "Je li prozor postavljanja već bio prikazan."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
-msgstr "Sprema zadnju vrijednost glesnoće koja će se primijeniti pri pokretanju"
+msgstr "Sprema zadnju vrijednost glasnoće koja će se primijeniti pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last speed value to apply on startup"
@@ -203,6 +203,7 @@ msgstr "Sprema zadnju vrijednost brzine koja će se primijeniti pri pokretanju"
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:98
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
+"Sprema početnu adaptivnu brzinu prijenosa koja se primjenjuje pri pokretanju"
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
