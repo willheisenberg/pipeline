@@ -29,7 +29,7 @@ msgstr "Pipeline"
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr "Praćenje autora videa"
+msgstr "Prati autore videa"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
@@ -49,17 +49,17 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline ti omogućuje sljedeće:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:416
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Traži svoje omiljene kanale i pretplati se na njih."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Skupi videa svih pretplata u jedan feed."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
@@ -67,6 +67,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Filtriraj neželjene stavke iz feeda, poput kratkih videa ili videa iz jedne "
+"serije."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:422
@@ -74,11 +76,13 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Reproduciraj ta videa u ugrađenom video playeru ili s bilo kojim drugim "
+"video playerom po tvom izboru."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:424
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Preuzmi videa za gledanje bez internetske veze."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
@@ -96,6 +100,8 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Podržava YouTube i PeerTube s mogućnošću proširenja na druge platforme na "
+"zahtjev."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
 msgid "Playing a Video"
@@ -131,7 +137,7 @@ msgstr "URL piped API sučelja"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Automatski upravljaj Piped instancama."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
@@ -151,11 +157,11 @@ msgstr "Ukloni kratka videa."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Ukloni videa koja treba platiti."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Ukloni videa koji su već gledani."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
@@ -163,7 +169,7 @@ msgstr "Je li filtar aktiviran."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Da li aplikacija čuva povijest gledanih videa."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
@@ -175,12 +181,12 @@ msgstr "Da li ponovo učitati prilikom pokretanja aplikacije."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Da li reproducirati s vanjskim playerom prema standardnim postavkama."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:79
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "Da li prikazati iskočni tekst prilikom ponovnog učitavanja feeda."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
 msgid "Whether the setup window was already shown."
@@ -188,11 +194,11 @@ msgstr "Je li prozor postavljanja već bio prikazan."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
-msgstr ""
+msgstr "Sprema zadnju vrijednost glesnoće koja će se primijeniti pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last speed value to apply on startup"
-msgstr ""
+msgstr "Sprema zadnju vrijednost brzine koja će se primijeniti pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:98
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
@@ -730,7 +736,7 @@ msgstr "Ukloni video iz popisa „Gledaj kasnije”"
 
 #: src/gui/video_page.rs:319
 msgid "Add video to Watch Later"
-msgstr "Dodaj video u popis „Gledaj kasnije”"
+msgstr "Dodaj video u „Gledaj kasnije”"
 
 #: src/gui/window.rs:140
 msgid "One Error"
