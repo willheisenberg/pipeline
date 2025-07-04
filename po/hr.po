@@ -669,19 +669,19 @@ msgstr "Novi Piped API"
 #: src/gui/utility.rs:59
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr "{} milijarda"
+msgstr "{} mlrd."
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:63
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr "{} milijuna"
+msgstr "{} mil."
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:67
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr "{} tisuća"
+msgstr "{} tis."
 
 #: src/gui/utility.rs:85
 msgid "{title} uploaded by {channel} on {date}"
