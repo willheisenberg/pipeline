@@ -83,7 +83,7 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Upravljaj videima koje želiš kasnije gledati."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:428
@@ -388,7 +388,7 @@ msgstr "Stranice"
 
 #: data/resources/ui/shortcuts.blp:46
 msgid "Switch to Feed Page"
-msgstr "Idi na stranicu feedova"
+msgstr "Idi na stranicu „Feed”"
 
 #: data/resources/ui/shortcuts.blp:51
 msgid "Switch to Watch-Later Page"
@@ -396,61 +396,59 @@ msgstr "Idi na stranicu „Gledaj kasnije”"
 
 #: data/resources/ui/shortcuts.blp:56
 msgid "Switch to Subscriptions Page"
-msgstr "Idi na stranicu pretplata"
+msgstr "Idi na stranicu „Pretplate”"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Playback"
-msgstr ""
+msgstr "Reprodukcija"
 
 #: data/resources/ui/shortcuts.blp:65
 msgid "Play or Pause the Video"
-msgstr ""
+msgstr "Reproduciraj ili pauziraj video"
 
 #: data/resources/ui/shortcuts.blp:66
 msgid "Only when the video page is in focus"
-msgstr ""
+msgstr "Samo kada je stranica videa u fokusu"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Increase Speed"
-msgstr ""
+msgstr "Povećaj brzinu"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Decrease Speed"
-msgstr ""
+msgstr "Smanji brzinu"
 
 #: data/resources/ui/shortcuts.blp:81
 msgid "Increase Volume"
-msgstr ""
+msgstr "Povećaj glasnoću"
 
 #: data/resources/ui/shortcuts.blp:86
 msgid "Decrease Volume"
-msgstr ""
+msgstr "Smanji glasnoću"
 
 #: data/resources/ui/shortcuts.blp:91
 msgid "Seek Backward"
-msgstr ""
+msgstr "Premotaj unatrag"
 
 #: data/resources/ui/shortcuts.blp:92
 msgid "Or double tap (left side)"
-msgstr ""
+msgstr "Ili dodirni dvaput (lijevu stranu)"
 
 #: data/resources/ui/shortcuts.blp:97
 msgid "Seek Forward"
-msgstr ""
+msgstr "Premotaj naprijed"
 
 #: data/resources/ui/shortcuts.blp:98
 msgid "Or double tap (right side)"
-msgstr ""
+msgstr "Ili dodirni dvaput (desnu stranu)"
 
 #: data/resources/ui/shortcuts.blp:103
 msgid "Seek to Percentage"
-msgstr ""
+msgstr "Premotaj na postotak"
 
 #: data/resources/ui/shortcuts.blp:108
-#, fuzzy
-#| msgid "Toggle Filters"
 msgid "Toggle Mute"
-msgstr "Uključi/Isključi filtre"
+msgstr "Uključi/Isključi zvuk"
 
 #: data/resources/ui/shortcuts.blp:113
 msgid "Application"
@@ -473,10 +471,8 @@ msgid "Download"
 msgstr "Preuzmi"
 
 #: data/resources/ui/video_page.blp:314
-#, fuzzy
-#| msgid "No Videos"
 msgid "Copy Video Link"
-msgstr "Nema videa"
+msgstr "Kopiraj poveznicu videa"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:53
@@ -584,10 +580,8 @@ msgid "About Pipeline"
 msgstr "O Pipeline"
 
 #: src/backend/channel.rs:87
-#, fuzzy
-#| msgid "Channel"
 msgid "Unknown Channel"
-msgstr "Kanal"
+msgstr "Nepoznati kanal"
 
 #: src/backend/search_stream.rs:96
 msgid "Error searching one platform"
@@ -613,12 +607,9 @@ msgid "Failed to load channel data"
 msgstr "Neuspjelo učitavanje podataka kanala"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-#, fuzzy
-#| msgid "one subscriber"
-#| msgid_plural "{} subscribers"
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
-msgstr[0] "jedan pretplatnik"
+msgstr[0] "Jedan pretplatnik"
 msgstr[1] "{} pretplatnika"
 msgstr[2] "{} pretplatnika"
 
@@ -629,28 +620,20 @@ msgid ""
 msgstr ""
 
 #: src/gui/import_dialog.rs:61
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import YouTube Subscriptions"
-msgstr "Uvezi pretplate"
+msgstr "Uvezi YouTube pretplate"
 
 #: src/gui/import_dialog.rs:75
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing YouTube subscriptions"
-msgstr "Neuspio uvoz pretplata"
+msgstr "Greška prilikom uvoza YouTube pretplata"
 
 #: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import NewPipe Subscriptions"
-msgstr "Uvezi pretplate"
+msgstr "Uvezi NewPipe pretplate"
 
 #: src/gui/import_dialog.rs:111
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing NewPipe subscriptions"
-msgstr "Neuspio uvoz pretplata"
+msgstr "Greška prilikom uvoza NewPipe pretplata"
 
 #: src/gui/preferences_dialog.rs:274
 msgid "Automatically Manage Instances"
@@ -679,10 +662,8 @@ msgid "{}K"
 msgstr "{} tisuća"
 
 #: src/gui/utility.rs:85
-#, fuzzy
-#| msgid "Failed to load channel data"
 msgid "{title} uploaded by {channel} on {date}"
-msgstr "Neuspjelo učitavanje podataka kanala"
+msgstr "{channel} je prenio {title} {date}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:98
@@ -712,56 +693,44 @@ msgid "Remove from Watch Later"
 msgstr "Ukloni iz „Gledaj kasnije”"
 
 #: src/gui/video_item.rs:167
-#, fuzzy
-#| msgid "Play with External Player"
 msgid "Play with Internal Player"
-msgstr "Reproduciraj s eksternim playerom"
+msgstr "Reproduciraj s internim playerom"
 
 #: src/gui/video_item.rs:172
 msgid "Play with External Player"
 msgstr "Reproduciraj s eksternim playerom"
 
 #: src/gui/video_item.rs:178
-#, fuzzy
-#| msgid "No Videos"
 msgid "Copy Video URL"
-msgstr "Nema videa"
+msgstr "Kopiraj URL videa"
 
 #: src/gui/video_item.rs:189
 msgid "Filter out Similar Videos"
 msgstr ""
 
 #: src/gui/video_page.rs:103
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Failed to spawn video player"
-msgstr "Reprodukcija videa s bilo kojim playerom"
+msgstr "Neuspjelo pokretanje video playera"
 
 #: src/gui/video_page.rs:231
 msgid "Failed to populate video information"
 msgstr "Neuspjelo popunjavanje podataka videa"
 
 #: src/gui/video_page.rs:242
-#, fuzzy
-#| msgid "Failed to add subscription"
 msgid "Failed to fetch channel information"
-msgstr "Neuspjelo dodavanje pretplate"
+msgstr "Neuspjelo dohvaćanje podataka kanala"
 
 #: src/gui/video_page.rs:266
 msgid "Uploaded {}"
 msgstr "Prenešeno {}"
 
 #: src/gui/video_page.rs:317
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove video from Watch Later"
-msgstr "Ukloni iz „Gledaj kasnije”"
+msgstr "Ukloni video iz popisa „Gledaj kasnije”"
 
 #: src/gui/video_page.rs:319
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Add video to Watch Later"
-msgstr "Ukloni iz „Gledaj kasnije”"
+msgstr "Dodaj video u popis „Gledaj kasnije”"
 
 #: src/gui/window.rs:140
 msgid "One Error"
@@ -771,38 +740,28 @@ msgstr[1] "{} greške"
 msgstr[2] "{} greški"
 
 #: src/gui/window.rs:156 src/gui/window.rs:290 src/gui/window.rs:301
-#, fuzzy
-#| msgid "Sidebar"
 msgid "Hide Sidebar"
-msgstr "Bočna traka"
+msgstr "Sakrij bočnu traku"
 
 #: src/gui/window.rs:158
-#, fuzzy
-#| msgid "Sidebar"
 msgid "Show Sidebar"
-msgstr "Bočna traka"
+msgstr "Prikaži bočnu traku"
 
 #: src/gui/window.rs:492
 msgid "Copied URL"
-msgstr ""
+msgstr "URL je kopiran"
 
 #: src/gui/window.rs:518
-#, fuzzy
-#| msgid "Download"
 msgid "Started Download"
-msgstr "Preuzmi"
+msgstr "Preuzimanje je započelo"
 
 #: src/gui/window.rs:525
-#, fuzzy
-#| msgid "Play videos with any video player"
 msgid "Failed to spawn video downloader"
-msgstr "Reprodukcija videa s bilo kojim playerom"
+msgstr "Neuspjelo pokretanje preuzimača videa"
 
 #: src/gui/window.rs:530
-#, fuzzy
-#| msgid "Download"
 msgid "Finished Download"
-msgstr "Preuzmi"
+msgstr "Preuzimanje je završeno"
 
 #: src/gui/window.rs:811
 msgid "Failed to set up application"
@@ -811,7 +770,7 @@ msgstr "Neuspjelo postavljanje aplikacije"
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "Pipeline se nekada zvao Tubefeeder."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -819,6 +778,8 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
+"Pipeline je izgrađen za mobilne Linux uređaje poput PinePhonea. Da radi na "
+"stolnim računalima je samo sretna nuspojava."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
