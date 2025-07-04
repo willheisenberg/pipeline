@@ -291,10 +291,13 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Za uvoz pretplata s YouTubea, izvezi svoje pretplate kao CSV datoteku iz <a "
+"href=\"https://takeout.google.com/settings/takeout/downloads\">Google "
+"Takeouta</a>. Nakon toga odaberi preuzetu datoteku za uvoz u Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Uvezi s YouTubea"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -302,10 +305,12 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Za uvoz pretplata s NewPipea, izvezi ih u JSON datoteku. Nakon toga odaberi "
+"preuzetu datoteku za uvoz u Pipeline."
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Uvoz s NewPipea"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -835,7 +840,7 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
-"Pipeline je preveden na {languages} jezika od {translators} prevoditelja."
+"Pipeline je preveden na {languages} jezika od {translators} prevoditelja"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
@@ -843,6 +848,8 @@ msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
+"Pomogni prevesti Pipeline koristeći <a href="
+"\"https://hosted.weblate.org/engage/schmiddi-on-mobile/\">Weblate</a>."
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
@@ -850,6 +857,8 @@ msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
+"Izvorni kod Pipelinea se nalazi na platformi <a href="
+"\"https://gitlab.com/schmiddi-on-mobile/pipeline\">GitLab</a>."
 
 #: src/splashes.rs:101
 #, c-format
@@ -858,6 +867,8 @@ msgid ""
 "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
 "room</a> where you can come and talk with us."
 msgstr ""
+"Imamo <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix sobu</"
+"a> gdje nam se možeš pridružiti i s nama razgovarati."
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
@@ -865,6 +876,8 @@ msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
+"Pipeline ima <a href=\"https://mobile.schmidhuberj.de/pipeline\">web "
+"stranicu</a>."
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
@@ -872,6 +885,8 @@ msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/de.schmidhuberj."
 "tubefeeder\">Flathub</a>."
 msgstr ""
+"Preuzmi Pipeline na <a href="
+"\"https://flathub.org/apps/de.schmidhuberj.tubefeeder\">Flathubu</a>."
 
 #: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
@@ -879,12 +894,16 @@ msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
+"Koristimo <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> kao "
+"video player."
 
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
+"Koristimo <a href=\"https://piped.video/\">Piped</a> za dohvaćanje podataka "
+"od YouTubea."
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
@@ -893,6 +912,9 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
+"Tvorac Pipelinea je također izradio i druge aplikacije, npr. <a href="
+"\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> i <a href="
+"\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -901,6 +923,10 @@ msgid ""
 "to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/"
 "docs/self-hosting/\">hosting Piped</a> and making it available for everyone."
 msgstr ""
+"Što više javnih Piped instanci postoji, Pipeline će moći brže dohvatiti "
+"tvoje pretplate. Stoga razmisli o <a href="
+"\"https://docs.piped.video/docs/self-hosting/\">vlastitom hostingu Pipeda</"
+"a> i učiniti ga dostupnim svima."
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -908,6 +934,8 @@ msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
+"Nijedna životinja nije patila tijekom razvoja ove aplikacije. Umjesto toga "
+"su dvije mačke bile mažene."
 
 #: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
@@ -924,19 +952,21 @@ msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
+"Vidiš nešto što ti se ne sviđa? Skrij videa iz svog feeda na temelju naslova "
+"i osobe koja ih je prenijela."
 
 #: src/splashes.rs:154
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters in the primary menu."
-msgstr ""
+msgstr "Gledana videa možeš sakriti pomoću filtara u glavnom izborniku."
 
 #: src/splashes.rs:159
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
-msgstr ""
+msgstr "Filtre u feedu možeš brzo uključiti i isključiti u glavnom izborniku."
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
@@ -944,6 +974,7 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into NewPipe."
 msgstr ""
+"Želiš zadržati svoje pretplate s YouTubea ili NewPipea? Uvezi ih u NewPipe."
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
@@ -952,13 +983,16 @@ msgid ""
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
 msgstr ""
+"Želiš koristiti vlastiti video player umjesto ugrađenog? Vanjskim video "
+"playerom možeš upravljati u postavkama i reći Pipelineu da ga standardno "
+"koristi."
 
 #: src/splashes.rs:177
 msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
-msgstr ""
+msgstr "Želiš zadržati gledani video? Preuzmi ga izravno sa stranice videa."
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
@@ -966,6 +1000,8 @@ msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
+"Želiš dijeliti video? Kopiraj njegov URL u međuspremnik izravno sa stranice "
+"videa."
 
 #: src/splashes.rs:189
 msgctxt "Displayed as a splash text"
@@ -973,12 +1009,13 @@ msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
+"Imaš hosting za vlastitu Piped instancu? Postavi je u postavkama Pipelinea."
 
 #: src/splashes.rs:196
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
-msgstr ""
+msgstr "Ne zanimaju te iskočni tekstovi? Deaktiviraj ih u postavkama."
 
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
@@ -986,6 +1023,8 @@ msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
+"YouTube ti se više ne sviđa? Pipeline radi i s <a href="
+"\"https://joinpeertube.org\">PeerTubeom</a>."
 
 #: src/splashes.rs:208
 msgctxt "Displayed as a splash text"
@@ -993,6 +1032,8 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
+"Nešto tražiš? Pipeline ti pri tome može pomoći i tražiti kanale i videa na "
+"YouTubeu i Peertubeu."
 
 #: src/splashes.rs:223
 #, c-format
@@ -1001,17 +1042,19 @@ msgid ""
 "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
+"Imaš ideja za daljnje iskočne tekstove? Javi nam na <a href="
+"\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrixu</a>."
 
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
-msgstr ""
+msgstr "Prilično je sigurno da će {year}. biti godina Linux desktopa."
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:235
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
-msgstr ""
+msgstr "Usput rečeno, mogu se koristiti na Archu."
 
 #: src/splashes.rs:253
 msgid "Did you know?"
