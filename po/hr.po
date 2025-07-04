@@ -310,7 +310,7 @@ msgstr ""
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr "Uvoz s NewPipea"
+msgstr "Uvezi s NewPipea"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -329,7 +329,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Sačuvaj povijest gledanja"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
@@ -361,6 +361,13 @@ msgid ""
 "github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\">Instances page</a>."
 msgstr ""
+"Piped instance koje će Pipeline koristiti za dohvaćanje YouTube videa. "
+"Pipeline može automatski održavati ovaj popis i aktualizirati ga pri svakom "
+"pokretanju. Popis možeš mijenjati ako imaš vlastite Piped instance koje "
+"želiš koristiti. Zahtjevi će se jednako dijeliti između svih navedenih "
+"instanci. Za potpuni popis javnih API-ja pogledaj <a href=\"https://"
+"github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
+"index.md\">stranicu instanci</a>."
 
 #: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
@@ -631,6 +638,8 @@ msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"Ovaj filtar ne radi jer je spremanje povijesti gledanja deaktivirano. Za "
+"korištenje ovog filtra aktiviraj tu postavku."
 
 #: src/gui/import_dialog.rs:61
 msgid "Import YouTube Subscriptions"
@@ -650,17 +659,17 @@ msgstr "Greška prilikom uvoza NewPipe pretplata"
 
 #: src/gui/preferences_dialog.rs:274
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "Automatski upravljaj instancama"
 
 #: src/gui/preferences_dialog.rs:294
 msgid "New Piped API"
-msgstr "Novo Piped API sučelje"
+msgstr "Novi Piped API"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:59
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr "{} bilijuna"
+msgstr "{} milijarda"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:63
@@ -699,7 +708,7 @@ msgstr "%a, %d. %m."
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:108
 msgid "%Y-%m-%d"
-msgstr "%Y-%m-%d"
+msgstr "%d. %m. %Y."
 
 #: src/gui/video_item.rs:155
 msgid "Remove from Watch Later"
@@ -719,7 +728,7 @@ msgstr "Kopiraj URL videa"
 
 #: src/gui/video_item.rs:189
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Filtriraj slična videa"
 
 #: src/gui/video_page.rs:103
 msgid "Failed to spawn video player"
@@ -974,7 +983,7 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into NewPipe."
 msgstr ""
-"Želiš zadržati svoje pretplate s YouTubea ili NewPipea? Uvezi ih u NewPipe."
+"Želiš sačuvati svoje pretplate s YouTubea ili NewPipea? Uvezi ih u NewPipe."
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
@@ -992,7 +1001,7 @@ msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
-msgstr "Želiš zadržati gledani video? Preuzmi ga izravno sa stranice videa."
+msgstr "Želiš sačuvati gledani video? Preuzmi ga izravno sa stranice videa."
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
@@ -1058,15 +1067,15 @@ msgstr "Usput rečeno, mogu se koristiti na Archu."
 
 #: src/splashes.rs:253
 msgid "Did you know?"
-msgstr ""
+msgstr "Je li ti već poznato?"
 
 #: src/splashes.rs:254
 msgid "Feature Spotlight:"
-msgstr ""
+msgstr "Pregled funkcija:"
 
 #: src/splashes.rs:255
 msgid "Also try:"
-msgstr ""
+msgstr "Također isprobaj:"
 
 #~ msgid "Video Title"
 #~ msgstr "Naslov videa"
