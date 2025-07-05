@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-29 10:11+0200\n"
-"PO-Revision-Date: 2025-03-07 00:19+0000\n"
-"Last-Translator: luke <cont-misc.xm2mj@aleeas.com>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/fr/>\n"
+"PO-Revision-Date: 2025-07-06 03:55+0000\n"
+"Last-Translator: Paul Athanase <2paul.athanase@gmail.com>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.10.3-dev\n"
+"X-Generator: Weblate 5.13-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -156,11 +156,11 @@ msgstr "Retirer les vidéos courtes."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Supprimer les vidéos qui requièrent un paiement."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Supprimer les vidéos qui ont déjà été vues."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
@@ -188,10 +188,8 @@ msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
-msgstr "Indique si le filtre est activé."
+msgstr "Indique si la fenêtre de configuration a déjà été montrée."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
@@ -242,10 +240,8 @@ msgid "General Filters"
 msgstr "Filtres généraux"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Watched Videos"
-msgstr "Masquer les vidéos courtes"
+msgstr "Masquer les vidéos vues."
 
 #: data/resources/ui/filter_dialog.blp:22
 #, fuzzy
