@@ -241,13 +241,11 @@ msgstr "Filtres généraux"
 
 #: data/resources/ui/filter_dialog.blp:21
 msgid "Hide Watched Videos"
-msgstr "Masquer les vidéos vues."
+msgstr "Masquer les vidéos vues"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which you already watched."
-msgstr "Masquera les vidéos sorties aujourd’hui"
+msgstr "Masquer les vidéos que vous avez déjà vues."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
@@ -258,16 +256,12 @@ msgid "Hide videos shorter than one minute."
 msgstr "Masquera toutes les vidéos durant moins d’une minute."
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Masquer les vidéos courtes"
+msgstr "Masquer les vidéos payantes"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Masquera les vidéos sorties aujourd’hui"
+msgstr "Masquer les vidéos qui requièrent un paiement."
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
@@ -300,10 +294,14 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Pour importer des abonnements depuis Youtube, vous devez exporter vos "
+"abonnements en tant que CSV depuis <a href="
+"\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</"
+"a>. Ensuite, sélectionner le fichier téléchargé et importez le dans Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Importer depuis Youtube"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -311,6 +309,9 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Pour importer des abonnements depuis NewPipe, vous devez exporter vos "
+"abonnements en tant que fichier JSON. Ensuite, sélectionnez le fichier "
+"téléchargé et importez-le dans Pipeline."
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
