@@ -151,6 +151,7 @@ Adw.ViewStack main_stack {
       Gtk.Box {
         $TFVideoList video_list {
           client: bind template.client;
+          compact: bind template.breakpoint_collapsed;
           visible: bind $not(video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
           play-video => $play_video() swapped;
           copy-video-url => $copy_video_url() swapped;
@@ -226,6 +227,7 @@ Adw.ViewStack main_stack {
 
       $TFSearchList search_list {
         client: bind template.client;
+        compact: bind template.breakpoint_collapsed;
         visible: bind $not(search_list.model as <$TFSearchStream>.is-empty) as <bool>;
         play-video => $play_video() swapped;
         copy-video-url => $copy_video_url() swapped;
@@ -264,6 +266,7 @@ Adw.ViewStack main_stack {
         visible: bind $not(template.client as <$TFClient>.watch-later-store as <$TFWatchLaterStore>.is-empty) as <bool>;
         client: bind template.client;
         model: bind template.client as <$TFClient>.watch-later-store;
+        compact: bind template.breakpoint_collapsed;
         play-video => $play_video() swapped;
         copy-video-url => $copy_video_url() swapped;
         download => $download() swapped;
@@ -295,6 +298,7 @@ Adw.ViewStack main_stack {
 
       $TFSubscriptionsList subscription_list {
         visible: bind $not(template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty) as <bool>;
+        compact: bind template.breakpoint_collapsed;
         client: bind template.client;
         model: bind template.client as <$TFClient>.subscriptions-store;
         display-channel => $display_channel() swapped;

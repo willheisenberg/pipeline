@@ -20,6 +20,7 @@ pub mod imp {
     use gtk::GridView;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
+    use std::cell::Cell;
     use std::cell::RefCell;
     use std::sync::LazyLock;
 
@@ -43,6 +44,8 @@ pub mod imp {
         model: RefCell<Option<WatchLaterStore>>,
         #[property(get, set, nullable)]
         selected: RefCell<Option<Video>>,
+        #[property(get, set)]
+        compact: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -73,6 +76,8 @@ pub mod imp {
                         .bind(&video_item, "video", Widget::NONE);
                     obj.property_expression("client")
                         .bind(&video_item, "client", Widget::NONE);
+                    obj.property_expression("compact")
+                        .bind(&video_item, "compact", Widget::NONE);
                     video_item
                         .property_expression("video")
                         .chain_closure::<Option<String>>(closure!(

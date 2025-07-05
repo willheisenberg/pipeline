@@ -21,6 +21,7 @@ impl ChannelItem {
 }
 
 pub mod imp {
+    use std::cell::Cell;
     use std::cell::RefCell;
 
     use gdk::gio;
@@ -48,6 +49,8 @@ pub mod imp {
 
         #[property(get, set)]
         channel: RefCell<Option<Channel>>,
+        #[property(get, set)]
+        compact: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,

@@ -92,6 +92,7 @@ pub mod imp {
     use gtk::PositionType;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
+    use std::cell::Cell;
     use std::cell::RefCell;
     use std::sync::LazyLock;
 
@@ -121,6 +122,8 @@ pub mod imp {
         model: RefCell<Option<SearchStream>>,
         #[property(get, set, nullable)]
         selected: RefCell<Option<Video>>,
+        #[property(get, set)]
+        compact: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -176,6 +179,8 @@ pub mod imp {
                         .bind(&item, "item", Widget::NONE);
                     obj.property_expression("client")
                         .bind(&item, "client", Widget::NONE);
+                    obj.property_expression("compact")
+                        .bind(&item, "compact", Widget::NONE);
                     item.property_expression("item")
                         .chain_closure::<Option<String>>(closure!(
                             |_: Option<Object>, item: Option<SearchItem>| {
