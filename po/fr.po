@@ -650,27 +650,23 @@ msgstr ""
 
 #: src/gui/import_dialog.rs:61
 msgid "Import YouTube Subscriptions"
-msgstr "Importer des abonnements Youtube"
+msgstr "Importer des abonnements YouTube"
 
 #: src/gui/import_dialog.rs:75
 msgid "Error importing YouTube subscriptions"
 msgstr "Échec de l’importation des abonnements YouTube"
 
 #: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import NewPipe Subscriptions"
-msgstr "Importer des abonnements"
+msgstr "Importer des abonnements NewPipe"
 
 #: src/gui/import_dialog.rs:111
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing NewPipe subscriptions"
-msgstr "Échec de l’importation des abonnements"
+msgstr "Échec de l’importation des abonnements NewPipe"
 
 #: src/gui/preferences_dialog.rs:274
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "Instances Gérée Automatiquement"
 
 #: src/gui/preferences_dialog.rs:294
 msgid "New Piped API"
@@ -739,7 +735,7 @@ msgstr "Copier l’URL de la vidéo"
 
 #: src/gui/video_item.rs:189
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Filtrer les Vidéos Similaires"
 
 #: src/gui/video_page.rs:103
 msgid "Failed to spawn video player"
