@@ -441,7 +441,7 @@ msgstr "Uniquement lorsque la page de la vidéo est focalisée"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Increase Speed"
-msgstr "Accélérer"
+msgstr "Augmenter la vitesse"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Decrease Speed"
@@ -449,11 +449,11 @@ msgstr "Réduire la vitesse"
 
 #: data/resources/ui/shortcuts.blp:81
 msgid "Increase Volume"
-msgstr ""
+msgstr "Augmenter le volume"
 
 #: data/resources/ui/shortcuts.blp:86
 msgid "Decrease Volume"
-msgstr ""
+msgstr "Baisser le volume"
 
 #: data/resources/ui/shortcuts.blp:91
 msgid "Seek Backward"
@@ -476,10 +476,8 @@ msgid "Seek to Percentage"
 msgstr ""
 
 #: data/resources/ui/shortcuts.blp:108
-#, fuzzy
-#| msgid "Toggle Filters"
 msgid "Toggle Mute"
-msgstr "Activer les filtres"
+msgstr "Activer/désactiver le mode muet"
 
 #: data/resources/ui/shortcuts.blp:113
 msgid "Application"
@@ -502,10 +500,8 @@ msgid "Download"
 msgstr "Télécharger"
 
 #: data/resources/ui/video_page.blp:314
-#, fuzzy
-#| msgid "Copy Video URL"
 msgid "Copy Video Link"
-msgstr "Copier l’URL de la vidéo"
+msgstr "Copier le lien de la vidéo"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:53
@@ -639,31 +635,26 @@ msgid "Failed to load channel data"
 msgstr "Échec du chargement des données de la chaîne"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-#, fuzzy
-#| msgid "one subscriber"
-#| msgid_plural "{} subscribers"
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
-msgstr[0] "un abonné"
-msgstr[1] "{} abonnés"
+msgstr[0] "Un Abonné"
+msgstr[1] "{} Abonnés"
 
 #: src/gui/filter_dialog.rs:91
 msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"Ce filtre est désactivé car vous ne souhaitez pas enregistrer votre "
+"historique de visionnage. Activez cette option pour activer ce filtre."
 
 #: src/gui/import_dialog.rs:61
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import YouTube Subscriptions"
-msgstr "Importer des abonnements"
+msgstr "Importer des abonnements Youtube"
 
 #: src/gui/import_dialog.rs:75
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing YouTube subscriptions"
-msgstr "Échec de l’importation des abonnements"
+msgstr "Échec de l’importation des abonnements YouTube"
 
 #: src/gui/import_dialog.rs:97
 #, fuzzy
