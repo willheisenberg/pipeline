@@ -297,7 +297,7 @@ msgstr ""
 "Pour importer des abonnements depuis Youtube, vous devez exporter vos "
 "abonnements en tant que CSV depuis <a href="
 "\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</"
-"a>. Ensuite, sélectionner le fichier téléchargé et importez le dans Pipeline."
+"a>. Ensuite, sélectionnez le fichier téléchargé et importez-le dans Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
@@ -315,7 +315,7 @@ msgstr ""
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Importer dans NewPipe"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -333,7 +333,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Garder l'historique de visionnage"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
@@ -352,10 +352,8 @@ msgid "External Video Downloader"
 msgstr "Téléchargeur vidéo externe"
 
 #: data/resources/ui/preferences_dialog.blp:61
-#, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
-msgstr "Préférences"
+msgstr "Préférences Piped"
 
 #: data/resources/ui/preferences_dialog.blp:62
 #, fuzzy
@@ -431,7 +429,7 @@ msgstr "Basculer vers la page des abonnements"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Playback"
-msgstr ""
+msgstr "Lecture"
 
 #: data/resources/ui/shortcuts.blp:65
 msgid "Play or Pause the Video"
@@ -443,11 +441,11 @@ msgstr "Uniquement lorsque la page de la vidéo est focalisée"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Increase Speed"
-msgstr ""
+msgstr "Accélérer"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Decrease Speed"
-msgstr ""
+msgstr "Réduire la vitesse"
 
 #: data/resources/ui/shortcuts.blp:81
 msgid "Increase Volume"
