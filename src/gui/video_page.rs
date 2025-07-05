@@ -169,7 +169,6 @@ pub mod imp {
     use gtk::Shortcut;
     use gtk::ShortcutController;
     use gtk::ShortcutTrigger;
-    use once_cell::sync::Lazy;
 
     use crate::backend::Channel;
     use crate::backend::Client;
@@ -495,7 +494,7 @@ pub mod imp {
         }
 
         fn signals() -> &'static [Signal] {
-            static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
+            static SIGNALS: std::sync::LazyLock<Vec<Signal>> = std::sync::LazyLock::new(|| {
                 vec![
                     Signal::builder("display-channel")
                         .param_types([Channel::static_type()])

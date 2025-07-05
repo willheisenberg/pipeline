@@ -92,8 +92,8 @@ pub mod imp {
     use gtk::PositionType;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
-    use once_cell::sync::Lazy;
     use std::cell::RefCell;
+    use std::sync::LazyLock;
 
     use gtk::CompositeTemplate;
 
@@ -291,7 +291,7 @@ pub mod imp {
         }
 
         fn signals() -> &'static [Signal] {
-            static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
+            static SIGNALS: LazyLock<Vec<Signal>> = LazyLock::new(|| {
                 vec![
                     Signal::builder("play-video")
                         .param_types([Video::static_type(), PlayType::static_type()])

@@ -30,7 +30,7 @@ pub mod imp {
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
     use gtk::CompositeTemplate;
-    use once_cell::sync::Lazy;
+    use std::sync::LazyLock;
 
     use crate::backend::Client;
     use crate::backend::PlayType;
@@ -86,7 +86,7 @@ pub mod imp {
     #[glib::derived_properties]
     impl ObjectImpl for SearchListItem {
         fn signals() -> &'static [Signal] {
-            static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| {
+            static SIGNALS: LazyLock<Vec<Signal>> = LazyLock::new(|| {
                 vec![
                     Signal::builder("play-video")
                         .param_types([Video::static_type(), PlayType::static_type()])
