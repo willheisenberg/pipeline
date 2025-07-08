@@ -81,17 +81,14 @@ pub mod imp {
         pub(super) fn setup(&self) {
             let obj = self.obj();
 
-            self.list.set_activate_on_single_click(true);
             self.list.connect_row_activated(clone!(
                 #[strong]
                 obj,
                 move |_list_view, row| {
                     let subscription_item = row
-                        .child()
-                        .and_dynamic_cast::<SubscriptionItem>()
-                        .expect("Row of subscription list to contain subscription items");
+                        .dynamic_cast_ref::<SubscriptionItem>()
+                        .expect("Row of subscription list to be a subscription item");
                     let channel = subscription_item.channel();
-
                     obj.emit_by_name::<()>("display-channel", &[&channel]);
                 }
             ));
