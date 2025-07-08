@@ -14,8 +14,7 @@ pub mod imp {
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
-    use gtk::GridView;
-    use gtk::SignalListItemFactory;
+    use gtk::ListBox;
     use gtk::Widget;
     use std::cell::Cell;
     use std::cell::RefCell;
@@ -26,14 +25,14 @@ pub mod imp {
     use crate::backend::Channel;
     use crate::backend::Client;
     use crate::backend::SubscriptionsStore;
-    use crate::gui::channel_item::ChannelItem;
+    use crate::gui::subscription_item::SubscriptionItem;
 
     #[derive(CompositeTemplate, Properties, Default)]
     #[template(resource = "/ui/subscriptions_list.ui")]
     #[properties(wrapper_type = super::SubscriptionsList)]
     pub struct SubscriptionsList {
         #[template_child]
-        list: TemplateChild<GridView>,
+        list: TemplateChild<ListBox>,
 
         #[property(get, set = Self::set_model)]
         model: RefCell<Option<SubscriptionsStore>>,
@@ -48,49 +47,48 @@ pub mod imp {
 
     impl SubscriptionsList {
         fn set_model(&self, model: SubscriptionsStore) {
-            self.obj()
-                .property_expression("selected")
+            let obj = self.obj();
+            obj.property_expression("selected")
                 .bind(&model, "selected", Widget::NONE);
-            self.model.borrow_mut().replace(model);
+
+            self.list.bind_model(
+                Some(&model),
+                clone!(
+                    #[strong]
+                    obj,
+                    move |channel| {
+                        let channel = channel
+                            .dynamic_cast_ref::<Channel>()
+                            .expect("SubscriptionsStore to only contain channels");
+                        let subscription_item = SubscriptionItem::new();
+                        subscription_item.set_channel(channel);
+                        obj.property_expression("client").bind(
+                            &subscription_item,
+                            "client",
+                            Widget::NONE,
+                        );
+                        obj.property_expression("compact").bind(
+                            &subscription_item,
+                            "compact",
+                            Widget::NONE,
+                        );
+                        subscription_item.into()
+                    }
+                ),
+            );
         }
 
         pub(super) fn setup(&self) {
             let obj = self.obj();
 
-            let factory = SignalListItemFactory::new();
-            factory.connect_setup(clone!(
-                #[weak]
+            self.list.connect_row_activated(clone!(
+                #[strong]
                 obj,
-                move |_, list_item| {
-                    let list_item = list_item.downcast_ref::<gtk::ListItem>().unwrap();
-                    let channel_item = ChannelItem::new();
-                    list_item.set_child(Some(&channel_item));
-
-                    list_item.property_expression("item").bind(
-                        &channel_item,
-                        "channel",
-                        Widget::NONE,
-                    );
-                    obj.property_expression("client")
-                        .bind(&channel_item, "client", Widget::NONE);
-                    obj.property_expression("compact")
-                        .bind(&channel_item, "compact", Widget::NONE);
-                }
-            ));
-            self.list.set_factory(Some(&factory));
-
-            self.list.set_single_click_activate(true);
-            self.list.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |list_view, position| {
-                    let model = list_view.model().expect("The model has to exist.");
-                    let channel = model
-                        .item(position)
-                        .expect("The item has to exist.")
-                        .downcast::<Channel>()
-                        .expect("The item has to be an `Channel`.");
-
+                move |_list_view, row| {
+                    let subscription_item = row
+                        .dynamic_cast_ref::<SubscriptionItem>()
+                        .expect("Row of subscription list to be a subscription item");
+                    let channel = subscription_item.channel();
                     obj.emit_by_name::<()>("display-channel", &[&channel]);
                 }
             ));

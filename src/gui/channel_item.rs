@@ -64,15 +64,6 @@ pub mod imp {
             self.popover_menu.popup();
         }
 
-        #[template_callback(function)]
-        fn format_platform(platform: &str) -> &str {
-            match platform {
-                "youtube" => "YouTube",
-                "peertube" => "Peertube",
-                _ => "",
-            }
-        }
-
         fn setup_actions(&self) {
             let obj = self.obj();
             let action_subscribe = SimpleAction::new("subscribe", None);

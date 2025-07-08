@@ -10,19 +10,24 @@ template $TFSubscriptionsList: Adw.Bin {
   ScrolledWindow {
     hscrollbar-policy: never;
 
-    GridView list {
-      styles [
-        "background-view",
-        "padded-grid",
-      ]
+    Adw.Clamp {
+      maximum-size: 550;
 
-      max-columns: 7;
-      vexpand: true;
-      valign: fill;
-      hexpand: true;
-      halign: fill;
-      tab-behavior: item;
-      model: bind template.model;
+      ListBox list {
+        styles [
+          "boxed-list",
+        ]
+
+        margin-top: 24;
+        margin-bottom: 24;
+        margin-start: 12;
+        margin-end: 12;
+        vexpand: true;
+        valign: start;
+        hexpand: true;
+        halign: fill;
+        tab-behavior: item;
+      }
     }
   }
 }
