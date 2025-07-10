@@ -297,13 +297,12 @@ msgid ""
 msgstr ""
 "Para importar suscripciones de YouTube, se deben exportar las suscripciones "
 "en formato CSV de <a href="
-"\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</a>."
-"\n"
-"Despues, seleccione el archivo descargado para importarlo a Pipeline."
+"\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</"
+"a>. Despues, seleccione el archivo descargado para importarlo a Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Importar de YouTube"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -311,6 +310,9 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Para importar suscripciones de NewPipe, es necesario exportar las "
+"suscripciones a un archivo JSON. Despues, seleccionar el archivo descargado "
+"para importarlo a Pipeline"
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
