@@ -156,11 +156,11 @@ msgstr "Eliminar los vídeos cortos."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr "Eliminar videos que requiren pago"
+msgstr "Eliminar videos que requiren pago."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Eliminar videos vistos anteriormente."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
@@ -168,7 +168,7 @@ msgstr "Si el filtro está activado."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Si la aplicación debe guardar un historial de videos."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
@@ -186,13 +186,11 @@ msgstr ""
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:79
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "Si se debe mostrar el texto inicial al recargar el feed."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
-msgstr "Si el filtro está activado."
+msgstr "Si la ventana de configuración inicial ya ha sido mostrada."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
@@ -243,16 +241,12 @@ msgid "General Filters"
 msgstr "Filtros generales"
 
 #: data/resources/ui/filter_dialog.blp:21
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Watched Videos"
-msgstr "Ocultar vídeos cortos"
+msgstr "Ocultar vídeos vistos"
 
 #: data/resources/ui/filter_dialog.blp:22
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which you already watched."
-msgstr "Oculta videos publicados hoy"
+msgstr "Oculta videos ya vistos."
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "Hide Short Videos"
@@ -263,16 +257,12 @@ msgid "Hide videos shorter than one minute."
 msgstr "Ocultar vídeos de menos de 1 minuto de duración."
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
-msgstr "Ocultar vídeos cortos"
+msgstr "Ocultar vídeos de paga"
 
 #: data/resources/ui/filter_dialog.blp:32
-#, fuzzy
-#| msgid "Hide videos which came out today"
 msgid "Hide videos which require a payment."
-msgstr "Oculta videos publicados hoy"
+msgstr "Oculta videos que requieren pago."
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide Videos from Today"
@@ -305,6 +295,11 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Para importar suscripciones de YouTube, se deben exportar las suscripciones "
+"en formato CSV de <a href="
+"\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</a>."
+"\n"
+"Despues, seleccione el archivo descargado para importarlo a Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
