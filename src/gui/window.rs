@@ -485,6 +485,31 @@ pub mod imp {
             );
         }
 
+        #[template_callback]
+        fn show_unsubscribe_toast(&self, channel: Channel) {
+            let obj = self.obj();
+
+            let toast_title = gettextrs::gettext("Unsubscribed from {channel}")
+                .replace("{channel}", &channel.name());
+
+            let toast = Toast::builder()
+                .title(toast_title)
+                .button_label(gettextrs::gettext("Undo"))
+                .build();
+
+            toast.connect_button_clicked(clone!(
+                #[weak]
+                channel,
+                #[weak]
+                obj,
+                move |_| {
+                    obj.client().toggle_subscription(channel);
+                }
+            ));
+
+            self.toast_overlay.add_toast(toast);
+        }
+
         fn visible_video_page(&self) -> Option<VideoPage> {
             let page = self.main_navigation.visible_page();
             let child = page.and_then(|p| p.child());

@@ -8,6 +8,7 @@ gtk::glib::wrapper! {
 pub mod imp {
     use adw::subclass::bin::BinImpl;
     use glib::clone;
+    use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
     use glib::Properties;
@@ -62,6 +63,17 @@ pub mod imp {
                             .expect("SubscriptionsStore to only contain channels");
                         let subscription_item = SubscriptionItem::new();
                         subscription_item.set_channel(channel);
+                        subscription_item.connect_closure(
+                            "show-unsubscribe-toast",
+                            false,
+                            closure_local!(
+                                #[weak]
+                                obj,
+                                move |_: SubscriptionItem, channel: Channel| {
+                                    obj.emit_by_name::<()>("show-unsubscribe-toast", &[&channel]);
+                                }
+                            ),
+                        );
                         obj.property_expression("client").bind(
                             &subscription_item,
                             "client",
@@ -119,9 +131,14 @@ pub mod imp {
 
         fn signals() -> &'static [Signal] {
             static SIGNALS: LazyLock<Vec<Signal>> = LazyLock::new(|| {
-                vec![Signal::builder("display-channel")
-                    .param_types([Channel::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("display-channel")
+                        .param_types([Channel::static_type()])
+                        .build(),
+                    Signal::builder("show-unsubscribe-toast")
+                        .param_types([Channel::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }

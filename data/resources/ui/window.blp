@@ -302,6 +302,7 @@ Adw.ViewStack main_stack {
         client: bind template.client;
         model: bind template.client as <$TFClient>.subscriptions-store;
         display-channel => $display_channel() swapped;
+        show-unsubscribe-toast => $show_unsubscribe_toast() swapped;
       }
     };
   }

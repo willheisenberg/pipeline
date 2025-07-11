@@ -22,6 +22,7 @@ impl SubscriptionItem {
 pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
+    use std::sync::LazyLock;
 
     use adw::subclass::action_row::ActionRowImpl;
     use adw::subclass::preferences_row::PreferencesRowImpl;
@@ -29,6 +30,7 @@ pub mod imp {
     use gdk::gio::SimpleActionGroup;
     use glib::clone;
     use glib::subclass::InitializingObject;
+    use glib::subclass::Signal;
     use glib::Properties;
     use gtk::glib;
     use gtk::prelude::*;
@@ -56,14 +58,14 @@ pub mod imp {
     impl SubscriptionItem {
         fn setup_actions(&self) {
             let obj = self.obj();
-            let action_subscribe = SimpleAction::new("unsubscribe", None);
-            action_subscribe.connect_activate(clone!(
+            let action_unsubscribe_and_show_toast =
+                SimpleAction::new("unsubscribe-and-show-toast", None);
+            action_unsubscribe_and_show_toast.connect_activate(clone!(
                 #[strong]
                 obj,
                 move |_, _| {
                     if let Some(channel) = obj.channel() {
-                        // TODO This should unsubscribe and also remove the SubscriptionItem from the page
-                        // TODO Ideally, it would also spawn a toast to let the user undo
+                        obj.emit_by_name::<()>("show-unsubscribe-toast", &[&channel]);
                         obj.client().toggle_subscription(channel);
                     }
                 }
@@ -71,7 +73,7 @@ pub mod imp {
 
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("subscription-item", Some(&actions));
-            actions.add_action(&action_subscribe);
+            actions.add_action(&action_unsubscribe_and_show_toast);
         }
     }
 
@@ -97,6 +99,15 @@ pub mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             self.setup_actions();
+        }
+
+        fn signals() -> &'static [Signal] {
+            static SIGNALS: LazyLock<Vec<Signal>> = LazyLock::new(|| {
+                vec![Signal::builder("show-unsubscribe-toast")
+                    .param_types([Channel::static_type()])
+                    .build()]
+            });
+            SIGNALS.as_ref()
         }
     }
 
