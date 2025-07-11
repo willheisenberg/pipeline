@@ -68,10 +68,10 @@ impl Utility {
     }
 
     pub fn format_decimal(number: f64) -> String {
-        if number >= 10.0 {
+        if number >= 10.0 || ((number * 10.0) as u64) % 10 == 0 {
             format!("{number:.0}")
         } else {
-            format!("{number:.2}")
+            format!("{number:.1}")
         }
     }
 
