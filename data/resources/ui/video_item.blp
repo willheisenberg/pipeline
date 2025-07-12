@@ -51,7 +51,7 @@ template $TFVideoItem: Box {
           }
 
           Image {
-            resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
+            icon-name: bind $icon_name_for_platform(template.video as <$TFVideo>.platform) as <string>;
           }
         }
 

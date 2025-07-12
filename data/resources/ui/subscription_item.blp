@@ -29,7 +29,7 @@ template $TFSubscriptionItem: Adw.ActionRow {
       Box {
         Image {
           margin-end: 6;
-          resource: bind $resource_for_platform(template.channel as <$TFChannel>.platform) as <string>;
+          icon-name: bind $icon_name_for_platform(template.channel as <$TFChannel>.platform) as <string>;
         }
 
         Label platform_name {
