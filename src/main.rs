@@ -77,6 +77,7 @@ fn init_icons<P: IsA<gdk::Display>>(display: &P) {
     let icon_theme = gtk::IconTheme::for_display(display);
 
     icon_theme.add_resource_path("/de/schmidhuberj/tubefeeder/icons/import-applications/");
+    icon_theme.add_resource_path("/de/schmidhuberj/tubefeeder/icons/platforms/");
 }
 
 fn init_css() {

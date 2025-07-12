@@ -32,12 +32,12 @@
     <file preprocess="xml-stripblanks" alias="scalable/actions/sidebar-show-symbolic.svg">../icons/sidebar-show-symbolic.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/platforms">
-    <file preprocess="xml-stripblanks" alias="peertube.svg">../icons/platforms/peertube.svg</file>
-    <file preprocess="xml-stripblanks" alias="youtube.svg">../icons/platforms/youtube.svg</file>
+    <file preprocess="xml-stripblanks" alias="peertube-symbolic.svg">../icons/platforms/peertube-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="youtube-symbolic.svg">../icons/platforms/youtube-symbolic.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/icons/import-applications">
-    <file preprocess="xml-stripblanks" alias="youtube.svg">../icons/platforms/youtube.svg</file>
-    <file preprocess="xml-stripblanks" alias="newpipe.svg">../icons/import-applications/newpipe.svg</file>
+    <file preprocess="xml-stripblanks" alias="youtube-symbolic.svg">../icons/platforms/youtube-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="newpipe-symbolic.svg">../icons/import-applications/newpipe-symbolic.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/">
     <file compressed="true">style.css</file>

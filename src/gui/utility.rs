@@ -100,8 +100,8 @@ impl Utility {
     }
 
     #[template_callback]
-    fn resource_for_platform(platform: Option<String>) -> Option<String> {
-        platform.map(|p| format!("/de/schmidhuberj/tubefeeder/icons/platforms/{p}.svg"))
+    fn icon_name_for_platform(platform: Option<String>) -> Option<String> {
+        platform.map(|p| format!("{p}-symbolic"))
     }
 
     pub fn accessible_description_for_video(video: Video) -> String {

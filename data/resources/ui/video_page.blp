@@ -283,7 +283,7 @@ template $TFVideoPage: Adw.Bin {
                       orientation: horizontal;
 
                       Gtk.Image {
-                        resource: bind $resource_for_platform(template.video as <$TFVideo>.platform) as <string>;
+                        icon-name: bind $icon_name_for_platform(template.video as <$TFVideo>.platform) as <string>;
                         height-request: 12;
                         width-request: 12;
                         valign: center;
