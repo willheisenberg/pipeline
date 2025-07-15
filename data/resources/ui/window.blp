@@ -38,9 +38,38 @@ template $TFWindow: Adw.ApplicationWindow {
     content: Adw.NavigationPage {
       Adw.ToastOverlay toast_overlay {
         child: Adw.ToolbarView {
+          styles [
+            "main-toolbar",
+          ]
+
+          bottom-bar-style: bind $bottom_bar_style_for_video_bar_visible(video_action_bar.reveal-child) as <Adw.ToolbarStyle>;
+
           content: Adw.NavigationView main_navigation {
             popped => $navigation_popped() swapped;
           };
+
+          [bottom]
+          Gtk.Revealer video_action_bar {
+            reveal-child: bind $is_some(template.video_page_for_bottom_bar) as <bool>;
+
+            Gtk.Button video_bar {
+              styles [
+                "video-bar",
+                "flat",
+              ]
+
+              clicked => $bottom_bar_clicked() swapped;
+              height-request: 60;
+              hexpand: true;
+              tooltip-text: bind $bottom_bar_tooltip(template.video_page_for_bottom_bar as <Adw.NavigationPage>.child as <$TFVideoPage>.video as <$TFVideo>.title) as <string>;
+
+              Gtk.Box {
+                Gtk.Label {
+                  label: bind template.video_page_for_bottom_bar as <Adw.NavigationPage>.child as <$TFVideoPage>.video as <$TFVideo>.title;
+                }
+              }
+            }
+          }
 
           [bottom]
           Adw.ViewSwitcherBar view_switcher {

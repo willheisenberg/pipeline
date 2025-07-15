@@ -59,3 +59,17 @@ clapper-gtk-seek-bar scale trough highlight {
 .sidebar-item label {
   font-weight: 400;
 }
+
+button.toolbar {
+  padding: 0;
+}
+
+/* For some reason, when using multiple toolbars, the box around the toolbars is visible (due to padding) even though both toolbars are hidden. Remove that padding. */
+.main-toolbar .collapse-spacing {
+  padding: 0;
+}
+
+/* Don't have a border for the video bottom bar "button". */
+.video-bar {
+  border-radius: 0;
+}

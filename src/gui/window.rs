@@ -233,6 +233,9 @@ pub mod imp {
         #[property(get)]
         client: RefCell<Client>,
 
+        #[property(get, set, nullable)]
+        video_page_for_bottom_bar: RefCell<Option<NavigationPage>>,
+
         #[property(get, set = Self::set_breakpoint_collapsed)]
         breakpoint_collapsed: Cell<bool>,
 
@@ -269,6 +272,8 @@ pub mod imp {
                 breakpoint_collapsed: Default::default(),
                 main_show_sidebar_visible: Default::default(),
 
+                video_page_for_bottom_bar: Default::default(),
+
                 client: Default::default(),
             }
         }
@@ -300,9 +305,71 @@ pub mod imp {
             }
         }
 
+        #[template_callback(function)]
+        fn bottom_bar_style_for_video_bar_visible(visible: bool) -> adw::ToolbarStyle {
+            if visible {
+                adw::ToolbarStyle::Raised
+            } else {
+                adw::ToolbarStyle::Flat
+            }
+        }
+
+        #[template_callback]
+        fn bottom_bar_clicked(&self) {
+            let obj = self.obj();
+            let page = obj
+                .video_page_for_bottom_bar()
+                .expect("There is a video page in the bottom bar if it was clicked");
+
+            // If it already was in the navigation view, remove it as it cannot be added multiple times.
+            // Ideally, we would also keep the old one to allow going back, but that would require one Clapper instance with the same player, which is currently not possible (but will maybe be implemented in the future).
+            let current_pages = self
+                .main_navigation
+                .navigation_stack()
+                .iter::<NavigationPage>()
+                .map(|p| p.expect("NavigationView pages to only be NavigationPage"))
+                .filter(|p| *p != page)
+                .collect::<Vec<_>>();
+            self.main_navigation.replace(&current_pages);
+
+            self.main_navigation_pre_push();
+            self.main_navigation.push(&page);
+
+            obj.set_video_page_for_bottom_bar(None::<NavigationPage>);
+
+            page.child()
+                .expect("NavigationPage to have a child")
+                .grab_focus();
+        }
+
+        #[template_callback(function)]
+        fn bottom_bar_tooltip(title: String) -> String {
+            gettextrs::gettext("Expand Video \"{title}\"").replace("{title}", &title)
+        }
+
         #[template_callback]
         fn play_video(&self, video: Video, play_type: PlayType) {
             let obj = self.obj();
+
+            // If the same video is already playing from the bottom bar, expand it instead of starting the video again.
+            if obj
+                .video_page_for_bottom_bar()
+                .and_then(|p| p.child().and_dynamic_cast::<VideoPage>().ok())
+                .and_then(|p| p.video())
+                .is_some_and(|v| v == video)
+            {
+                self.bottom_bar_clicked();
+                return;
+            }
+
+            if let Some(page) = obj
+                .video_page_for_bottom_bar()
+                .and_then(|p| p.child())
+                .and_dynamic_cast_ref::<VideoPage>()
+            {
+                page.pause();
+                obj.set_video_page_for_bottom_bar(None::<NavigationPage>);
+            }
 
             let video_page = VideoPage::new(&video, &obj.client());
             let page = NavigationPage::new(&video_page, &video.title());
@@ -523,10 +590,15 @@ pub mod imp {
         }
 
         fn main_navigation_pre_push(&self) {
+            let obj = self.obj();
+
             if let Some(video_page) = self.visible_video_page() {
-                video_page.pause();
                 if let Some(video) = video_page.video() {
                     self.obj().client().watched(video);
+                }
+
+                if !video_page.finished() {
+                    obj.set_video_page_for_bottom_bar(self.main_navigation.visible_page());
                 }
             }
         }
@@ -578,17 +650,25 @@ pub mod imp {
         }
 
         #[template_callback]
-        fn navigation_popped(&self) {
-            if let Some(video_page) = self.visible_video_page() {
-                video_page.pause();
+        fn navigation_popped(&self, page: NavigationPage) {
+            let obj = self.obj();
+
+            if let Some(video_page) = page.child().and_dynamic_cast_ref::<VideoPage>() {
                 if let Some(video) = video_page.video() {
                     self.obj().client().watched(video);
                 }
+
+                if !video_page.finished() {
+                    obj.set_video_page_for_bottom_bar(Some(page));
+                }
+            }
+
+            if self.main_navigation.visible_page() == obj.video_page_for_bottom_bar() {
+                obj.set_video_page_for_bottom_bar(None::<NavigationPage>);
             }
 
             if self.main_navigation.visible_page_tag().as_deref() == Some("root") {
                 let is_feed_page = self.main_stack.visible_child_name() == Some("feed".into());
-                let obj = self.obj();
                 obj.action_set_enabled("win.filter-enabled", is_feed_page);
                 obj.action_set_enabled("win.filter-dialog", is_feed_page);
             }
@@ -1034,6 +1114,7 @@ pub mod imp {
 
         fn class_init(klass: &mut Self::Class) {
             VideoItem::ensure_type();
+            VideoPage::ensure_type();
             ChannelItem::ensure_type();
             VideoList::ensure_type();
             WatchLaterList::ensure_type();

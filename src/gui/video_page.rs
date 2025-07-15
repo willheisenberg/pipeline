@@ -128,6 +128,28 @@ impl VideoPage {
         player.pause();
     }
 
+    pub fn finished(&self) -> bool {
+        if self.external() {
+            return true;
+        }
+
+        let player = self
+            .imp()
+            .clapper
+            .player()
+            .expect("Clapper does not have a player");
+
+        if let Some(duration) = player
+            .queue()
+            .and_then(|q| q.current_item())
+            .map(|i| i.duration())
+        {
+            duration == player.position()
+        } else {
+            true
+        }
+    }
+
     fn window(&self) -> Window {
         self.root().unwrap().dynamic_cast().unwrap()
     }
@@ -403,7 +425,6 @@ pub mod imp {
                             obj.set_fullscreened(false);
                             Propagation::Stop
                         } else {
-                            obj.pause();
                             Propagation::Proceed
                         }
                     }
