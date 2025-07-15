@@ -46,7 +46,6 @@ pub mod imp {
     use gtk::Align;
     use gtk::Button;
     use gtk::CompositeTemplate;
-    use gtk::Label;
     use gtk::ListBox;
 
     use crate::backend::Client;
@@ -56,9 +55,6 @@ pub mod imp {
     #[properties(wrapper_type = super::FilterDialog)]
     #[template(resource = "/ui/filter_dialog.ui")]
     pub struct FilterDialog {
-        #[template_child]
-        label_filters_disabled: TemplateChild<Label>,
-
         #[template_child]
         switch_hide_watched: TemplateChild<SwitchRow>,
         #[template_child]
@@ -113,14 +109,6 @@ pub mod imp {
                     "active",
                 )
                 .flags(SettingsBindFlags::DEFAULT)
-                .build();
-            self.settings
-                .bind(
-                    "filter-enabled",
-                    &self.label_filters_disabled.get(),
-                    "visible",
-                )
-                .flags(SettingsBindFlags::GET | SettingsBindFlags::INVERT_BOOLEAN)
                 .build();
         }
 
@@ -195,7 +183,6 @@ pub mod imp {
 
         fn new() -> Self {
             Self {
-                label_filters_disabled: Default::default(),
                 switch_hide_watched: Default::default(),
                 switch_hide_shorts: Default::default(),
                 switch_hide_today: Default::default(),

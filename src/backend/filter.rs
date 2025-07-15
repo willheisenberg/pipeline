@@ -61,10 +61,13 @@ mod imp {
             };
 
             let platform_matches = video.id().platform.contains(&obj.platform());
-            let title_matches = video.title().contains(&obj.title());
             let channel_matches = video.uploader().name().contains(&obj.channel());
+            let title_matches = video
+                .title()
+                .to_lowercase()
+                .contains(&obj.title().to_lowercase());
 
-            !(platform_matches && title_matches && channel_matches)
+            !(platform_matches && channel_matches && title_matches)
         }
     }
 }
