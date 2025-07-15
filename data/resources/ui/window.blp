@@ -114,9 +114,9 @@ Adw.NavigationPage main_page {
       }
 
       [end]
-      MenuButton {
+      Button {
         visible: bind $feed_visible(main_stack.visible-child-name) as <bool>;
-        menu-model: filters;
+        action-name: "win.filter-dialog";
         tooltip-text: _("Filters");
         icon-name: "funnel-symbolic";
       }
@@ -358,20 +358,6 @@ Adw.NavigationPage sidebar_page {
 Adw.Toast toast_error {
   button-label: _("Show");
   action-name: "win.show-errors";
-}
-
-menu filters {
-  item {
-    label: _("Manage Filters");
-    action: 'win.filter-dialog';
-    hidden-when: "action-disabled";
-  }
-
-  item {
-    label: _("Toggle Filters");
-    action: 'win.filter-enabled';
-    hidden-when: "action-disabled";
-  }
 }
 
 // Keep up-to-date with video_page.blp.
