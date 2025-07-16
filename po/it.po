@@ -9,10 +9,10 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-29 10:11+0200\n"
-"PO-Revision-Date: 2025-06-25 18:01+0000\n"
-"Last-Translator: Carlo Corvaglia <corvagliacarlo99@gmail.com>\n"
-"Language-Team: Italian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/it/>\n"
+"PO-Revision-Date: 2025-07-16 21:01+0000\n"
+"Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Italian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -137,7 +137,7 @@ msgstr "Piped API URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Gestisci automaticamente le istanze Piped."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "The piped api urls"
@@ -157,11 +157,11 @@ msgstr "Rimuovi Shorts."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Rimuovi i video che richiedono pagamento."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Rimuovi i video già guardati."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Whether the filter is enabled."
@@ -169,7 +169,7 @@ msgstr "Se il filtro è abilitato."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Se l'applicazione conserva la cronologia dei video guardati."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "The type of platform for which the last subscription was added."
@@ -188,13 +188,11 @@ msgstr ""
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:79
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "Se mostrare il testo di avvio quando si ricarica il feed."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
-msgstr "Se il filtro è abilitato."
+msgstr "Se la finestra di configurazione è già stata mostrata."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:89
 msgid "Stores last volume value to apply on startup"
@@ -205,10 +203,9 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Ricorda la velocità di riproduzione da applicare all'avvio"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:98
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
-msgstr "Ricorda la velocità di riproduzione da applicare all'avvio"
+msgstr ""
+"Memorizza il bitrate iniziale dello streaming adattivo da applicare all'avvio"
 
 #: data/resources/ui/channel_page.blp:86
 msgid "Description"
@@ -296,10 +293,14 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Per importare le iscrizioni da YouTube, devi esportare le tue iscrizioni "
+"come file CSV da <a href="
+"\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</"
+"a>. Successivamente, seleziona il file scaricato per importarlo in Pipeline."
 
 #: data/resources/ui/import_dialog.blp:46
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Importa da YouTube"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -307,10 +308,13 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Per importare le iscrizioni da NewPipe, devi esportare le tue iscrizioni in "
+"un file JSON. Successivamente, seleziona il file scaricato per importarlo in "
+"Pipeline."
 
 #: data/resources/ui/import_dialog.blp:80
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Importa da NewPipe"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -319,12 +323,12 @@ msgstr "Ricaricare all'avvio"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr ""
+msgstr "Mostra Testo di Avvio"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr ""
+msgstr "Un testo di avvio casuale viene mostrato quando si ricarica il feed."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
