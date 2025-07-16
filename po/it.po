@@ -323,7 +323,7 @@ msgstr "Ricaricare all'avvio"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr "Mostra Testo di Avvio"
+msgstr "Mostra testo di avvio"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
@@ -332,7 +332,7 @@ msgstr "Un testo di avvio casuale viene mostrato quando si ricarica il feed."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Mantieni cronologia visualizzazioni"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
@@ -351,19 +351,10 @@ msgid "External Video Downloader"
 msgstr "Gestore di scaricamenti esterno"
 
 #: data/resources/ui/preferences_dialog.blp:61
-#, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
-msgstr "Preferenze"
+msgstr "Preferenze Piped"
 
 #: data/resources/ui/preferences_dialog.blp:62
-#, fuzzy
-#| msgid ""
-#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
-#| "first instance will be primarily used, while the other instances are "
-#| "fallbacks in case the previous instances all failed. For a complete list "
-#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-#| "Instances\">Instances page</a>."
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -373,11 +364,13 @@ msgid ""
 "github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\">Instances page</a>."
 msgstr ""
-"Le istanze piped che Pipeline usa per trovare i video di YouTube. La prima "
-"istanza ha la priorità, mentre le altre istanze sono usate in caso di "
-"fallimento delle precedenti. Per un elenco completo delle API pubbliche, "
-"vedere la <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-"Instances\">pagina delle istanze</a>."
+"Le istanze Piped che Pipeline utilizzerà per recuperare i video di YouTube. "
+"Pipeline può mantenere automaticamente questa lista, che verrà aggiornata ad "
+"ogni avvio. Puoi modificare liberamente questa lista se hai istanze Piped "
+"personali che vuoi utilizzare. Le richieste saranno distribuite tra tutte le "
+"istanze elencate. Per un elenco completo delle API pubbliche, vedi la <a "
+"href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/"
+"public-instances/index.md\">pagina delle Istanze</a>."
 
 #: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
@@ -430,7 +423,7 @@ msgstr "Passare alla pagina delle iscrizioni"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Playback"
-msgstr ""
+msgstr "Riproduzione"
 
 #: data/resources/ui/shortcuts.blp:65
 msgid "Play or Pause the Video"
@@ -442,45 +435,43 @@ msgstr "Solo quando la pagina del video è in focus"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Increase Speed"
-msgstr ""
+msgstr "Aumenta velocità"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Decrease Speed"
-msgstr ""
+msgstr "Diminuisci velocità"
 
 #: data/resources/ui/shortcuts.blp:81
 msgid "Increase Volume"
-msgstr ""
+msgstr "Aumenta volume"
 
 #: data/resources/ui/shortcuts.blp:86
 msgid "Decrease Volume"
-msgstr ""
+msgstr "Diminuisci volume"
 
 #: data/resources/ui/shortcuts.blp:91
 msgid "Seek Backward"
-msgstr ""
+msgstr "Riavvolgi"
 
 #: data/resources/ui/shortcuts.blp:92
 msgid "Or double tap (left side)"
-msgstr ""
+msgstr "O tocca due volte (lato sinistro)"
 
 #: data/resources/ui/shortcuts.blp:97
 msgid "Seek Forward"
-msgstr ""
+msgstr "Avanti veloce"
 
 #: data/resources/ui/shortcuts.blp:98
 msgid "Or double tap (right side)"
-msgstr ""
+msgstr "O tocca due volte (lato destro)"
 
 #: data/resources/ui/shortcuts.blp:103
 msgid "Seek to Percentage"
-msgstr ""
+msgstr "Vai alla percentuale"
 
 #: data/resources/ui/shortcuts.blp:108
-#, fuzzy
-#| msgid "Toggle Filters"
 msgid "Toggle Mute"
-msgstr "Attivare o disattivare filtri"
+msgstr "Attiva/Disattiva muto"
 
 #: data/resources/ui/shortcuts.blp:113
 msgid "Application"
