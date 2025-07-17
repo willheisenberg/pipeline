@@ -121,6 +121,14 @@ pub mod imp {
                     );
                 }
             ));
+            // Downcasting the ListItem causes a segfault
+            // Instead we must use this non-typesafe pattern
+            factory.connect_bind(move |_, list_item: &Object| {
+                list_item
+                    .property::<VideoItem>("child")
+                    .property::<Widget>("parent")
+                    .set_property("halign", gtk::Align::Center);
+            });
             self.list.set_factory(Some(&factory));
 
             self.list.set_single_click_activate(true);
