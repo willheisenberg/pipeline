@@ -76,8 +76,7 @@ fn init_internationalization() -> Result<(), Box<dyn std::error::Error>> {
 fn init_icons<P: IsA<gdk::Display>>(display: &P) {
     let icon_theme = gtk::IconTheme::for_display(display);
 
-    icon_theme.add_resource_path("/de/schmidhuberj/tubefeeder/icons/import-applications/");
-    icon_theme.add_resource_path("/de/schmidhuberj/tubefeeder/icons/platforms/");
+    icon_theme.add_resource_path("/de/schmidhuberj/tubefeeder/icons/");
 }
 
 fn init_css() {
