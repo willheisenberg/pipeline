@@ -430,9 +430,22 @@ pub mod imp {
                     }
                 ))),
             );
+            let shortcut_fullscreen = Shortcut::new(
+                Some(ShortcutTrigger::parse_string("F").expect("F to be a valid shortcut trigger")),
+                Some(CallbackAction::new(clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_panic]
+                    move |_, _| {
+                        obj.imp().toggle_fullscreen();
+                        Propagation::Stop
+                    }
+                ))),
+            );
 
             let shortcut_controller = ShortcutController::new();
             shortcut_controller.add_shortcut(shortcut_escape);
+            shortcut_controller.add_shortcut(shortcut_fullscreen);
             obj.add_controller(shortcut_controller);
 
             // Set up MPRIS
