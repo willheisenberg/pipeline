@@ -29,6 +29,7 @@ pub mod imp {
     use gdk::gio::Settings;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
+    use gdk::Rectangle;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
@@ -83,8 +84,10 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl VideoItem {
         #[template_callback]
-        pub fn handle_right_clicked(&self) {
+        pub fn handle_right_clicked(&self, _n_presses: i32, x: f64, y: f64) {
             self.popover_menu.set_menu_model(Some(&self.create_menu()));
+            self.popover_menu
+                .set_pointing_to(Some(&Rectangle::new(x as i32, y as i32, 1, 1)));
             self.popover_menu.popup();
         }
 
