@@ -238,12 +238,10 @@ template $TFVideoPage: Adw.Bin {
               xalign: 0;
             }
 
-            Gtk.FlowBox box {
+            Adw.WrapBox box {
               orientation: horizontal;
-              column-spacing: 6;
-              row-spacing: 6;
-              max-children-per-line: 2;
-              selection-mode: none;
+              child-spacing: 6;
+              line-spacing: 6;
 
               Gtk.Button {
                 styles [
@@ -251,6 +249,7 @@ template $TFVideoPage: Adw.Bin {
                 ]
 
                 halign: start;
+                hexpand: true;
                 clicked => $display_channel() swapped;
 
                 Box {
@@ -311,7 +310,7 @@ template $TFVideoPage: Adw.Bin {
 
               Box button_box {
                 valign: center;
-                hexpand: true;
+                hexpand: false;
                 halign: end;
                 spacing: 6;
 
