@@ -49,6 +49,7 @@ template $TFSubscriptionItem: Adw.ActionRow {
 
         lines: 1;
         label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
+        visible: bind template.channel as <$TFChannel>.has-subscribers;
         ellipsize: end;
       }
     }

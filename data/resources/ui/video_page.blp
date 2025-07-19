@@ -296,8 +296,8 @@ template $TFVideoPage: Adw.Bin {
                           "dim-label",
                         ]
 
-                        visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
                         label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
+                        visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
                         single-line-mode: true;
                         justify: left;
                         valign: start;

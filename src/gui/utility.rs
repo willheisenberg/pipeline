@@ -53,8 +53,8 @@ impl Utility {
 
     #[template_callback(function)]
     fn format_subscribers(subscribers: u64) -> String {
-        // Use an empty string if the number of subscribers is unknown.
         // GTK does not have any `Option<u64>` and uses `0` instead.
+        // We'll use `channel.has-subscribers` in the UI to not display an unavailable sub count.
         if subscribers != 0 {
             gettextrs::ngettext(
                 "One Subscriber",
@@ -63,7 +63,7 @@ impl Utility {
             )
             .replace("{}", &Utility::format_number_compact(subscribers))
         } else {
-            "".to_string()
+            gettextrs::gettext("No Subscribers")
         }
     }
 
