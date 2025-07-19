@@ -324,7 +324,7 @@ template $TFVideoPage: Adw.Bin {
                   clicked => $download() swapped;
                 }
 
-                Gtk.ToggleButton {
+                Gtk.Button {
                   styles [
                     "pill",
                   ]
@@ -332,7 +332,6 @@ template $TFVideoPage: Adw.Bin {
                   action-name: "win.watch-later";
                   tooltip-text: bind $watch_later_tooltip_text(template.video as <$TFVideo>.watch-later) as <string>;
                   icon-name: bind $watch_later_icon_name(template.video as <$TFVideo>.watch-later) as <string>;
-                  active: bind template.video as <$TFVideo>.watch-later;
                 }
 
                 Gtk.Button {
