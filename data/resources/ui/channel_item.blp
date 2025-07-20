@@ -70,6 +70,10 @@ template $TFChannelItem: Box {
         spacing: 6;
 
         Image {
+          styles [
+            "dimmed",
+          ]
+
           icon-name: bind $icon_name_for_platform(template.channel as <$TFChannel>.platform) as <string>;
         }
 

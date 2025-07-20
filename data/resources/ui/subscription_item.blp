@@ -27,8 +27,13 @@ template $TFSubscriptionItem: Adw.ActionRow {
       halign: start;
 
       Box {
+        spacing: 6;
+
         Image {
-          margin-end: 6;
+          styles [
+            "dimmed",
+          ]
+
           icon-name: bind $icon_name_for_platform(template.channel as <$TFChannel>.platform) as <string>;
         }
 

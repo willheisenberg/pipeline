@@ -280,13 +280,17 @@ template $TFVideoPage: Adw.Bin {
 
                     Box {
                       orientation: horizontal;
+                      spacing: 6;
 
                       Gtk.Image {
+                        styles [
+                          "dimmed",
+                        ]
+
                         icon-name: bind $icon_name_for_platform(template.video as <$TFVideo>.platform) as <string>;
                         height-request: 12;
                         width-request: 12;
                         valign: center;
-                        margin-end: 6;
                       }
 
                       Label label_subscribers {
