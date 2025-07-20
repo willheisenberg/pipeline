@@ -45,10 +45,13 @@ pub mod imp {
     #[template(resource = "/ui/subscription_item.ui")]
     #[properties(wrapper_type = super::SubscriptionItem)]
     pub struct SubscriptionItem {
+        #[template_child]
+        unsub_button_stack: TemplateChild<gtk::Stack>,
+
         #[property(get, set)]
         channel: RefCell<Option<Channel>>,
 
-        #[property(get, set)]
+        #[property(get, set = Self::set_compact)]
         compact: Cell<bool>,
         #[property(get, set)]
         client: RefCell<Client>,
@@ -56,6 +59,16 @@ pub mod imp {
 
     #[gtk::template_callbacks]
     impl SubscriptionItem {
+        fn set_compact(&self, compact: bool) {
+            self.compact.set(compact);
+
+            if compact {
+                self.unsub_button_stack.set_visible_child_name("compact");
+            } else {
+                self.unsub_button_stack.set_visible_child_name("wide");
+            }
+        }
+
         fn setup_actions(&self) {
             let obj = self.obj();
             let action_unsubscribe_and_show_toast =

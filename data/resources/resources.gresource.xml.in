@@ -31,6 +31,7 @@
     <file preprocess="xml-stripblanks" alias="scalable/actions/bookmark-toggled-symbolic.svg">../icons/bookmark-toggled-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/bookmark-untoggled-symbolic.svg">../icons/bookmark-untoggled-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/sidebar-show-symbolic.svg">../icons/sidebar-show-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="scalable/actions/user-trash-symbolic.svg">../icons/user-trash-symbolic.svg</file>
 
     <!-- Third-party icons -->
     <file preprocess="xml-stripblanks" alias="scalable/actions/peertube-symbolic.svg">../icons/third-party/peertube-symbolic.svg</file>
