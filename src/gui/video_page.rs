@@ -48,7 +48,7 @@ impl VideoPage {
         }
     }
 
-    fn play_pause(&self) {
+    pub fn play_pause(&self) {
         let player = self
             .imp()
             .clapper
@@ -173,6 +173,7 @@ impl VideoPage {
 pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
+    use std::marker::PhantomData;
 
     use adw::subclass::bin::BinImpl;
     use clapper::Mpris;
@@ -207,6 +208,12 @@ pub mod imp {
         pub(super) clapper: TemplateChild<clapper_gtk::Video>,
         #[property(get, set = Self::set_video, nullable)]
         video: RefCell<Option<Video>>,
+        #[property(get = Self::get_state, builder(clapper::PlayerState::Stopped))]
+        state: PhantomData<clapper::PlayerState>,
+        #[property(get = Self::get_duration)]
+        duration: PhantomData<f64>,
+        #[property(get = Self::get_position)]
+        position: PhantomData<f64>,
 
         #[template_child]
         billboard: TemplateChild<clapper_gtk::Billboard>,
@@ -234,6 +241,9 @@ pub mod imp {
                 video: Default::default(),
                 billboard: Default::default(),
                 fullscreened: Default::default(),
+                state: Default::default(),
+                position: Default::default(),
+                duration: Default::default(),
                 show_sidebar_visible: Default::default(),
                 primary_menu_visible: Default::default(),
                 external: Default::default(),
@@ -284,6 +294,31 @@ pub mod imp {
                     }
                 ));
             }
+        }
+
+        fn get_state(&self) -> clapper::PlayerState {
+            self.clapper
+                .player()
+                .expect("Clapper to have a player")
+                .state()
+        }
+
+        fn get_position(&self) -> f64 {
+            self.clapper
+                .player()
+                .expect("Clapper to have a player")
+                .position()
+        }
+
+        fn get_duration(&self) -> f64 {
+            self.clapper
+                .player()
+                .expect("Clapper to have a player")
+                .queue()
+                .expect("Player to have a queue")
+                .current_item()
+                .expect("Queue to have a current item")
+                .duration()
         }
     }
 
@@ -506,6 +541,37 @@ pub mod imp {
                     billboard.announce_speed();
                 }
             ));
+
+            player.connect_state_notify(clone!(
+                #[weak]
+                obj,
+                move |_player| {
+                    obj.notify_state();
+                }
+            ));
+
+            player.connect_position_notify(clone!(
+                #[weak]
+                obj,
+                move |_player| {
+                    obj.notify_position();
+                }
+            ));
+
+            player
+                .property_expression("queue")
+                .chain_property::<clapper::Queue>("current-item")
+                .chain_property::<clapper::MediaItem>("duration")
+                .watch(
+                    None::<&clapper::Player>,
+                    clone!(
+                        #[weak]
+                        obj,
+                        move || {
+                            obj.notify_duration();
+                        }
+                    ),
+                );
 
             // Set initial bit rate from last observed bit rate.
             // Very crude approximation, but is simple to implement.

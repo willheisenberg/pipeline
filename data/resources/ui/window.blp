@@ -52,22 +52,12 @@ template $TFWindow: Adw.ApplicationWindow {
           Gtk.Revealer video_action_bar {
             reveal-child: bind $is_some(template.video_page_for_bottom_bar) as <bool>;
 
-            Gtk.Button video_bar {
-              styles [
-                "video-bar",
-                "flat",
-              ]
-
-              clicked => $bottom_bar_clicked() swapped;
-              height-request: 60;
-              hexpand: true;
-              tooltip-text: bind $bottom_bar_tooltip(template.video_page_for_bottom_bar as <Adw.NavigationPage>.child as <$TFVideoPage>.video as <$TFVideo>.title) as <string>;
-
-              Gtk.Box {
-                Gtk.Label {
-                  label: bind template.video_page_for_bottom_bar as <Adw.NavigationPage>.child as <$TFVideoPage>.video as <$TFVideo>.title;
-                }
-              }
+            $TFBottomBar {
+              video_page: bind template.video_page_for_bottom_bar as <Adw.NavigationPage>.child;
+              compact: bind template.breakpoint_collapsed;
+              activated => $bottom_bar_clicked() swapped;
+              dismissed => $bottom_bar_dismissed() swapped;
+              play-pause => $bottom_bar_play_pause() swapped;
             }
           }
 
