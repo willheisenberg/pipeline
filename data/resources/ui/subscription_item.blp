@@ -25,6 +25,7 @@ template $TFSubscriptionItem: Adw.ActionRow {
 
     Box {
       halign: start;
+      spacing: 6;
 
       Box {
         spacing: 6;
@@ -42,7 +43,7 @@ template $TFSubscriptionItem: Adw.ActionRow {
             "subtitle",
           ]
 
-          margin-end: 9;
+          visible: bind template.compact inverted;
           label: bind $format_platform(template.channel as <$TFChannel>.platform) as <string>;
         }
       }
@@ -70,13 +71,30 @@ template $TFSubscriptionItem: Adw.ActionRow {
   }
 
   [suffix]
-  Box {
-    valign: center;
+  Stack unsub_button_stack {
+    hhomogeneous: false;
 
-    Button unsub_button {
-      label: _("Unsubscribe");
-      can-shrink: true;
-      action-name: "subscription-item.unsubscribe-and-show-toast";
+    StackPage {
+      name: "wide";
+
+      child: Button {
+        label: _("Unsubscribe");
+        can-shrink: true;
+        action-name: "subscription-item.unsubscribe-and-show-toast";
+        valign: center;
+      };
+    }
+
+    StackPage {
+      name: "compact";
+
+      child: Button {
+        icon-name: "user-trash-symbolic";
+        tooltip-text: _("Unsubscribe");
+        action-name: "subscription-item.unsubscribe-and-show-toast";
+        valign: center;
+        halign: end;
+      };
     }
   }
 }
