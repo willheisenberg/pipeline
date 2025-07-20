@@ -69,7 +69,6 @@ button.toolbar {
   padding: 0;
 }
 
-/* Don't have a border for the video bottom bar "button". */
 .video-bar {
-  border-radius: 0;
+  padding: 0;
 }

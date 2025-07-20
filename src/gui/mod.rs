@@ -1,3 +1,4 @@
+mod bottom_bar;
 mod channel_item;
 mod channel_page;
 mod error_dialog;

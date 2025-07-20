@@ -153,6 +153,7 @@ pub mod imp {
     };
     use crate::config::{self, BASE_ID, PROFILE};
     use crate::gspawn;
+    use crate::gui::bottom_bar::BottomBar;
     use crate::gui::channel_item::ChannelItem;
     use crate::gui::channel_page::ChannelPage;
     use crate::gui::error_dialog::ErrorDialog;
@@ -342,9 +343,29 @@ pub mod imp {
                 .grab_focus();
         }
 
-        #[template_callback(function)]
-        fn bottom_bar_tooltip(title: String) -> String {
-            gettextrs::gettext("Expand Video \"{title}\"").replace("{title}", &title)
+        #[template_callback]
+        fn bottom_bar_dismissed(&self) {
+            let obj = self.obj();
+            if let Some(page) = obj
+                .video_page_for_bottom_bar()
+                .and_then(|p| p.child())
+                .and_dynamic_cast_ref::<VideoPage>()
+            {
+                page.pause();
+                obj.set_video_page_for_bottom_bar(None::<NavigationPage>);
+            }
+        }
+
+        #[template_callback]
+        fn bottom_bar_play_pause(&self) {
+            let obj = self.obj();
+            if let Some(page) = obj
+                .video_page_for_bottom_bar()
+                .and_then(|p| p.child())
+                .and_dynamic_cast_ref::<VideoPage>()
+            {
+                page.play_pause();
+            }
         }
 
         #[template_callback]
@@ -657,6 +678,8 @@ pub mod imp {
                 if let Some(video) = video_page.video() {
                     self.obj().client().watched(video);
                 }
+
+                video_page.set_fullscreened(false);
 
                 if !video_page.finished() {
                     obj.set_video_page_for_bottom_bar(Some(page));
@@ -1123,6 +1146,7 @@ pub mod imp {
             SubscriptionsStore::ensure_type();
             SearchList::ensure_type();
             SearchStream::ensure_type();
+            BottomBar::ensure_type();
             Self::bind_template(klass);
             Self::bind_template_callbacks(klass);
             Utility::bind_template_callbacks(klass);
