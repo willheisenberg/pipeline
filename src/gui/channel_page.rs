@@ -47,7 +47,7 @@ impl ChannelPage {
                     }
 
                     // Load videos
-                    let videos = client.videos_for_channels(&[channel.id()]).await;
+                    let videos = client.videos_for_channels(&[channel.id()], false).await;
                     videos.load_more(LOAD_COUNT);
                     s.set_model(videos);
                 }

@@ -68,7 +68,7 @@ impl VideoList {
             #[strong]
             subscriptions,
             async move {
-                let stream = client.videos_for_channels(&subscriptions).await;
+                let stream = client.videos_for_channels(&subscriptions, true).await;
                 stream.load_more(LOAD_COUNT);
                 s.set_model(stream);
             }
