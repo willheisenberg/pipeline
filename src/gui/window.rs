@@ -518,6 +518,10 @@ pub mod imp {
             .sync_create()
             .build();
 
+            obj.bind_property("breakpoint_collapsed", &channel_page, "compact")
+                .sync_create()
+                .build();
+
             self.split_view
                 .bind_property("show-sidebar", &channel_page, "primary-menu-visible")
                 .sync_create()
