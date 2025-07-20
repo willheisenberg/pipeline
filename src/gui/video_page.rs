@@ -404,6 +404,26 @@ pub mod imp {
             actions.add_action(&action_seek_forward);
             actions.add_action(&action_seek_backward);
             actions.add_action(&action_seek_percentile);
+
+            let clapper_actions = [
+                "speed-up",
+                "speed-down",
+                "volume-up",
+                "volume-down",
+                "toggle-mute",
+            ];
+            let clapper = self.clapper.get();
+            for action_name in clapper_actions {
+                let action = SimpleAction::new(action_name, None);
+                action.connect_activate(clone!(
+                    #[weak]
+                    clapper,
+                    move |_, _| {
+                        let _ = clapper.activate_action(&format!("video.{action_name}"), None);
+                    }
+                ));
+                actions.add_action(&action);
+            }
         }
 
         fn setup(&self) {
