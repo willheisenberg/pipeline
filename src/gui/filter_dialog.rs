@@ -129,6 +129,8 @@ pub mod imp {
                 Some(&filters),
                 clone!(
                     #[weak]
+                    obj,
+                    #[weak]
                     client,
                     #[upgrade_or_panic]
                     move |filter| {
@@ -144,9 +146,37 @@ pub mod imp {
                             .build();
                         row.add_css_class("property");
 
+                        let edit_button = Button::from_icon_name("document-edit-symbolic");
+                        edit_button.set_valign(Align::Center);
+                        edit_button.add_css_class("flat");
+                        edit_button.set_tooltip_text(Some(&gettextrs::gettext("Edit Filter")));
+                        edit_button.connect_clicked(clone!(
+                            #[weak]
+                            obj,
+                            #[weak]
+                            filter,
+                            #[weak]
+                            client,
+                            move |_| {
+                                FilterSimilarDialog::for_editing(
+                                    client,
+                                    filter
+                                        .dynamic_cast()
+                                        .expect("FilterStore to only contain Filters"),
+                                )
+                                .present(Some::<
+                                    &super::FilterDialog,
+                                >(
+                                    obj.as_ref()
+                                ));
+                            }
+                        ));
+                        row.add_suffix(&edit_button);
+
                         let remove_button = Button::from_icon_name("user-trash-symbolic");
                         remove_button.set_valign(Align::Center);
                         remove_button.add_css_class("flat");
+                        remove_button.set_tooltip_text(Some(&gettextrs::gettext("Remove Filter")));
                         remove_button.connect_clicked(clone!(
                             #[weak]
                             filter,

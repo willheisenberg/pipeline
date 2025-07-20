@@ -1,3 +1,4 @@
+use adw::prelude::AlertDialogExt;
 use gdk::glib::Object;
 use glib::subclass::types::ObjectSubclassIsExt;
 use gtk::prelude::EditableExt;
@@ -24,6 +25,17 @@ impl FilterSimilarDialog {
         s
     }
 
+    pub fn for_editing(client: Client, filter: Filter) -> Self {
+        let s = Self::new(client);
+        s.set_editing(Some(&filter));
+        let imp = s.imp();
+        imp.entry_title.set_text(&filter.title());
+        imp.entry_channel.set_text(&filter.channel());
+        s.set_heading(Some(&gettextrs::gettext("Edit Filter")));
+        s.set_response_label("add-filter", &gettextrs::gettext("Save Filter"));
+        s
+    }
+
     pub fn construct_filter(&self) -> Filter {
         let imp = self.imp();
         Filter::new("".into(), imp.entry_title.text(), imp.entry_channel.text())
@@ -44,6 +56,7 @@ pub mod imp {
     use gtk::CompositeTemplate;
 
     use crate::backend::Client;
+    use crate::backend::Filter;
 
     #[derive(CompositeTemplate, Default, Properties)]
     #[properties(wrapper_type = super::FilterSimilarDialog)]
@@ -56,6 +69,9 @@ pub mod imp {
 
         #[property(get, set)]
         client: RefCell<Client>,
+
+        #[property(get, set, nullable)]
+        editing: RefCell<Option<Filter>>,
     }
 
     #[gtk::template_callbacks]
@@ -86,6 +102,14 @@ pub mod imp {
             if response == "add-filter" {
                 let client = obj.client();
                 let filter = obj.construct_filter();
+                let has_filter = client.filter_store().has_filter(&filter);
+                if has_filter {
+                    // TODO: Some error toast?
+                    return;
+                }
+                if let Some(editing) = obj.editing() {
+                    client.toggle_filter(editing);
+                }
                 client.toggle_filter(filter);
             }
         }

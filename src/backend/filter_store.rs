@@ -46,6 +46,11 @@ impl FilterStore {
         }
     }
 
+    pub fn has_filter(&self, filter: &Filter) -> bool {
+        let filters = self.imp().filters.borrow_mut();
+        filters.iter().any(|e| e == filter)
+    }
+
     fn items_changed(&self, position: u32, removed: u32, added: u32) {
         self.upcast_ref::<gio::ListModel>()
             .items_changed(position, removed, added);
