@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-29 10:11+0200\n"
-"PO-Revision-Date: 2025-07-16 21:01+0000\n"
+"PO-Revision-Date: 2025-07-22 09:17+0000\n"
 "Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/it/>\n"
@@ -188,7 +188,7 @@ msgstr ""
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:79
 msgid "Whether to show the splash text when reloading the feed."
-msgstr "Se mostrare il testo di avvio quando si ricarica il feed."
+msgstr "Se mostrare il testo di benvenuto quando si ricarica il feed."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
 msgid "Whether the setup window was already shown."
@@ -323,12 +323,13 @@ msgstr "Ricaricare all'avvio"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr "Mostra testo di avvio"
+msgstr "Mostra testo di benvenuto"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr "Un testo di avvio casuale viene mostrato quando si ricarica il feed."
+msgstr ""
+"Un testo di benvenuto casuale viene mostrato quando si ricarica il feed."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
@@ -629,9 +630,6 @@ msgid "Failed to load channel data"
 msgstr "Impossibile caricare i dati del canale"
 
 #: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-#, fuzzy
-#| msgid "one subscriber"
-#| msgid_plural "{} subscribers"
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
 msgstr[0] "Un iscritto"
@@ -642,34 +640,29 @@ msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"Questo filtro è disabilitato a causa della tua preferenza di non salvare la "
+"cronologia di visualizzazione. Abilita la preferenza per permettere "
+"l'attivazione di questo filtro."
 
 #: src/gui/import_dialog.rs:61
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import YouTube Subscriptions"
-msgstr "Importa iscrizioni"
+msgstr "Importa iscrizioni YouTube"
 
 #: src/gui/import_dialog.rs:75
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing YouTube subscriptions"
-msgstr "Impossibile importare le iscrizioni"
+msgstr "Errore nell'importazione delle iscrizioni YouTube"
 
 #: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import NewPipe Subscriptions"
-msgstr "Importa iscrizioni"
+msgstr "Importa iscrizioni NewPipe"
 
 #: src/gui/import_dialog.rs:111
-#, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing NewPipe subscriptions"
-msgstr "Impossibile importare le iscrizioni"
+msgstr "Errore nell'importazione delle iscrizioni NewPipe"
 
 #: src/gui/preferences_dialog.rs:274
 msgid "Automatically Manage Instances"
-msgstr ""
+msgstr "Gestisci istanze automaticamente"
 
 #: src/gui/preferences_dialog.rs:294
 msgid "New Piped API"
@@ -738,7 +731,7 @@ msgstr "Copia URL video"
 
 #: src/gui/video_item.rs:189
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Filtra video simili"
 
 #: src/gui/video_page.rs:103
 msgid "Failed to spawn video player"
@@ -771,16 +764,12 @@ msgstr[0] "Un errore"
 msgstr[1] "{} errori"
 
 #: src/gui/window.rs:156 src/gui/window.rs:290 src/gui/window.rs:301
-#, fuzzy
-#| msgid "Sidebar"
 msgid "Hide Sidebar"
-msgstr "Barra laterale"
+msgstr "Nascondi barra laterale"
 
 #: src/gui/window.rs:158
-#, fuzzy
-#| msgid "Sidebar"
 msgid "Show Sidebar"
-msgstr "Barra laterale"
+msgstr "Mostra barra laterale"
 
 #: src/gui/window.rs:492
 msgid "Copied URL"
@@ -805,7 +794,7 @@ msgstr "Impossibile configurare l'applicazione"
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "Pipeline un tempo si chiamava Tubefeeder."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -813,36 +802,39 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
+"Pipeline è stato creato per dispositivi mobili Linux come il PinePhone. Il "
+"fatto che funzioni sui desktop è solo un felice effetto collaterale."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
-msgstr ""
+msgstr "Il primo commit di Pipeline è stato {} giorni fa."
 
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
-msgstr ""
+msgstr "Stai utilizzando il commit numero {} di Pipeline."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "Stai utilizzando la versione numero {} di Pipeline."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "Pipeline è costruito da {} righe di codice Rust."
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
+msgstr "Pipeline è costruito da {} righe di markup Blueprint UI."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
 msgstr ""
+"Ci sono {} testi di benvenuto diversi che possono essere visualizzati qui."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -851,6 +843,8 @@ msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
+"In teoria, dovrai ricaricare {} volte per vedere tutti i testi di benvenuto "
+"almeno una volta."
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
@@ -858,6 +852,7 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
+"Pipeline è tradotto in {languages} lingue diverse da {translators} traduttori"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
