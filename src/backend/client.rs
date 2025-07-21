@@ -12,7 +12,7 @@ use tokio::sync::MutexGuard;
 use url::Url;
 
 use crate::backend::FilterStore;
-use crate::store::{import, Cache, Store};
+use crate::store::{export, import, Cache, Store};
 use crate::{gspawn, tspawn};
 
 use super::{Channel, Filter, SearchItem, SearchStream, Video, VideoFetcherStream};
@@ -596,6 +596,24 @@ impl Client {
         let channels = import::from_newpipe_json(file)?;
         self.import_channels(channels);
 
+        Ok(())
+    }
+
+    pub fn export_newpipe(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
+        let channels = self.subscriptions();
+        export::to_newpipe_json(
+            &channels.iter().map(|c| c.channel()).collect::<Vec<_>>(),
+            file,
+        )?;
+        Ok(())
+    }
+
+    pub fn export_youtube(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
+        let channels = self.subscriptions();
+        export::to_youtube_csv(
+            &channels.iter().map(|c| c.channel()).collect::<Vec<_>>(),
+            file,
+        )?;
         Ok(())
     }
 

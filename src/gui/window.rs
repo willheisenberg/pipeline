@@ -1,4 +1,5 @@
 use adw::prelude::GtkApplicationExt;
+use adw::Toast;
 use gdk::gio::prelude::SettingsExtManual;
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use gtk::glib::Object;
@@ -141,7 +142,11 @@ impl Window {
 
         imp.toast_error.set_title(&toast_title);
 
-        imp.toast_overlay.add_toast(imp.toast_error.get());
+        self.show_toast(imp.toast_error.get());
+    }
+
+    pub fn show_toast(&self, toast: Toast) {
+        self.imp().toast_overlay.add_toast(toast);
     }
 }
 
@@ -157,6 +162,7 @@ pub mod imp {
     use crate::gui::channel_item::ChannelItem;
     use crate::gui::channel_page::ChannelPage;
     use crate::gui::error_dialog::ErrorDialog;
+    use crate::gui::export_dialog::ExportDialog;
     use crate::gui::filter_dialog::FilterDialog;
     use crate::gui::import_dialog::ImportDialog;
     use crate::gui::preferences_dialog::PreferencesDialog;
@@ -605,7 +611,7 @@ pub mod imp {
                 }
             ));
 
-            self.toast_overlay.add_toast(toast);
+            obj.show_toast(toast);
         }
 
         fn visible_video_page(&self) -> Option<VideoPage> {
@@ -1077,6 +1083,15 @@ pub mod imp {
                     dialog.present(Some(&obj));
                 }
             ));
+            let action_export = SimpleAction::new("export", None);
+            action_export.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    let dialog = ExportDialog::new(obj.client());
+                    dialog.present(Some(&obj));
+                }
+            ));
             let action_toggle_sidebar = SimpleAction::new("toggle-sidebar", None);
             action_toggle_sidebar.connect_activate(clone!(
                 #[weak]
@@ -1106,6 +1121,7 @@ pub mod imp {
             actions.add_action(&action_tab_watch_later);
             actions.add_action(&action_tab_subscriptions);
             actions.add_action(&action_import);
+            actions.add_action(&action_export);
             actions.add_action(&action_toggle_sidebar);
         }
 

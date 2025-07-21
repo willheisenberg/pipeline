@@ -1,21 +1,25 @@
+use std::borrow::Cow;
+
 use gdk::{
     gio::{Cancellable, File},
     prelude::FileExtManual,
 };
 use pcore::{Channel, ChannelId, Provider};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use url::Url;
 
-#[derive(Deserialize)]
-struct NewPipeBase {
-    subscriptions: Vec<NewPipeSubscription>,
+#[derive(Serialize, Deserialize)]
+pub struct NewPipeBase {
+    pub app_version: Cow<'static, str>,
+    pub app_version_int: u64,
+    pub subscriptions: Vec<NewPipeSubscription>,
 }
 
-#[derive(Deserialize)]
-struct NewPipeSubscription {
-    service_id: u32,
-    url: Url,
-    name: String,
+#[derive(Serialize, Deserialize)]
+pub struct NewPipeSubscription {
+    pub service_id: u32,
+    pub url: Url,
+    pub name: String,
 }
 
 pub fn from_newpipe_json(file: File) -> Result<Vec<Channel>, Box<dyn std::error::Error>> {
