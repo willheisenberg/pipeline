@@ -24,6 +24,7 @@ pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
 
+    use adw::MultiLayoutView;
     use gdk::gio;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
@@ -47,10 +48,12 @@ pub mod imp {
     pub struct ChannelItem {
         #[template_child]
         popover_menu: TemplateChild<PopoverMenu>,
+        #[template_child]
+        multi_layout_view: TemplateChild<MultiLayoutView>,
 
         #[property(get, set)]
         channel: RefCell<Option<Channel>>,
-        #[property(get, set)]
+        #[property(get, set = Self::set_compact)]
         compact: Cell<bool>,
 
         #[property(get, set)]
@@ -59,6 +62,20 @@ pub mod imp {
 
     #[gtk::template_callbacks]
     impl ChannelItem {
+        fn set_compact(&self, compact: bool) {
+            self.compact.set(compact);
+
+            let obj = self.obj();
+
+            if compact {
+                self.multi_layout_view.set_layout_name("compact");
+                obj.set_halign(gtk::Align::Fill);
+            } else {
+                self.multi_layout_view.set_layout_name("wide");
+                obj.set_halign(gtk::Align::Center);
+            }
+        }
+
         #[template_callback]
         pub fn handle_right_clicked(&self, _n_presses: i32, x: f64, y: f64) {
             self.popover_menu.set_menu_model(Some(&self.create_menu()));

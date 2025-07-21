@@ -24,35 +24,117 @@ template $TFChannelItem: Box {
     pressed => $handle_right_clicked() swapped;
   }
 
-  Adw.Clamp {
-    maximum-size: 288;
-    width-request: 288;
+  Adw.MultiLayoutView multi_layout_view {
+    Adw.Layout {
+      name: "wide";
 
-    child: Box {
-      orientation: vertical;
-      spacing: 3;
+      content: Adw.Clamp {
+        maximum-size: 288;
+        width-request: 288;
 
-      Adw.Avatar {
+        child: Box {
+          orientation: vertical;
+          spacing: 3;
+
+          Adw.LayoutSlot {
+            id: "avatar";
+          }
+
+          Adw.LayoutSlot {
+            id: "author";
+          }
+
+          Adw.LayoutSlot {
+            id: "subscribers";
+          }
+
+          Adw.LayoutSlot {
+            id: "platform";
+          }
+        };
+      };
+    }
+
+    Adw.Layout {
+      name: "compact";
+
+      content: Gtk.Box {
+        orientation: horizontal;
+        spacing: 12;
+
+        Adw.LayoutSlot {
+          id: "avatar";
+        }
+
+        Gtk.Box {
+          orientation: vertical;
+          spacing: 3;
+
+          Adw.LayoutSlot {
+            id: "author";
+            halign: start;
+          }
+
+          Adw.LayoutSlot {
+            id: "subscribers";
+            halign: start;
+          }
+
+          Adw.LayoutSlot {
+            id: "platform";
+            halign: start;
+          }
+        }
+      };
+    }
+
+    [avatar]
+    Adw.Avatar {
+      styles [
+        "card",
+        "avatar-card",
+      ]
+
+      halign: center;
+      custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
+      text: bind template.channel as <$TFChannel>.name;
+      size: 96;
+      margin-bottom: 12;
+    }
+
+    [author]
+    Label {
+      styles [
+        "title-4",
+      ]
+
+      label: bind template.channel as <$TFChannel>.name;
+      ellipsize: end;
+      lines: 1;
+    }
+
+    [subscribers]
+    Label {
+      styles [
+        "dimmed",
+      ]
+
+      label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
+      visible: bind template.channel as <$TFChannel>.has-subscribers;
+      ellipsize: end;
+    }
+
+    [platform]
+    Box {
+      halign: center;
+      spacing: 6;
+
+      Image {
         styles [
-          "card",
-          "avatar-card",
+          "dimmed",
         ]
 
-        halign: center;
-        custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
-        text: bind template.channel as <$TFChannel>.name;
-        size: 96;
-        margin-bottom: 12;
-      }
-
-      Label label_author {
-        styles [
-          "title-4",
-        ]
-
-        label: bind template.channel as <$TFChannel>.name;
-        ellipsize: end;
-        lines: 1;
+        icon-name: bind $icon_name_for_platform(template.channel as <$TFChannel>.platform) as <string>;
       }
 
       Label {
@@ -60,32 +142,9 @@ template $TFChannelItem: Box {
           "dimmed",
         ]
 
-        label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
-        visible: bind template.channel as <$TFChannel>.has-subscribers;
-        ellipsize: end;
+        label: bind $format_platform(template.channel as <$TFChannel>.platform) as <string>;
       }
-
-      Box {
-        halign: center;
-        spacing: 6;
-
-        Image {
-          styles [
-            "dimmed",
-          ]
-
-          icon-name: bind $icon_name_for_platform(template.channel as <$TFChannel>.platform) as <string>;
-        }
-
-        Label {
-          styles [
-            "dimmed",
-          ]
-
-          label: bind $format_platform(template.channel as <$TFChannel>.platform) as <string>;
-        }
-      }
-    };
+    }
   }
 
   PopoverMenu popover_menu {}
