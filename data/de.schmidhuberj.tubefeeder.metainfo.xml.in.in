@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.0.0-beta.1" date="2025-07-21">
+      <description translate="no">
+        
+      </description>
+    </release>
     <release version="2.6.1" date="2025-06-28">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Some splash texts containing wrong information.</li> <li>The wide layout was used for windows with small height disregarding the width.</li> </ul>

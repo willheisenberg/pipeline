@@ -304,7 +304,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.1...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.0-beta.1...master
+[3.0.0-beta.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.1...3.0.0-beta.1
 [2.6.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.0...2.6.1
 [2.6.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.5.0...2.6.0
 [2.5.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.4.1...2.5.0
