@@ -9,7 +9,7 @@ pub fn from_youtube_csv(file: File) -> Result<Vec<Channel>, Box<dyn std::error::
     let content = file.load_contents(Cancellable::NONE)?.0.to_vec();
 
     let csv_reader = ReaderBuilder::new()
-        .has_headers(false)
+        .has_headers(true)
         .from_reader(&*content);
 
     let mut result = vec![];
