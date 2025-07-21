@@ -3,6 +3,11 @@
   padding: 2px 3px;
 }
 
+.buttons-osd {
+  border-radius: 12px;
+  padding: 6px 6px;
+}
+
 /* Don't have a pressed-in look for bookmark icons as they already have a "filled" icon */
 .bookmark-button:checked {
   background-color: transparent;
