@@ -25,6 +25,7 @@ pub mod imp {
     use std::cell::RefCell;
 
     use adw::prelude::AdwDialogExt;
+    use adw::MultiLayoutView;
     use gdk::gio;
     use gdk::gio::Settings;
     use gdk::gio::SimpleAction;
@@ -57,11 +58,14 @@ pub mod imp {
         popover_menu: TemplateChild<PopoverMenu>,
         #[template_child]
         btn_more_actions: TemplateChild<Button>,
+        #[template_child]
+        multi_layout_view: TemplateChild<MultiLayoutView>,
+
         #[property(get, set)]
         video: RefCell<Option<Video>>,
         #[property(get, set)]
         filter_out_similar_enabled: Cell<bool>,
-        #[property(get, set)]
+        #[property(get, set = Self::set_compact)]
         compact: Cell<bool>,
         #[property(get, set)]
         hovering: Cell<bool>,
@@ -77,6 +81,7 @@ pub mod imp {
             Self {
                 popover_menu: Default::default(),
                 btn_more_actions: Default::default(),
+                multi_layout_view: Default::default(),
                 filter_out_similar_enabled: Default::default(),
                 compact: Default::default(),
                 hovering: Default::default(),
@@ -89,6 +94,16 @@ pub mod imp {
 
     #[gtk::template_callbacks]
     impl VideoItem {
+        fn set_compact(&self, compact: bool) {
+            self.compact.set(compact);
+
+            if compact {
+                self.multi_layout_view.set_layout_name("compact");
+            } else {
+                self.multi_layout_view.set_layout_name("wide");
+            }
+        }
+
         #[template_callback]
         pub fn handle_hover_enter(&self) {
             self.obj().set_hovering(true);

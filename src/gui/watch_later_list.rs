@@ -44,7 +44,7 @@ pub mod imp {
         model: RefCell<Option<WatchLaterStore>>,
         #[property(get, set, nullable)]
         selected: RefCell<Option<Video>>,
-        #[property(get, set)]
+        #[property(get, set = Self::set_compact)]
         compact: Cell<bool>,
 
         #[property(get, set)]
@@ -52,6 +52,16 @@ pub mod imp {
     }
 
     impl WatchLaterList {
+        fn set_compact(&self, compact: bool) {
+            self.compact.set(compact);
+
+            if compact {
+                self.list.set_max_columns(1);
+            } else {
+                self.list.set_max_columns(6);
+            }
+        }
+
         fn set_model(&self, model: WatchLaterStore) {
             self.obj()
                 .property_expression("selected")
@@ -123,12 +133,24 @@ pub mod imp {
             ));
             // Downcasting the ListItem causes a segfault
             // Instead we must use this non-typesafe pattern
-            factory.connect_bind(move |_, list_item: &Object| {
-                list_item
-                    .property::<VideoItem>("child")
-                    .property::<Widget>("parent")
-                    .set_property("halign", gtk::Align::Center);
-            });
+            factory.connect_bind(clone!(
+                #[weak]
+                obj,
+                move |_, list_item: &Object| {
+                    let widget = list_item
+                        .property::<VideoItem>("child")
+                        .property::<Widget>("parent");
+                    obj.bind_property("compact", &widget, "halign")
+                        .transform_to(|_, val: bool| {
+                            Some(if val {
+                                gtk::Align::Fill
+                            } else {
+                                gtk::Align::Center
+                            })
+                        })
+                        .build();
+                }
+            ));
             self.list.set_factory(Some(&factory));
 
             self.list.set_single_click_activate(true);
