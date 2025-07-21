@@ -67,6 +67,24 @@ impl Utility {
         }
     }
 
+    #[template_callback(function)]
+    fn watch_later_icon_name(is_watch_later: bool) -> &'static str {
+        if is_watch_later {
+            "bookmark-toggled-symbolic"
+        } else {
+            "bookmark-untoggled-symbolic"
+        }
+    }
+
+    #[template_callback(function)]
+    fn watch_later_tooltip_text(is_watch_later: bool) -> String {
+        if is_watch_later {
+            gettextrs::gettext("Remove video from Watch Later")
+        } else {
+            gettextrs::gettext("Add video to Watch Later")
+        }
+    }
+
     pub fn format_decimal(number: f64) -> String {
         if number >= 10.0 || ((number * 10.0) as u64) % 10 == 0 {
             format!("{number:.0}")

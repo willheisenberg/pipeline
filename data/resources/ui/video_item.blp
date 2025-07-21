@@ -9,6 +9,11 @@ template $TFVideoItem: Box {
   margin-bottom: 6;
   tooltip-text: bind template.video as <$TFVideo>.title;
 
+  EventControllerMotion {
+    enter => $handle_hover_enter() swapped;
+    leave => $handle_hover_leave() swapped;
+  }
+
   GestureClick {
     button: 3;
     exclusive: true;
@@ -52,6 +57,41 @@ template $TFVideoItem: Box {
 
           Image {
             icon-name: bind $icon_name_for_platform(template.video as <$TFVideo>.platform) as <string>;
+          }
+        }
+
+        [overlay]
+        Box {
+          margin-top: 6;
+          margin-start: 6;
+          margin-end: 6;
+          visible: bind template.hovering;
+          valign: start;
+
+          Button {
+            styles [
+              "circular",
+              "osd",
+            ]
+
+            tooltip-text: bind $watch_later_tooltip_text(template.video as <$TFVideo>.watch-later) as <string>;
+            icon-name: bind $watch_later_icon_name(template.video as <$TFVideo>.watch-later) as <string>;
+            action-name: "video-item.watch-later";
+          }
+
+          Gtk.Button btn_more_actions {
+            halign: end;
+            hexpand: true;
+            visible: bind template.hovering;
+
+            styles [
+              "circular",
+              "osd",
+            ]
+
+            tooltip-text: _("More Actions");
+            icon-name: "view-more-horizontal-symbolic";
+            clicked => $handle_more_actions_clicked() swapped;
           }
         }
 

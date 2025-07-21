@@ -37,6 +37,7 @@ pub mod imp {
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
+    use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::PopoverMenu;
     use std::sync::LazyLock;
@@ -54,13 +55,16 @@ pub mod imp {
     pub struct VideoItem {
         #[template_child]
         popover_menu: TemplateChild<PopoverMenu>,
-
+        #[template_child]
+        btn_more_actions: TemplateChild<Button>,
         #[property(get, set)]
         video: RefCell<Option<Video>>,
         #[property(get, set)]
         filter_out_similar_enabled: Cell<bool>,
         #[property(get, set)]
         compact: Cell<bool>,
+        #[property(get, set)]
+        hovering: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -72,8 +76,10 @@ pub mod imp {
         fn default() -> Self {
             Self {
                 popover_menu: Default::default(),
+                btn_more_actions: Default::default(),
                 filter_out_similar_enabled: Default::default(),
                 compact: Default::default(),
+                hovering: Default::default(),
                 video: Default::default(),
                 client: Default::default(),
                 settings: gtk::gio::Settings::new(BASE_ID),
@@ -84,10 +90,40 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl VideoItem {
         #[template_callback]
+        pub fn handle_hover_enter(&self) {
+            self.obj().set_hovering(true);
+        }
+
+        #[template_callback]
+        pub fn handle_hover_leave(&self) {
+            let popover_visible = self.popover_menu.is_visible();
+            if !popover_visible {
+                self.obj().set_hovering(false);
+            }
+        }
+
+        #[template_callback]
         pub fn handle_right_clicked(&self, _n_presses: i32, x: f64, y: f64) {
             self.popover_menu.set_menu_model(Some(&self.create_menu()));
             self.popover_menu
                 .set_pointing_to(Some(&Rectangle::new(x as i32, y as i32, 1, 1)));
+            self.popover_menu.popup();
+        }
+
+        #[template_callback]
+        pub fn handle_more_actions_clicked(&self) {
+            self.popover_menu
+                .set_menu_model(Some(&self.create_more_actions_menu()));
+            let rect = self
+                .btn_more_actions
+                .compute_bounds(self.obj().as_ref())
+                .expect("More actions button to be able to compute bounds");
+            self.popover_menu.set_pointing_to(Some(&Rectangle::new(
+                rect.x() as i32,
+                rect.y() as i32,
+                rect.width() as i32,
+                rect.height() as i32,
+            )));
             self.popover_menu.popup();
         }
 
@@ -154,6 +190,17 @@ pub mod imp {
             actions.add_action(&action_filter_out_similar);
         }
 
+        fn setup_leave_on_popover_close(&self) {
+            let obj = self.obj();
+            self.popover_menu.connect_closed(clone!(
+                #[weak]
+                obj,
+                move |_| {
+                    obj.imp().handle_hover_leave();
+                }
+            ));
+        }
+
         fn create_menu(&self) -> gio::Menu {
             let menu = gio::Menu::new();
             if self.obj().video().is_some_and(|v| v.watch_later()) {
@@ -196,6 +243,41 @@ pub mod imp {
                     Some("video-item.filter-out-similar"),
                 );
             }
+
+            menu
+        }
+
+        fn create_more_actions_menu(&self) -> gio::Menu {
+            let menu = gio::Menu::new();
+            if self.settings.boolean("play-external-default") {
+                menu.append(
+                    Some(&gettextrs::gettext("Play with Internal Player")),
+                    Some("video-item.play-inverted"),
+                );
+            } else {
+                menu.append(
+                    Some(&gettextrs::gettext("Play with External Player")),
+                    Some("video-item.play-inverted"),
+                );
+            }
+
+            menu.append(
+                Some(&gettextrs::gettext("Copy Video URL")),
+                Some("video-item.copy-video-url"),
+            );
+
+            menu.append(
+                Some(&gettextrs::gettext("Download")),
+                Some("video-item.download"),
+            );
+
+            if self.obj().filter_out_similar_enabled() {
+                menu.append(
+                    Some(&gettextrs::gettext("Filter out Similar Videos")),
+                    Some("video-item.filter-out-similar"),
+                );
+            }
+
             menu
         }
     }
@@ -222,6 +304,7 @@ pub mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             self.setup_actions();
+            self.setup_leave_on_popover_close();
         }
 
         fn signals() -> &'static [Signal] {

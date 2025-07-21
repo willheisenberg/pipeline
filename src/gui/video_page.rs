@@ -365,24 +365,6 @@ pub mod imp {
             }
         }
 
-        #[template_callback(function)]
-        fn watch_later_icon_name(is_watch_later: bool) -> &'static str {
-            if is_watch_later {
-                "bookmark-toggled-symbolic"
-            } else {
-                "bookmark-untoggled-symbolic"
-            }
-        }
-
-        #[template_callback(function)]
-        fn watch_later_tooltip_text(is_watch_later: bool) -> String {
-            if is_watch_later {
-                gettextrs::gettext("Remove video from Watch Later")
-            } else {
-                gettextrs::gettext("Add video to Watch Later")
-            }
-        }
-
         fn setup_actions(&self) {
             let obj = self.obj();
             let action_play_pause = SimpleAction::new("play-pause", None);
