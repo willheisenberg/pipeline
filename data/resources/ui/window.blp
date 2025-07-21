@@ -133,7 +133,7 @@ Adw.NavigationPage main_page {
       }
 
       [end]
-      Button {
+      Button btn_filter_menu {
         visible: bind $feed_visible(main_stack.visible-child-name) as <bool>;
         action-name: "win.filter-dialog";
         tooltip-text: _("Filters");

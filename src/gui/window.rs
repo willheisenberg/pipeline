@@ -179,7 +179,9 @@ pub mod imp {
     use glib::{clone, Properties, Variant};
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
-    use gtk::{glib, Builder, Label, ListBox, ListBoxRow, Overlay, SearchEntry, ShortcutsWindow};
+    use gtk::{
+        glib, Builder, Button, Label, ListBox, ListBoxRow, Overlay, SearchEntry, ShortcutsWindow,
+    };
     use gtk::{prelude::*, Image, Orientation};
 
     use adw::subclass::prelude::AdwApplicationWindowImpl;
@@ -215,6 +217,9 @@ pub mod imp {
         search_list: TemplateChild<SearchList>,
         #[template_child]
         search_page: TemplateChild<ViewStackPage>,
+
+        #[template_child]
+        btn_filter_menu: TemplateChild<Button>,
 
         #[template_child]
         label_splash: TemplateChild<Label>,
@@ -260,6 +265,7 @@ pub mod imp {
                 search_page: Default::default(),
                 search_entry: Default::default(),
                 search_list: Default::default(),
+                btn_filter_menu: Default::default(),
                 label_splash: Default::default(),
                 overlay_videos: Default::default(),
                 toast_overlay: Default::default(),
@@ -1127,6 +1133,31 @@ pub mod imp {
             setup_window.present(Some(&*obj));
             let _ = self.settings.set_boolean("setup-window-shown", true);
         }
+
+        fn setup_filter_icon(&self) {
+            let obj = self.obj();
+            self.settings.connect_changed(
+                Some("filter-enabled"),
+                clone!(
+                    #[weak]
+                    obj,
+                    move |_, _| {
+                        obj.imp().set_filter_icon();
+                    }
+                ),
+            );
+            self.set_filter_icon();
+        }
+
+        fn set_filter_icon(&self) {
+            let enabled = self.settings.boolean("filter-enabled");
+            let icon_name = if enabled {
+                "funnel-symbolic"
+            } else {
+                "funnel-outline-symbolic"
+            };
+            self.btn_filter_menu.set_icon_name(icon_name);
+        }
     }
 
     #[glib::object_subclass]
@@ -1166,6 +1197,7 @@ pub mod imp {
             self.setup_sidebar();
             self.setup_main_navigation();
             self.setup_compute_properties();
+            self.setup_filter_icon();
 
             self.setup_client();
             self.sidebar_child_changed();
