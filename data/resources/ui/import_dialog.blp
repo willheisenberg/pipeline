@@ -18,6 +18,41 @@ template $TFImportDialog: Adw.Dialog {
 
       Adw.ViewStack platform_stack {
         Adw.ViewStackPage {
+          name: "pipeline";
+          icon-name: "icon-symbolic";
+          title: "Pipeline";
+
+          child: Gtk.Box {
+            orientation: vertical;
+            margin-top: 6;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+
+            Gtk.Label {
+              label: _("Import data from a previous Pipeline data export. <b>This will overwrite all data Pipeline currently stores.</b> A restart after importing the data is recommended.");
+              wrap: true;
+              use-markup: true;
+              justify: center;
+              vexpand: true;
+            }
+
+            Gtk.Button {
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+
+              label: _("Import from Pipeline");
+              valign: end;
+              vexpand: true;
+              halign: center;
+              clicked => $import_pipeline() swapped;
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
           name: "youtube";
           icon-name: "youtube-symbolic";
           title: "YouTube";

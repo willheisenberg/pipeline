@@ -1,6 +1,7 @@
 use std::collections::HashSet;
 
 use gdk::gdk_pixbuf::Pixbuf;
+use gdk::gio::prelude::FileExt;
 use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
 use gdk::prelude::{SettingsExt, SettingsExtManual};
 use glib::object::ObjectExt;
@@ -11,7 +12,7 @@ use pcore::{ChannelId, Provider, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
-use crate::backend::FilterStore;
+use crate::backend::{FilterStore, SubscriptionsStore, WatchLaterStore};
 use crate::store::{export, import, Cache, Store};
 use crate::{gspawn, tspawn};
 
@@ -124,6 +125,31 @@ impl Client {
 
         cache.purge_old();
 
+        Ok(())
+    }
+
+    pub fn backup(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
+        self.imp()
+            .store
+            .borrow()
+            .as_ref()
+            .expect("Store to be set up")
+            .backup(file.path().expect("File to have a path"))?;
+        Ok(())
+    }
+
+    pub fn restore(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
+        self.imp()
+            .store
+            .borrow_mut()
+            .as_mut()
+            .expect("Store to be set up")
+            .restore(file.path().expect("File to have a path"))?;
+        self.set_subscriptions_store(SubscriptionsStore::default());
+        self.set_watch_later_store(WatchLaterStore::default());
+        self.set_filter_store(FilterStore::default());
+        self.imp().watched_store.replace(HashSet::new());
+        self.load_data()?;
         Ok(())
     }
 

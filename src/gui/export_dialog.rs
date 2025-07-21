@@ -50,6 +50,44 @@ pub mod imp {
     #[template_callbacks]
     impl ExportDialog {
         #[template_callback]
+        fn export_pipeline(&self) {
+            let obj = self.obj();
+            let window = obj.window();
+
+            let file_dialog = FileDialog::builder()
+                .accept_label(gettextrs::gettext("Export"))
+                .title(gettextrs::gettext("Export Pipeline"))
+                .initial_name("pipeline-export.sqlite")
+                .build();
+            file_dialog.save(
+                Some(&window),
+                None::<&Cancellable>,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[weak]
+                    window,
+                    move |res| {
+                        if let Ok(file) = res {
+                            if let Err(e) = obj.client().backup(file) {
+                                window.display_error(
+                                    gettextrs::gettext("Error exporting pipeline subscriptions"),
+                                    e,
+                                );
+                            } else {
+                                window.show_toast(Toast::new(&gettextrs::gettext(
+                                    "Successfully exported data",
+                                )));
+                            }
+                        }
+
+                        obj.close();
+                    }
+                ),
+            )
+        }
+
+        #[template_callback]
         fn export_youtube(&self) {
             let obj = self.obj();
             let window = obj.window();

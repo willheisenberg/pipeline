@@ -18,6 +18,41 @@ template $TFExportDialog: Adw.Dialog {
 
       Adw.ViewStack platform_stack {
         Adw.ViewStackPage {
+          name: "pipeline";
+          icon-name: "icon-symbolic";
+          title: "Pipeline";
+
+          child: Gtk.Box {
+            orientation: vertical;
+            margin-top: 6;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+
+            Gtk.Label {
+              label: _("Export all the data Pipeline stores, in order to backup the data or import into another Pipeline instance.");
+              wrap: true;
+              use-markup: true;
+              justify: center;
+              vexpand: true;
+            }
+
+            Gtk.Button {
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+
+              label: _("Export to Pipeline");
+              valign: end;
+              vexpand: true;
+              halign: center;
+              clicked => $export_pipeline() swapped;
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
           name: "youtube";
           icon-name: "youtube-symbolic";
           title: "YouTube";
@@ -65,7 +100,7 @@ template $TFExportDialog: Adw.Dialog {
             margin-end: 12;
 
             Gtk.Label {
-              label: _("This will produce a JSON file which you can import into NewPipe in the subscriptions tab.");
+              label: _("This will produce a JSON file which you can import into NewPipe in the subscriptions tab. This will only export your subscriptions.");
               wrap: true;
               justify: center;
               vexpand: true;
