@@ -9,6 +9,7 @@ use glib::object::ObjectExt;
 use glib::{clone, BoxedAnyObject};
 use gtk::prelude::FilterExt;
 
+use crate::backend::FilterStore;
 use crate::{gspawn, tspawn};
 
 use super::Client;
@@ -20,11 +21,14 @@ gtk::glib::wrapper! {
 }
 
 impl VideoFetcherStream {
-    pub fn new(stream: Pin<Box<dyn pcore::VideoFetcherStream>>, client: &Client) -> Self {
-        let filter = client.filter_store();
+    pub fn new(
+        stream: Pin<Box<dyn pcore::VideoFetcherStream>>,
+        client: &Client,
+        filter: &FilterStore,
+    ) -> Self {
         let s: Self = Object::builder()
             .property("client", client)
-            .property("filter", &filter)
+            .property("filter", filter)
             .build();
         s.imp()
             .stream
@@ -44,7 +48,11 @@ impl VideoFetcherStream {
     }
 
     pub fn empty() -> Self {
-        Self::new(Box::pin(futures::stream::empty()), &Client::new())
+        Self::new(
+            Box::pin(futures::stream::empty()),
+            &Client::new(),
+            &FilterStore::default(),
+        )
     }
 
     pub fn load_more(&self, num_videos: usize) {

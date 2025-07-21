@@ -11,6 +11,7 @@ use pcore::{ChannelId, Provider, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
+use crate::backend::FilterStore;
 use crate::store::{import, Cache, Store};
 use crate::{gspawn, tspawn};
 
@@ -416,9 +417,22 @@ impl Client {
         }
     }
 
-    pub async fn videos_for_channels(&self, channel_ids: &[ChannelId]) -> VideoFetcherStream {
+    pub async fn videos_for_channels(
+        &self,
+        channel_ids: &[ChannelId],
+        filter: bool,
+    ) -> VideoFetcherStream {
         self.await_setup_finished().await;
-        VideoFetcherStream::new(self.internal().await.videos_for_channels(channel_ids), self)
+        let filter_store = if filter {
+            self.filter_store()
+        } else {
+            FilterStore::default()
+        };
+        VideoFetcherStream::new(
+            self.internal().await.videos_for_channels(channel_ids),
+            self,
+            &filter_store,
+        )
     }
 
     pub async fn search(&self, query: &str) -> SearchStream {
