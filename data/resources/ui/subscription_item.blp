@@ -43,6 +43,7 @@ template $TFSubscriptionItem: Adw.ActionRow {
             "subtitle",
           ]
 
+          margin-end: 3;
           visible: bind template.compact inverted;
           label: bind $format_platform(template.channel as <$TFChannel>.platform) as <string>;
         }
