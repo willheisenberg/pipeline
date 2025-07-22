@@ -23,7 +23,7 @@ template $TFVideoItem: Box {
   GestureLongPress {
     touch-only: true;
     exclusive: true;
-    pressed => $handle_right_clicked() swapped;
+    pressed => $handle_long_pressed() swapped;
   }
 
   Adw.MultiLayoutView multi_layout_view {
