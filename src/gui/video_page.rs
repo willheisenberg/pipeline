@@ -367,6 +367,7 @@ pub mod imp {
 
         fn setup_actions(&self) {
             let obj = self.obj();
+
             let action_play_pause = SimpleAction::new("play-pause", None);
             action_play_pause.connect_activate(clone!(
                 #[weak]
@@ -382,6 +383,9 @@ pub mod imp {
                 move |_, _| {
                     // TODO: Maybe configurable duration.
                     obj.seek_by(10.0);
+                    obj.imp()
+                        .billboard
+                        .post_message("media-seek-forward", &gettextrs::gettext("10 Seconds"));
                 }
             ));
 
@@ -392,6 +396,9 @@ pub mod imp {
                 move |_, _| {
                     // TODO: Maybe configurable duration.
                     obj.seek_by(-10.0);
+                    obj.imp()
+                        .billboard
+                        .post_message("media-seek-backward", &gettextrs::gettext("10 Seconds"));
                 }
             ));
 
