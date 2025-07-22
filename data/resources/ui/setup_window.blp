@@ -3,7 +3,7 @@ using Adw 1;
 
 template $TFSetupWindow: Adw.Dialog {
   can-focus: true;
-  content-height: 600;
+  content-height: 610;
   content-width: 450;
 
   Adw.NavigationView content {
@@ -97,6 +97,24 @@ template $TFSetupWindow: Adw.Dialog {
 
             Gtk.Label {
               label: _("Already have a list of subscriptions from either NewPipe or YouTube? You can import your subscriptions from those platforms to get started.");
+              wrap: true;
+              xalign: 0;
+              use-markup: false;
+            }
+
+            Gtk.Label {
+              styles [
+                "heading",
+              ]
+
+              label: _("Performance");
+              wrap: true;
+              xalign: 0;
+              use-markup: false;
+            }
+
+            Gtk.Label {
+              label: _("Do you have a very weak device like the PinePhone and Pipeline is running very slowly? You can find some settings to potentially improve performance on weak devices in the preferences.");
               wrap: true;
               xalign: 0;
               use-markup: false;

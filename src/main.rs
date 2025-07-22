@@ -1,4 +1,5 @@
 use gdk::{
+    gio::prelude::SettingsExt,
     prelude::{ApplicationExt, ApplicationExtManual},
     Display,
 };
@@ -7,6 +8,8 @@ use gtk::{prelude::GtkWindowExt, prelude::RootExt, CssProvider};
 use std::sync::LazyLock;
 
 mod config;
+use crate::config::BASE_ID;
+
 use self::config::{APP_ID, GETTEXT_PACKAGE, LOCALEDIR, RESOURCES_BYTES, RESOURCES_PATH};
 
 mod backend;
@@ -111,6 +114,10 @@ fn main() {
         if std::env::var("GDK_DEBUG").is_err() {
             std::env::set_var("GDK_DEBUG", "gl-no-fractional");
         }
+    }
+
+    if gtk::gio::Settings::new(BASE_ID).boolean("cairo-software-renderer") {
+        std::env::set_var("GSK_RENDERER", "cairo");
     }
 
     init_internationalization().expect("Failed to initialize internationalization");
