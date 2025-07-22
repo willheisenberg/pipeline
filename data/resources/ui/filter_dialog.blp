@@ -7,6 +7,7 @@ template $TFFilterDialog: Adw.PreferencesDialog {
   Adw.PreferencesPage {
     title: _("Manage Filters");
     icon-name: "funnel-symbolic";
+    name: "general";
 
     Adw.PreferencesGroup {
       Adw.SwitchRow global_toggle {
@@ -45,6 +46,12 @@ template $TFFilterDialog: Adw.PreferencesDialog {
         subtitle: _("Hide videos that came out today from the feed");
       }
     }
+  }
+
+  Adw.PreferencesPage {
+    title: _("Custom Filters");
+    icon-name: "avatar-default-symbolic";
+    name: "custom";
 
     Adw.PreferencesGroup {
       title: _("Custom Filters");
