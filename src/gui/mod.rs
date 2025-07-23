@@ -2,6 +2,7 @@ mod bottom_bar;
 mod channel_item;
 mod channel_page;
 mod error_dialog;
+mod export_dialog;
 mod filter_dialog;
 mod filter_similar_dialog;
 mod import_dialog;

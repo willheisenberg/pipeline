@@ -1,0 +1,126 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TFExportDialog: Adw.Dialog {
+  content-width: 400;
+  content-height: 210;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.ViewSwitcher {
+        stack: platform_stack;
+      };
+    }
+
+    Gtk.ScrolledWindow {
+      hscrollbar-policy: never;
+
+      Adw.ViewStack platform_stack {
+        Adw.ViewStackPage {
+          name: "pipeline";
+          icon-name: "icon-symbolic";
+          title: "Pipeline";
+
+          child: Gtk.Box {
+            orientation: vertical;
+            margin-top: 6;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+
+            Gtk.Label {
+              label: _("Export all the data Pipeline stores, in order to backup the data or import into another Pipeline instance.");
+              wrap: true;
+              use-markup: true;
+              justify: center;
+              vexpand: true;
+            }
+
+            Gtk.Button {
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+
+              label: _("Export to Pipeline");
+              valign: end;
+              vexpand: true;
+              halign: center;
+              clicked => $export_pipeline() swapped;
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "youtube";
+          icon-name: "youtube-symbolic";
+          title: "YouTube";
+
+          child: Gtk.Box {
+            orientation: vertical;
+            margin-top: 6;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+
+            Gtk.Label {
+              label: _("Export as a YouTube CSV format. While YouTube itself cannot import it, it can be used in other applications. This only exports YouTube subscriptions and not subscriptions from any other platform.");
+              wrap: true;
+              use-markup: true;
+              justify: center;
+              vexpand: true;
+            }
+
+            Gtk.Button {
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+
+              label: _("Export to YouTube");
+              valign: end;
+              vexpand: true;
+              halign: center;
+              clicked => $export_youtube() swapped;
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "newpipe";
+          icon-name: "newpipe-symbolic";
+          title: "NewPipe";
+
+          child: Gtk.Box {
+            orientation: vertical;
+            margin-top: 6;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+
+            Gtk.Label {
+              label: _("This will produce a JSON file which you can import into NewPipe in the subscriptions tab. This will only export your subscriptions.");
+              wrap: true;
+              justify: center;
+              vexpand: true;
+            }
+
+            Gtk.Button {
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+
+              label: _("Export to NewPipe");
+              valign: end;
+              vexpand: true;
+              halign: center;
+              clicked => $export_newpipe() swapped;
+            }
+          };
+        }
+      }
+    }
+  };
+}

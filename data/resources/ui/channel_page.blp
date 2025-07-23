@@ -192,12 +192,17 @@ template $TFChannelPage: Adw.Bin {
   }
 }
 
-// Keep up-to-date with window.blp.
+// Keep up-to-date with window.blp and video_page.blp.
 menu menubar {
   section {
     item {
       label: _("Import");
       action: 'win.import';
+    }
+
+    item {
+      label: _("Export");
+      action: 'win.export';
     }
 
     item {

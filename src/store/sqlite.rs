@@ -27,6 +27,20 @@ impl Store {
         Ok(Self { connection })
     }
 
+    pub fn backup<P: AsRef<Path>>(&self, path: P) -> Result<(), Error> {
+        self.connection.backup(rusqlite::MAIN_DB, path, None)?;
+        Ok(())
+    }
+
+    pub fn restore<P: AsRef<Path>>(&mut self, path: P) -> Result<(), Error> {
+        // Passing None to rustqlite restore requires type annotations, which cannot be given.
+        fn progress(_: rusqlite::backup::Progress) {}
+
+        self.connection
+            .restore(rusqlite::MAIN_DB, path, Some(progress))?;
+        Ok(())
+    }
+
     fn migrations() -> Migrations<'static> {
         Migrations::new(vec![
             M::up(

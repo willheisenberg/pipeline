@@ -379,12 +379,17 @@ Adw.Toast toast_error {
   action-name: "win.show-errors";
 }
 
-// Keep up-to-date with video_page.blp.
+// Keep up-to-date with video_page.blp  and channel_page.blp.
 menu menubar {
   section {
     item {
       label: _("Import");
       action: 'win.import';
+    }
+
+    item {
+      label: _("Export");
+      action: 'win.export';
     }
 
     item {

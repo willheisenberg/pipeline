@@ -28,6 +28,7 @@ pub mod imp {
 
     use adw::prelude::AdwDialogExt;
     use adw::subclass::prelude::AdwDialogImpl;
+    use adw::Toast;
     use gdk::gio::Cancellable;
     use glib::subclass::InitializingObject;
     use glib::{clone, Properties};
@@ -48,6 +49,43 @@ pub mod imp {
 
     #[template_callbacks]
     impl ImportDialog {
+        #[template_callback]
+        fn import_pipeline(&self) {
+            let obj = self.obj();
+            let window = obj.window();
+
+            let file_dialog = FileDialog::builder()
+                .accept_label(gettextrs::gettext("Import"))
+                .title(gettextrs::gettext("Import Pipeline Data"))
+                .build();
+            file_dialog.open(
+                Some(&window),
+                None::<&Cancellable>,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[weak]
+                    window,
+                    move |res| {
+                        if let Ok(file) = res {
+                            if let Err(e) = obj.client().restore(file) {
+                                window.display_error(
+                                    gettextrs::gettext("Error importing Pipeline Data"),
+                                    e,
+                                );
+                            } else {
+                                window.show_toast(Toast::new(&gettextrs::gettext(
+                                    "Successfully imported data. A restart of the application is recommended.",
+                                )));
+                            }
+                        }
+
+                        obj.close();
+                    }
+                ),
+            )
+        }
+
         #[template_callback]
         fn import_youtube(&self) {
             let obj = self.obj();
@@ -75,6 +113,10 @@ pub mod imp {
                                     gettextrs::gettext("Error importing YouTube subscriptions"),
                                     e,
                                 );
+                            } else {
+                                window.show_toast(Toast::new(&gettextrs::gettext(
+                                    "Successfully imported subscriptions",
+                                )));
                             }
                         }
 
@@ -83,17 +125,18 @@ pub mod imp {
                 ),
             )
         }
+
         #[template_callback]
         fn import_newpipe(&self) {
             let obj = self.obj();
             let window = obj.window();
 
-            let csv_filter = FileFilter::new();
-            csv_filter.add_mime_type("application/json");
-            csv_filter.add_mime_type("application/vnd.document+json");
+            let json_filter = FileFilter::new();
+            json_filter.add_mime_type("application/json");
+            json_filter.add_mime_type("application/vnd.document+json");
             let file_dialog = FileDialog::builder()
                 .accept_label(gettextrs::gettext("Import"))
-                .default_filter(&csv_filter)
+                .default_filter(&json_filter)
                 .title(gettextrs::gettext("Import NewPipe Subscriptions"))
                 .build();
             file_dialog.open(
@@ -111,6 +154,10 @@ pub mod imp {
                                     gettextrs::gettext("Error importing NewPipe subscriptions"),
                                     e,
                                 );
+                            } else {
+                                window.show_toast(Toast::new(&gettextrs::gettext(
+                                    "Successfully imported subscriptions",
+                                )));
                             }
                         }
 
