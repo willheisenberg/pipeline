@@ -485,7 +485,7 @@ pub mod imp {
                         obj.imp().split_view.set_show_sidebar(false);
                         obj.imp().view_switcher.set_reveal(false);
                     } else if obj.current_breakpoint().is_some() {
-                        obj.imp().split_view.set_show_sidebar(true);
+                        obj.imp().split_view.set_show_sidebar(false);
                         obj.imp().view_switcher.set_reveal(true);
                     } else {
                         obj.imp().split_view.set_show_sidebar(true);
@@ -695,7 +695,9 @@ pub mod imp {
                     self.obj().client().watched(video);
                 }
 
-                video_page.set_fullscreened(false);
+                if video_page.fullscreened() {
+                    video_page.set_fullscreened(false);
+                }
 
                 if !video_page.finished() {
                     obj.set_video_page_for_bottom_bar(Some(page));
