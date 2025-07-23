@@ -147,7 +147,7 @@ template $TFVideoItem: Box {
         margin-top: 6;
         margin-start: 6;
         margin-end: 6;
-        visible: bind template.hovering;
+        visible: bind $and(template.hovering, $not(template.compact) as <bool>) as <bool>;
         valign: start;
 
         Button {
