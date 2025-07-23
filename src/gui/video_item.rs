@@ -119,26 +119,40 @@ pub mod imp {
 
         #[template_callback]
         pub fn handle_right_clicked(&self, _n_presses: i32, x: f64, y: f64) {
-            self.popover_menu.set_menu_model(Some(&self.create_menu()));
-            self.popover_menu
-                .set_pointing_to(Some(&Rectangle::new(x as i32, y as i32, 1, 1)));
-            self.popover_menu.popup();
+            self.open_menu_at(
+                &self.create_menu(),
+                &Rectangle::new(x as i32, y as i32, 1, 1),
+            );
+        }
+
+        #[template_callback]
+        pub fn handle_long_pressed(&self, x: f64, y: f64) {
+            self.open_menu_at(
+                &self.create_menu(),
+                &Rectangle::new(x as i32, y as i32, 1, 1),
+            );
         }
 
         #[template_callback]
         pub fn handle_more_actions_clicked(&self) {
-            self.popover_menu
-                .set_menu_model(Some(&self.create_more_actions_menu()));
             let rect = self
                 .btn_more_actions
                 .compute_bounds(self.obj().as_ref())
                 .expect("More actions button to be able to compute bounds");
-            self.popover_menu.set_pointing_to(Some(&Rectangle::new(
-                rect.x() as i32,
-                rect.y() as i32,
-                rect.width() as i32,
-                rect.height() as i32,
-            )));
+            self.open_menu_at(
+                &self.create_more_actions_menu(),
+                &Rectangle::new(
+                    rect.x() as i32,
+                    rect.y() as i32,
+                    rect.width() as i32,
+                    rect.height() as i32,
+                ),
+            );
+        }
+
+        fn open_menu_at(&self, menu: &gio::Menu, area: &Rectangle) {
+            self.popover_menu.set_menu_model(Some(menu));
+            self.popover_menu.set_pointing_to(Some(area));
             self.popover_menu.popup();
         }
 
