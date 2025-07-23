@@ -24,6 +24,7 @@ pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
 
+    use adw::Avatar;
     use adw::MultiLayoutView;
     use gdk::gio;
     use gdk::gio::SimpleAction;
@@ -50,6 +51,8 @@ pub mod imp {
         popover_menu: TemplateChild<PopoverMenu>,
         #[template_child]
         multi_layout_view: TemplateChild<MultiLayoutView>,
+        #[template_child]
+        avatar: TemplateChild<Avatar>,
 
         #[property(get, set)]
         channel: RefCell<Option<Channel>>,
@@ -70,9 +73,17 @@ pub mod imp {
             if compact {
                 self.multi_layout_view.set_layout_name("compact");
                 obj.set_halign(gtk::Align::Fill);
+                obj.set_margin_top(6);
+                obj.set_margin_bottom(6);
+                self.avatar.set_size(72);
+                self.avatar.set_margin_bottom(0);
             } else {
                 self.multi_layout_view.set_layout_name("wide");
                 obj.set_halign(gtk::Align::Center);
+                obj.set_margin_top(18);
+                obj.set_margin_bottom(18);
+                self.avatar.set_size(96);
+                self.avatar.set_margin_bottom(12);
             }
         }
 

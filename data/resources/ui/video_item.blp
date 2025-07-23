@@ -77,10 +77,15 @@ template $TFVideoItem: Box {
       content: Gtk.Box {
         orientation: horizontal;
 
-        Adw.LayoutSlot {
-          id: "image";
-          width-request: 179;
-          height-request: 100;
+        Adw.Clamp {
+          maximum-size: 128;
+
+          Adw.LayoutSlot {
+            id: "image";
+            width-request: 128;
+            height-request: 72;
+            valign: start;
+          }
         }
 
         Gtk.Box {
