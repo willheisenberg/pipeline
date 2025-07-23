@@ -350,9 +350,18 @@ pub mod imp {
 
             obj.set_video_page_for_bottom_bar(None::<NavigationPage>);
 
-            page.child()
-                .expect("NavigationPage to have a child")
-                .grab_focus();
+            // For some reason, immediately grabbing focus does not work.
+            // Waiting a bit before grabbing focus seems to work.
+            gspawn!(clone!(
+                #[weak]
+                page,
+                async move {
+                    glib::timeout_future(std::time::Duration::from_millis(50)).await;
+                    page.child()
+                        .expect("NavigationPage to have a child")
+                        .grab_focus();
+                }
+            ));
         }
 
         #[template_callback]
