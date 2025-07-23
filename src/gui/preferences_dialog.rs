@@ -95,6 +95,9 @@ pub mod imp {
         #[template_child]
         entry_peertube_search_api: TemplateChild<EntryRow>,
 
+        #[template_child]
+        switch_cairo: TemplateChild<SwitchRow>,
+
         #[property(get, set)]
         client: RefCell<Client>,
 
@@ -128,6 +131,15 @@ pub mod imp {
                 .bind(
                     "play-external-default",
                     &self.switch_external_default.get(),
+                    "active",
+                )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+
+            self.settings
+                .bind(
+                    "cairo-software-renderer",
+                    &self.switch_cairo.get(),
                     "active",
                 )
                 .flags(SettingsBindFlags::DEFAULT)
@@ -454,6 +466,7 @@ pub mod imp {
                 entry_external_downloader: Default::default(),
                 switch_reload_on_startup: Default::default(),
                 switch_watch_history_enabled: Default::default(),
+                switch_cairo: Default::default(),
                 btn_clear_watch_history: Default::default(),
                 piped_api_urls: Default::default(),
                 entry_peertube_search_api: Default::default(),

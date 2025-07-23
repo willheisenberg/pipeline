@@ -82,6 +82,10 @@
       <default>false</default>
       <summary>Whether the setup window was already shown.</summary>
     </key>
+    <key name="cairo-software-renderer" type="b">
+      <default>false</default>
+      <summary>Whether cairo should be used for rendering.</summary>
+    </key>
 
     <!-- Copied from https://github.com/Rafostar/clapper/blob/master/src/bin/clapper-app/data/glib-2.0/schemas/com.github.rafostar.Clapper.gschema.xml -->
     <key name="player-volume" type="d">

@@ -81,5 +81,15 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         apply => $apply_peertube_search_api() swapped;
       }
     }
+
+    Adw.PreferencesGroup {
+      title: _("Performance");
+      description: _("If Pipeline performs badly on your device, you may want to change some of those settings. In general, keeping the default settings is recommended. For older devices which do not support GLES 3.0 like the PinePhone, you may want to switch to software rendering. Changing these settings require a restart of Pipeline.");
+
+      Adw.SwitchRow switch_cairo {
+        title: _("Software Rendering");
+        subtitle: _("Using the Cairo renderer");
+      }
+    }
   }
 }
