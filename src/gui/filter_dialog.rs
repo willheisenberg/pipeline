@@ -1,5 +1,4 @@
 use gdk::glib::Object;
-use glib::subclass::types::ObjectSubclassIsExt;
 
 use crate::backend::Client;
 
@@ -13,17 +12,17 @@ gtk::glib::wrapper! {
 impl FilterDialog {
     pub fn new(client: Client) -> Self {
         let s: Self = Object::builder().property("client", client).build();
-        // Requires client to be set up, otherwise the filter list would be empty in `constructed`.
-        s.imp().init_custom_filters();
         s
     }
 }
 
 pub mod imp {
+    use std::cell::Cell;
     use std::cell::RefCell;
 
     use adw::prelude::ActionRowExt;
     use adw::prelude::AdwDialogExt;
+    use adw::prelude::PreferencesDialogExt;
     use adw::prelude::PreferencesRowExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
@@ -66,6 +65,9 @@ pub mod imp {
 
         #[template_child]
         custom_filter_box: TemplateChild<ListBox>,
+
+        #[property(get, set)]
+        custom_filters_initialized: Cell<bool>,
 
         settings: Settings,
 
@@ -203,6 +205,21 @@ pub mod imp {
             let dialog = FilterSimilarDialog::new(self.obj().client());
             dialog.present(Some(self.obj().as_ref()));
         }
+
+        fn setup_custom_filter_initialize(&self) {
+            let obj = self.obj();
+            obj.connect_visible_page_name_notify(clone!(
+                #[weak]
+                obj,
+                move |_| {
+                    let name = obj.visible_page_name();
+                    if name.as_deref() == Some("custom") && !obj.custom_filters_initialized() {
+                        obj.imp().init_custom_filters();
+                        obj.set_custom_filters_initialized(true);
+                    }
+                }
+            ));
+        }
     }
 
     #[glib::object_subclass]
@@ -218,6 +235,7 @@ pub mod imp {
                 switch_hide_today: Default::default(),
                 switch_hide_requires_payment: Default::default(),
                 custom_filter_box: Default::default(),
+                custom_filters_initialized: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
                 client: Default::default(),
             }
@@ -238,6 +256,7 @@ pub mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             self.init_settings();
+            self.setup_custom_filter_initialize();
         }
     }
     impl WidgetImpl for FilterDialog {}
