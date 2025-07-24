@@ -38,6 +38,11 @@ impl Store {
 
         self.connection
             .restore(rusqlite::MAIN_DB, path, Some(progress))?;
+
+        self.connection.pragma_update(None, "foreign_keys", "OFF")?;
+        Self::migrations().to_latest(&mut self.connection)?;
+        self.connection.pragma_update(None, "foreign_keys", "ON")?;
+
         Ok(())
     }
 
