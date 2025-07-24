@@ -395,6 +395,10 @@ pub mod imp {
         fn play_video(&self, video: Video, play_type: PlayType) {
             let obj = self.obj();
 
+            let play_is_default = play_type == PlayType::Default;
+            let play_external_default = self.settings.boolean("play-external-default");
+            let play_internal = play_is_default ^ play_external_default;
+
             // If the same video is already playing from the bottom bar, expand it instead of starting the video again.
             if obj
                 .video_page_for_bottom_bar()
@@ -402,8 +406,12 @@ pub mod imp {
                 .and_then(|p| p.video())
                 .is_some_and(|v| v == video)
             {
-                self.bottom_bar_clicked();
-                return;
+                if play_internal {
+                    self.bottom_bar_clicked();
+                    return;
+                } else {
+                    self.bottom_bar_dismissed();
+                }
             }
 
             if let Some(page) = obj
@@ -512,10 +520,7 @@ pub mod imp {
 
             video_page.grab_focus();
 
-            let play_is_default = play_type == PlayType::Default;
-            let play_external_default = self.settings.boolean("play-external-default");
-
-            if play_is_default ^ play_external_default {
+            if play_internal {
                 video_page.play();
             } else {
                 video_page.play_external();
