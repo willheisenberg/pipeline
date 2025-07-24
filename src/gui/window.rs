@@ -742,6 +742,7 @@ pub mod imp {
             let obj = self.obj();
             let url = video.playable_url();
             let downloader = self.settings.string("downloader");
+            let remove_gsk_renderer_env_variable = self.settings.boolean("cairo-software-renderer");
 
             gspawn!(clone!(
                 #[weak]
@@ -754,7 +755,12 @@ pub mod imp {
                         .build();
                     s.toast_overlay.add_toast(toast);
 
-                    let res = Utility::run_command_on_url(downloader, url).await;
+                    let res = Utility::run_command_on_url(
+                        downloader,
+                        url,
+                        remove_gsk_renderer_env_variable,
+                    )
+                    .await;
                     if let Err(e) = res {
                         obj.display_error(
                             gettextrs::gettext("Failed to spawn video downloader"),

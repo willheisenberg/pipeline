@@ -170,6 +170,7 @@ impl Utility {
     pub async fn run_command_on_url<S: AsRef<str>>(
         command: S,
         url: Url,
+        remove_gsk_renderer_env_variable: bool,
     ) -> Result<(), Box<dyn std::error::Error + Sync + Send>> {
         let mut command = command.as_ref().to_string();
         if crate::config::FLATPAK {
@@ -193,13 +194,17 @@ impl Utility {
                 Stdio::null()
             };
 
-            let child = Command::new(program)
+            let mut command = Command::new(program);
+            command
                 .args(args)
                 .arg(url.to_string())
                 .stdout(stdout)
                 .stderr(stderr)
-                .stdin(Stdio::null())
-                .spawn();
+                .stdin(Stdio::null());
+            if remove_gsk_renderer_env_variable {
+                command.env_remove("GSK_RENDERER");
+            }
+            let child = command.spawn();
 
             match child {
                 Ok(mut child) => {
