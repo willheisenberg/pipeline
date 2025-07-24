@@ -183,6 +183,7 @@ pub mod imp {
     use gdk::gio::{MenuModel, SettingsBindFlags, SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
     use glib::{clone, Properties, Variant};
+    use gtk::accessible::Relation;
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
     use gtk::{
@@ -852,6 +853,7 @@ pub mod imp {
                 toggle.set_child(Some(&bx));
                 toggle.add_css_class("flat");
                 toggle.set_focusable(false);
+                toggle.update_relation(&[Relation::LabelledBy(&[&label.clone().upcast()])]);
 
                 if let Some(toggle_group) = toggle_group.as_ref() {
                     toggle.set_group(Some(toggle_group));
