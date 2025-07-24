@@ -5,6 +5,7 @@ using Gdk 4.0;
 template $TFBottomBar: Adw.Bin {
   Gtk.ListBox {
     selection-mode: none;
+    accessible-role: generic;
 
     Gtk.ListBoxRow video_bar {
       styles [
@@ -31,6 +32,7 @@ template $TFBottomBar: Adw.Bin {
       height-request: 60;
       hexpand: true;
       tooltip-text: bind $tooltip(template.video_page as <$TFVideoPage>.video as <$TFVideo>.title) as <string>;
+      accessible-role: button;
 
       Gtk.Box wrapping_box {
         margin-start: 18;
