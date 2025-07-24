@@ -75,8 +75,7 @@ template $TFWindow: Adw.ApplicationWindow {
 }
 
 Adw.NavigationPage main_page {
-  // I don't think this will ever be shown.
-  title: bind main_stack.visible-child-name;
+  title: bind main_title.title;
   tag: "root";
 
   Adw.ToolbarView {
