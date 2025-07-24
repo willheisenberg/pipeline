@@ -187,7 +187,8 @@ pub mod imp {
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
     use gtk::{
-        glib, Builder, Button, Label, ListBox, ListBoxRow, Overlay, SearchEntry, ShortcutsWindow,
+        glib, AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
+        SearchEntry, ShortcutsWindow,
     };
     use gtk::{prelude::*, Image, Orientation};
 
@@ -419,6 +420,11 @@ pub mod imp {
             self.main_navigation_pre_push();
             self.main_navigation.push(&page);
 
+            obj.announce(
+                &gettextrs::gettext("Switched to video page {}").replace("{}", &video.title()),
+                AccessibleAnnouncementPriority::Medium,
+            );
+
             obj.bind_property(
                 "main-show-sidebar-visible",
                 &video_page,
@@ -525,6 +531,11 @@ pub mod imp {
             let page = NavigationPage::new(&channel_page, &channel.name());
             self.main_navigation_pre_push();
             self.main_navigation.push(&page);
+
+            obj.announce(
+                &gettextrs::gettext("Switched to channel page {}").replace("{}", &channel.name()),
+                AccessibleAnnouncementPriority::Medium,
+            );
 
             obj.bind_property(
                 "main-show-sidebar-visible",
@@ -694,6 +705,18 @@ pub mod imp {
             let obj = self.obj();
             obj.action_set_enabled("win.filter-enabled", is_feed_page);
             obj.action_set_enabled("win.filter-dialog", is_feed_page);
+
+            if let Some(title) = self
+                .main_stack
+                .visible_child()
+                .map(|c| self.main_stack.page(&c))
+                .and_then(|p| p.title())
+            {
+                obj.announce(
+                    &gettextrs::gettext("Switched to page {}").replace("{}", &title),
+                    AccessibleAnnouncementPriority::Medium,
+                );
+            }
         }
 
         #[template_callback]
@@ -722,6 +745,13 @@ pub mod imp {
                 let is_feed_page = self.main_stack.visible_child_name() == Some("feed".into());
                 obj.action_set_enabled("win.filter-enabled", is_feed_page);
                 obj.action_set_enabled("win.filter-dialog", is_feed_page);
+            }
+
+            if let Some(title) = self.main_navigation.visible_page().map(|p| p.title()) {
+                obj.announce(
+                    &gettextrs::gettext("Switched to page {}").replace("{}", &title),
+                    AccessibleAnnouncementPriority::Medium,
+                );
             }
         }
 
