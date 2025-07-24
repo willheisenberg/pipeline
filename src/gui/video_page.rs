@@ -103,12 +103,15 @@ impl VideoPage {
             let imp = self.imp();
 
             let player = imp.settings.string("player");
+            let remove_gsk_renderer_env_variable = imp.settings.boolean("cairo-software-renderer");
 
             gspawn!(clone!(
                 #[weak(rename_to = s)]
                 self,
                 async move {
-                    let res = Utility::run_command_on_url(player, url).await;
+                    let res =
+                        Utility::run_command_on_url(player, url, remove_gsk_renderer_env_variable)
+                            .await;
                     if let Err(e) = res {
                         s.window()
                             .display_error(gettextrs::gettext("Failed to spawn video player"), e);
