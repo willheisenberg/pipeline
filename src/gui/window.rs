@@ -1232,6 +1232,23 @@ pub mod imp {
             };
             self.btn_filter_menu.set_icon_name(icon_name);
         }
+
+        fn setup_fullscreen(&self) {
+            // Unfullscreen the video page if the window gets unfullscreened.
+            let obj = self.obj();
+            obj.connect_fullscreened_notify(clone!(
+                #[weak]
+                obj,
+                move |_| {
+                    let Some(video_page) = obj.imp().visible_video_page() else {
+                        return;
+                    };
+                    if !obj.is_fullscreen() && video_page.fullscreened() {
+                        video_page.set_fullscreened(false);
+                    }
+                }
+            ));
+        }
     }
 
     #[glib::object_subclass]
@@ -1272,6 +1289,7 @@ pub mod imp {
             self.setup_main_navigation();
             self.setup_compute_properties();
             self.setup_filter_icon();
+            self.setup_fullscreen();
 
             self.setup_client();
             self.sidebar_child_changed();
