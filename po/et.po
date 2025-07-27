@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-07-27 16:14+0200\n"
-"PO-Revision-Date: 2025-07-02 13:01+0000\n"
-"Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/et/>\n"
+"PO-Revision-Date: 2025-07-28 22:14+0000\n"
+"Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -196,7 +196,7 @@ msgstr "Tuvastame, kas seadistuste aken on juba kuvatud."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:87
 msgid "Whether cairo should be used for rendering."
-msgstr ""
+msgstr "Kas cairo peaks olema kasutusel esitusvalmenduse jaoks."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last volume value to apply on startup"
@@ -216,7 +216,7 @@ msgstr ""
 
 #: data/resources/ui/bottom_bar.blp:118
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "Ära kasuta alumist riba"
 
 #: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
@@ -257,9 +257,8 @@ msgstr "Impordi"
 #: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
-#, fuzzy
 msgid "Export"
-msgstr "Impordi"
+msgstr "Ekspordi"
 
 #: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
 #: data/resources/ui/window.blp:395
@@ -289,11 +288,12 @@ msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance."
 msgstr ""
+"Ekspordi kõik Pipeline'i salvestatud andmed kas lihtsalt varundamiseks või "
+"teise arvutisse/seadmesse tõstmiseks."
 
 #: data/resources/ui/export_dialog.blp:46
-#, fuzzy
 msgid "Export to Pipeline"
-msgstr "Rakenduse teave"
+msgstr "Ekspordi Pipeline'i jaoks"
 
 #: data/resources/ui/export_dialog.blp:68
 msgid ""
@@ -301,36 +301,38 @@ msgid ""
 "can be used in other applications. This only exports YouTube subscriptions "
 "and not subscriptions from any other platform."
 msgstr ""
+"Sellega eksporditakse andmed YouTube'i CSV-vormingus. Kuigi sa seda "
+"YouTube'i importida ei saa, siis muud rakendused oskavad neid andmeid "
+"kasutada. Sellega eksporditakse vaid YouTube'i tellimused ja muude teenuste "
+"omad jäävad välja."
 
 #: data/resources/ui/export_dialog.blp:81
-#, fuzzy
 msgid "Export to YouTube"
-msgstr "Impordi YouTube'ist"
+msgstr "Ekspordi YouTube'i vormingus"
 
 #: data/resources/ui/export_dialog.blp:103
 msgid ""
 "This will produce a JSON file which you can import into NewPipe in the "
 "subscriptions tab. This will only export your subscriptions."
 msgstr ""
+"Tulemuseks on JSON-fail, mida saad NewPipe'i tellimuste kaardile importida. "
+"Sellega eksporditakse vaid sinu tellimused."
 
 #: data/resources/ui/export_dialog.blp:115
-#, fuzzy
 msgid "Export to NewPipe"
-msgstr "Impordi NewPipe'ist"
+msgstr "Ekspordi NewPipe'i jaoks"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
 msgstr "Halda filtreid"
 
 #: data/resources/ui/filter_dialog.blp:19
-#, fuzzy
 msgid "Use Filters"
-msgstr "Halda filtreid"
+msgstr "Kasuta filtreid"
 
 #: data/resources/ui/filter_dialog.blp:20
-#, fuzzy
 msgid "Hide videos from the feed"
-msgstr "Peida tänased videod"
+msgstr "Peida meediavoost videod"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
@@ -341,36 +343,32 @@ msgid "Hide Watched Videos"
 msgstr "Peida vaadatud videod"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Peida videod, mida oled juba vaadanud."
+msgstr "Peida videod, mida oled meediaviist juba vaadanud"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Peida lühivideod"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Peida videod kestusega alla ühe minuti."
+msgstr "Peida meediavoost videod kestusega alla ühe minuti"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "Peida tasulised videod"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Peida videod, mille vaatamine on tasuline."
+msgstr "Peida meediavoost videod, mille vaatamine on tasuline"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Peida tänased videod"
 
 #: data/resources/ui/filter_dialog.blp:46
-#, fuzzy
 msgid "Hide videos that came out today from the feed"
-msgstr "Peida täna avaldatud videod"
+msgstr "Peida meediavoost täna avaldatud videod"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
@@ -384,6 +382,10 @@ msgid ""
 "You can create custom filters either here or prepopulate the information "
 "from a video's context menu"
 msgstr ""
+"Peida kanalite videod, mille pealkirjades leidub konkreetne sõna või fraas\n"
+"\n"
+"Sa võid sellise filtri lisada siin või eeltäita andmed videovaate "
+"kontekstimenüüst"
 
 #: data/resources/ui/filter_dialog.blp:69
 #: data/resources/ui/filter_similar_dialog.blp:5
@@ -392,16 +394,16 @@ msgid "Add Filter"
 msgstr "Lisa filter"
 
 #: data/resources/ui/filter_similar_dialog.blp:6
-#, fuzzy
 msgid ""
 "Hide videos from the feed if they contain a specific phrase in their titles "
 "and were uploaded by a specific channel"
-msgstr "Filtreeri videoid pealkirja ja konkreetse kanali nime alusel"
+msgstr ""
+"Peida meediavoost videod pealkirjas leiduva fraasi ja konkreetse kanali nime "
+"alusel"
 
 #: data/resources/ui/filter_similar_dialog.blp:15
-#, fuzzy
 msgid "Phrase to Filter"
-msgstr "Sinu loodud filtrid"
+msgstr "Filtreeritav fraas"
 
 #: data/resources/ui/filter_similar_dialog.blp:19
 msgid "Channel"
@@ -409,7 +411,7 @@ msgstr "Kanal"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
 msgid "Cancel"
-msgstr ""
+msgstr "Katkesta"
 
 #: data/resources/ui/import_dialog.blp:33
 msgid ""
@@ -417,11 +419,13 @@ msgid ""
 "data Pipeline currently stores.</b> A restart after importing the data is "
 "recommended."
 msgstr ""
+"Impordi varasemalt Pipeline'ist eksporditud andmed.<b>Järgnevaga asendatakse "
+"kõik Pipeline'is seni leidunud andmed.</b>Peale importimist palun käivita "
+"rakendus uuesti."
 
 #: data/resources/ui/import_dialog.blp:46
-#, fuzzy
 msgid "Import from Pipeline"
-msgstr "Impordi NewPipe'ist"
+msgstr "Impordi Pipeline'ist"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -525,7 +529,7 @@ msgstr "Otsi serverit"
 #: data/resources/ui/preferences_dialog.blp:86
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
-msgstr ""
+msgstr "Jõudlus"
 
 #: data/resources/ui/preferences_dialog.blp:87
 msgid ""
@@ -535,32 +539,35 @@ msgid ""
 "to switch to software rendering. Changing these settings require a restart "
 "of Pipeline."
 msgstr ""
+"Kui Pipeline toimib sinu seadmes aeglaselt, siis siin saad muuta asjaomaseid "
+"seadistusi. Üldiselt on hea mõte kasutada vaikimisi seadistusi. Kui kasutad "
+"mõnda vanemat seadet, nagu näiteks PinePhone, kus puudub GLES 3.0 tugi, siis "
+"võid proovida kasutada tarkvaralist renderdust. Nende seadistuste muutmine "
+"eeldab Pipeline'i uuesti käivitamist."
 
 #: data/resources/ui/preferences_dialog.blp:90
 msgid "Software Rendering"
-msgstr ""
+msgstr "Tarkvaraline renderdus"
 
 #: data/resources/ui/preferences_dialog.blp:91
 msgid "Using the Cairo renderer"
-msgstr ""
+msgstr "Kasuta Cairo esitusvalmendajat"
 
 #: data/resources/ui/setup_window.blp:13 data/resources/ui/setup_window.blp:19
-#, fuzzy
 msgid "Welcome to Pipeline"
-msgstr "Rakenduse teave"
+msgstr "Tere tulemast, see on Pipeline"
 
 #: data/resources/ui/setup_window.blp:32
-#, fuzzy
 msgid "Import Subscriptions"
-msgstr "Impordi YouTube'i tellimusi"
+msgstr "Impordi tellimusi"
 
 #: data/resources/ui/setup_window.blp:43
 msgid "Start using Pipeline"
-msgstr ""
+msgstr "Alusta Pipeline'i kasutamist"
 
 #: data/resources/ui/setup_window.blp:74
 msgid "Privacy"
-msgstr ""
+msgstr "Privaatsus"
 
 #: data/resources/ui/setup_window.blp:81
 msgid ""
@@ -568,12 +575,17 @@ msgid ""
 "when playing videos. Please use a VPN or similar technology, or another "
 "application, if you are not comfortable with that."
 msgstr ""
+"Palun arvesta, et hetkel Pipeline teeb videote esitamisel päringuid otse "
+"YouTube'i ja PeerTube'i teenustele. Kui see sulle ei sobi, siis kasuta VPN-i "
+"või muid sarnaseid lahendusi või hoopis muud rakendust."
 
 #: data/resources/ui/setup_window.blp:99
 msgid ""
 "Already have a list of subscriptions from either NewPipe or YouTube? You can "
 "import your subscriptions from those platforms to get started."
 msgstr ""
+"Sul juba on varasemast olemas NewPipe'i või YouTube'i tellimuste loend? "
+"Alustuseks saad need importida."
 
 #: data/resources/ui/setup_window.blp:117
 msgid ""
@@ -581,6 +593,9 @@ msgid ""
 "very slowly? You can find some settings to potentially improve performance "
 "on weak devices in the preferences."
 msgstr ""
+"Kas kasutad mõnda vähese jõudlusega seadet nagu PinePhone ning Pipeline "
+"töötab väga aeglaselt? Eelistustest leiad mõned seadistused, millega saad "
+"lahjema raudvaraga seadmetes jõudlust parandada."
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
@@ -676,9 +691,8 @@ msgid "Toggle Mute"
 msgstr "Lülita summutamine sisse/välja"
 
 #: data/resources/ui/shortcuts.blp:113
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Lülita filtrid sisse/välja"
+msgstr "Lülita täisekraanivaade sisse/välja"
 
 #: data/resources/ui/shortcuts.blp:118
 msgid "Application"
@@ -700,7 +714,7 @@ msgstr "Loobu tellimusest"
 
 #: data/resources/ui/video_item.blp:174
 msgid "More Actions"
-msgstr ""
+msgstr "Täiendavad tegevused"
 
 #: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
@@ -716,9 +730,8 @@ msgid "Copy Video Link"
 msgstr "Kopeeri video link"
 
 #: data/resources/ui/window.blp:138
-#, fuzzy
 msgid "Filters"
-msgstr "Lisa filter"
+msgstr "Filtrid"
 
 #: data/resources/ui/window.blp:154
 msgid "Feed"
@@ -741,9 +754,8 @@ msgid "Try Reloading"
 msgstr "Proovi uuesti laadimist"
 
 #: data/resources/ui/window.blp:237
-#, fuzzy
 msgid "Explore videos and creators"
-msgstr "Vaata, mida videote loojad teevad"
+msgstr "Tutvu videotega ja nende loojate tegemistega"
 
 #: data/resources/ui/window.blp:260
 msgid "Searching"
@@ -789,28 +801,25 @@ msgstr[0] "Viga ühe kanali laadimisel"
 msgstr[1] "Viga {} kanali laadimisel"
 
 #: src/gui/bottom_bar.rs:94
-#, fuzzy
 msgid "Pause Video"
-msgstr "Esita videot või peata esitamine"
+msgstr "Peata video esitamine"
 
 #: src/gui/bottom_bar.rs:95
 msgid "Resume Video"
-msgstr ""
+msgstr "Jätka video esitamist"
 
 #: src/gui/bottom_bar.rs:96
 msgid "Video is Buffering"
-msgstr ""
+msgstr "Video andmed on puhverdamisel"
 
 #. Should never happen
 #: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
-#, fuzzy
 msgid "Video is Stopped"
-msgstr "Video pealkiri"
+msgstr "Video esitus on lõppenud"
 
 #: src/gui/bottom_bar.rs:114
-#, fuzzy
 msgid "Expand Video \"{title}\""
-msgstr "Video pealkiri"
+msgstr "Näita „{title}“ video teavet"
 
 #: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
 msgid "Subscribe"
@@ -821,42 +830,36 @@ msgid "Failed to load channel data"
 msgstr "Kanali andmete laadimine ei õnnestunud"
 
 #: src/gui/export_dialog.rs:59
-#, fuzzy
 msgid "Export Pipeline"
-msgstr "Rakenduse teave"
+msgstr "Ekspordi Pipeline'i jaoks"
 
 #: src/gui/export_dialog.rs:74
-#, fuzzy
 msgid "Error exporting pipeline subscriptions"
-msgstr "Viga NewPipe'i videote importimisel"
+msgstr "Viga Pipeline'i tellimuste eksportimisel"
 
 #: src/gui/export_dialog.rs:79
 msgid "Successfully exported data"
-msgstr ""
+msgstr "Andmete eksportimine eõnnestus"
 
 #: src/gui/export_dialog.rs:100
-#, fuzzy
 msgid "Export YouTube Subscriptions"
-msgstr "Impordi YouTube'i tellimusi"
+msgstr "Ekspordi YouTube'i tellimusi"
 
 #: src/gui/export_dialog.rs:115
-#, fuzzy
 msgid "Error exporting YouTube subscriptions"
-msgstr "Viga YouTube'i videote importimisel"
+msgstr "Viga YouTube'i tellimuste eksportimisel"
 
 #: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
 msgid "Successfully exported subscriptions"
-msgstr ""
+msgstr "Tellimuste eksportimine õnnestus"
 
 #: src/gui/export_dialog.rs:142
-#, fuzzy
 msgid "Export NewPipe Subscriptions"
-msgstr "Impordi NewPipe'i tellimusi"
+msgstr "Ekspordi NewPipe'i tellimusi"
 
 #: src/gui/export_dialog.rs:157
-#, fuzzy
 msgid "Error exporting NewPipe subscriptions"
-msgstr "Viga NewPipe'i videote importimisel"
+msgstr "Viga NewPipe'i tellimuste eksportimisel"
 
 #: src/gui/filter_dialog.rs:89
 msgid ""
@@ -867,34 +870,29 @@ msgstr ""
 "salvestada. Palun muuda vastavat eelistust ja saad seda filtrit kasutada."
 
 #: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
-#, fuzzy
 msgid "Edit Filter"
-msgstr "Lisa filter"
+msgstr "Muuda filtrit"
 
 #: src/gui/filter_dialog.rs:181
-#, fuzzy
 msgid "Remove Filter"
-msgstr "Lülita filtrid sisse/välja"
+msgstr "Eemalda filter"
 
 #: src/gui/filter_similar_dialog.rs:35
-#, fuzzy
 msgid "Save Filter"
-msgstr "Halda filtreid"
+msgstr "Salvesta filter"
 
 #: src/gui/import_dialog.rs:59
-#, fuzzy
 msgid "Import Pipeline Data"
-msgstr "Rakenduse teave"
+msgstr "Impordi Pipeline'i andmeid"
 
 #: src/gui/import_dialog.rs:73
-#, fuzzy
 msgid "Error importing Pipeline Data"
-msgstr "Viga NewPipe'i videote importimisel"
+msgstr "Viga Pipeline'i andmete importimisel"
 
 #: src/gui/import_dialog.rs:78
 msgid ""
 "Successfully imported data. A restart of the application is recommended."
-msgstr ""
+msgstr "Andmete importimine õnnestus. Soovitame, et käivitad rakenduse uuesti."
 
 #: src/gui/import_dialog.rs:99
 msgid "Import YouTube Subscriptions"
@@ -905,9 +903,8 @@ msgid "Error importing YouTube subscriptions"
 msgstr "Viga YouTube'i videote importimisel"
 
 #: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
-#, fuzzy
 msgid "Successfully imported subscriptions"
-msgstr "Viga YouTube'i videote importimisel"
+msgstr "Tellimuste importimine õnnestus"
 
 #: src/gui/import_dialog.rs:140
 msgid "Import NewPipe Subscriptions"
@@ -932,9 +929,8 @@ msgstr[0] "üks tellija"
 msgstr[1] "{} tellijat"
 
 #: src/gui/utility.rs:66
-#, fuzzy
 msgid "No Subscribers"
-msgstr "üks tellija"
+msgstr "Tellijaid pole"
 
 #: src/gui/utility.rs:82
 msgid "Remove video from Watch Later"
@@ -1027,7 +1023,7 @@ msgstr "Üleslaaditud {}"
 
 #: src/gui/video_page.rs:391 src/gui/video_page.rs:404
 msgid "10 Seconds"
-msgstr ""
+msgstr "10 sekundit"
 
 #: src/gui/window.rs:139
 msgid "One Error"
@@ -1036,28 +1032,24 @@ msgstr[0] "Üks viga"
 msgstr[1] "{} viga"
 
 #: src/gui/window.rs:432
-#, fuzzy
 msgid "Switched to video page {}"
-msgstr "Lülita meediavoo lehele"
+msgstr "Lülitusin {} video lehele"
 
 #: src/gui/window.rs:541
-#, fuzzy
 msgid "Switched to channel page {}"
-msgstr "Lülita hilisemate vaatamiste lehele"
+msgstr "Lülitusin {} kanali lehele"
 
 #: src/gui/window.rs:622
-#, fuzzy
 msgid "Unsubscribed from {channel}"
-msgstr "Esmalt telli mõni kanal"
+msgstr "Lõpetasin {channel} kanali tellimuse"
 
 #: src/gui/window.rs:627
 msgid "Undo"
-msgstr ""
+msgstr "Võta tegevus tagasi"
 
 #: src/gui/window.rs:721 src/gui/window.rs:757
-#, fuzzy
 msgid "Switched to page {}"
-msgstr "Lülita meediavoo lehele"
+msgstr "Lülitusin {} lehele"
 
 #: src/gui/window.rs:769
 msgid "Copied URL"
@@ -1272,14 +1264,13 @@ msgid ""
 msgstr "Põhimenüüst saad meediavoo filtreid kergesti sisse-välja lülitada."
 
 #: src/splashes.rs:165
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
 "Soovid säilitada oma YouTube'i või NewPipe'i tellimusi? Sa võid neid "
-"NewPipe'i importida."
+"Pipeline'i importida."
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
