@@ -116,6 +116,10 @@ impl Window {
             "    - External downloader: {}",
             settings.string("downloader")
         ));
+        lines.push(format!(
+            "    - Cairo rendering: {}",
+            settings.boolean("cairo-software-renderer")
+        ));
 
         lines.join("\n")
     }
