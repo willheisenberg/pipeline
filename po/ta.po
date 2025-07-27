@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-29 10:11+0200\n"
+"POT-Creation-Date: 2025-07-27 16:14+0200\n"
 "PO-Revision-Date: 2025-07-11 00:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
@@ -21,12 +21,14 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:415
+#: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
+#: data/resources/ui/window.blp:360 src/gui/video_page.rs:502
 msgid "Pipeline"
 msgstr "குழாய்"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
+#: data/resources/ui/setup_window.blp:63
 msgid "Follow video creators"
 msgstr "வீடியோ படைப்பாளர்களைப் பின்தொடரவும்"
 
@@ -91,8 +93,7 @@ msgstr "நீங்கள் பின்னர் பார்க்க வி
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:428
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
-"உங்கள் சந்தாக்களை நியூபைப் அல்லது YouTube இலிருந்து இறக்குமதி செய்யுங்கள்."
+msgstr "உங்கள் சந்தாக்களை நியூபைப் அல்லது YouTube இலிருந்து இறக்குமதி செய்யுங்கள்."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
@@ -192,22 +193,83 @@ msgstr "ஊட்டத்தை மீண்டும் ஏற்றும்�
 msgid "Whether the setup window was already shown."
 msgstr "அமைவு சாளரம் ஏற்கனவே காட்டப்பட்டுள்ளதா."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+msgid "Whether cairo should be used for rendering."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last volume value to apply on startup"
 msgstr "தொடக்கத்தில் விண்ணப்பிக்க கடைசி தொகுதி மதிப்பை சேமிக்கிறது"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
 msgid "Stores last speed value to apply on startup"
 msgstr "தொடக்கத்தில் விண்ணப்பிக்க கடைசி வேக மதிப்பை சேமிக்கிறது"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:98
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:102
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
-msgstr ""
-"தொடக்கத்தில் விண்ணப்பிக்க ஆரம்ப தகவமைப்பு ச்ட்ரீமிங் பிட்ரேட்டை சேமிக்கிறது"
+msgstr "தொடக்கத்தில் விண்ணப்பிக்க ஆரம்ப தகவமைப்பு ச்ட்ரீமிங் பிட்ரேட்டை சேமிக்கிறது"
 
-#: data/resources/ui/channel_page.blp:86
+#: data/resources/ui/bottom_bar.blp:118
+msgid "Dismiss bottom bar"
+msgstr ""
+
+#: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
+#: data/resources/ui/window.blp:89
+msgid "Show Sidebar"
+msgstr "பக்கப்பட்டியைக் காட்டு"
+
+#: data/resources/ui/channel_page.blp:28 data/resources/ui/window.blp:106
+msgid "Reload"
+msgstr "ஏற்றவும்"
+
+#: data/resources/ui/channel_page.blp:47 data/resources/ui/video_page.blp:131
+#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
+msgctxt "accessibility"
+msgid "Primary menu"
+msgstr "முதன்மை பட்டியல்"
+
+#: data/resources/ui/channel_page.blp:52 data/resources/ui/video_page.blp:136
+#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
+msgctxt "tooltip"
+msgid "Primary menu"
+msgstr "முதன்மை பட்டியல்"
+
+#: data/resources/ui/channel_page.blp:140
 msgid "Description"
 msgstr "விவரம்"
+
+#: data/resources/ui/channel_page.blp:164 data/resources/ui/window.blp:192
+msgid "Loading Videos"
+msgstr "வீடியோக்களை ஏற்றுகிறது"
+
+#: data/resources/ui/channel_page.blp:199 data/resources/ui/setup_window.blp:92
+#: data/resources/ui/video_page.blp:485 data/resources/ui/window.blp:385
+#: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
+#: src/gui/import_dialog.rs:138
+msgid "Import"
+msgstr "இறக்குமதி"
+
+#: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
+#: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
+#: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
+#, fuzzy
+msgid "Export"
+msgstr "இறக்குமதி"
+
+#: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
+#: data/resources/ui/window.blp:395
+msgid "Preferences"
+msgstr "விருப்பத்தேர்வுகள்"
+
+#: data/resources/ui/channel_page.blp:214 data/resources/ui/video_page.blp:500
+#: data/resources/ui/window.blp:400
+msgid "Keyboard Shortcuts"
+msgstr "விசைப்பலகை குறுக்குவழிகள்"
+
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/video_page.blp:505
+#: data/resources/ui/window.blp:405
+msgid "About Pipeline"
+msgstr "குழாய் பற்றி"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -217,90 +279,164 @@ msgstr "பிழைகள்"
 msgid "Clear Errors"
 msgstr "பிழைகளை அழிக்கவும்"
 
-#: data/resources/ui/filter_dialog.blp:6
-#: data/resources/ui/preferences_dialog.blp:6
-#: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
-msgid "General"
-msgstr "பொது"
-
-#: data/resources/ui/filter_dialog.blp:13
+#: data/resources/ui/export_dialog.blp:33
 msgid ""
-"Filters are currently disabled. Those settings will not have an effect until "
-"you enable filters again."
+"Export all the data Pipeline stores, in order to backup the data or import "
+"into another Pipeline instance."
 msgstr ""
-"வடிப்பான்கள் தற்போது முடக்கப்பட்டுள்ளன. நீங்கள் மீண்டும் வடிப்பான்களை இயக்கும் வரை அந்த அமைப்புகள்"
-" ஒரு விளைவை ஏற்படுத்தாது."
 
-#: data/resources/ui/filter_dialog.blp:18
+#: data/resources/ui/export_dialog.blp:46
+#, fuzzy
+msgid "Export to Pipeline"
+msgstr "குழாய் பற்றி"
+
+#: data/resources/ui/export_dialog.blp:68
+msgid ""
+"Export as a YouTube CSV format. While YouTube itself cannot import it, it "
+"can be used in other applications. This only exports YouTube subscriptions "
+"and not subscriptions from any other platform."
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:81
+#, fuzzy
+msgid "Export to YouTube"
+msgstr "YouTube இலிருந்து இறக்குமதி செய்யுங்கள்"
+
+#: data/resources/ui/export_dialog.blp:103
+msgid ""
+"This will produce a JSON file which you can import into NewPipe in the "
+"subscriptions tab. This will only export your subscriptions."
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:115
+#, fuzzy
+msgid "Export to NewPipe"
+msgstr "நியூபைப்பிலிருந்து இறக்குமதி"
+
+#: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
+msgid "Manage Filters"
+msgstr "வடிப்பான்களை நிர்வகிக்கவும்"
+
+#: data/resources/ui/filter_dialog.blp:19
+#, fuzzy
+msgid "Use Filters"
+msgstr "வடிப்பான்களை நிர்வகிக்கவும்"
+
+#: data/resources/ui/filter_dialog.blp:20
+#, fuzzy
+msgid "Hide videos from the feed"
+msgstr "இன்று முதல் வீடியோக்களை மறைக்கவும்"
+
+#: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
 msgstr "பொது வடிப்பான்கள்"
 
-#: data/resources/ui/filter_dialog.blp:21
+#: data/resources/ui/filter_dialog.blp:30
 msgid "Hide Watched Videos"
 msgstr "பார்த்த வீடியோக்களை மறைக்கவும்"
 
-#: data/resources/ui/filter_dialog.blp:22
-msgid "Hide videos which you already watched."
+#: data/resources/ui/filter_dialog.blp:31
+#, fuzzy
+msgid "Hide videos you have already watched from the feed"
 msgstr "நீங்கள் ஏற்கனவே பார்த்த வீடியோக்களை மறைக்கவும்."
 
-#: data/resources/ui/filter_dialog.blp:26
+#: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "குறுகிய வீடியோக்களை மறைக்கவும்"
 
-#: data/resources/ui/filter_dialog.blp:27
-msgid "Hide videos shorter than one minute."
+#: data/resources/ui/filter_dialog.blp:36
+#, fuzzy
+msgid "Hide videos shorter than one minute from the feed"
 msgstr "ஒரு நிமிடத்திற்கு குறைவான வீடியோக்களை மறைக்கவும்."
 
-#: data/resources/ui/filter_dialog.blp:31
+#: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "கட்டண வீடியோக்களை மறைக்கவும்"
 
-#: data/resources/ui/filter_dialog.blp:32
-msgid "Hide videos which require a payment."
+#: data/resources/ui/filter_dialog.blp:41
+#, fuzzy
+msgid "Hide videos that require a payment from the feed"
 msgstr "கட்டணம் தேவைப்படும் வீடியோக்களை மறைக்கவும்."
 
-#: data/resources/ui/filter_dialog.blp:36
+#: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "இன்று முதல் வீடியோக்களை மறைக்கவும்"
 
-#: data/resources/ui/filter_dialog.blp:37
-msgid "Hide videos which came out today"
+#: data/resources/ui/filter_dialog.blp:46
+#, fuzzy
+msgid "Hide videos that came out today from the feed"
 msgstr "இன்று வெளிவந்த வீடியோக்களை மறைக்கவும்"
 
-#: data/resources/ui/filter_dialog.blp:42
+#: data/resources/ui/filter_dialog.blp:52
+#: data/resources/ui/filter_dialog.blp:57
 msgid "Custom Filters"
 msgstr "தனிப்பயன் வடிப்பான்கள்"
 
-#: data/resources/ui/filter_dialog.blp:43
+#: data/resources/ui/filter_dialog.blp:58
 msgid ""
-"Filter out videos that contain a given title and were uploaded by a given "
-"channel name"
+"Hide a channel's videos whose titles contain a certain word or phrase\n"
+"\n"
+"You can create custom filters either here or prepopulate the information "
+"from a video's context menu"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:69
+#: data/resources/ui/filter_similar_dialog.blp:5
+#: data/resources/ui/filter_similar_dialog.blp:26
+msgid "Add Filter"
+msgstr "வடிகட்டியைச் சேர்க்கவும்"
+
+#: data/resources/ui/filter_similar_dialog.blp:6
+#, fuzzy
+msgid ""
+"Hide videos from the feed if they contain a specific phrase in their titles "
+"and were uploaded by a specific channel"
 msgstr ""
 "கொடுக்கப்பட்ட தலைப்பைக் கொண்ட வீடியோக்களை வடிகட்டவும், கொடுக்கப்பட்ட சேனல் பெயரால் "
 "பதிவேற்றப்பட்டது"
 
-#: data/resources/ui/filter_dialog.blp:53
-msgid "Add Filter"
-msgstr "வடிகட்டியைச் சேர்க்கவும்"
+#: data/resources/ui/filter_similar_dialog.blp:15
+#, fuzzy
+msgid "Phrase to Filter"
+msgstr "தனிப்பயன் வடிப்பான்கள்"
+
+#: data/resources/ui/filter_similar_dialog.blp:19
+msgid "Channel"
+msgstr "வாய்க்கால்"
+
+#: data/resources/ui/filter_similar_dialog.blp:27
+msgid "Cancel"
+msgstr ""
 
 #: data/resources/ui/import_dialog.blp:33
+msgid ""
+"Import data from a previous Pipeline data export. <b>This will overwrite all "
+"data Pipeline currently stores.</b> A restart after importing the data is "
+"recommended."
+msgstr ""
+
+#: data/resources/ui/import_dialog.blp:46
+#, fuzzy
+msgid "Import from Pipeline"
+msgstr "நியூபைப்பிலிருந்து இறக்குமதி"
+
+#: data/resources/ui/import_dialog.blp:68
 msgid ""
 "To import subscriptions from YouTube, you need to export your subscriptions "
 "as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
-"YouTube இலிருந்து சந்தாக்களை இறக்குமதி செய்ய, உங்கள் சந்தாக்களை <a href = "
-"\"https://takeout.google.com/settings/takeout/downloads\"> கூகிள் டேக்அவுட் </"
-"a> இலிருந்து காபிம ஆக ஏற்றுமதி செய்ய வேண்டும். பின்னர், பதிவிறக்கம் செய்யப்பட்ட கோப்பை "
-"குழாய்வழியில் இறக்குமதி செய்யத் தேர்ந்தெடுக்கவும்."
+"YouTube இலிருந்து சந்தாக்களை இறக்குமதி செய்ய, உங்கள் சந்தாக்களை <a href = \"https://"
+"takeout.google.com/settings/takeout/downloads\"> கூகிள் டேக்அவுட் </a> இலிருந்து "
+"காபிம ஆக ஏற்றுமதி செய்ய வேண்டும். பின்னர், பதிவிறக்கம் செய்யப்பட்ட கோப்பை குழாய்வழியில் "
+"இறக்குமதி செய்யத் தேர்ந்தெடுக்கவும்."
 
-#: data/resources/ui/import_dialog.blp:46
+#: data/resources/ui/import_dialog.blp:81
 msgid "Import from YouTube"
 msgstr "YouTube இலிருந்து இறக்குமதி செய்யுங்கள்"
 
-#: data/resources/ui/import_dialog.blp:68
+#: data/resources/ui/import_dialog.blp:103
 msgid ""
 "To import subscriptions from NewPipe, you need to export your subscriptions "
 "to a JSON file. Afterwards, select the downloaded file to import it into "
@@ -310,9 +446,15 @@ msgstr ""
 "ஏற்றுமதி செய்ய வேண்டும். பின்னர், பதிவிறக்கம் செய்யப்பட்ட கோப்பை குழாய்வழியில் இறக்குமதி "
 "செய்யத் தேர்ந்தெடுக்கவும்."
 
-#: data/resources/ui/import_dialog.blp:80
+#: data/resources/ui/import_dialog.blp:115
 msgid "Import from NewPipe"
 msgstr "நியூபைப்பிலிருந்து இறக்குமதி"
+
+#: data/resources/ui/preferences_dialog.blp:6
+#: data/resources/ui/preferences_dialog.blp:10
+#: data/resources/ui/shortcuts.blp:8
+msgid "General"
+msgstr "பொது"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -363,12 +505,12 @@ msgid ""
 "index.md\">Instances page</a>."
 msgstr ""
 "YouTube வீடியோக்களைப் பெற குழாய் பயன்படுத்தப்பட்ட நிகழ்வுகள் பைப்லைன் பயன்படுத்தும். பைப்லைன் "
-"இந்த பட்டியலை தானாகவே பராமரிக்க முடியும், இது ஒவ்வொரு தொடக்கத்திலும் அதைப் புதுப்பிக்கும்"
-". நீங்கள் பயன்படுத்த விரும்பும் உங்கள் சொந்த குழாய் நிகழ்வுகள் இருந்தால் இந்த பட்டியலை இலவசமா"
-"க மாற்றலாம். பட்டியலிடப்பட்ட அனைத்து நிகழ்வுகளிலும் கோரிக்கைகள் சமப்படுத்தப்படும். பொது பநி"
-"இ களின் முழுமையான பட்டியலுக்கு, <a href = \"https://github.com/teampiped/"
-"documentation/blob/main/content/docs/public-instances/index.md\"> நிகழ்வு பக்கம்"
-" </a> ஐப் பார்க்கவும்."
+"இந்த பட்டியலை தானாகவே பராமரிக்க முடியும், இது ஒவ்வொரு தொடக்கத்திலும் அதைப் "
+"புதுப்பிக்கும். நீங்கள் பயன்படுத்த விரும்பும் உங்கள் சொந்த குழாய் நிகழ்வுகள் இருந்தால் இந்த "
+"பட்டியலை இலவசமாக மாற்றலாம். பட்டியலிடப்பட்ட அனைத்து நிகழ்வுகளிலும் கோரிக்கைகள் "
+"சமப்படுத்தப்படும். பொது பநிஇ களின் முழுமையான பட்டியலுக்கு, <a href = \"https://"
+"github.com/teampiped/documentation/blob/main/content/docs/public-instances/"
+"index.md\"> நிகழ்வு பக்கம் </a> ஐப் பார்க்கவும்."
 
 #: data/resources/ui/preferences_dialog.blp:74
 msgid "Peertube Preferences"
@@ -378,38 +520,98 @@ msgstr "PEERTUBE விருப்பத்தேர்வுகள்"
 msgid "Search Instance"
 msgstr "தேடல் சான்று"
 
-#: data/resources/ui/shortcuts.blp:12 data/resources/ui/window.blp:169
-#: data/resources/ui/window.blp:342
-msgid "Search"
-msgstr "தேடல்"
+#: data/resources/ui/preferences_dialog.blp:86
+#: data/resources/ui/setup_window.blp:110
+msgid "Performance"
+msgstr ""
 
-#: data/resources/ui/shortcuts.blp:17 data/resources/ui/window.blp:70
+#: data/resources/ui/preferences_dialog.blp:87
+msgid ""
+"If Pipeline performs badly on your device, you may want to change some of "
+"those settings. In general, keeping the default settings is recommended. For "
+"older devices which do not support GLES 3.0 like the PinePhone, you may want "
+"to switch to software rendering. Changing these settings require a restart "
+"of Pipeline."
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:90
+msgid "Software Rendering"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:91
+msgid "Using the Cairo renderer"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:13 data/resources/ui/setup_window.blp:19
+#, fuzzy
+msgid "Welcome to Pipeline"
+msgstr "குழாய் பற்றி"
+
+#: data/resources/ui/setup_window.blp:32
+#, fuzzy
+msgid "Import Subscriptions"
+msgstr "YouTube சந்தாக்களை இறக்குமதி செய்க"
+
+#: data/resources/ui/setup_window.blp:43
+msgid "Start using Pipeline"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:74
+msgid "Privacy"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:81
+msgid ""
+"Note that Pipeline at the moment directly connects to YouTube and PeerTube "
+"when playing videos. Please use a VPN or similar technology, or another "
+"application, if you are not comfortable with that."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:99
+msgid ""
+"Already have a list of subscriptions from either NewPipe or YouTube? You can "
+"import your subscriptions from those platforms to get started."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:117
+msgid ""
+"Do you have a very weak device like the PinePhone and Pipeline is running "
+"very slowly? You can find some settings to potentially improve performance "
+"on weak devices in the preferences."
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
 msgstr "திரும்பிச் செல்லுங்கள்"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:17
 msgid "Quit"
 msgstr "வெளியேறு"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:22
 msgid "Show Shortcuts"
 msgstr "குறுக்குவழிகளைக் காட்டு"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:27
 msgid "Show Preferences"
 msgstr "விருப்பங்களைக் காட்டு"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:32
 msgid "Open Menu"
 msgstr "திறந்த பட்டியல்"
 
-#: data/resources/ui/shortcuts.blp:42
+#: data/resources/ui/shortcuts.blp:37
 msgid "Pages"
 msgstr "பக்கங்கள்"
 
-#: data/resources/ui/shortcuts.blp:46
+#: data/resources/ui/shortcuts.blp:41
 msgid "Switch to Feed Page"
 msgstr "ஊட்ட பக்கத்திற்கு மாறவும்"
+
+#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:271
+msgid "Search"
+msgstr "தேடல்"
 
 #: data/resources/ui/shortcuts.blp:51
 msgid "Switch to Watch-Later Page"
@@ -472,168 +674,187 @@ msgid "Toggle Mute"
 msgstr "ஊமியை மாற்றவும்"
 
 #: data/resources/ui/shortcuts.blp:113
+#, fuzzy
+msgid "Toggle Fullscreen"
+msgstr "வடிப்பான்களை மாற்றவும்"
+
+#: data/resources/ui/shortcuts.blp:118
 msgid "Application"
 msgstr "பயன்பாடு"
 
-#: data/resources/ui/shortcuts.blp:117
+#: data/resources/ui/shortcuts.blp:122
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "வீடியோவை புக்மார்க்கு செய்யுங்கள் அல்லது சேனலுக்கு குழுசேரவும்"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:127
 msgid "Reload Video Feed or Channel Page"
 msgstr "வீடியோ ஊட்டம் அல்லது சேனல் பக்கத்தை மீண்டும் ஏற்றவும்"
 
-#: data/resources/ui/video_page.blp:154
+#: data/resources/ui/subscription_item.blp:82
+#: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
+#: src/gui/channel_page.rs:313
+msgid "Unsubscribe"
+msgstr "குழுவிலகவும்"
+
+#: data/resources/ui/video_item.blp:174
+msgid "More Actions"
+msgstr ""
+
+#: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
 msgstr "வீடியோ வெளிப்புறமாக இயங்குகிறது"
 
-#: data/resources/ui/video_page.blp:293 src/gui/video_item.rs:183
+#: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:265
+#: src/gui/video_item.rs:299
 msgid "Download"
 msgstr "பதிவிறக்கம்"
 
-#: data/resources/ui/video_page.blp:314
+#: data/resources/ui/video_page.blp:347
 msgid "Copy Video Link"
 msgstr "வீடியோ இணைப்பை நகலெடுக்கவும்"
 
-#. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:53
-msgid "Main Page"
-msgstr "முதன்மை பக்கம்"
+#: data/resources/ui/window.blp:138
+#, fuzzy
+msgid "Filters"
+msgstr "வடிகட்டியைச் சேர்க்கவும்"
 
-#: data/resources/ui/window.blp:87 data/resources/ui/window.blp:153
-msgid "Reload"
-msgstr "ஏற்றவும்"
-
-#: data/resources/ui/window.blp:109
-msgid "Video"
-msgstr "ஒளிதோற்றம்"
-
-#: data/resources/ui/window.blp:121
-msgid "Channel"
-msgstr "வாய்க்கால்"
-
-#. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:136
-msgid "Sidebar"
-msgstr "பக்கப்பட்டி"
-
-#: data/resources/ui/window.blp:176
-msgctxt "accessibility"
-msgid "Primary menu"
-msgstr "முதன்மை பட்டியல்"
-
-#: data/resources/ui/window.blp:180
-msgctxt "tooltip"
-msgid "Primary menu"
-msgstr "முதன்மை பட்டியல்"
-
-#: data/resources/ui/window.blp:206
-msgid "Search for Videos and Channels"
-msgstr "வீடியோக்கள் மற்றும் சேனல்களைத் தேடுங்கள்"
-
-#: data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:154
 msgid "Feed"
 msgstr "தீவனம்"
 
-#: data/resources/ui/window.blp:251 data/resources/ui/window.blp:325
+#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:312
 msgid "No Subscriptions Yet"
 msgstr "இன்னும் சந்தாக்கள் இல்லை"
 
-#: data/resources/ui/window.blp:252 data/resources/ui/window.blp:326
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:313
 msgid "Subscribe to channels first"
 msgstr "முதலில் சேனல்களுக்கு குழுசேரவும்"
 
-#: data/resources/ui/window.blp:261
-msgid "Loading Videos"
-msgstr "வீடியோக்களை ஏற்றுகிறது"
-
-#: data/resources/ui/window.blp:282 data/resources/ui/window.blp:309
+#: data/resources/ui/window.blp:213 data/resources/ui/window.blp:296
 msgid "No Videos"
 msgstr "வீடியோக்கள் இல்லை"
 
-#: data/resources/ui/window.blp:283
+#: data/resources/ui/window.blp:214
 msgid "Try Reloading"
 msgstr "மீண்டும் ஏற்ற முயற்சிக்கவும்"
 
-#: data/resources/ui/window.blp:292 src/gui/video_item.rs:160
-msgid "Watch Later"
-msgstr "பின்னர் பாருங்கள்"
+#: data/resources/ui/window.blp:237
+#, fuzzy
+msgid "Explore videos and creators"
+msgstr "வீடியோ படைப்பாளர்களைப் பின்தொடரவும்"
 
-#: data/resources/ui/window.blp:310
-msgid "Add videos to your watch later list to display them here"
-msgstr ""
-"அவற்றை இங்கே காண்பிக்க உங்கள் கடிகாரத்தின் பின்னர் பட்டியலில் வீடியோக்களைச் சேர்க்கவும்"
-
-#: data/resources/ui/window.blp:318
-msgid "Subscriptions"
-msgstr "சந்தாக்கள்"
-
-#: data/resources/ui/window.blp:370
+#: data/resources/ui/window.blp:260
 msgid "Searching"
 msgstr "தேடுகிறது"
 
-#: data/resources/ui/window.blp:381
+#: data/resources/ui/window.blp:279 src/gui/video_item.rs:242
+msgid "Watch Later"
+msgstr "பின்னர் பாருங்கள்"
+
+#: data/resources/ui/window.blp:297
+msgid "Add videos to your watch later list to display them here"
+msgstr "அவற்றை இங்கே காண்பிக்க உங்கள் கடிகாரத்தின் பின்னர் பட்டியலில் வீடியோக்களைச் சேர்க்கவும்"
+
+#: data/resources/ui/window.blp:305
+msgid "Subscriptions"
+msgstr "சந்தாக்கள்"
+
+#. I don't think this will ever be shown.
+#: data/resources/ui/window.blp:331
+msgid "Sidebar"
+msgstr "பக்கப்பட்டி"
+
+#: data/resources/ui/window.blp:339
+msgid "Hide Sidebar"
+msgstr "பக்கப்பட்டியை மறைக்கவும்"
+
+#: data/resources/ui/window.blp:377
 msgid "Show"
 msgstr "காட்டு"
-
-#: data/resources/ui/window.blp:388
-msgid "Manage Filters"
-msgstr "வடிப்பான்களை நிர்வகிக்கவும்"
-
-#: data/resources/ui/window.blp:394
-msgid "Toggle Filters"
-msgstr "வடிப்பான்களை மாற்றவும்"
-
-#: data/resources/ui/window.blp:402 src/gui/import_dialog.rs:59
-#: src/gui/import_dialog.rs:95
-msgid "Import"
-msgstr "இறக்குமதி"
-
-#: data/resources/ui/window.blp:407
-msgid "Preferences"
-msgstr "விருப்பத்தேர்வுகள்"
-
-#: data/resources/ui/window.blp:412
-msgid "Keyboard Shortcuts"
-msgstr "விசைப்பலகை குறுக்குவழிகள்"
-
-#: data/resources/ui/window.blp:417
-msgid "About Pipeline"
-msgstr "குழாய் பற்றி"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
 msgstr "தெரியாத சேனல்"
 
-#: src/backend/search_stream.rs:96
+#: src/backend/search_stream.rs:100
 msgid "Error searching one platform"
 msgstr "ஒரு தளத்தைத் தேடுவதில் பிழை"
 
-#: src/backend/video_fetcher_stream.rs:136
+#: src/backend/video_fetcher_stream.rs:144
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
 msgstr[0] "ஒரு சேனலை ஏற்றுவதில் பிழை"
 msgstr[1] "{} சேனல்களை ஏற்றுவதில் பிழை"
 
-#: src/gui/channel_item.rs:86 src/gui/channel_page.rs:263
-msgid "Unsubscribe"
-msgstr "குழுவிலகவும்"
+#: src/gui/bottom_bar.rs:94
+#, fuzzy
+msgid "Pause Video"
+msgstr "வீடியோவை இயக்கவும் அல்லது இடைநிறுத்தவும்"
 
-#: src/gui/channel_item.rs:91 src/gui/channel_page.rs:266
+#: src/gui/bottom_bar.rs:95
+msgid "Resume Video"
+msgstr ""
+
+#: src/gui/bottom_bar.rs:96
+msgid "Video is Buffering"
+msgstr ""
+
+#. Should never happen
+#: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
+msgid "Video is Stopped"
+msgstr ""
+
+#: src/gui/bottom_bar.rs:114
+msgid "Expand Video \"{title}\""
+msgstr ""
+
+#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
 msgid "Subscribe"
 msgstr "குழுசேர்"
 
-#: src/gui/channel_page.rs:34
+#: src/gui/channel_page.rs:44
 msgid "Failed to load channel data"
 msgstr "சேனல் தரவை ஏற்றுவதில் தோல்வி"
 
-#: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
-msgid "One Subscriber"
-msgid_plural "{} Subscribers"
-msgstr[0] "ஒரு சந்தாதாரர்"
-msgstr[1] "{} சந்தாதாரர்கள்"
+#: src/gui/export_dialog.rs:59
+#, fuzzy
+msgid "Export Pipeline"
+msgstr "குழாய் பற்றி"
 
-#: src/gui/filter_dialog.rs:91
+#: src/gui/export_dialog.rs:74
+#, fuzzy
+msgid "Error exporting pipeline subscriptions"
+msgstr "நியூபைப் சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
+
+#: src/gui/export_dialog.rs:79
+msgid "Successfully exported data"
+msgstr ""
+
+#: src/gui/export_dialog.rs:100
+#, fuzzy
+msgid "Export YouTube Subscriptions"
+msgstr "YouTube சந்தாக்களை இறக்குமதி செய்க"
+
+#: src/gui/export_dialog.rs:115
+#, fuzzy
+msgid "Error exporting YouTube subscriptions"
+msgstr "YouTube சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
+
+#: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
+msgid "Successfully exported subscriptions"
+msgstr ""
+
+#: src/gui/export_dialog.rs:142
+#, fuzzy
+msgid "Export NewPipe Subscriptions"
+msgstr "நியூபிப்பிப் சந்தாக்களை இறக்குமதி செய்யுங்கள்"
+
+#: src/gui/export_dialog.rs:157
+#, fuzzy
+msgid "Error exporting NewPipe subscriptions"
+msgstr "நியூபைப் சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
+
+#: src/gui/filter_dialog.rs:89
 msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
@@ -641,150 +862,216 @@ msgstr ""
 "உங்கள் கடிகார வரலாற்றைக் காப்பாற்றாத உங்கள் விருப்பம் காரணமாக இந்த வடிகட்டி "
 "முடக்கப்பட்டுள்ளது. இந்த வடிப்பானை இயக்க அனுமதிக்க விருப்பத்தை இயக்கவும்."
 
-#: src/gui/import_dialog.rs:61
+#: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
+#, fuzzy
+msgid "Edit Filter"
+msgstr "வடிகட்டியைச் சேர்க்கவும்"
+
+#: src/gui/filter_dialog.rs:181
+#, fuzzy
+msgid "Remove Filter"
+msgstr "வடிப்பான்களை மாற்றவும்"
+
+#: src/gui/filter_similar_dialog.rs:35
+#, fuzzy
+msgid "Save Filter"
+msgstr "வடிப்பான்களை நிர்வகிக்கவும்"
+
+#: src/gui/import_dialog.rs:59
+#, fuzzy
+msgid "Import Pipeline Data"
+msgstr "குழாய் பற்றி"
+
+#: src/gui/import_dialog.rs:73
+#, fuzzy
+msgid "Error importing Pipeline Data"
+msgstr "நியூபைப் சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
+
+#: src/gui/import_dialog.rs:78
+msgid ""
+"Successfully imported data. A restart of the application is recommended."
+msgstr ""
+
+#: src/gui/import_dialog.rs:99
 msgid "Import YouTube Subscriptions"
 msgstr "YouTube சந்தாக்களை இறக்குமதி செய்க"
 
-#: src/gui/import_dialog.rs:75
+#: src/gui/import_dialog.rs:113
 msgid "Error importing YouTube subscriptions"
 msgstr "YouTube சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
 
-#: src/gui/import_dialog.rs:97
+#: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
+#, fuzzy
+msgid "Successfully imported subscriptions"
+msgstr "YouTube சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
+
+#: src/gui/import_dialog.rs:140
 msgid "Import NewPipe Subscriptions"
 msgstr "நியூபிப்பிப் சந்தாக்களை இறக்குமதி செய்யுங்கள்"
 
-#: src/gui/import_dialog.rs:111
+#: src/gui/import_dialog.rs:154
 msgid "Error importing NewPipe subscriptions"
 msgstr "நியூபைப் சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
 
-#: src/gui/preferences_dialog.rs:274
+#: src/gui/preferences_dialog.rs:286
 msgid "Automatically Manage Instances"
 msgstr "நிகழ்வுகளை தானாக நிர்வகிக்கவும்"
 
-#: src/gui/preferences_dialog.rs:294
+#: src/gui/preferences_dialog.rs:306
 msgid "New Piped API"
 msgstr "புதிய குழாய் பநிஇ"
 
+#: src/gui/utility.rs:60
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
+msgstr[0] "ஒரு சந்தாதாரர்"
+msgstr[1] "{} சந்தாதாரர்கள்"
+
+#: src/gui/utility.rs:66
+#, fuzzy
+msgid "No Subscribers"
+msgstr "ஒரு சந்தாதாரர்"
+
+#: src/gui/utility.rs:82
+msgid "Remove video from Watch Later"
+msgstr "வாட்சிலிருந்து வீடியோவை பின்னர் அகற்றவும்"
+
+#: src/gui/utility.rs:84
+msgid "Add video to Watch Later"
+msgstr "பின்னர் பார்க்க வீடியோவைச் சேர்க்கவும்"
+
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:59
+#: src/gui/utility.rs:100
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{} B"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:63
+#: src/gui/utility.rs:104
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{} மீ"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:67
+#: src/gui/utility.rs:108
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{} K"
 
-#: src/gui/utility.rs:85
+#: src/gui/utility.rs:126
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{title} பதிவேற்றியது {channel} {date}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:98
+#: src/gui/utility.rs:139
 msgid "%H:%M"
 msgstr "%எச்:%மீ"
 
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:141
 msgid "Tomorrow"
 msgstr "நாளை"
 
-#: src/gui/utility.rs:102
+#: src/gui/utility.rs:143
 msgid "Yesterday"
 msgstr "நேற்று"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:105
+#: src/gui/utility.rs:146
 msgid "%a, %d. %B"
 msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:108
+#: src/gui/utility.rs:149
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
-#: src/gui/video_item.rs:155
+#: src/gui/video_item.rs:237
 msgid "Remove from Watch Later"
 msgstr "பின்னர் கண்காணிப்பிலிருந்து அகற்று"
 
-#: src/gui/video_item.rs:167
+#: src/gui/video_item.rs:249 src/gui/video_item.rs:283
 msgid "Play with Internal Player"
 msgstr "உள் பிளேயருடன் விளையாடுங்கள்"
 
-#: src/gui/video_item.rs:172
+#: src/gui/video_item.rs:254 src/gui/video_item.rs:288
 msgid "Play with External Player"
 msgstr "வெளிப்புற பிளேயருடன் விளையாடுங்கள்"
 
-#: src/gui/video_item.rs:178
+#: src/gui/video_item.rs:260 src/gui/video_item.rs:294
 msgid "Copy Video URL"
 msgstr "வீடியோ முகவரி ஐ நகலெடுக்கவும்"
 
-#: src/gui/video_item.rs:189
+#: src/gui/video_item.rs:271 src/gui/video_item.rs:305
 msgid "Filter out Similar Videos"
 msgstr "ஒத்த வீடியோக்களை வடிகட்டவும்"
 
-#: src/gui/video_page.rs:103
+#: src/gui/video_page.rs:117
 msgid "Failed to spawn video player"
 msgstr "வீடியோ பிளேயரை உருவாக்குவதில் தோல்வி"
 
-#: src/gui/video_page.rs:231
+#: src/gui/video_page.rs:282
 msgid "Failed to populate video information"
 msgstr "வீடியோ தகவல்களை விரிவுபடுத்துவதில் தோல்வி"
 
-#: src/gui/video_page.rs:242
+#: src/gui/video_page.rs:293
 msgid "Failed to fetch channel information"
 msgstr "சேனல் தகவல்களைப் பெறுவதில் தோல்வி"
 
-#: src/gui/video_page.rs:266
+#: src/gui/video_page.rs:332
 msgid "Uploaded {}"
 msgstr "பதிவேற்றப்பட்டது {}"
 
-#: src/gui/video_page.rs:317
-msgid "Remove video from Watch Later"
-msgstr "வாட்சிலிருந்து வீடியோவை பின்னர் அகற்றவும்"
+#: src/gui/video_page.rs:391 src/gui/video_page.rs:404
+msgid "10 Seconds"
+msgstr ""
 
-#: src/gui/video_page.rs:319
-msgid "Add video to Watch Later"
-msgstr "பின்னர் பார்க்க வீடியோவைச் சேர்க்கவும்"
-
-#: src/gui/window.rs:140
+#: src/gui/window.rs:139
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "ஒரு பிழை"
 msgstr[1] "{} பிழைகள்"
 
-#: src/gui/window.rs:156 src/gui/window.rs:290 src/gui/window.rs:301
-msgid "Hide Sidebar"
-msgstr "பக்கப்பட்டியை மறைக்கவும்"
+#: src/gui/window.rs:432
+#, fuzzy
+msgid "Switched to video page {}"
+msgstr "ஊட்ட பக்கத்திற்கு மாறவும்"
 
-#: src/gui/window.rs:158
-msgid "Show Sidebar"
-msgstr "பக்கப்பட்டியைக் காட்டு"
+#: src/gui/window.rs:541
+#, fuzzy
+msgid "Switched to channel page {}"
+msgstr "வாட்ச்-லேட்டர் பக்கத்திற்கு மாறவும்"
 
-#: src/gui/window.rs:492
+#: src/gui/window.rs:622
+#, fuzzy
+msgid "Unsubscribed from {channel}"
+msgstr "முதலில் சேனல்களுக்கு குழுசேரவும்"
+
+#: src/gui/window.rs:627
+msgid "Undo"
+msgstr ""
+
+#: src/gui/window.rs:721 src/gui/window.rs:757
+#, fuzzy
+msgid "Switched to page {}"
+msgstr "ஊட்ட பக்கத்திற்கு மாறவும்"
+
+#: src/gui/window.rs:769
 msgid "Copied URL"
 msgstr "நகலெடுக்கப்பட்ட முகவரி"
 
-#: src/gui/window.rs:518
+#: src/gui/window.rs:789
 msgid "Started Download"
 msgstr "பதிவிறக்கம் தொடங்கியது"
 
-#: src/gui/window.rs:525
+#: src/gui/window.rs:801
 msgid "Failed to spawn video downloader"
 msgstr "வீடியோ பதிவிறக்கத்தை உருவாக்குவதில் தோல்வி"
 
-#: src/gui/window.rs:530
+#: src/gui/window.rs:806
 msgid "Finished Download"
 msgstr "பதிவிறக்கம் முடிந்தது"
 
-#: src/gui/window.rs:811
+#: src/gui/window.rs:1189
 msgid "Failed to set up application"
 msgstr "விண்ணப்பத்தை அமைப்பதில் தோல்வி"
 
@@ -799,8 +1086,8 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
-"பைன்போன் போன்ற மொபைல் லினக்ச் சாதனங்களுக்காக பைப்லைன் கட்டப்பட்டது. இது டெச்க்டாப்புகளில் வேலை"
-" செய்வது ஒரு மகிழ்ச்சியான பக்க விளைவு மட்டுமே."
+"பைன்போன் போன்ற மொபைல் லினக்ச் சாதனங்களுக்காக பைப்லைன் கட்டப்பட்டது. இது டெச்க்டாப்புகளில் "
+"வேலை செய்வது ஒரு மகிழ்ச்சியான பக்க விளைவு மட்டுமே."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
@@ -825,8 +1112,7 @@ msgstr "துரு குறியீட்டின் {} வரிகளி�
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
-"புளூபிரிண்ட் இடைமுகம் மார்க்அப்பின் {} வரிகளிலிருந்து பைப்லைன் கட்டப்பட்டுள்ளது."
+msgstr "புளூபிரிண்ட் இடைமுகம் மார்க்அப்பின் {} வரிகளிலிருந்து பைப்லைன் கட்டப்பட்டுள்ளது."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
@@ -867,9 +1153,8 @@ msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
-"பைப்லைனின் மூலக் குறியீடு <a href = "
-"\"https://gitlab.com/schmiddi-on-mobile/pipeline\"> அறிவிலிஆய்வு </a> இல் "
-"புரவலன் செய்யப்படுகிறது."
+"பைப்லைனின் மூலக் குறியீடு <a href = \"https://gitlab.com/schmiddi-on-mobile/"
+"pipeline\"> அறிவிலிஆய்வு </a> இல் புரவலன் செய்யப்படுகிறது."
 
 #: src/splashes.rs:101
 #, c-format
@@ -878,8 +1163,8 @@ msgid ""
 "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
 "room</a> where you can come and talk with us."
 msgstr ""
-"எங்களிடம் <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">மேட்ரிக்ச் அறை"
-" </a> நீங்கள் வந்து எங்களுடன் பேசலாம்."
+"எங்களிடம் <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">மேட்ரிக்ச் "
+"அறை </a> நீங்கள் வந்து எங்களுடன் பேசலாம்."
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
@@ -905,8 +1190,8 @@ msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
-"நாங்கள் <a href = \"https://github.com/rafostar/clapper\"> கிளாப்பர் </a> ஐ வீடியோ"
-" பிளேயராகப் பயன்படுத்துகிறோம்."
+"நாங்கள் <a href = \"https://github.com/rafostar/clapper\"> கிளாப்பர் </a> ஐ "
+"வீடியோ பிளேயராகப் பயன்படுத்துகிறோம்."
 
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
@@ -923,9 +1208,9 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
-"பைப்லைனை உருவாக்கியவர் <a href="
-"\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">ரயில்வே </a> மற்றும் <a "
-"href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">ப்ளேர்</a>."
+"பைப்லைனை உருவாக்கியவர் <a href=\"https://flathub.org/apps/de.schmidhuberj."
+"DieBahn\">ரயில்வே </a> மற்றும் <a href=\"https://flathub.org/apps/de."
+"schmidhuberj.Flare\">ப்ளேர்</a>."
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -934,9 +1219,9 @@ msgid ""
 "to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/"
 "docs/self-hosting/\">hosting Piped</a> and making it available for everyone."
 msgstr ""
-"இன்னும் பொது குழாய் நிகழ்வுகள் உள்ளன, வேகமான குழாய் உங்கள் சந்தாக்களைப் பெற முடியும். எனவே"
-" <a href = \"https://docs.piped.video/docs/elf-hosting/\"> குழாய்கள் </a> ஐ "
-"ஓச்டிங் செய்து அனைவருக்கும் கிடைக்கச் செய்யுங்கள்."
+"இன்னும் பொது குழாய் நிகழ்வுகள் உள்ளன, வேகமான குழாய் உங்கள் சந்தாக்களைப் பெற முடியும். "
+"எனவே <a href = \"https://docs.piped.video/docs/elf-hosting/\"> குழாய்கள் </a> "
+"ஐ ஓச்டிங் செய்து அனைவருக்கும் கிடைக்கச் செய்யுங்கள்."
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -981,10 +1266,11 @@ msgid ""
 msgstr "முதன்மை மெனுவிலிருந்து ஊட்டத்தில் வடிப்பான்களை விரைவாக மாற்றலாம்."
 
 #: src/splashes.rs:165
+#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
-"those into NewPipe."
+"those into Pipeline."
 msgstr ""
 "உங்கள் சந்தாக்களை YouTube அல்லது NewPipe இலிருந்து வைக்க விரும்புகிறீர்களா? நீங்கள் "
 "நியூபிப்பில் இறக்குமதி செய்யலாம்."
@@ -1048,8 +1334,8 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
-"ஏதாவது தேடுகிறீர்களா? பைப்லைன் உங்களுக்கு உதவலாம் மற்றும் யூடியூப் மற்றும் பீர்டூபில் சேனல்கள்"
-" மற்றும் வீடியோக்களைத் தேடலாம்."
+"ஏதாவது தேடுகிறீர்களா? பைப்லைன் உங்களுக்கு உதவலாம் மற்றும் யூடியூப் மற்றும் பீர்டூபில் "
+"சேனல்கள் மற்றும் வீடியோக்களைத் தேடலாம்."
 
 #: src/splashes.rs:223
 #, c-format
@@ -1058,8 +1344,8 @@ msgid ""
 "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
-"மேலும் ச்பிளாச் உரைக்கான சிந்தனைகள் உள்ளதா? <a href="
-"\"https://matrix.to/#/%23pipelineapp:matrix.org\">மேட்ரிக்ச் </a> இல் சொல்லுங்கள்."
+"மேலும் ச்பிளாச் உரைக்கான சிந்தனைகள் உள்ளதா? <a href=\"https://matrix.to/#/"
+"%23pipelineapp:matrix.org\">மேட்ரிக்ச் </a> இல் சொல்லுங்கள்."
 
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
@@ -1083,3 +1369,19 @@ msgstr "அம்ச ச்பாட்லைட்:"
 #: src/splashes.rs:255
 msgid "Also try:"
 msgstr "மேலும் முயற்சிக்கவும்:"
+
+#~ msgid ""
+#~ "Filters are currently disabled. Those settings will not have an effect "
+#~ "until you enable filters again."
+#~ msgstr ""
+#~ "வடிப்பான்கள் தற்போது முடக்கப்பட்டுள்ளன. நீங்கள் மீண்டும் வடிப்பான்களை இயக்கும் வரை அந்த "
+#~ "அமைப்புகள் ஒரு விளைவை ஏற்படுத்தாது."
+
+#~ msgid "Main Page"
+#~ msgstr "முதன்மை பக்கம்"
+
+#~ msgid "Video"
+#~ msgstr "ஒளிதோற்றம்"
+
+#~ msgid "Search for Videos and Channels"
+#~ msgstr "வீடியோக்கள் மற்றும் சேனல்களைத் தேடுங்கள்"

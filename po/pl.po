@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-29 10:11+0200\n"
+"POT-Creation-Date: 2025-07-27 16:14+0200\n"
 "PO-Revision-Date: 2025-05-10 20:01+0000\n"
 "Last-Translator: Marcin Stanclik <mstanclik@yahoo.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -22,12 +22,14 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:415
+#: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
+#: data/resources/ui/window.blp:360 src/gui/video_page.rs:502
 msgid "Pipeline"
 msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
+#: data/resources/ui/setup_window.blp:63
 msgid "Follow video creators"
 msgstr "Obserwuj twórców video"
 
@@ -190,27 +192,88 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
 #, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
 msgstr "Czy filtry są włączone."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+msgid "Whether cairo should be used for rendering."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last volume value to apply on startup"
 msgstr "Zapisz ostatnią wartość głośności do następnego otwarcia aplikacji"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
 msgid "Stores last speed value to apply on startup"
 msgstr "Zapisać ostatnią wartość szybkość do następnego otwarcia aplikacji"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:98
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:102
 #, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr "Zapisać ostatnią wartość szybkość do następnego otwarcia aplikacji"
 
-#: data/resources/ui/channel_page.blp:86
+#: data/resources/ui/bottom_bar.blp:118
+msgid "Dismiss bottom bar"
+msgstr ""
+
+#: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
+#: data/resources/ui/window.blp:89
+#, fuzzy
+msgid "Show Sidebar"
+msgstr "Pasek boczny"
+
+#: data/resources/ui/channel_page.blp:28 data/resources/ui/window.blp:106
+msgid "Reload"
+msgstr "Odśwież"
+
+#: data/resources/ui/channel_page.blp:47 data/resources/ui/video_page.blp:131
+#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
+msgctxt "accessibility"
+msgid "Primary menu"
+msgstr "Główne menu"
+
+#: data/resources/ui/channel_page.blp:52 data/resources/ui/video_page.blp:136
+#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
+msgctxt "tooltip"
+msgid "Primary menu"
+msgstr "Główne menu"
+
+#: data/resources/ui/channel_page.blp:140
 msgid "Description"
 msgstr "Opis"
+
+#: data/resources/ui/channel_page.blp:164 data/resources/ui/window.blp:192
+msgid "Loading Videos"
+msgstr "Wczytywanie filmów"
+
+#: data/resources/ui/channel_page.blp:199 data/resources/ui/setup_window.blp:92
+#: data/resources/ui/video_page.blp:485 data/resources/ui/window.blp:385
+#: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
+#: src/gui/import_dialog.rs:138
+msgid "Import"
+msgstr "Importuj"
+
+#: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
+#: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
+#: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
+#, fuzzy
+msgid "Export"
+msgstr "Importuj"
+
+#: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
+#: data/resources/ui/window.blp:395
+msgid "Preferences"
+msgstr "Preferencje"
+
+#: data/resources/ui/channel_page.blp:214 data/resources/ui/video_page.blp:500
+#: data/resources/ui/window.blp:400
+msgid "Keyboard Shortcuts"
+msgstr "Skróty klawiszowe"
+
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/video_page.blp:505
+#: data/resources/ui/window.blp:405
+msgid "About Pipeline"
+msgstr "O Pipeline"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -220,82 +283,148 @@ msgstr "Błędy"
 msgid "Clear Errors"
 msgstr "Wyczyść błędy"
 
-#: data/resources/ui/filter_dialog.blp:6
-#: data/resources/ui/preferences_dialog.blp:6
-#: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
-msgid "General"
-msgstr "Ogólne"
-
-#: data/resources/ui/filter_dialog.blp:13
+#: data/resources/ui/export_dialog.blp:33
 msgid ""
-"Filters are currently disabled. Those settings will not have an effect until "
-"you enable filters again."
+"Export all the data Pipeline stores, in order to backup the data or import "
+"into another Pipeline instance."
 msgstr ""
-"Filtrowanie wyłączone. Te opcje nie będą miały żadnego skutku do czasu "
-"ponownego włączenia."
 
-#: data/resources/ui/filter_dialog.blp:18
+#: data/resources/ui/export_dialog.blp:46
+#, fuzzy
+msgid "Export to Pipeline"
+msgstr "O Pipeline"
+
+#: data/resources/ui/export_dialog.blp:68
+msgid ""
+"Export as a YouTube CSV format. While YouTube itself cannot import it, it "
+"can be used in other applications. This only exports YouTube subscriptions "
+"and not subscriptions from any other platform."
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:81
+msgid "Export to YouTube"
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:103
+msgid ""
+"This will produce a JSON file which you can import into NewPipe in the "
+"subscriptions tab. This will only export your subscriptions."
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:115
+msgid "Export to NewPipe"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
+msgid "Manage Filters"
+msgstr "Zarządzaj filtrami"
+
+#: data/resources/ui/filter_dialog.blp:19
+#, fuzzy
+msgid "Use Filters"
+msgstr "Zarządzaj filtrami"
+
+#: data/resources/ui/filter_dialog.blp:20
+#, fuzzy
+msgid "Hide videos from the feed"
+msgstr "Usuń filmy z dzisiaj"
+
+#: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
 msgstr "Ogólne filtry"
 
-#: data/resources/ui/filter_dialog.blp:21
+#: data/resources/ui/filter_dialog.blp:30
 #, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Watched Videos"
 msgstr "Ukryj krótkie filmy."
 
-#: data/resources/ui/filter_dialog.blp:22
+#: data/resources/ui/filter_dialog.blp:31
 #, fuzzy
-#| msgid "Hide videos which came out today"
-msgid "Hide videos which you already watched."
+msgid "Hide videos you have already watched from the feed"
 msgstr "Ukryj filmy które wyszły dzisiaj"
 
-#: data/resources/ui/filter_dialog.blp:26
+#: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Ukryj krótkie filmy."
 
-#: data/resources/ui/filter_dialog.blp:27
-msgid "Hide videos shorter than one minute."
+#: data/resources/ui/filter_dialog.blp:36
+#, fuzzy
+msgid "Hide videos shorter than one minute from the feed"
 msgstr "Ukryj filmy krótsze niż minuta."
 
-#: data/resources/ui/filter_dialog.blp:31
+#: data/resources/ui/filter_dialog.blp:40
 #, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
 msgstr "Ukryj krótkie filmy."
 
-#: data/resources/ui/filter_dialog.blp:32
+#: data/resources/ui/filter_dialog.blp:41
 #, fuzzy
-#| msgid "Hide videos which came out today"
-msgid "Hide videos which require a payment."
+msgid "Hide videos that require a payment from the feed"
 msgstr "Ukryj filmy które wyszły dzisiaj"
 
-#: data/resources/ui/filter_dialog.blp:36
+#: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Usuń filmy z dzisiaj"
 
-#: data/resources/ui/filter_dialog.blp:37
-msgid "Hide videos which came out today"
+#: data/resources/ui/filter_dialog.blp:46
+#, fuzzy
+msgid "Hide videos that came out today from the feed"
 msgstr "Ukryj filmy które wyszły dzisiaj"
 
-#: data/resources/ui/filter_dialog.blp:42
+#: data/resources/ui/filter_dialog.blp:52
+#: data/resources/ui/filter_dialog.blp:57
 msgid "Custom Filters"
 msgstr "Własne filtry"
 
-#: data/resources/ui/filter_dialog.blp:43
+#: data/resources/ui/filter_dialog.blp:58
 msgid ""
-"Filter out videos that contain a given title and were uploaded by a given "
-"channel name"
+"Hide a channel's videos whose titles contain a certain word or phrase\n"
+"\n"
+"You can create custom filters either here or prepopulate the information "
+"from a video's context menu"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:69
+#: data/resources/ui/filter_similar_dialog.blp:5
+#: data/resources/ui/filter_similar_dialog.blp:26
+msgid "Add Filter"
+msgstr "Dodaj filter"
+
+#: data/resources/ui/filter_similar_dialog.blp:6
+#, fuzzy
+msgid ""
+"Hide videos from the feed if they contain a specific phrase in their titles "
+"and were uploaded by a specific channel"
 msgstr ""
 "Wy filtruj filmy zawierające podany tytuł oraz wstawione przez kanał o "
 "podanej nazwie"
 
-#: data/resources/ui/filter_dialog.blp:53
-msgid "Add Filter"
-msgstr "Dodaj filter"
+#: data/resources/ui/filter_similar_dialog.blp:15
+#, fuzzy
+msgid "Phrase to Filter"
+msgstr "Własne filtry"
+
+#: data/resources/ui/filter_similar_dialog.blp:19
+msgid "Channel"
+msgstr "Kanał"
+
+#: data/resources/ui/filter_similar_dialog.blp:27
+msgid "Cancel"
+msgstr ""
 
 #: data/resources/ui/import_dialog.blp:33
+msgid ""
+"Import data from a previous Pipeline data export. <b>This will overwrite all "
+"data Pipeline currently stores.</b> A restart after importing the data is "
+"recommended."
+msgstr ""
+
+#: data/resources/ui/import_dialog.blp:46
+#, fuzzy
+msgid "Import from Pipeline"
+msgstr "O Pipeline"
+
+#: data/resources/ui/import_dialog.blp:68
 msgid ""
 "To import subscriptions from YouTube, you need to export your subscriptions "
 "as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
@@ -303,20 +432,26 @@ msgid ""
 "import it into Pipeline."
 msgstr ""
 
-#: data/resources/ui/import_dialog.blp:46
+#: data/resources/ui/import_dialog.blp:81
 msgid "Import from YouTube"
 msgstr ""
 
-#: data/resources/ui/import_dialog.blp:68
+#: data/resources/ui/import_dialog.blp:103
 msgid ""
 "To import subscriptions from NewPipe, you need to export your subscriptions "
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
 
-#: data/resources/ui/import_dialog.blp:80
+#: data/resources/ui/import_dialog.blp:115
 msgid "Import from NewPipe"
 msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:6
+#: data/resources/ui/preferences_dialog.blp:10
+#: data/resources/ui/shortcuts.blp:8
+msgid "General"
+msgstr "Ogólne"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -354,18 +489,11 @@ msgstr "Zewnętrzne narzędzie do pobierania filmów"
 
 #: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
 msgstr "Preferencje"
 
 #: data/resources/ui/preferences_dialog.blp:62
 #, fuzzy
-#| msgid ""
-#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
-#| "first instance will be primarily used, while the other instances are "
-#| "fallbacks in case the previous instances all failed. For a complete list "
-#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-#| "Instances\">Instances page</a>."
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -389,38 +517,98 @@ msgstr "Preferencje Peertube"
 msgid "Search Instance"
 msgstr "Instancja wyszukiwania"
 
-#: data/resources/ui/shortcuts.blp:12 data/resources/ui/window.blp:169
-#: data/resources/ui/window.blp:342
-msgid "Search"
-msgstr "Wyszukiwanie"
+#: data/resources/ui/preferences_dialog.blp:86
+#: data/resources/ui/setup_window.blp:110
+msgid "Performance"
+msgstr ""
 
-#: data/resources/ui/shortcuts.blp:17 data/resources/ui/window.blp:70
+#: data/resources/ui/preferences_dialog.blp:87
+msgid ""
+"If Pipeline performs badly on your device, you may want to change some of "
+"those settings. In general, keeping the default settings is recommended. For "
+"older devices which do not support GLES 3.0 like the PinePhone, you may want "
+"to switch to software rendering. Changing these settings require a restart "
+"of Pipeline."
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:90
+msgid "Software Rendering"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:91
+msgid "Using the Cairo renderer"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:13 data/resources/ui/setup_window.blp:19
+#, fuzzy
+msgid "Welcome to Pipeline"
+msgstr "O Pipeline"
+
+#: data/resources/ui/setup_window.blp:32
+#, fuzzy
+msgid "Import Subscriptions"
+msgstr "Subskrypcje"
+
+#: data/resources/ui/setup_window.blp:43
+msgid "Start using Pipeline"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:74
+msgid "Privacy"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:81
+msgid ""
+"Note that Pipeline at the moment directly connects to YouTube and PeerTube "
+"when playing videos. Please use a VPN or similar technology, or another "
+"application, if you are not comfortable with that."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:99
+msgid ""
+"Already have a list of subscriptions from either NewPipe or YouTube? You can "
+"import your subscriptions from those platforms to get started."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:117
+msgid ""
+"Do you have a very weak device like the PinePhone and Pipeline is running "
+"very slowly? You can find some settings to potentially improve performance "
+"on weak devices in the preferences."
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
 msgstr "Powrót"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:17
 msgid "Quit"
 msgstr "Wyjdź"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:22
 msgid "Show Shortcuts"
 msgstr "Pokaż skróty"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:27
 msgid "Show Preferences"
 msgstr "Pokaż preferencje"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:32
 msgid "Open Menu"
 msgstr "Otwórz menu"
 
-#: data/resources/ui/shortcuts.blp:42
+#: data/resources/ui/shortcuts.blp:37
 msgid "Pages"
 msgstr "Strony"
 
-#: data/resources/ui/shortcuts.blp:46
+#: data/resources/ui/shortcuts.blp:41
 msgid "Switch to Feed Page"
 msgstr "Główna"
+
+#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:271
+msgid "Search"
+msgstr "Wyszukiwanie"
 
 #: data/resources/ui/shortcuts.blp:51
 msgid "Switch to Watch-Later Page"
@@ -480,335 +668,415 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:108
 #, fuzzy
-#| msgid "Toggle Filters"
 msgid "Toggle Mute"
 msgstr "Przełącz filtry"
 
 #: data/resources/ui/shortcuts.blp:113
+#, fuzzy
+msgid "Toggle Fullscreen"
+msgstr "Przełącz filtry"
+
+#: data/resources/ui/shortcuts.blp:118
 msgid "Application"
 msgstr "Aplikacja"
 
-#: data/resources/ui/shortcuts.blp:117
+#: data/resources/ui/shortcuts.blp:122
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "Załóż zakładkę na film lub Zasubskrybuj kanały"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:127
 msgid "Reload Video Feed or Channel Page"
 msgstr "Wczytaj ponownie listę filmów lub stronę kanału"
 
-#: data/resources/ui/video_page.blp:154
+#: data/resources/ui/subscription_item.blp:82
+#: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
+#: src/gui/channel_page.rs:313
+msgid "Unsubscribe"
+msgstr "Od subskrybuj"
+
+#: data/resources/ui/video_item.blp:174
+#, fuzzy
+msgid "More Actions"
+msgstr "Więcej informacji"
+
+#: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
 msgstr "Film jest odtwarzany w odtwarzaczu zewnętrznym"
 
-#: data/resources/ui/video_page.blp:293 src/gui/video_item.rs:183
+#: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:265
+#: src/gui/video_item.rs:299
 msgid "Download"
 msgstr "Pobierz"
 
-#: data/resources/ui/video_page.blp:314
+#: data/resources/ui/video_page.blp:347
 msgid "Copy Video Link"
 msgstr "Skopiuj link do filmu"
 
-#. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:53
-msgid "Main Page"
-msgstr "Strona główna"
+#: data/resources/ui/window.blp:138
+#, fuzzy
+msgid "Filters"
+msgstr "Przefiltruj listę"
 
-#: data/resources/ui/window.blp:87 data/resources/ui/window.blp:153
-msgid "Reload"
-msgstr "Odśwież"
-
-#: data/resources/ui/window.blp:109
-msgid "Video"
-msgstr "Film"
-
-#: data/resources/ui/window.blp:121
-msgid "Channel"
-msgstr "Kanał"
-
-#. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:136
-msgid "Sidebar"
-msgstr "Pasek boczny"
-
-#: data/resources/ui/window.blp:176
-msgctxt "accessibility"
-msgid "Primary menu"
-msgstr "Główne menu"
-
-#: data/resources/ui/window.blp:180
-msgctxt "tooltip"
-msgid "Primary menu"
-msgstr "Główne menu"
-
-#: data/resources/ui/window.blp:206
-msgid "Search for Videos and Channels"
-msgstr "Wyszukaj filmy lub kanały"
-
-#: data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:154
 msgid "Feed"
 msgstr "Lista"
 
-#: data/resources/ui/window.blp:251 data/resources/ui/window.blp:325
+#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:312
 msgid "No Subscriptions Yet"
 msgstr "Nie masz jeszcze Subskrypcji"
 
-#: data/resources/ui/window.blp:252 data/resources/ui/window.blp:326
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:313
 msgid "Subscribe to channels first"
 msgstr "Najpierw zasubskrybuj kanały"
 
-#: data/resources/ui/window.blp:261
-msgid "Loading Videos"
-msgstr "Wczytywanie filmów"
-
-#: data/resources/ui/window.blp:282 data/resources/ui/window.blp:309
+#: data/resources/ui/window.blp:213 data/resources/ui/window.blp:296
 msgid "No Videos"
 msgstr "Brak filmów"
 
-#: data/resources/ui/window.blp:283
+#: data/resources/ui/window.blp:214
 msgid "Try Reloading"
 msgstr "Spróbuj odświeżyć"
 
-#: data/resources/ui/window.blp:292 src/gui/video_item.rs:160
-msgid "Watch Later"
-msgstr "Obejrzyj później"
+#: data/resources/ui/window.blp:237
+#, fuzzy
+msgid "Explore videos and creators"
+msgstr "Obserwuj twórców video"
 
-#: data/resources/ui/window.blp:310
-msgid "Add videos to your watch later list to display them here"
-msgstr "Dodaj filmy do listy do obejrzenia żeby je tu zobaczyć"
-
-#: data/resources/ui/window.blp:318
-msgid "Subscriptions"
-msgstr "Subskrypcje"
-
-#: data/resources/ui/window.blp:370
+#: data/resources/ui/window.blp:260
 msgid "Searching"
 msgstr "Wyszukiwanie"
 
-#: data/resources/ui/window.blp:381
+#: data/resources/ui/window.blp:279 src/gui/video_item.rs:242
+msgid "Watch Later"
+msgstr "Obejrzyj później"
+
+#: data/resources/ui/window.blp:297
+msgid "Add videos to your watch later list to display them here"
+msgstr "Dodaj filmy do listy do obejrzenia żeby je tu zobaczyć"
+
+#: data/resources/ui/window.blp:305
+msgid "Subscriptions"
+msgstr "Subskrypcje"
+
+#. I don't think this will ever be shown.
+#: data/resources/ui/window.blp:331
+msgid "Sidebar"
+msgstr "Pasek boczny"
+
+#: data/resources/ui/window.blp:339
+#, fuzzy
+msgid "Hide Sidebar"
+msgstr "Pasek boczny"
+
+#: data/resources/ui/window.blp:377
 msgid "Show"
 msgstr "Pokaż"
-
-#: data/resources/ui/window.blp:388
-msgid "Manage Filters"
-msgstr "Zarządzaj filtrami"
-
-#: data/resources/ui/window.blp:394
-msgid "Toggle Filters"
-msgstr "Przełącz filtry"
-
-#: data/resources/ui/window.blp:402 src/gui/import_dialog.rs:59
-#: src/gui/import_dialog.rs:95
-msgid "Import"
-msgstr "Importuj"
-
-#: data/resources/ui/window.blp:407
-msgid "Preferences"
-msgstr "Preferencje"
-
-#: data/resources/ui/window.blp:412
-msgid "Keyboard Shortcuts"
-msgstr "Skróty klawiszowe"
-
-#: data/resources/ui/window.blp:417
-msgid "About Pipeline"
-msgstr "O Pipeline"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
 msgstr "Nieznany kanał"
 
-#: src/backend/search_stream.rs:96
+#: src/backend/search_stream.rs:100
 msgid "Error searching one platform"
 msgstr "Błąd w trakcie wyszukiwania w jednej z platform"
 
-#: src/backend/video_fetcher_stream.rs:136
+#: src/backend/video_fetcher_stream.rs:144
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
 msgstr[0] "Błąd wczytywania kanału"
 msgstr[1] "Błąd wczytywania {} kanałów"
 msgstr[2] "Błąd wczytywania {} kanałów"
 
-#: src/gui/channel_item.rs:86 src/gui/channel_page.rs:263
-msgid "Unsubscribe"
-msgstr "Od subskrybuj"
+#: src/gui/bottom_bar.rs:94
+#, fuzzy
+msgid "Pause Video"
+msgstr "Wznów lub zatrzymaj odważenie filmu"
 
-#: src/gui/channel_item.rs:91 src/gui/channel_page.rs:266
+#: src/gui/bottom_bar.rs:95
+msgid "Resume Video"
+msgstr ""
+
+#: src/gui/bottom_bar.rs:96
+msgid "Video is Buffering"
+msgstr ""
+
+#. Should never happen
+#: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
+#, fuzzy
+msgid "Video is Stopped"
+msgstr "Tytuł filmu"
+
+#: src/gui/bottom_bar.rs:114
+#, fuzzy
+msgid "Expand Video \"{title}\""
+msgstr "Tytuł filmu"
+
+#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
 msgid "Subscribe"
 msgstr "Subskrybuj"
 
-#: src/gui/channel_page.rs:34
+#: src/gui/channel_page.rs:44
 msgid "Failed to load channel data"
 msgstr "Błąd podczas pobierania informacji o kanale"
 
-#: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
+#: src/gui/export_dialog.rs:59
 #, fuzzy
-#| msgid "one subscriber"
-#| msgid_plural "{} subscribers"
+msgid "Export Pipeline"
+msgstr "O Pipeline"
+
+#: src/gui/export_dialog.rs:74
+#, fuzzy
+msgid "Error exporting pipeline subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/export_dialog.rs:79
+msgid "Successfully exported data"
+msgstr ""
+
+#: src/gui/export_dialog.rs:100
+#, fuzzy
+msgid "Export YouTube Subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/export_dialog.rs:115
+#, fuzzy
+msgid "Error exporting YouTube subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
+msgid "Successfully exported subscriptions"
+msgstr ""
+
+#: src/gui/export_dialog.rs:142
+#, fuzzy
+msgid "Export NewPipe Subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/export_dialog.rs:157
+#, fuzzy
+msgid "Error exporting NewPipe subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/filter_dialog.rs:89
+msgid ""
+"This filter is disabled due to your preference to not save your watch "
+"history. Enable the preference to allow for enabling this filter."
+msgstr ""
+
+#: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
+#, fuzzy
+msgid "Edit Filter"
+msgstr "Dodaj filter"
+
+#: src/gui/filter_dialog.rs:181
+#, fuzzy
+msgid "Remove Filter"
+msgstr "Przełącz filtry"
+
+#: src/gui/filter_similar_dialog.rs:35
+#, fuzzy
+msgid "Save Filter"
+msgstr "Zarządzaj filtrami"
+
+#: src/gui/import_dialog.rs:59
+#, fuzzy
+msgid "Import Pipeline Data"
+msgstr "O Pipeline"
+
+#: src/gui/import_dialog.rs:73
+msgid "Error importing Pipeline Data"
+msgstr ""
+
+#: src/gui/import_dialog.rs:78
+msgid ""
+"Successfully imported data. A restart of the application is recommended."
+msgstr ""
+
+#: src/gui/import_dialog.rs:99
+#, fuzzy
+msgid "Import YouTube Subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/import_dialog.rs:113
+msgid "Error importing YouTube subscriptions"
+msgstr ""
+
+#: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
+#, fuzzy
+msgid "Successfully imported subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/import_dialog.rs:140
+#, fuzzy
+msgid "Import NewPipe Subscriptions"
+msgstr "Subskrypcje"
+
+#: src/gui/import_dialog.rs:154
+msgid "Error importing NewPipe subscriptions"
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:286
+msgid "Automatically Manage Instances"
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:306
+msgid "New Piped API"
+msgstr "Nowe API Piped"
+
+#: src/gui/utility.rs:60
+#, fuzzy
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
 msgstr[0] "jeden subskrybent"
 msgstr[1] "{} subskrybentów"
 msgstr[2] "{} subskrybentów"
 
-#: src/gui/filter_dialog.rs:91
-msgid ""
-"This filter is disabled due to your preference to not save your watch "
-"history. Enable the preference to allow for enabling this filter."
-msgstr ""
-
-#: src/gui/import_dialog.rs:61
+#: src/gui/utility.rs:66
 #, fuzzy
-#| msgid "Subscriptions"
-msgid "Import YouTube Subscriptions"
-msgstr "Subskrypcje"
+msgid "No Subscribers"
+msgstr "jeden subskrybent"
 
-#: src/gui/import_dialog.rs:75
-msgid "Error importing YouTube subscriptions"
-msgstr ""
+#: src/gui/utility.rs:82
+msgid "Remove video from Watch Later"
+msgstr "Usuń z do obejrzenia"
 
-#: src/gui/import_dialog.rs:97
-#, fuzzy
-#| msgid "Subscriptions"
-msgid "Import NewPipe Subscriptions"
-msgstr "Subskrypcje"
-
-#: src/gui/import_dialog.rs:111
-msgid "Error importing NewPipe subscriptions"
-msgstr ""
-
-#: src/gui/preferences_dialog.rs:274
-msgid "Automatically Manage Instances"
-msgstr ""
-
-#: src/gui/preferences_dialog.rs:294
-msgid "New Piped API"
-msgstr "Nowe API Piped"
+#: src/gui/utility.rs:84
+msgid "Add video to Watch Later"
+msgstr "Dodaj do obejrzenia"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:59
+#: src/gui/utility.rs:100
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{}Mlrd"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:63
+#: src/gui/utility.rs:104
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{}M"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:67
+#: src/gui/utility.rs:108
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{}K"
 
-#: src/gui/utility.rs:85
+#: src/gui/utility.rs:126
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{title} wrzucony przez kanał {channel} {date}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:98
+#: src/gui/utility.rs:139
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:141
 msgid "Tomorrow"
 msgstr "Jutro"
 
-#: src/gui/utility.rs:102
+#: src/gui/utility.rs:143
 msgid "Yesterday"
 msgstr "Wczoraj"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:105
+#: src/gui/utility.rs:146
 msgid "%a, %d. %B"
 msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:108
+#: src/gui/utility.rs:149
 msgid "%Y-%m-%d"
 msgstr "%d-%m-%Y"
 
-#: src/gui/video_item.rs:155
+#: src/gui/video_item.rs:237
 msgid "Remove from Watch Later"
 msgstr "Usuń z do obejrzenia"
 
-#: src/gui/video_item.rs:167
+#: src/gui/video_item.rs:249 src/gui/video_item.rs:283
 msgid "Play with Internal Player"
 msgstr "Odtwórz w wbudowanym odtwarzaczu"
 
-#: src/gui/video_item.rs:172
+#: src/gui/video_item.rs:254 src/gui/video_item.rs:288
 msgid "Play with External Player"
 msgstr "Odtwórz w zewnętrznym odtwarzaczu"
 
-#: src/gui/video_item.rs:178
+#: src/gui/video_item.rs:260 src/gui/video_item.rs:294
 msgid "Copy Video URL"
 msgstr "Kopiuj link do filmu"
 
-#: src/gui/video_item.rs:189
+#: src/gui/video_item.rs:271 src/gui/video_item.rs:305
 msgid "Filter out Similar Videos"
 msgstr ""
 
-#: src/gui/video_page.rs:103
+#: src/gui/video_page.rs:117
 msgid "Failed to spawn video player"
 msgstr "Nie udało się włączyć odtwarzacza"
 
-#: src/gui/video_page.rs:231
+#: src/gui/video_page.rs:282
 msgid "Failed to populate video information"
 msgstr "Błąd uzupełniania informacji o filmie"
 
-#: src/gui/video_page.rs:242
+#: src/gui/video_page.rs:293
 msgid "Failed to fetch channel information"
 msgstr "Błąd wczytywania informacji o kanale"
 
-#: src/gui/video_page.rs:266
+#: src/gui/video_page.rs:332
 msgid "Uploaded {}"
 msgstr "Wrzucony {}"
 
-#: src/gui/video_page.rs:317
-msgid "Remove video from Watch Later"
-msgstr "Usuń z do obejrzenia"
+#: src/gui/video_page.rs:391 src/gui/video_page.rs:404
+msgid "10 Seconds"
+msgstr ""
 
-#: src/gui/video_page.rs:319
-msgid "Add video to Watch Later"
-msgstr "Dodaj do obejrzenia"
-
-#: src/gui/window.rs:140
+#: src/gui/window.rs:139
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "Jeden błąd"
 msgstr[1] "{} błędy"
 msgstr[2] "{} błędów"
 
-#: src/gui/window.rs:156 src/gui/window.rs:290 src/gui/window.rs:301
+#: src/gui/window.rs:432
 #, fuzzy
-#| msgid "Sidebar"
-msgid "Hide Sidebar"
-msgstr "Pasek boczny"
+msgid "Switched to video page {}"
+msgstr "Główna"
 
-#: src/gui/window.rs:158
+#: src/gui/window.rs:541
 #, fuzzy
-#| msgid "Sidebar"
-msgid "Show Sidebar"
-msgstr "Pasek boczny"
+msgid "Switched to channel page {}"
+msgstr "Do obejrzenia"
 
-#: src/gui/window.rs:492
+#: src/gui/window.rs:622
+#, fuzzy
+msgid "Unsubscribed from {channel}"
+msgstr "Zasubskrybuj kanały"
+
+#: src/gui/window.rs:627
+msgid "Undo"
+msgstr ""
+
+#: src/gui/window.rs:721 src/gui/window.rs:757
+#, fuzzy
+msgid "Switched to page {}"
+msgstr "Główna"
+
+#: src/gui/window.rs:769
 msgid "Copied URL"
 msgstr "Skopiowano link"
 
-#: src/gui/window.rs:518
+#: src/gui/window.rs:789
 msgid "Started Download"
 msgstr "Rozpoczęto pobieranie"
 
-#: src/gui/window.rs:525
+#: src/gui/window.rs:801
 msgid "Failed to spawn video downloader"
 msgstr "Nie udało się włączyć narzędzia do pobierania filmów"
 
-#: src/gui/window.rs:530
+#: src/gui/window.rs:806
 msgid "Finished Download"
 msgstr "Pobieranie zakończone"
 
-#: src/gui/window.rs:811
+#: src/gui/window.rs:1189
 msgid "Failed to set up application"
 msgstr "Nie udało się ustawić aplikacji"
 
@@ -943,7 +1211,6 @@ msgstr ""
 
 #: src/splashes.rs:148
 #, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
@@ -974,7 +1241,7 @@ msgstr ""
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
-"those into NewPipe."
+"those into Pipeline."
 msgstr ""
 
 #: src/splashes.rs:171
@@ -1057,8 +1324,21 @@ msgstr ""
 msgid "Also try:"
 msgstr ""
 
-#~ msgid "Video Title"
-#~ msgstr "Tytuł filmu"
+#~ msgid ""
+#~ "Filters are currently disabled. Those settings will not have an effect "
+#~ "until you enable filters again."
+#~ msgstr ""
+#~ "Filtrowanie wyłączone. Te opcje nie będą miały żadnego skutku do czasu "
+#~ "ponownego włączenia."
+
+#~ msgid "Main Page"
+#~ msgstr "Strona główna"
+
+#~ msgid "Video"
+#~ msgstr "Film"
+
+#~ msgid "Search for Videos and Channels"
+#~ msgstr "Wyszukaj filmy lub kanały"
 
 #~ msgid "Channel Name"
 #~ msgstr "Nazwa kanału"
@@ -1079,23 +1359,14 @@ msgstr ""
 #~ msgid "Pipeline comes with several features:"
 #~ msgstr "Pipeline ma następujące funkcje:"
 
-#~ msgid "Subscribe to channels"
-#~ msgstr "Zasubskrybuj kanały"
-
 #~ msgid "Multiple platforms"
 #~ msgstr "Różne platformy"
-
-#~ msgid "Filter List"
-#~ msgstr "Przefiltruj listę"
 
 #~ msgid "translator-credits"
 #~ msgstr "Podziękowania Tłumaczom"
 
 #~ msgid "Open in Browser"
 #~ msgstr "Otwórz w przeglądarce"
-
-#~ msgid "More Information"
-#~ msgstr "Więcej informacji"
 
 #~ msgid "Please check your downloader in the preferences."
 #~ msgstr "Sprawdź swój program do pobierania w ustawieniach."

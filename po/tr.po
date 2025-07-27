@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de.schmidhuberj.tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-29 10:11+0200\n"
+"POT-Creation-Date: 2025-07-27 16:14+0200\n"
 "PO-Revision-Date: 2024-11-02 20:00+0000\n"
 "Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -22,12 +22,14 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:9 src/gui/video_page.rs:415
+#: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
+#: data/resources/ui/window.blp:360 src/gui/video_page.rs:502
 msgid "Pipeline"
 msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
+#: data/resources/ui/setup_window.blp:63
 msgid "Follow video creators"
 msgstr "Video oluşturucuları takip edin"
 
@@ -185,29 +187,89 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:83
 #, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the setup window was already shown."
 msgstr "Filtrenin etkin olup olmadığı."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:89
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+msgid "Whether cairo should be used for rendering."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last volume value to apply on startup"
 msgstr "Başlangıçta uygulamak üzere ses ayarını depolar"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
 msgid "Stores last speed value to apply on startup"
 msgstr "Başlangıçta uygulamak üzere hız ayarını depolar"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:98
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:102
 #, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr "Başlangıçta uygulamak üzere hız ayarını depolar"
 
-#: data/resources/ui/channel_page.blp:86
+#: data/resources/ui/bottom_bar.blp:118
+msgid "Dismiss bottom bar"
+msgstr ""
+
+#: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
+#: data/resources/ui/window.blp:89
 #, fuzzy
-#| msgid "Subscriptions"
+msgid "Show Sidebar"
+msgstr "Yan panel"
+
+#: data/resources/ui/channel_page.blp:28 data/resources/ui/window.blp:106
+msgid "Reload"
+msgstr "Yeniden Yükle"
+
+#: data/resources/ui/channel_page.blp:47 data/resources/ui/video_page.blp:131
+#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
+msgctxt "accessibility"
+msgid "Primary menu"
+msgstr "Ana menü"
+
+#: data/resources/ui/channel_page.blp:52 data/resources/ui/video_page.blp:136
+#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
+msgctxt "tooltip"
+msgid "Primary menu"
+msgstr "Ana menü"
+
+#: data/resources/ui/channel_page.blp:140
+#, fuzzy
 msgid "Description"
 msgstr "Abonelikler"
+
+#: data/resources/ui/channel_page.blp:164 data/resources/ui/window.blp:192
+msgid "Loading Videos"
+msgstr "Videolar Yükleniyor"
+
+#: data/resources/ui/channel_page.blp:199 data/resources/ui/setup_window.blp:92
+#: data/resources/ui/video_page.blp:485 data/resources/ui/window.blp:385
+#: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
+#: src/gui/import_dialog.rs:138
+msgid "Import"
+msgstr "İçe Aktar"
+
+#: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
+#: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
+#: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
+#, fuzzy
+msgid "Export"
+msgstr "İçe Aktar"
+
+#: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
+#: data/resources/ui/window.blp:395
+msgid "Preferences"
+msgstr "Tercihler"
+
+#: data/resources/ui/channel_page.blp:214 data/resources/ui/video_page.blp:500
+#: data/resources/ui/window.blp:400
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/video_page.blp:505
+#: data/resources/ui/window.blp:405
+msgid "About Pipeline"
+msgstr "Pipeline Hakkında"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -217,82 +279,148 @@ msgstr "Hatalar"
 msgid "Clear Errors"
 msgstr "Hataları temizle"
 
-#: data/resources/ui/filter_dialog.blp:6
-#: data/resources/ui/preferences_dialog.blp:6
-#: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
-msgid "General"
-msgstr "Genel"
-
-#: data/resources/ui/filter_dialog.blp:13
+#: data/resources/ui/export_dialog.blp:33
 msgid ""
-"Filters are currently disabled. Those settings will not have an effect until "
-"you enable filters again."
+"Export all the data Pipeline stores, in order to backup the data or import "
+"into another Pipeline instance."
 msgstr ""
-"Filtreler şu an devre dışı. Ayarlarınız filtreleri etkinleştirene kadar "
-"geçerli olmayacak."
 
-#: data/resources/ui/filter_dialog.blp:18
+#: data/resources/ui/export_dialog.blp:46
+#, fuzzy
+msgid "Export to Pipeline"
+msgstr "Pipeline Hakkında"
+
+#: data/resources/ui/export_dialog.blp:68
+msgid ""
+"Export as a YouTube CSV format. While YouTube itself cannot import it, it "
+"can be used in other applications. This only exports YouTube subscriptions "
+"and not subscriptions from any other platform."
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:81
+msgid "Export to YouTube"
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:103
+msgid ""
+"This will produce a JSON file which you can import into NewPipe in the "
+"subscriptions tab. This will only export your subscriptions."
+msgstr ""
+
+#: data/resources/ui/export_dialog.blp:115
+msgid "Export to NewPipe"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
+msgid "Manage Filters"
+msgstr "Filtreleri Yönet"
+
+#: data/resources/ui/filter_dialog.blp:19
+#, fuzzy
+msgid "Use Filters"
+msgstr "Süzgeçler"
+
+#: data/resources/ui/filter_dialog.blp:20
+#, fuzzy
+msgid "Hide videos from the feed"
+msgstr "Bugünden Videoları Gizle"
+
+#: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
 msgstr "Genel filtreler"
 
-#: data/resources/ui/filter_dialog.blp:21
+#: data/resources/ui/filter_dialog.blp:30
 #, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Watched Videos"
 msgstr "Shortları Kaldır"
 
-#: data/resources/ui/filter_dialog.blp:22
+#: data/resources/ui/filter_dialog.blp:31
 #, fuzzy
-#| msgid "Hide videos which came out today"
-msgid "Hide videos which you already watched."
+msgid "Hide videos you have already watched from the feed"
 msgstr "Bugün çıkan videoları gizle"
 
-#: data/resources/ui/filter_dialog.blp:26
+#: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Shortları Kaldır"
 
-#: data/resources/ui/filter_dialog.blp:27
-msgid "Hide videos shorter than one minute."
+#: data/resources/ui/filter_dialog.blp:36
+#, fuzzy
+msgid "Hide videos shorter than one minute from the feed"
 msgstr "Bir dakikadan kısa videoları gizle."
 
-#: data/resources/ui/filter_dialog.blp:31
+#: data/resources/ui/filter_dialog.blp:40
 #, fuzzy
-#| msgid "Hide Short Videos"
 msgid "Hide Payed Videos"
 msgstr "Shortları Kaldır"
 
-#: data/resources/ui/filter_dialog.blp:32
+#: data/resources/ui/filter_dialog.blp:41
 #, fuzzy
-#| msgid "Hide videos which came out today"
-msgid "Hide videos which require a payment."
+msgid "Hide videos that require a payment from the feed"
 msgstr "Bugün çıkan videoları gizle"
 
-#: data/resources/ui/filter_dialog.blp:36
+#: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Bugünden Videoları Gizle"
 
-#: data/resources/ui/filter_dialog.blp:37
-msgid "Hide videos which came out today"
+#: data/resources/ui/filter_dialog.blp:46
+#, fuzzy
+msgid "Hide videos that came out today from the feed"
 msgstr "Bugün çıkan videoları gizle"
 
-#: data/resources/ui/filter_dialog.blp:42
+#: data/resources/ui/filter_dialog.blp:52
+#: data/resources/ui/filter_dialog.blp:57
 msgid "Custom Filters"
 msgstr "Özel Filtreler"
 
-#: data/resources/ui/filter_dialog.blp:43
+#: data/resources/ui/filter_dialog.blp:58
 msgid ""
-"Filter out videos that contain a given title and were uploaded by a given "
-"channel name"
+"Hide a channel's videos whose titles contain a certain word or phrase\n"
+"\n"
+"You can create custom filters either here or prepopulate the information "
+"from a video's context menu"
+msgstr ""
+
+#: data/resources/ui/filter_dialog.blp:69
+#: data/resources/ui/filter_similar_dialog.blp:5
+#: data/resources/ui/filter_similar_dialog.blp:26
+msgid "Add Filter"
+msgstr "Süzgeç Ekle"
+
+#: data/resources/ui/filter_similar_dialog.blp:6
+#, fuzzy
+msgid ""
+"Hide videos from the feed if they contain a specific phrase in their titles "
+"and were uploaded by a specific channel"
 msgstr ""
 "Belli bir başlığa sahip veya bir kanal tarafından yüklenmiş videoları "
 "filtrele"
 
-#: data/resources/ui/filter_dialog.blp:53
-msgid "Add Filter"
-msgstr "Süzgeç Ekle"
+#: data/resources/ui/filter_similar_dialog.blp:15
+#, fuzzy
+msgid "Phrase to Filter"
+msgstr "Özel Filtreler"
+
+#: data/resources/ui/filter_similar_dialog.blp:19
+msgid "Channel"
+msgstr "Kanal"
+
+#: data/resources/ui/filter_similar_dialog.blp:27
+msgid "Cancel"
+msgstr "İptal"
 
 #: data/resources/ui/import_dialog.blp:33
+msgid ""
+"Import data from a previous Pipeline data export. <b>This will overwrite all "
+"data Pipeline currently stores.</b> A restart after importing the data is "
+"recommended."
+msgstr ""
+
+#: data/resources/ui/import_dialog.blp:46
+#, fuzzy
+msgid "Import from Pipeline"
+msgstr "Pipeline Hakkında"
+
+#: data/resources/ui/import_dialog.blp:68
 msgid ""
 "To import subscriptions from YouTube, you need to export your subscriptions "
 "as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
@@ -300,20 +428,26 @@ msgid ""
 "import it into Pipeline."
 msgstr ""
 
-#: data/resources/ui/import_dialog.blp:46
+#: data/resources/ui/import_dialog.blp:81
 msgid "Import from YouTube"
 msgstr ""
 
-#: data/resources/ui/import_dialog.blp:68
+#: data/resources/ui/import_dialog.blp:103
 msgid ""
 "To import subscriptions from NewPipe, you need to export your subscriptions "
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
 
-#: data/resources/ui/import_dialog.blp:80
+#: data/resources/ui/import_dialog.blp:115
 msgid "Import from NewPipe"
 msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:6
+#: data/resources/ui/preferences_dialog.blp:10
+#: data/resources/ui/shortcuts.blp:8
+msgid "General"
+msgstr "Genel"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -351,18 +485,11 @@ msgstr "Harici Video İndirici"
 
 #: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
-#| msgid "Preferences"
 msgid "Piped Preferences"
 msgstr "Tercihler"
 
 #: data/resources/ui/preferences_dialog.blp:62
 #, fuzzy
-#| msgid ""
-#| "The Piped instances Pipeline will use to fetch YouTube videos from. The "
-#| "first instance will be primarily used, while the other instances are "
-#| "fallbacks in case the previous instances all failed. For a complete list "
-#| "of public APIs, see the <a href=\"https://github.com/TeamPiped/Piped/wiki/"
-#| "Instances\">Instances page</a>."
 msgid ""
 "The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
 "can maintain this list automatically, which will refresh it on every "
@@ -385,38 +512,98 @@ msgstr "Peertube Tercihleri"
 msgid "Search Instance"
 msgstr "Arama Örnekleri"
 
-#: data/resources/ui/shortcuts.blp:12 data/resources/ui/window.blp:169
-#: data/resources/ui/window.blp:342
-msgid "Search"
-msgstr "Ara"
+#: data/resources/ui/preferences_dialog.blp:86
+#: data/resources/ui/setup_window.blp:110
+msgid "Performance"
+msgstr ""
 
-#: data/resources/ui/shortcuts.blp:17 data/resources/ui/window.blp:70
+#: data/resources/ui/preferences_dialog.blp:87
+msgid ""
+"If Pipeline performs badly on your device, you may want to change some of "
+"those settings. In general, keeping the default settings is recommended. For "
+"older devices which do not support GLES 3.0 like the PinePhone, you may want "
+"to switch to software rendering. Changing these settings require a restart "
+"of Pipeline."
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:90
+msgid "Software Rendering"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:91
+msgid "Using the Cairo renderer"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:13 data/resources/ui/setup_window.blp:19
+#, fuzzy
+msgid "Welcome to Pipeline"
+msgstr "Pipeline Hakkında"
+
+#: data/resources/ui/setup_window.blp:32
+#, fuzzy
+msgid "Import Subscriptions"
+msgstr "Abonelikleri İçe Aktar"
+
+#: data/resources/ui/setup_window.blp:43
+msgid "Start using Pipeline"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:74
+msgid "Privacy"
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:81
+msgid ""
+"Note that Pipeline at the moment directly connects to YouTube and PeerTube "
+"when playing videos. Please use a VPN or similar technology, or another "
+"application, if you are not comfortable with that."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:99
+msgid ""
+"Already have a list of subscriptions from either NewPipe or YouTube? You can "
+"import your subscriptions from those platforms to get started."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:117
+msgid ""
+"Do you have a very weak device like the PinePhone and Pipeline is running "
+"very slowly? You can find some settings to potentially improve performance "
+"on weak devices in the preferences."
+msgstr ""
+
+#: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
 msgstr "Geri Dön"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:17
 msgid "Quit"
 msgstr "Çık"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:22
 msgid "Show Shortcuts"
 msgstr "Kısayolları Göster"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:27
 msgid "Show Preferences"
 msgstr "Tercihleri Göster"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:32
 msgid "Open Menu"
 msgstr "Menüyü Aç"
 
-#: data/resources/ui/shortcuts.blp:42
+#: data/resources/ui/shortcuts.blp:37
 msgid "Pages"
 msgstr "Sayfalar"
 
-#: data/resources/ui/shortcuts.blp:46
+#: data/resources/ui/shortcuts.blp:41
 msgid "Switch to Feed Page"
 msgstr "Akış Sayfasına Geç"
+
+#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:271
+msgid "Search"
+msgstr "Ara"
 
 #: data/resources/ui/shortcuts.blp:51
 msgid "Switch to Watch-Later Page"
@@ -476,344 +663,419 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:108
 #, fuzzy
-#| msgid "Toggle Filters"
 msgid "Toggle Mute"
 msgstr "Filtreleri Ayarla"
 
 #: data/resources/ui/shortcuts.blp:113
+#, fuzzy
+msgid "Toggle Fullscreen"
+msgstr "Filtreleri Ayarla"
+
+#: data/resources/ui/shortcuts.blp:118
 msgid "Application"
 msgstr "Uygulama"
 
-#: data/resources/ui/shortcuts.blp:117
+#: data/resources/ui/shortcuts.blp:122
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "Kanal için Video ya da Abonelikleri imle"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:127
 msgid "Reload Video Feed or Channel Page"
 msgstr "Video Akışını veya Kanal Sayfasını Yeniden Yükle"
 
-#: data/resources/ui/video_page.blp:154
+#: data/resources/ui/subscription_item.blp:82
+#: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
+#: src/gui/channel_page.rs:313
+msgid "Unsubscribe"
+msgstr "Abonelikten Çık"
+
+#: data/resources/ui/video_item.blp:174
+#, fuzzy
+msgid "More Actions"
+msgstr "Daha Çok Bilgi"
+
+#: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
 msgstr "Video Harici Olarak Oynatılıyor"
 
-#: data/resources/ui/video_page.blp:293 src/gui/video_item.rs:183
+#: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:265
+#: src/gui/video_item.rs:299
 msgid "Download"
 msgstr "İndir"
 
-#: data/resources/ui/video_page.blp:314
+#: data/resources/ui/video_page.blp:347
 #, fuzzy
-#| msgid "Copy Video URL"
 msgid "Copy Video Link"
 msgstr "Video Bağlantısını Kopyala"
 
-#. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:53
-msgid "Main Page"
-msgstr "Ana Sayfa"
+#: data/resources/ui/window.blp:138
+msgid "Filters"
+msgstr "Süzgeçler"
 
-#: data/resources/ui/window.blp:87 data/resources/ui/window.blp:153
-msgid "Reload"
-msgstr "Yeniden Yükle"
-
-#: data/resources/ui/window.blp:109
-msgid "Video"
-msgstr "Video"
-
-#: data/resources/ui/window.blp:121
-msgid "Channel"
-msgstr "Kanal"
-
-#. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:136
-msgid "Sidebar"
-msgstr "Yan panel"
-
-#: data/resources/ui/window.blp:176
-msgctxt "accessibility"
-msgid "Primary menu"
-msgstr "Ana menü"
-
-#: data/resources/ui/window.blp:180
-msgctxt "tooltip"
-msgid "Primary menu"
-msgstr "Ana menü"
-
-#: data/resources/ui/window.blp:206
-msgid "Search for Videos and Channels"
-msgstr "Videoları ve Kanalları Ara"
-
-#: data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:154
 msgid "Feed"
 msgstr "Akış"
 
-#: data/resources/ui/window.blp:251 data/resources/ui/window.blp:325
+#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:312
 msgid "No Subscriptions Yet"
 msgstr "Henüz Abonelik Yok"
 
-#: data/resources/ui/window.blp:252 data/resources/ui/window.blp:326
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:313
 msgid "Subscribe to channels first"
 msgstr "İlk önce bir kanala abone olun"
 
-#: data/resources/ui/window.blp:261
-msgid "Loading Videos"
-msgstr "Videolar Yükleniyor"
-
-#: data/resources/ui/window.blp:282 data/resources/ui/window.blp:309
+#: data/resources/ui/window.blp:213 data/resources/ui/window.blp:296
 msgid "No Videos"
 msgstr "Video Bulunamadı"
 
-#: data/resources/ui/window.blp:283
+#: data/resources/ui/window.blp:214
 msgid "Try Reloading"
 msgstr "Yeniden Yüklemeyi Deneyin"
 
-#: data/resources/ui/window.blp:292 src/gui/video_item.rs:160
-msgid "Watch Later"
-msgstr "Sonra İzle"
+#: data/resources/ui/window.blp:237
+#, fuzzy
+msgid "Explore videos and creators"
+msgstr "Video oluşturucuları takip edin"
 
-#: data/resources/ui/window.blp:310
-msgid "Add videos to your watch later list to display them here"
-msgstr "Videoları burada göstermek için daha sonra izle listesine ekleyin"
-
-#: data/resources/ui/window.blp:318
-msgid "Subscriptions"
-msgstr "Abonelikler"
-
-#: data/resources/ui/window.blp:370
+#: data/resources/ui/window.blp:260
 msgid "Searching"
 msgstr "Aranıyor"
 
-#: data/resources/ui/window.blp:381
+#: data/resources/ui/window.blp:279 src/gui/video_item.rs:242
+msgid "Watch Later"
+msgstr "Sonra İzle"
+
+#: data/resources/ui/window.blp:297
+msgid "Add videos to your watch later list to display them here"
+msgstr "Videoları burada göstermek için daha sonra izle listesine ekleyin"
+
+#: data/resources/ui/window.blp:305
+msgid "Subscriptions"
+msgstr "Abonelikler"
+
+#. I don't think this will ever be shown.
+#: data/resources/ui/window.blp:331
+msgid "Sidebar"
+msgstr "Yan panel"
+
+#: data/resources/ui/window.blp:339
+#, fuzzy
+msgid "Hide Sidebar"
+msgstr "Yan panel"
+
+#: data/resources/ui/window.blp:377
 msgid "Show"
 msgstr "Göster"
-
-#: data/resources/ui/window.blp:388
-msgid "Manage Filters"
-msgstr "Filtreleri Yönet"
-
-#: data/resources/ui/window.blp:394
-msgid "Toggle Filters"
-msgstr "Filtreleri Ayarla"
-
-#: data/resources/ui/window.blp:402 src/gui/import_dialog.rs:59
-#: src/gui/import_dialog.rs:95
-msgid "Import"
-msgstr "İçe Aktar"
-
-#: data/resources/ui/window.blp:407
-msgid "Preferences"
-msgstr "Tercihler"
-
-#: data/resources/ui/window.blp:412
-msgid "Keyboard Shortcuts"
-msgstr "Klavye Kısayolları"
-
-#: data/resources/ui/window.blp:417
-msgid "About Pipeline"
-msgstr "Pipeline Hakkında"
 
 #: src/backend/channel.rs:87
 msgid "Unknown Channel"
 msgstr "Bilinmeyen Kanal"
 
-#: src/backend/search_stream.rs:96
+#: src/backend/search_stream.rs:100
 msgid "Error searching one platform"
 msgstr "Bir platform aranırken hata"
 
-#: src/backend/video_fetcher_stream.rs:136
+#: src/backend/video_fetcher_stream.rs:144
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
 msgstr[0] "Kanal yüklenirken hata"
 msgstr[1] "{} kanal yüklenirken hata"
 
-#: src/gui/channel_item.rs:86 src/gui/channel_page.rs:263
-msgid "Unsubscribe"
-msgstr "Abonelikten Çık"
+#: src/gui/bottom_bar.rs:94
+#, fuzzy
+msgid "Pause Video"
+msgstr "Videoyu Oynat veya Durdur"
 
-#: src/gui/channel_item.rs:91 src/gui/channel_page.rs:266
+#: src/gui/bottom_bar.rs:95
+msgid "Resume Video"
+msgstr ""
+
+#: src/gui/bottom_bar.rs:96
+msgid "Video is Buffering"
+msgstr ""
+
+#. Should never happen
+#: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
+#, fuzzy
+msgid "Video is Stopped"
+msgstr "Başlık"
+
+#: src/gui/bottom_bar.rs:114
+#, fuzzy
+msgid "Expand Video \"{title}\""
+msgstr "Başlık"
+
+#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
 msgid "Subscribe"
 msgstr "Abone ol"
 
-#: src/gui/channel_page.rs:34
+#: src/gui/channel_page.rs:44
 msgid "Failed to load channel data"
 msgstr "Kanal verisi yüklenemedi"
 
-#: src/gui/channel_page.rs:252 src/gui/video_page.rs:257
+#: src/gui/export_dialog.rs:59
 #, fuzzy
-#| msgid "one subscriber"
-#| msgid_plural "{} subscribers"
-msgid "One Subscriber"
-msgid_plural "{} Subscribers"
-msgstr[0] "bir abone"
-msgstr[1] "{} abone"
+msgid "Export Pipeline"
+msgstr "Pipeline Hakkında"
 
-#: src/gui/filter_dialog.rs:91
+#: src/gui/export_dialog.rs:74
+#, fuzzy
+msgid "Error exporting pipeline subscriptions"
+msgstr "Abonelikler içe aktarılamadı"
+
+#: src/gui/export_dialog.rs:79
+msgid "Successfully exported data"
+msgstr ""
+
+#: src/gui/export_dialog.rs:100
+#, fuzzy
+msgid "Export YouTube Subscriptions"
+msgstr "Abonelikleri İçe Aktar"
+
+#: src/gui/export_dialog.rs:115
+#, fuzzy
+msgid "Error exporting YouTube subscriptions"
+msgstr "Abonelikler içe aktarılamadı"
+
+#: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
+#, fuzzy
+msgid "Successfully exported subscriptions"
+msgstr "NewPipe abonelik dosyası seç"
+
+#: src/gui/export_dialog.rs:142
+#, fuzzy
+msgid "Export NewPipe Subscriptions"
+msgstr "Abonelikleri İçe Aktar"
+
+#: src/gui/export_dialog.rs:157
+#, fuzzy
+msgid "Error exporting NewPipe subscriptions"
+msgstr "Abonelikler içe aktarılamadı"
+
+#: src/gui/filter_dialog.rs:89
 msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
 
-#: src/gui/import_dialog.rs:61
+#: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
 #, fuzzy
-#| msgid "Import Subscriptions"
+msgid "Edit Filter"
+msgstr "Süzgeç Ekle"
+
+#: src/gui/filter_dialog.rs:181
+#, fuzzy
+msgid "Remove Filter"
+msgstr "Filtreleri Ayarla"
+
+#: src/gui/filter_similar_dialog.rs:35
+#, fuzzy
+msgid "Save Filter"
+msgstr "Filtreleri Yönet"
+
+#: src/gui/import_dialog.rs:59
+#, fuzzy
+msgid "Import Pipeline Data"
+msgstr "Pipeline Hakkında"
+
+#: src/gui/import_dialog.rs:73
+#, fuzzy
+msgid "Error importing Pipeline Data"
+msgstr "Abonelikler içe aktarılamadı"
+
+#: src/gui/import_dialog.rs:78
+msgid ""
+"Successfully imported data. A restart of the application is recommended."
+msgstr ""
+
+#: src/gui/import_dialog.rs:99
+#, fuzzy
 msgid "Import YouTube Subscriptions"
 msgstr "Abonelikleri İçe Aktar"
 
-#: src/gui/import_dialog.rs:75
+#: src/gui/import_dialog.rs:113
 #, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing YouTube subscriptions"
 msgstr "Abonelikler içe aktarılamadı"
 
-#: src/gui/import_dialog.rs:97
+#: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
 #, fuzzy
-#| msgid "Import Subscriptions"
+msgid "Successfully imported subscriptions"
+msgstr "NewPipe abonelik dosyası seç"
+
+#: src/gui/import_dialog.rs:140
+#, fuzzy
 msgid "Import NewPipe Subscriptions"
 msgstr "Abonelikleri İçe Aktar"
 
-#: src/gui/import_dialog.rs:111
+#: src/gui/import_dialog.rs:154
 #, fuzzy
-#| msgid "Failure to import subscriptions"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Abonelikler içe aktarılamadı"
 
-#: src/gui/preferences_dialog.rs:274
+#: src/gui/preferences_dialog.rs:286
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:294
+#: src/gui/preferences_dialog.rs:306
 msgid "New Piped API"
 msgstr "Yeni Piped API'si"
 
+#: src/gui/utility.rs:60
+#, fuzzy
+msgid "One Subscriber"
+msgid_plural "{} Subscribers"
+msgstr[0] "bir abone"
+msgstr[1] "{} abone"
+
+#: src/gui/utility.rs:66
+#, fuzzy
+msgid "No Subscribers"
+msgstr "bir abone"
+
+#: src/gui/utility.rs:82
+#, fuzzy
+msgid "Remove video from Watch Later"
+msgstr "Daha Sonra İzleden Kaldır"
+
+#: src/gui/utility.rs:84
+#, fuzzy
+msgid "Add video to Watch Later"
+msgstr "Daha Sonra İzleden Kaldır"
+
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:59
+#: src/gui/utility.rs:100
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{} Milyar"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:63
+#: src/gui/utility.rs:104
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{} Milyon"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:67
+#: src/gui/utility.rs:108
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{} Bin"
 
-#: src/gui/utility.rs:85
+#: src/gui/utility.rs:126
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{date} tarihinde {channel} tarafından yüklenen {title}"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:98
+#: src/gui/utility.rs:139
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:141
 msgid "Tomorrow"
 msgstr "Yarın"
 
-#: src/gui/utility.rs:102
+#: src/gui/utility.rs:143
 msgid "Yesterday"
 msgstr "Dün"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:105
+#: src/gui/utility.rs:146
 msgid "%a, %d. %B"
 msgstr "%d %B %a"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:108
+#: src/gui/utility.rs:149
 msgid "%Y-%m-%d"
 msgstr "%d/%m%Y"
 
-#: src/gui/video_item.rs:155
+#: src/gui/video_item.rs:237
 msgid "Remove from Watch Later"
 msgstr "Daha Sonra İzleden Kaldır"
 
-#: src/gui/video_item.rs:167
+#: src/gui/video_item.rs:249 src/gui/video_item.rs:283
 msgid "Play with Internal Player"
 msgstr "Dahili Oynatıcıyı Kullan"
 
-#: src/gui/video_item.rs:172
+#: src/gui/video_item.rs:254 src/gui/video_item.rs:288
 msgid "Play with External Player"
 msgstr "Harici Oynatıcıyı Kullan"
 
-#: src/gui/video_item.rs:178
+#: src/gui/video_item.rs:260 src/gui/video_item.rs:294
 msgid "Copy Video URL"
 msgstr "Video Bağlantısını Kopyala"
 
-#: src/gui/video_item.rs:189
+#: src/gui/video_item.rs:271 src/gui/video_item.rs:305
 msgid "Filter out Similar Videos"
 msgstr ""
 
-#: src/gui/video_page.rs:103
+#: src/gui/video_page.rs:117
 msgid "Failed to spawn video player"
 msgstr "Video oynatıcısı başlatılamadı"
 
-#: src/gui/video_page.rs:231
+#: src/gui/video_page.rs:282
 msgid "Failed to populate video information"
 msgstr "Video bilgisi alınamadı"
 
-#: src/gui/video_page.rs:242
+#: src/gui/video_page.rs:293
 #, fuzzy
-#| msgid "Failed to channel information"
 msgid "Failed to fetch channel information"
 msgstr "Kabal bilgisi alınamadı"
 
-#: src/gui/video_page.rs:266
+#: src/gui/video_page.rs:332
 msgid "Uploaded {}"
 msgstr "{} Yüklendi"
 
-#: src/gui/video_page.rs:317
-#, fuzzy
-#| msgid "Remove from Watch Later"
-msgid "Remove video from Watch Later"
-msgstr "Daha Sonra İzleden Kaldır"
+#: src/gui/video_page.rs:391 src/gui/video_page.rs:404
+msgid "10 Seconds"
+msgstr ""
 
-#: src/gui/video_page.rs:319
-#, fuzzy
-#| msgid "Remove from Watch Later"
-msgid "Add video to Watch Later"
-msgstr "Daha Sonra İzleden Kaldır"
-
-#: src/gui/window.rs:140
+#: src/gui/window.rs:139
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "Bir Hata"
 msgstr[1] "{} Hata"
 
-#: src/gui/window.rs:156 src/gui/window.rs:290 src/gui/window.rs:301
+#: src/gui/window.rs:432
 #, fuzzy
-#| msgid "Sidebar"
-msgid "Hide Sidebar"
-msgstr "Yan panel"
+msgid "Switched to video page {}"
+msgstr "Akış Sayfasına Geç"
 
-#: src/gui/window.rs:158
+#: src/gui/window.rs:541
 #, fuzzy
-#| msgid "Sidebar"
-msgid "Show Sidebar"
-msgstr "Yan panel"
+msgid "Switched to channel page {}"
+msgstr "Daha Sonra İzle Sayfasına Geç"
 
-#: src/gui/window.rs:492
+#: src/gui/window.rs:622
+#, fuzzy
+msgid "Unsubscribed from {channel}"
+msgstr "Kanallara abone ol"
+
+#: src/gui/window.rs:627
+msgid "Undo"
+msgstr ""
+
+#: src/gui/window.rs:721 src/gui/window.rs:757
+#, fuzzy
+msgid "Switched to page {}"
+msgstr "Akış Sayfasına Geç"
+
+#: src/gui/window.rs:769
 msgid "Copied URL"
 msgstr "Kopyalanan Bağlantı"
 
-#: src/gui/window.rs:518
+#: src/gui/window.rs:789
 msgid "Started Download"
 msgstr "İndirme Başladı"
 
-#: src/gui/window.rs:525
+#: src/gui/window.rs:801
 msgid "Failed to spawn video downloader"
 msgstr "Video indiricisi başlatılamadı"
 
-#: src/gui/window.rs:530
+#: src/gui/window.rs:806
 msgid "Finished Download"
 msgstr "İndirme Tamamlandı"
 
-#: src/gui/window.rs:811
+#: src/gui/window.rs:1189
 msgid "Failed to set up application"
 msgstr "Uygulama kurulamadı"
 
@@ -948,7 +1210,6 @@ msgstr ""
 
 #: src/splashes.rs:148
 #, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
@@ -979,7 +1240,7 @@ msgstr ""
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
-"those into NewPipe."
+"those into Pipeline."
 msgstr ""
 
 #: src/splashes.rs:171
@@ -1062,8 +1323,21 @@ msgstr ""
 msgid "Also try:"
 msgstr ""
 
-#~ msgid "Video Title"
-#~ msgstr "Başlık"
+#~ msgid ""
+#~ "Filters are currently disabled. Those settings will not have an effect "
+#~ "until you enable filters again."
+#~ msgstr ""
+#~ "Filtreler şu an devre dışı. Ayarlarınız filtreleri etkinleştirene kadar "
+#~ "geçerli olmayacak."
+
+#~ msgid "Main Page"
+#~ msgstr "Ana Sayfa"
+
+#~ msgid "Video"
+#~ msgstr "Video"
+
+#~ msgid "Search for Videos and Channels"
+#~ msgstr "Videoları ve Kanalları Ara"
 
 #~ msgid "Channel Name"
 #~ msgstr "Kanal Adı"
@@ -1086,9 +1360,6 @@ msgstr ""
 #~ msgid "Pipeline comes with several features:"
 #~ msgstr "Pipeline çeşitli özelliklerle birlikte gelir:"
 
-#~ msgid "Subscribe to channels"
-#~ msgstr "Kanallara abone ol"
-
 #~ msgid "Filter out unwanted videos in the feed"
 #~ msgstr "Akıştaki istenmeyen videoları süz"
 
@@ -1106,9 +1377,6 @@ msgstr ""
 
 #~ msgid "Open in Browser"
 #~ msgstr "Tarayıcıda Aç"
-
-#~ msgid "More Information"
-#~ msgstr "Daha Çok Bilgi"
 
 #~ msgid "Please check your downloader in the preferences."
 #~ msgstr "Lütfen tercihlerden indiricinizi denetleyin."
@@ -1132,9 +1400,6 @@ msgstr ""
 #~ msgid "Remove"
 #~ msgstr "Kaldır"
 
-#~ msgid "Filters"
-#~ msgstr "Süzgeçler"
-
 #~ msgctxt "accessibility"
 #~ msgid "Add Filter…"
 #~ msgstr "Süzgeç Ekle…"
@@ -1145,9 +1410,6 @@ msgstr ""
 
 #~ msgid "Add Filter…"
 #~ msgstr "Süzgeç Ekle…"
-
-#~ msgid "Cancel"
-#~ msgstr "İptal"
 
 #~ msgid "Add"
 #~ msgstr "Ekle"
@@ -1232,9 +1494,6 @@ msgstr ""
 
 #~ msgid "%F %T"
 #~ msgstr "%F %T"
-
-#~ msgid "Select NewPipe subscriptions file"
-#~ msgstr "NewPipe abonelik dosyası seç"
 
 #~ msgid "Select YouTube subscription file"
 #~ msgstr "YouTube abonelik dosyası seç"

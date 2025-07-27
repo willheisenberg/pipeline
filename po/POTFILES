@@ -5,15 +5,20 @@ data/de.schmidhuberj.tubefeeder.desktop.in.in
 data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in
 data/de.schmidhuberj.tubefeeder.gschema.xml
 
+data/resources/ui/bottom_bar.blp
 data/resources/ui/channel_item.blp
 data/resources/ui/channel_page.blp
 data/resources/ui/error_dialog.blp
+data/resources/ui/export_dialog.blp
 data/resources/ui/filter_dialog.blp
+data/resources/ui/filter_similar_dialog.blp
 data/resources/ui/import_dialog.blp
 data/resources/ui/preferences_dialog.blp
 data/resources/ui/search_list.blp
 data/resources/ui/search_list_item.blp
+data/resources/ui/setup_window.blp
 data/resources/ui/shortcuts.blp
+data/resources/ui/subscription_item.blp
 data/resources/ui/subscriptions_list.blp
 data/resources/ui/video_item.blp
 data/resources/ui/video_list.blp
@@ -32,9 +37,11 @@ src/backend/subscriptions_store.rs
 src/backend/video.rs
 src/backend/video_fetcher_stream.rs
 src/backend/watch_later_store.rs
+src/gui/bottom_bar.rs
 src/gui/channel_item.rs
 src/gui/channel_page.rs
 src/gui/error_dialog.rs
+src/gui/export_dialog.rs
 src/gui/filter_dialog.rs
 src/gui/filter_similar_dialog.rs
 src/gui/import_dialog.rs
@@ -42,6 +49,8 @@ src/gui/mod.rs
 src/gui/preferences_dialog.rs
 src/gui/search_list.rs
 src/gui/search_list_item.rs
+src/gui/setup_window.rs
+src/gui/subscription_item.rs
 src/gui/subscriptions_list.rs
 src/gui/utility.rs
 src/gui/video_item.rs
@@ -53,6 +62,9 @@ src/main.rs
 src/splashes.rs
 src/store/cache.rs
 src/store/error.rs
+src/store/export/mod.rs
+src/store/export/newpipe.rs
+src/store/export/youtube.rs
 src/store/import/mod.rs
 src/store/import/newpipe.rs
 src/store/import/youtube.rs
