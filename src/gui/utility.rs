@@ -167,6 +167,33 @@ impl Utility {
         }
     }
 
+    #[template_callback(function)]
+    fn format_description(text: Option<&str>) -> Option<String> {
+        use regex::Regex;
+        use std::sync::LazyLock;
+        // Regex from https://stackoverflow.com/questions/1798912/replace-any-urls-within-a-string-of-text-to-clickable-links-with-php/1798941#1798941.
+        // Slightly modified to not include an ending "." and others in the URL, and don't replace links already in an <a>.
+        static REGEX_CREATE_LINKS: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"\s(https?://\S+)\b").expect("Valid regex"));
+        // Undo escaping of already existing links.
+        static REGEX_FIX_LINKS: LazyLock<Regex> = LazyLock::new(|| {
+            Regex::new(r#"&lt;a href=&quot;(.*?)&quot;&gt;(.*?)&lt;/a&gt;"#).expect("Valid regex")
+        });
+        text.map(|t| {
+            REGEX_FIX_LINKS
+                .replace_all(
+                    REGEX_CREATE_LINKS
+                        .replace_all(
+                            glib::markup_escape_text(t).as_ref(),
+                            r#"<a href="$1">$1</a>"#,
+                        )
+                        .as_ref(),
+                    r#"<a href="$1">$2</a>"#,
+                )
+                .into_owned()
+        })
+    }
+
     pub async fn run_command_on_url<S: AsRef<str>>(
         command: S,
         url: Url,
