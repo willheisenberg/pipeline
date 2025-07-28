@@ -247,17 +247,6 @@ pub enum SplashKind {
     Unspecified,
 }
 
-impl SplashKind {
-    pub fn label(&self) -> String {
-        match self {
-            Self::DidYouKnow => gettextrs::gettext("Did you know?"),
-            Self::Feature => gettextrs::gettext("Feature Spotlight:"),
-            Self::AlsoTry => gettextrs::gettext("Also try:"),
-            Self::Unspecified => "".into(),
-        }
-    }
-}
-
 pub struct Splash {
     kind: SplashKind,
     text_constructor: Box<dyn Fn() -> String + 'static + Sync + Send>,
@@ -292,8 +281,12 @@ impl Splash {
 
     pub fn label(&self) -> String {
         match self.kind {
-            SplashKind::Unspecified => (self.text_constructor)(),
-            _ => format!("<b>{}</b> {}", self.kind.label(), (self.text_constructor)()),
+            // Translators: Used to construct splash texts for different applications and platforms.
+            SplashKind::AlsoTry => {
+                gettextrs::pgettext("Displayed as a splash text", "Also try {}!")
+                    .replace("{}", &(self.text_constructor)())
+            }
+            _ => (self.text_constructor)(),
         }
     }
 
