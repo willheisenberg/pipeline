@@ -23,8 +23,8 @@ gtk::glib::wrapper! {
 impl VideoPage {
     pub fn new(video: &Video, client: &Client) -> Self {
         Object::builder()
-            .property("video", video)
             .property("client", client)
+            .property("video", video)
             .build()
     }
 

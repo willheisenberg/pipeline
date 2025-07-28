@@ -20,8 +20,8 @@ const LOAD_COUNT: usize = 10;
 impl ChannelPage {
     pub fn new(channel: &Channel, client: &Client) -> Self {
         Object::builder::<Self>()
-            .property("channel", channel)
             .property("client", client)
+            .property("channel", channel)
             .build()
     }
 
