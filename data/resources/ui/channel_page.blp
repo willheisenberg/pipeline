@@ -165,27 +165,70 @@ template $TFChannelPage: Adw.Bin {
         icon-name: "view-refresh-symbolic";
       }
 
-      ScrolledWindow scrolled_window {
-        visible: bind $not(template.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
-        hscrollbar-policy: never;
-        valign: start;
-        propagate-natural-height: true;
-        edge-reached => $edge_reached() swapped;
+      Adw.BreakpointBin {
+        width-request: 1;
+        height-request: 1;
+        // Ideally, the GridView would be a FlowBox, but that has accessibility and performance problems.
+        // Hopefully this hack can be removed in the future.
+        Adw.Breakpoint {
+          condition ("max-width: 1861sp")
 
-        GridView video_list {
-          styles [
-            "background-view",
-          ]
+          setters {
+            clamp.maximum-size: 1556;
+          }
+        }
 
-          margin-start: 12;
-          margin-end: 12;
-          max-columns: 6;
-          vexpand: true;
-          valign: fill;
-          hexpand: true;
-          halign: fill;
-          tab-behavior: item;
-          model: bind template.model;
+        Adw.Breakpoint {
+          condition ("max-width: 1555sp")
+
+          setters {
+            clamp.maximum-size: 1248;
+          }
+        }
+
+        Adw.Breakpoint {
+          condition ("max-width: 1247sp")
+
+          setters {
+            clamp.maximum-size: 942;
+          }
+        }
+
+        Adw.Breakpoint {
+          condition ("max-width: 941sp")
+
+          setters {
+            clamp.maximum-size: 636;
+          }
+        }
+
+        ScrolledWindow scrolled_window {
+          visible: bind $not(template.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+          hscrollbar-policy: never;
+          valign: start;
+          propagate-natural-height: true;
+          edge-reached => $edge_reached() swapped;
+
+          Adw.ClampScrollable clamp {
+            maximum-size: 1862;
+            tightening-threshold: 1862;
+
+            GridView video_list {
+              styles [
+                "background-view",
+              ]
+
+              margin-start: 12;
+              margin-end: 12;
+              max-columns: 6;
+              vexpand: true;
+              valign: fill;
+              hexpand: true;
+              halign: fill;
+              tab-behavior: item;
+              model: bind template.model;
+            }
+          }
         }
       }
     }
