@@ -131,6 +131,13 @@ impl Window {
             return;
         }
 
+        // Ignore errors where the provider was not found.
+        // This most likely means the user disabled a provider but still interacted with a video or channel of such a provider.
+        // TODO: Maybe consider making it impossible in the first place to interact with such videos or channels, but that is likely pretty hard to do.
+        if format!("{error:?}").starts_with("ProviderSpecific(ProviderNotFound") {
+            return;
+        }
+
         let imp = self.imp();
         let mut errors = imp.errors.borrow_mut();
         errors.push((text.clone(), error));

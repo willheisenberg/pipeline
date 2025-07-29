@@ -58,8 +58,23 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
     }
 
     Adw.PreferencesGroup {
-      title: _("Piped Preferences");
+      title: _("YouTube Preferences");
       description: _("The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline can maintain this list automatically, which will refresh it on every startup. You can freely modify this list if you have your own Piped instances you want to use. The requests will be balanced across all listed instances. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>.");
+
+      ListBox {
+        styles [
+          "boxed-list",
+        ]
+
+        selection-mode: none;
+
+        Adw.SwitchRow switch_source_youtube {
+          title: _("Use YouTube");
+          subtitle: _("Allow Pipeline to fetch videos from YouTube");
+        }
+
+        margin-bottom: 12;
+      }
 
       ListBox piped_api_urls {
         styles [
@@ -67,11 +82,18 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         ]
 
         selection-mode: none;
+        sensitive: bind switch_source_youtube.active;
       }
     }
 
     Adw.PreferencesGroup {
       title: _("Peertube Preferences");
+      separate-rows: true;
+
+      Adw.SwitchRow switch_source_peertube {
+        title: _("Use Peertube");
+        subtitle: _("Allow Pipeline to fetch videos from Peertube");
+      }
 
       Adw.EntryRow entry_peertube_search_api {
         title: _("Search Instance");
@@ -79,6 +101,7 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         input-purpose: url;
         input-hints: no_spellcheck | lowercase | no_emoji;
         apply => $apply_peertube_search_api() swapped;
+        sensitive: bind switch_source_peertube.active;
       }
     }
 
