@@ -440,6 +440,14 @@
       <caption>Viewing Videos of a Channel</caption>
       <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/channel.png</image>
     </screenshot>
+    <screenshot type="default">
+      <caption>Managing your Subscriptions</caption>
+      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/subscriptions.png</image>
+    </screenshot>
+    <screenshot type="default">
+      <caption>Listing Videos to Watch Later</caption>
+      <image>https://gitlab.com/schmiddi-on-mobile/pipeline/-/raw/master/data/screenshots/watch-later.png</image>
+    </screenshot>
   </screenshots>
 
   <url type="homepage">https://mobile.schmidhuberj.de/pipeline/</url>
