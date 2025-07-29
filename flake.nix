@@ -24,11 +24,11 @@
 
                 outputHashes = {
                   "clapper-0.1.0" = "sha256-WDvME6aKcv7QYbBvrzVXgV3s+lSlJ4e+Mv1H2qvrtzg=";
-                  "pipeline-api-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
-                  "pipeline-core-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
-                  "pipeline-provider-piped-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
-                  "pipeline-provider-peertube-0.1.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
-                  "piped-openapi-sdk-1.0.0" = "sha256-Anh6ptIFP7oV+b53UQHdt0UHLZoTb7VGOoB3aTAgh0Q=";
+                  "pipeline-api-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
+                  "pipeline-core-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
+                  "pipeline-provider-piped-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
+                  "pipeline-provider-peertube-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
+                  "piped-openapi-sdk-1.0.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
                 };
               };
               src = let fs = lib.fileset; in fs.toSource {
@@ -117,7 +117,7 @@
               imports = [
                 {
                   nodes = {
-                    machine = { pkgs, ... }: {
+                    machine = { pkgs, modulesPath, ... }: {
                       boot.loader.systemd-boot.enable = true;
                       boot.loader.efi.canTouchEfiVariables = true;
 
@@ -135,6 +135,7 @@
 
                       system.stateVersion = "22.05";
 
+                      virtualisation.qemu.options = [ "-device VGA,edid=on,xres=1400,yres=750" ]; # Source: https://wiki.archlinux.org/title/QEMU
                       virtualisation.memorySize = 4096;
 
                       environment.systemPackages = [
@@ -173,28 +174,39 @@
                       sleep = duration: "machine.sleep(${toString duration})";
 
                       execution = [
-                        (key "esc")
+                        (key "esc") # Close setup window
+
                         (key "tab")
                         (key "tab")
-                        (key "right")
-                        (key "right")
+                        (key "down")
+                        (key "down")
+                        (key "down")
                         (key "ret")
+
+                        (sleep 5)
+                        (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
+                        "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-subscriptions.png\")"
+                        "machine.copy_from_vm(\"screenshot-subscriptions.png\", \".\")"
+
                         (key "tab")
-                        (key "tab")
+                        (key "down")
+                        (key "down")
+                        (key "down")
+                        (key "down")
+                        (key "down")
                         (key "ret")
+
                         (sleep 5)
                         (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
                         "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-channel.png\")"
                         "machine.copy_from_vm(\"screenshot-channel.png\", \".\")"
 
-                        (key "tab")
-                        (key "left")
-                        (key "ret")
                         (key "shift-tab")
-                        (key "down")
-                        (key "down")
-                        (key "down")
-                        (key "down")
+                        (key "shift-tab")
+                        (key "shift-tab")
+                        (key "up")
+                        (key "ret")
+                        (key "tab")
                         (key "down")
                         (key "down")
                         (key "ret")
@@ -205,9 +217,17 @@
                         (key "right")
                         (key "right")
 
+                        (sleep 5)
                         (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
                         "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-video.png\")"
                         "machine.copy_from_vm(\"screenshot-video.png\", \".\")"
+
+                        (key "esc")
+
+                        (sleep 10)
+                        (key "alt-print") # XXX: This for some reason sometimes fails. No idea why.
+                        "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-watch-later.png\")"
+                        "machine.copy_from_vm(\"screenshot-watch-later.png\", \".\")"
                       ];
 
 
@@ -219,7 +239,7 @@
                         (key "ret")
                       ];
 
-                      fullExecution = l.flatten [preExecution (sleep 5) execution ];
+                      fullExecution = l.flatten [preExecution (sleep 10) execution ];
 
                       code = lib.concatStringsSep "\nmachine.sleep(1)\n" fullExecution;
                     in

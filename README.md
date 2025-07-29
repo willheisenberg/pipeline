@@ -13,7 +13,7 @@
 <br>
 Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through different websites. Its adaptive design allows you to enjoy content on any screen size.
 
-![](/data/screenshots/video.png)
+![Screenshot of the video page](/data/screenshots/video.png)
 
 ## Installation
 
