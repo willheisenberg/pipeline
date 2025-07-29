@@ -2617,6 +2617,7 @@ dependencies = [
  "pipeline-provider-peertube",
  "pipeline-provider-piped",
  "rand",
+ "regex",
  "reqwest",
  "rusqlite",
  "rusqlite_migration",
