@@ -93,6 +93,14 @@ impl Window {
 
         lines.push("- Preferences:".to_string());
         lines.push(format!(
+            "    - YouTube Enabled: {}",
+            settings.boolean("enable-source-youtube")
+        ));
+        lines.push(format!(
+            "    - PeerTube Enabled: {}",
+            settings.boolean("enable-source-peertube")
+        ));
+        lines.push(format!(
             "    - Piped instances managed automatically: {}",
             settings.boolean("piped-automatically-manage-instances")
         ));
