@@ -21,6 +21,10 @@
       <default>"youtube-dl"</default>
       <summary>The downloader to use</summary>
     </key>
+    <key name="enable-source-youtube" type="b">
+      <default>true</default>
+      <summary>Let Pipeline fetch videos from YouTube</summary>
+    </key>
     <key name="piped-url" type="s">
       <default>"https://pipedapi.kavin.rocks"</default>
       <summary>The piped api url</summary>
@@ -32,6 +36,10 @@
     <key name="piped-api-urls" type="as">
       <default>["https://pipedapi.kavin.rocks", "https://pipedapi-libre.kavin.rocks", "https://pipedapi.leptons.xyz", "https://pipedapi.nosebs.ru", "https://pipedapi.adminforge.de", "https://api.piped.yt/", "https://piapi.ggtyler.dev/", "https://pipedapi.ducks.party/", "https://pipedapi.reallyaweso.me/", "https://api.piped.private.coffee/", "https://pipedapi.orangenet.cc/"]</default>
       <summary>The piped api urls</summary>
+    </key>
+    <key name="enable-source-peertube" type="b">
+      <default>true</default>
+      <summary>Let Pipeline fetch videos from PeerTube</summary>
     </key>
     <key name="peertube-search-api" type="s">
       <default>"https://sepiasearch.org/"</default>

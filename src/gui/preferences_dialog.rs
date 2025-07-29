@@ -89,9 +89,13 @@ pub mod imp {
         switch_watch_history_enabled: TemplateChild<SwitchRow>,
         #[template_child]
         btn_clear_watch_history: TemplateChild<ButtonRow>,
-
+        #[template_child]
+        switch_source_youtube: TemplateChild<SwitchRow>,
         #[template_child]
         piped_api_urls: TemplateChild<ListBox>,
+
+        #[template_child]
+        switch_source_peertube: TemplateChild<SwitchRow>,
         #[template_child]
         entry_peertube_search_api: TemplateChild<EntryRow>,
 
@@ -151,6 +155,34 @@ pub mod imp {
                 .set_text(&self.settings.string("player"));
             self.entry_external_downloader
                 .set_text(&self.settings.string("downloader"));
+            self.settings
+                .bind(
+                    "enable-source-youtube",
+                    &self.switch_source_youtube.get(),
+                    "active",
+                )
+                .build();
+            self.settings
+                .bind(
+                    "enable-source-peertube",
+                    &self.switch_source_peertube.get(),
+                    "active",
+                )
+                .build();
+            self.settings
+                .bind(
+                    "enable-source-youtube",
+                    &self.switch_source_peertube.get(),
+                    "sensitive",
+                )
+                .build();
+            self.settings
+                .bind(
+                    "enable-source-peertube",
+                    &self.switch_source_youtube.get(),
+                    "sensitive",
+                )
+                .build();
         }
 
         fn create_piped_row(&self, api: Url) -> ActionRow {
@@ -468,7 +500,9 @@ pub mod imp {
                 switch_watch_history_enabled: Default::default(),
                 switch_cairo: Default::default(),
                 btn_clear_watch_history: Default::default(),
+                switch_source_youtube: Default::default(),
                 piped_api_urls: Default::default(),
+                switch_source_peertube: Default::default(),
                 entry_peertube_search_api: Default::default(),
                 client: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),

@@ -78,6 +78,26 @@ impl Client {
                 }
             ),
         );
+        settings.connect_changed(
+            Some("enable-source-youtube"),
+            clone!(
+                #[weak(rename_to = s)]
+                self,
+                move |_, _| {
+                    gspawn!(async move { s.update_internal().await });
+                }
+            ),
+        );
+        settings.connect_changed(
+            Some("enable-source-peertube"),
+            clone!(
+                #[weak(rename_to = s)]
+                self,
+                move |_, _| {
+                    gspawn!(async move { s.update_internal().await });
+                }
+            ),
+        );
         settings
             .bind("only-videos-yesterday", &self.filter_store(), "hide-today")
             .flags(SettingsBindFlags::DEFAULT)
@@ -226,27 +246,37 @@ impl Client {
             .clone()
             .expect("Client to be set up");
 
-        // TODO: Some kind of error when anything is not a valid URL?
-        let piped_apis = settings
-            .get::<Vec<String>>("piped-api-urls")
-            .into_iter()
-            .flat_map(|u| Url::parse(&u).ok())
-            .collect();
-        let peertube_search_api: String = settings.get("peertube-search-api");
-
-        let piped =
-            ppiped::PipedProvider::new(client.clone(), piped_apis, ppiped::RequestOrder::Random);
-        let peertube = ppeertube::PeertubeProvider::new(
-            client,
-            Url::parse(&peertube_search_api).unwrap_or_else(|_| {
-                Url::parse("https://sepiasearch.org/").expect("Sepiasearch to be valid URL")
-            }),
-        );
+        let source_youtube = settings.boolean("enable-source-youtube");
+        let source_peertube = settings.boolean("enable-source-peertube");
 
         let mut internal = self.internal().await;
+        *internal = Default::default();
 
-        internal.register(piped);
-        internal.register(peertube);
+        if source_youtube {
+            // TODO: Some kind of error when anything is not a valid URL?
+            let piped_apis = settings
+                .get::<Vec<String>>("piped-api-urls")
+                .into_iter()
+                .flat_map(|u| Url::parse(&u).ok())
+                .collect();
+            let piped = ppiped::PipedProvider::new(
+                client.clone(),
+                piped_apis,
+                ppiped::RequestOrder::Random,
+            );
+            internal.register(piped);
+        }
+
+        if source_peertube {
+            let peertube_search_api: String = settings.get("peertube-search-api");
+            let peertube = ppeertube::PeertubeProvider::new(
+                client,
+                Url::parse(&peertube_search_api).unwrap_or_else(|_| {
+                    Url::parse("https://sepiasearch.org/").expect("Sepiasearch to be valid URL")
+                }),
+            );
+            internal.register(peertube);
+        }
 
         self.imp()
             .setup_finished_watch_channel
