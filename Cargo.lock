@@ -2598,7 +2598,7 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
 name = "tubefeeder"
-version = "3.0.0-beta.3"
+version = "3.0.0-beta.4"
 dependencies = [
  "chrono",
  "clapper",
