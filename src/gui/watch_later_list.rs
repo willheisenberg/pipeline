@@ -1,12 +1,12 @@
 gtk::glib::wrapper! {
     pub struct WatchLaterList(ObjectSubclass<imp::WatchLaterList>)
-        @extends adw::Bin, gtk::Widget,
+        @extends adw::BreakpointBin, gtk::Widget,
         @implements gtk::gio::ActionGroup, gtk::gio::ActionMap, gtk::Accessible, gtk::Buildable,
             gtk::ConstraintTarget;
 }
 
 pub mod imp {
-    use adw::subclass::bin::BinImpl;
+    use adw::subclass::breakpoint_bin::BreakpointBinImpl;
     use glib::clone;
     use glib::closure;
     use glib::closure_local;
@@ -148,6 +148,7 @@ pub mod imp {
                                 gtk::Align::Center
                             })
                         })
+                        .sync_create()
                         .build();
                 }
             ));
@@ -175,7 +176,7 @@ pub mod imp {
     impl ObjectSubclass for WatchLaterList {
         const NAME: &'static str = "TFWatchLaterList";
         type Type = super::WatchLaterList;
-        type ParentType = adw::Bin;
+        type ParentType = adw::BreakpointBin;
 
         fn class_init(klass: &mut Self::Class) {
             Self::bind_template(klass);
@@ -212,5 +213,5 @@ pub mod imp {
     }
 
     impl WidgetImpl for WatchLaterList {}
-    impl BinImpl for WatchLaterList {}
+    impl BreakpointBinImpl for WatchLaterList {}
 }

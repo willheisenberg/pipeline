@@ -245,6 +245,7 @@ pub mod imp {
                                 gtk::Align::Center
                             })
                         })
+                        .sync_create()
                         .build();
                 }
             ));
