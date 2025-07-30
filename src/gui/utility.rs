@@ -5,7 +5,10 @@ use glib::Object;
 use tokio::process::Command;
 use url::Url;
 
-use crate::{backend::Video, tspawn};
+use crate::{
+    backend::{Channel, SearchItem, Video},
+    tspawn,
+};
 
 pub struct Utility {}
 
@@ -127,6 +130,23 @@ impl Utility {
             .replace("{title}", &video.title())
             .replace("{channel}", &video.uploader().name())
             .replace("{date}", &video.uploaded_label())
+    }
+
+    pub fn accessible_description_for_channel(channel: Channel) -> String {
+        // Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
+        gettextrs::gettext("{name} with {subscribers} subscribers")
+            .replace("{name}", &channel.name())
+            .replace("{subscribers}", &channel.subscribers().to_string())
+    }
+
+    pub fn accessible_description_for_search_item(search: SearchItem) -> String {
+        if let Some(video) = search.video() {
+            Self::accessible_description_for_video(video)
+        } else if let Some(channel) = search.channel() {
+            Self::accessible_description_for_channel(channel)
+        } else {
+            "".to_owned()
+        }
     }
 
     pub fn format_date_human(time: &chrono::DateTime<Utc>) -> String {

@@ -194,8 +194,7 @@ pub mod imp {
                     item.property_expression("item")
                         .chain_closure::<Option<String>>(closure!(
                             |_: Option<Object>, item: Option<SearchItem>| {
-                                item.and_then(|i| i.video())
-                                    .map(Utility::accessible_description_for_video)
+                                item.map(Utility::accessible_description_for_search_item)
                             }
                         ))
                         .bind(list_item, "accessible-label", Widget::NONE);
