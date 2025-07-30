@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-07-27 16:14+0200\n"
-"PO-Revision-Date: 2025-07-03 18:01+0000\n"
-"Last-Translator: Yannick Krüssel <yannick@sequencode.dev>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/de/>\n"
+"PO-Revision-Date: 2025-07-31 20:02+0000\n"
+"Last-Translator: Jakob Neft <j.neft@proton.me>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -196,7 +196,7 @@ msgstr "Ob das Einrichtungsfenster bereits angezeigt wurde."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:87
 msgid "Whether cairo should be used for rendering."
-msgstr ""
+msgstr "Ob cairo zum rendern benutzt werden soll."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last volume value to apply on startup"
