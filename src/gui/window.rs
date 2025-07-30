@@ -252,6 +252,8 @@ pub mod imp {
         label_splash: TemplateChild<Label>,
         #[template_child]
         overlay_videos: TemplateChild<Overlay>,
+        #[template_child]
+        bottom_bar: TemplateChild<BottomBar>,
 
         #[template_child]
         menubar: TemplateChild<MenuModel>,
@@ -266,7 +268,7 @@ pub mod imp {
         #[property(get)]
         client: RefCell<Client>,
 
-        #[property(get, set, nullable)]
+        #[property(get, set = Self::set_video_page_for_bottom_bar, nullable)]
         video_page_for_bottom_bar: RefCell<Option<NavigationPage>>,
 
         #[property(get, set = Self::set_breakpoint_collapsed)]
@@ -297,6 +299,7 @@ pub mod imp {
                 overlay_videos: Default::default(),
                 toast_overlay: Default::default(),
                 toast_error: Default::default(),
+                bottom_bar: Default::default(),
                 menubar: Default::default(),
 
                 errors: Default::default(),
@@ -839,6 +842,13 @@ pub mod imp {
                     }
                 }
             ));
+        }
+
+        fn set_video_page_for_bottom_bar(&self, page: Option<NavigationPage>) {
+            if page.is_none() {
+                self.bottom_bar.set_video_page(None::<VideoPage>);
+            }
+            self.video_page_for_bottom_bar.replace(page);
         }
 
         fn set_breakpoint_collapsed(&self, value: bool) {

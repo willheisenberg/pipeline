@@ -177,6 +177,8 @@ pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
     use std::marker::PhantomData;
+    use std::sync::atomic::AtomicUsize;
+    use std::sync::atomic::Ordering;
 
     use adw::subclass::bin::BinImpl;
     use clapper::Mpris;
@@ -202,6 +204,8 @@ pub mod imp {
     use crate::config::BASE_ID;
     use crate::gspawn;
     use crate::gui::utility::Utility;
+
+    static INSTANCE_COUNT: AtomicUsize = AtomicUsize::new(0);
 
     #[derive(CompositeTemplate, Properties)]
     #[template(resource = "/ui/video_page.ui")]
@@ -234,6 +238,7 @@ pub mod imp {
         #[property(get, set)]
         client: RefCell<Client>,
 
+        watch: RefCell<Option<gtk::ExpressionWatch>>,
         pub settings: gtk::gio::Settings,
     }
 
@@ -251,6 +256,7 @@ pub mod imp {
                 primary_menu_visible: Default::default(),
                 external: Default::default(),
                 client: Default::default(),
+                watch: Default::default(),
                 settings: gtk::gio::Settings::new(BASE_ID),
             }
         }
@@ -496,9 +502,13 @@ pub mod imp {
             obj.add_controller(shortcut_controller);
 
             // Set up MPRIS
+            // Make sure that every instance of VideoPage gets its own own_name, otherwise having multiple videos opened at the same time (e.g. one in the bottom bar and one in the navigation stack) would overwrite each other.
             let player = self.clapper.player().expect("Clapper to have a Player");
             let mpris = Mpris::new(
-                "org.mpris.MediaPlayer2.tubefeeder",
+                &format!(
+                    "org.mpris.MediaPlayer2.tubefeeder.instance{}",
+                    INSTANCE_COUNT.fetch_add(1, Ordering::Relaxed)
+                ),
                 &gettextrs::gettext("Pipeline"),
                 Some("de.schmidhuberj.tubefeeder"),
             );
@@ -550,12 +560,12 @@ pub mod imp {
                 }
             ));
 
-            player
+            let watch = player
                 .property_expression("queue")
                 .chain_property::<clapper::Queue>("current-item")
                 .chain_property::<clapper::MediaItem>("duration")
                 .watch(
-                    None::<&clapper::Player>,
+                    Some(&player),
                     clone!(
                         #[weak]
                         obj,
@@ -564,6 +574,8 @@ pub mod imp {
                         }
                     ),
                 );
+
+            self.watch.replace(Some(watch));
 
             // Set initial bit rate from last observed bit rate.
             // Very crude approximation, but is simple to implement.
@@ -620,6 +632,12 @@ pub mod imp {
                 ]
             });
             SIGNALS.as_ref()
+        }
+
+        fn dispose(&self) {
+            if let Some(watch) = self.watch.borrow().as_ref() {
+                watch.unwatch();
+            }
         }
     }
 
