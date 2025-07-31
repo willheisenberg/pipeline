@@ -9,10 +9,10 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-07-27 16:14+0200\n"
-"PO-Revision-Date: 2025-07-22 09:17+0000\n"
+"PO-Revision-Date: 2025-08-01 15:13+0000\n"
 "Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Italian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/it/>\n"
+"Language-Team: Italian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -198,7 +198,7 @@ msgstr "Se la finestra di configurazione è già stata mostrata."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:87
 msgid "Whether cairo should be used for rendering."
-msgstr ""
+msgstr "Se utilizzare cairo per il rendering."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Stores last volume value to apply on startup"
@@ -215,7 +215,7 @@ msgstr ""
 
 #: data/resources/ui/bottom_bar.blp:118
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "Nascondi barra inferiore"
 
 #: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
@@ -256,9 +256,8 @@ msgstr "Importa"
 #: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
-#, fuzzy
 msgid "Export"
-msgstr "Importa"
+msgstr "Esporta"
 
 #: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
 #: data/resources/ui/window.blp:395
@@ -288,11 +287,12 @@ msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance."
 msgstr ""
+"Esporta tutti i dati memorizzati da Pipeline, per fare un backup dei dati o "
+"importarli in un'altra istanza di Pipeline."
 
 #: data/resources/ui/export_dialog.blp:46
-#, fuzzy
 msgid "Export to Pipeline"
-msgstr "Informazioni su Pipeline"
+msgstr "Esporta su Pipeline"
 
 #: data/resources/ui/export_dialog.blp:68
 msgid ""
@@ -300,36 +300,37 @@ msgid ""
 "can be used in other applications. This only exports YouTube subscriptions "
 "and not subscriptions from any other platform."
 msgstr ""
+"Esporta in formato CSV di YouTube. Anche se YouTube stesso non può "
+"importarlo, può essere utilizzato in altre applicazioni. Questo esporta solo "
+"le iscrizioni di YouTube e non le iscrizioni di altre piattaforme."
 
 #: data/resources/ui/export_dialog.blp:81
-#, fuzzy
 msgid "Export to YouTube"
-msgstr "Importa da YouTube"
+msgstr "Esporta su YouTube"
 
 #: data/resources/ui/export_dialog.blp:103
 msgid ""
 "This will produce a JSON file which you can import into NewPipe in the "
 "subscriptions tab. This will only export your subscriptions."
 msgstr ""
+"Questo produrrà un file JSON che puoi importare in NewPipe nella scheda "
+"iscrizioni. Questo esporterà solo le tue iscrizioni."
 
 #: data/resources/ui/export_dialog.blp:115
-#, fuzzy
 msgid "Export to NewPipe"
-msgstr "Importa da NewPipe"
+msgstr "Esporta su NewPipe"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
 msgstr "Gestione filtri"
 
 #: data/resources/ui/filter_dialog.blp:19
-#, fuzzy
 msgid "Use Filters"
-msgstr "Filtri"
+msgstr "Usa filtri"
 
 #: data/resources/ui/filter_dialog.blp:20
-#, fuzzy
 msgid "Hide videos from the feed"
-msgstr "Nascondere i video di oggi"
+msgstr "Nascondi video dal feed"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
@@ -340,36 +341,32 @@ msgid "Hide Watched Videos"
 msgstr "Nascondi video già visti"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Nascondi i video che hai già visto"
+msgstr "Nascondi dal feed i video che hai già guardato"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Nascondere video brevi"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Nasconde tutti i video più brevi di 1 minuto."
+msgstr "Nascondi dal feed i video più corti di un minuto"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "Nascondi video riprodotti"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Nascondi i video che richiedono un pagamento"
+msgstr "Nascondi dal feed i video che richiedono un pagamento"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Nascondere i video di oggi"
 
 #: data/resources/ui/filter_dialog.blp:46
-#, fuzzy
 msgid "Hide videos that came out today from the feed"
-msgstr "Nasconde i video pubblicati oggi"
+msgstr "Nascondi dal feed i video usciti oggi"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
@@ -383,6 +380,11 @@ msgid ""
 "You can create custom filters either here or prepopulate the information "
 "from a video's context menu"
 msgstr ""
+"Nascondi i video di un canale i cui titoli contengono una certa parola o "
+"frase\n"
+"\n"
+"Puoi creare filtri personalizzati qui oppure precompilare le informazioni "
+"dal menu contestuale di un video"
 
 #: data/resources/ui/filter_dialog.blp:69
 #: data/resources/ui/filter_similar_dialog.blp:5
