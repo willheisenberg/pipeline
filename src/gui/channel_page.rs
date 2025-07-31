@@ -65,6 +65,7 @@ pub mod imp {
     use std::cell::RefCell;
 
     use adw::subclass::bin::BinImpl;
+    use adw::MultiLayoutView;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
     use glib::clone;
@@ -81,6 +82,7 @@ pub mod imp {
     use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::GridView;
+    use gtk::Label;
     use gtk::PositionType;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
@@ -102,7 +104,13 @@ pub mod imp {
         #[template_child]
         video_list: TemplateChild<GridView>,
         #[template_child]
+        box_main_area: TemplateChild<gtk::Box>,
+        #[template_child]
+        label_author: TemplateChild<Label>,
+        #[template_child]
         button_subscribe: TemplateChild<Button>,
+        #[template_child]
+        multi_layout_view: TemplateChild<MultiLayoutView>,
 
         #[property(get, set = Self::set_channel, nullable)]
         channel: RefCell<Option<Channel>>,
@@ -127,8 +135,10 @@ pub mod imp {
 
             if compact {
                 self.video_list.set_max_columns(1);
+                self.multi_layout_view.set_layout_name("compact");
             } else {
                 self.video_list.set_max_columns(6);
+                self.multi_layout_view.set_layout_name("wide");
             }
         }
 
@@ -373,6 +383,12 @@ pub mod imp {
         }
     }
 
-    impl WidgetImpl for ChannelPage {}
+    impl WidgetImpl for ChannelPage {
+        fn grab_focus(&self) -> bool {
+            self.label_author.select_region(0, 0);
+            self.box_main_area.grab_focus()
+        }
+    }
+
     impl BinImpl for ChannelPage {}
 }

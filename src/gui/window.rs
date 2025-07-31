@@ -632,6 +632,17 @@ pub mod imp {
                     }
                 ),
             );
+
+            // For some reason, immediately grabbing focus does not work.
+            // Waiting a bit before grabbing focus seems to work.
+            gspawn!(clone!(
+                #[weak]
+                channel_page,
+                async move {
+                    glib::timeout_future(std::time::Duration::from_millis(50)).await;
+                    channel_page.grab_focus();
+                }
+            ));
         }
 
         #[template_callback]

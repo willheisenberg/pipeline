@@ -3,6 +3,9 @@ using Adw 1;
 using Gdk 4.0;
 
 template $TFChannelPage: Adw.Bin {
+  focusable: true;
+  can-focus: true;
+
   Adw.ToolbarView {
     [top]
     Adw.HeaderBar {
@@ -56,7 +59,9 @@ template $TFChannelPage: Adw.Bin {
       title-widget: Adw.WindowTitle main_title {};
     }
 
-    Gtk.Box {
+    Gtk.Box box_main_area {
+      focusable: true;
+      can-focus: true;
       orientation: vertical;
       spacing: 8;
       hexpand: true;
@@ -75,86 +80,138 @@ template $TFChannelPage: Adw.Bin {
       //     vexpand: true;
       //     paintable: bind template.channel as <$TFChannel>.banner;
       // }
-      Gtk.Box {
-        margin-top: 6;
-        margin-bottom: 6;
-        margin-start: 12;
-        margin-end: 12;
+      Adw.MultiLayoutView multi_layout_view {
+        Adw.Layout {
+          name: "wide";
 
-        Adw.Avatar {
-          custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
-          text: bind template.channel as <$TFChannel>.name;
-          size: 100;
-          valign: start;
+          content: Adw.Clamp {
+            maximum-size: bind clamp.maximum-size;
+            tightening-threshold: 1862;
+
+            Adw.LayoutSlot {
+              id: "header";
+            }
+          };
         }
 
-        Box {
+        Adw.Layout {
+          name: "compact";
+
+          content: Adw.LayoutSlot {
+            id: "header";
+          };
+        }
+
+        [header]
+        Gtk.Box {
           orientation: vertical;
-          margin-start: 12;
-          spacing: 6;
+          spacing: 8;
 
-          Label label_author {
-            styles [
-              "title-2",
-            ]
+          Gtk.Box {
+            margin-top: 6;
+            margin-bottom: 6;
+            margin-start: 12;
+            margin-end: 12;
 
-            label: bind template.channel as <$TFChannel>.name;
-            selectable: true;
-            wrap: true;
-            wrap-mode: word_char;
-            ellipsize: end;
-            lines: 2;
-            justify: left;
-            valign: start;
-            halign: start;
-            xalign: 0.0;
+            Adw.Avatar {
+              custom-image: bind $pixbuf_to_paintable(template.channel as <$TFChannel>.avatar) as <Gdk.Paintable>;
+              text: bind template.channel as <$TFChannel>.name;
+              size: 100;
+              valign: start;
+            }
+
+            Box {
+              orientation: vertical;
+              margin-start: 12;
+              spacing: 6;
+
+              Label label_author {
+                styles [
+                  "title-2",
+                ]
+
+                label: bind template.channel as <$TFChannel>.name;
+                selectable: true;
+                wrap: true;
+                wrap-mode: word_char;
+                ellipsize: end;
+                lines: 2;
+                justify: left;
+                valign: start;
+                halign: start;
+                xalign: 0.0;
+              }
+
+              Box {
+                spacing: 6;
+
+                Image {
+                  styles [
+                    "dimmed",
+                  ]
+
+                  icon-name: bind $icon_name_for_platform(template.channel as <$TFChannel>.platform) as <string>;
+                }
+
+                Label platform_name {
+                  styles [
+                    "subtitle",
+                    "dimmed",
+                  ]
+
+                  margin-end: 3;
+                  visible: bind template.compact inverted;
+                  label: bind $format_platform(template.channel as <$TFChannel>.platform) as <string>;
+                }
+
+                Label label_subscribers {
+                  styles [
+                    "dimmed",
+                  ]
+
+                  label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
+                  visible: bind template.channel as <$TFChannel>.has-subscribers;
+                  single-line-mode: true;
+                  justify: left;
+                  valign: start;
+                  halign: start;
+                  xalign: 0.0;
+                }
+              }
+
+              Gtk.Button button_subscribe {
+                styles [
+                  "pill",
+                ]
+
+                halign: start;
+                action-name: "win.subscribe";
+                label: bind $subscribe_label(template.channel as <$TFChannel>.subscribed) as <string>;
+              }
+            }
           }
 
-          Label label_subscribers {
-            styles [
-              "dimmed",
-            ]
+          Gtk.Expander {
+            label: _("Description");
+            margin-start: 12;
+            margin-end: 12;
+            margin-bottom: 6;
 
-            label: bind $format_subscribers(template.channel as <$TFChannel>.subscribers) as <string>;
-            visible: bind template.channel as <$TFChannel>.has-subscribers;
-            single-line-mode: true;
-            justify: left;
-            valign: start;
-            halign: start;
-            xalign: 0.0;
-          }
-
-          Gtk.Button button_subscribe {
-            styles [
-              "pill",
-            ]
-
-            halign: start;
-            action-name: "win.subscribe";
-            label: bind $subscribe_label(template.channel as <$TFChannel>.subscribed) as <string>;
+            child: Label label_description {
+              use-markup: true;
+              label: bind $format_description(template.channel as <$TFChannel>.description as <string>) as <string>;
+              selectable: true;
+              wrap: true;
+              wrap-mode: word_char;
+              halign: start;
+              margin-top: 6;
+              margin-start: 6;
+              justify: left;
+              valign: start;
+              xalign: 0.0;
+            };
           }
         }
-      }
-
-      Gtk.Expander {
-        label: _("Description");
-        margin-start: 12;
-        margin-end: 12;
-        margin-bottom: 6;
-
-        child: Label label_description {
-          use-markup: true;
-          label: bind $format_description(template.channel as <$TFChannel>.description as <string>) as <string>;
-          selectable: true;
-          wrap: true;
-          wrap-mode: word_char;
-          halign: start;
-          margin-top: 6;
-          margin-start: 6;
-          justify: left;
-          valign: start;
-          xalign: 0.0;
-        };
       }
 
       Adw.StatusPage {
