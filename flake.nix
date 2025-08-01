@@ -24,11 +24,11 @@
 
                 outputHashes = {
                   "clapper-0.1.0" = "sha256-WDvME6aKcv7QYbBvrzVXgV3s+lSlJ4e+Mv1H2qvrtzg=";
-                  "pipeline-api-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
-                  "pipeline-core-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
-                  "pipeline-provider-piped-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
-                  "pipeline-provider-peertube-0.1.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
-                  "piped-openapi-sdk-1.0.0" = "sha256-01CXYHlZ/TsU5sIgPdHYD0xNzIuO61FjreijGMfj5kE=";
+                  "pipeline-api-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
+                  "pipeline-core-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
+                  "pipeline-provider-piped-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
+                  "pipeline-provider-peertube-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
+                  "piped-openapi-sdk-1.0.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
                 };
               };
               src = let fs = lib.fileset; in fs.toSource {
@@ -201,6 +201,7 @@
                         "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-channel.png\")"
                         "machine.copy_from_vm(\"screenshot-channel.png\", \".\")"
 
+                        (key "tab")
                         (key "shift-tab")
                         (key "shift-tab")
                         (key "shift-tab")
