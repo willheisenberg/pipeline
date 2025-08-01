@@ -42,6 +42,9 @@ clapper-gtk-seek-bar scale trough highlight {
   padding: 12px 12px 36px;
 }
 
+.padded-grid-short-top {
+  padding: 6px 12px 36px;
+}
 
 /* From Tuba: https://github.com/GeopJr/Tuba/blob/6e142155eb7ec5f4ac35c4ba9768972c58d1d21d/data/style.css#L1 */
 .search.rounded {
@@ -58,7 +61,7 @@ clapper-gtk-seek-bar scale trough highlight {
 }
 
 .sidebar-item {
-    padding: 0pt;
+  padding: 0pt;
 }
 
 .sidebar-item label {
