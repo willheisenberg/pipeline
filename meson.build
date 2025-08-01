@@ -1,7 +1,7 @@
 project(
   'tubefeeder',
   'rust',
-  version: '3.0.0-beta.4',
+  version: '3.0.0-beta.5',
   meson_version: '>= 0.59',
   license: 'GPL-3.0-or-later',
 )
