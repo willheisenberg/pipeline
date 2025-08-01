@@ -359,21 +359,10 @@ template $TFVideoPage: Adw.Bin {
                 "video-description",
               ]
 
-              Adw.BreakpointBin {
-                width-request: 300;
-                height-request: 19;
-
-                Adw.Breakpoint {
-                  condition ("max-width: 400sp")
-
-                  setters {
-                    box_info.orientation: vertical;
-                    box_numbers.halign: start;
-                  }
-                }
-
-                Gtk.Box box_info {
-                  spacing: 6;
+              Gtk.Box {
+                Adw.WrapBox {
+                  line-spacing: 6;
+                  child-spacing: 6;
 
                   Label label_uploaded {
                     label: bind $format_uploaded(template.video as <$TFVideo>.uploaded-label) as <string>;
@@ -382,6 +371,7 @@ template $TFVideoPage: Adw.Bin {
                     justify: left;
                     halign: start;
                     ellipsize: start;
+                    hexpand: true;
 
                     styles [
                       "heading",
@@ -390,8 +380,8 @@ template $TFVideoPage: Adw.Bin {
 
                   Box box_numbers {
                     spacing: 12;
-                    halign: end;
-                    hexpand: true;
+                    halign: start;
+                    hexpand: false;
 
                     Box box_views {
                       styles [
