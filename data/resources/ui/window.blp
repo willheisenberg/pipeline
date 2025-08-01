@@ -52,7 +52,7 @@ template $TFWindow: Adw.ApplicationWindow {
           Gtk.Revealer video_action_bar {
             reveal-child: bind $is_some(template.video_page_for_bottom_bar) as <bool>;
 
-            $TFBottomBar {
+            $TFBottomBar bottom_bar {
               video_page: bind template.video_page_for_bottom_bar as <Adw.NavigationPage>.child;
               compact: bind template.breakpoint_collapsed;
               activated => $bottom_bar_clicked() swapped;

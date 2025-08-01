@@ -41,7 +41,7 @@ pub mod imp {
         #[template_child]
         label_duration: TemplateChild<Label>,
 
-        #[property(get, set)]
+        #[property(get, set, nullable)]
         video_page: RefCell<Option<VideoPage>>,
         #[property(get, set = Self::set_compact)]
         compact: Cell<bool>,
