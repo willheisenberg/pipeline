@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-27 16:14+0200\n"
+"POT-Creation-Date: 2025-08-01 17:14+0200\n"
 "PO-Revision-Date: 2025-07-04 23:02+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -23,7 +23,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
-#: data/resources/ui/window.blp:360 src/gui/video_page.rs:502
+#: data/resources/ui/window.blp:360 src/gui/video_page.rs:512
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -113,6 +113,16 @@ msgstr "Reprodukcija videa"
 msgid "Viewing Videos of a Channel"
 msgstr "Gledanje videa s jednog kanala"
 
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#, fuzzy
+msgid "Managing your Subscriptions"
+msgstr "Upravljaj pretplatama …"
+
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#, fuzzy
+msgid "Listing Videos to Watch Later"
+msgstr "Dodaj video u „Gledaj kasnije”"
+
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
 msgstr "Širina prozora"
@@ -134,79 +144,87 @@ msgid "The downloader to use"
 msgstr "Korišteni program za preuzimanje"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
+msgid "Let Pipeline fetch videos from YouTube"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
 msgstr "URL piped API sučelja"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
 msgstr "Automatski upravljaj Piped instancama."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
 msgstr "URL-ovi piped API sučelja"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+msgid "Let Pipeline fetch videos from PeerTube"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The peertube api used for searches"
 msgstr "Peertube API koji se koristi za pretraživanja"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Only show videos of yesterday."
 msgstr "Prikaži samo videa od jučer."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove short videos."
 msgstr "Ukloni kratka videa."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Remove videos which require payment."
 msgstr "Ukloni videa koja treba platiti."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Remove videos which have already been watched."
 msgstr "Ukloni videa koji su već gledani."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "Whether the filter is enabled."
 msgstr "Je li filtar aktiviran."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
 msgid "Whether the application keeps the history of watched videos."
 msgstr "Da li aplikacija čuva povijest gledanih videa."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "The type of platform for which the last subscription was added."
 msgstr "Vrsta platforme za koju je dodana posljednja pretplata."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:78
 msgid "Whether to reload when starting the application."
 msgstr "Da li ponovo učitati prilikom pokretanja aplikacije."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:82
 msgid "Whether to play with the external player by default."
 msgstr "Da li reproducirati s vanjskim playerom prema standardnim postavkama."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:79
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
 msgid "Whether to show the splash text when reloading the feed."
 msgstr "Da li prikazati iskočni tekst prilikom ponovnog učitavanja feeda."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:83
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:91
 msgid "Whether the setup window was already shown."
 msgstr "Je li prozor postavljanja već bio prikazan."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:95
 msgid "Whether cairo should be used for rendering."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Stores last volume value to apply on startup"
 msgstr "Sprema zadnju vrijednost glasnoće koja se primjenjuje pri pokretanju"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid "Stores last speed value to apply on startup"
 msgstr "Sprema zadnju vrijednost brzine koja se primjenjuje pri pokretanju"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:102
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:110
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 "Sprema početnu adaptivnu brzinu prijenosa koja se primjenjuje pri pokretanju"
@@ -215,61 +233,61 @@ msgstr ""
 msgid "Dismiss bottom bar"
 msgstr ""
 
-#: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
+#: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
 msgid "Show Sidebar"
 msgstr "Prikaži bočnu traku"
 
-#: data/resources/ui/channel_page.blp:28 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
 msgid "Reload"
 msgstr "Učitaj ponovo"
 
-#: data/resources/ui/channel_page.blp:47 data/resources/ui/video_page.blp:131
+#: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
 #: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Primarni izbornik"
 
-#: data/resources/ui/channel_page.blp:52 data/resources/ui/video_page.blp:136
+#: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
 #: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Primarni izbornik"
 
-#: data/resources/ui/channel_page.blp:140
+#: data/resources/ui/channel_page.blp:194
 msgid "Description"
 msgstr "Opis"
 
-#: data/resources/ui/channel_page.blp:164 data/resources/ui/window.blp:192
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:192
 msgid "Loading Videos"
 msgstr "Učitavanje videa"
 
-#: data/resources/ui/channel_page.blp:199 data/resources/ui/setup_window.blp:92
-#: data/resources/ui/video_page.blp:485 data/resources/ui/window.blp:385
+#: data/resources/ui/channel_page.blp:296 data/resources/ui/setup_window.blp:92
+#: data/resources/ui/video_page.blp:475 data/resources/ui/window.blp:385
 #: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
 #: src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "Uvezi"
 
-#: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
+#: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 #, fuzzy
 msgid "Export"
 msgstr "Uvezi"
 
-#: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
-#: data/resources/ui/window.blp:395
+#: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
+#: data/resources/ui/window.blp:397
 msgid "Preferences"
 msgstr "Postavke"
 
-#: data/resources/ui/channel_page.blp:214 data/resources/ui/video_page.blp:500
-#: data/resources/ui/window.blp:400
+#: data/resources/ui/channel_page.blp:313 data/resources/ui/video_page.blp:492
+#: data/resources/ui/window.blp:402
 msgid "Keyboard Shortcuts"
 msgstr "Tipkovni prečaci"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/video_page.blp:505
-#: data/resources/ui/window.blp:405
+#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
+#: data/resources/ui/window.blp:407
 msgid "About Pipeline"
 msgstr "O Pipeline"
 
@@ -492,8 +510,9 @@ msgid "External Video Downloader"
 msgstr "Eksterni preuzimač videa"
 
 #: data/resources/ui/preferences_dialog.blp:61
-msgid "Piped Preferences"
-msgstr "Piped postavke"
+#, fuzzy
+msgid "YouTube Preferences"
+msgstr "Peertube postavke"
 
 #: data/resources/ui/preferences_dialog.blp:62
 msgid ""
@@ -513,20 +532,37 @@ msgstr ""
 "com/TeamPiped/documentation/blob/main/content/docs/public-instances/index."
 "md\">stranicu instanci</a>."
 
-#: data/resources/ui/preferences_dialog.blp:74
+#: data/resources/ui/preferences_dialog.blp:72
+#, fuzzy
+msgid "Use YouTube"
+msgstr "YouTube"
+
+#: data/resources/ui/preferences_dialog.blp:73
+msgid "Allow Pipeline to fetch videos from YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:90
 msgid "Peertube Preferences"
 msgstr "Peertube postavke"
 
-#: data/resources/ui/preferences_dialog.blp:77
+#: data/resources/ui/preferences_dialog.blp:94
+msgid "Use Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:95
+msgid "Allow Pipeline to fetch videos from Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:99
 msgid "Search Instance"
 msgstr "Traži instancu"
 
-#: data/resources/ui/preferences_dialog.blp:86
+#: data/resources/ui/preferences_dialog.blp:109
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:87
+#: data/resources/ui/preferences_dialog.blp:110
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -535,11 +571,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:90
+#: data/resources/ui/preferences_dialog.blp:113
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:91
+#: data/resources/ui/preferences_dialog.blp:114
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -693,7 +729,7 @@ msgstr "Ponovo učitaj sažetak videa ili stranicu kanala"
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
-#: src/gui/channel_page.rs:313
+#: src/gui/channel_page.rs:324
 msgid "Unsubscribe"
 msgstr "Odjavi pretplatu"
 
@@ -812,7 +848,7 @@ msgstr "Naslov videa"
 msgid "Expand Video \"{title}\""
 msgstr "Naslov videa"
 
-#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
+#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:327
 msgid "Subscribe"
 msgstr "Pretplati se"
 
@@ -918,76 +954,81 @@ msgstr "Uvezi NewPipe pretplate"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Greška prilikom uvoza NewPipe pretplata"
 
-#: src/gui/preferences_dialog.rs:286
+#: src/gui/preferences_dialog.rs:318
 msgid "Automatically Manage Instances"
 msgstr "Automatski upravljaj instancama"
 
-#: src/gui/preferences_dialog.rs:306
+#: src/gui/preferences_dialog.rs:338
 msgid "New Piped API"
 msgstr "Novi Piped API"
 
-#: src/gui/utility.rs:60
+#: src/gui/utility.rs:63
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
 msgstr[0] "Jedan pretplatnik"
 msgstr[1] "{} pretplatnika"
 msgstr[2] "{} pretplatnika"
 
-#: src/gui/utility.rs:66
+#: src/gui/utility.rs:69
 #, fuzzy
 msgid "No Subscribers"
 msgstr "Jedan pretplatnik"
 
-#: src/gui/utility.rs:82
+#: src/gui/utility.rs:85
 msgid "Remove video from Watch Later"
 msgstr "Ukloni video iz popisa „Gledaj kasnije”"
 
-#: src/gui/utility.rs:84
+#: src/gui/utility.rs:87
 msgid "Add video to Watch Later"
 msgstr "Dodaj video u „Gledaj kasnije”"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:103
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{} mlrd."
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:104
+#: src/gui/utility.rs:107
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{} mil."
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:108
+#: src/gui/utility.rs:111
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{} tis."
 
-#: src/gui/utility.rs:126
+#: src/gui/utility.rs:129
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{channel} je prenio {title} {date}"
 
+#. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
+#: src/gui/utility.rs:137
+msgid "{name} with {subscribers} subscribers"
+msgstr ""
+
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:139
+#: src/gui/utility.rs:159
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/gui/utility.rs:141
+#: src/gui/utility.rs:161
 msgid "Tomorrow"
 msgstr "Sutra"
 
-#: src/gui/utility.rs:143
+#: src/gui/utility.rs:163
 msgid "Yesterday"
 msgstr "Jučer"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:146
+#: src/gui/utility.rs:166
 msgid "%a, %d. %B"
 msgstr "%a, %d. %m."
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:149
+#: src/gui/utility.rs:169
 msgid "%Y-%m-%d"
 msgstr "%d. %m. %Y."
 
@@ -1015,70 +1056,70 @@ msgstr "Filtriraj slična videa"
 msgid "Failed to spawn video player"
 msgstr "Neuspjelo pokretanje video playera"
 
-#: src/gui/video_page.rs:282
+#: src/gui/video_page.rs:288
 msgid "Failed to populate video information"
 msgstr "Neuspjelo popunjavanje podataka videa"
 
-#: src/gui/video_page.rs:293
+#: src/gui/video_page.rs:299
 msgid "Failed to fetch channel information"
 msgstr "Neuspjelo dohvaćanje podataka kanala"
 
-#: src/gui/video_page.rs:332
+#: src/gui/video_page.rs:338
 msgid "Uploaded {}"
 msgstr "Prenešeno {}"
 
-#: src/gui/video_page.rs:391 src/gui/video_page.rs:404
+#: src/gui/video_page.rs:397 src/gui/video_page.rs:410
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:139
+#: src/gui/window.rs:158
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "Jedna greška"
 msgstr[1] "{} greške"
 msgstr[2] "{} greški"
 
-#: src/gui/window.rs:432
+#: src/gui/window.rs:454
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "Idi na stranicu „Feed”"
 
-#: src/gui/window.rs:541
+#: src/gui/window.rs:563
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "Idi na stranicu „Gledaj kasnije”"
 
-#: src/gui/window.rs:622
+#: src/gui/window.rs:655
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "Pretplaćivanje na kanale"
 
-#: src/gui/window.rs:627
+#: src/gui/window.rs:660
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:721 src/gui/window.rs:757
+#: src/gui/window.rs:754 src/gui/window.rs:790
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "Idi na stranicu „Feed”"
 
-#: src/gui/window.rs:769
+#: src/gui/window.rs:802
 msgid "Copied URL"
 msgstr "URL je kopiran"
 
-#: src/gui/window.rs:789
+#: src/gui/window.rs:822
 msgid "Started Download"
 msgstr "Preuzimanje je započelo"
 
-#: src/gui/window.rs:801
+#: src/gui/window.rs:834
 msgid "Failed to spawn video downloader"
 msgstr "Neuspjelo pokretanje preuzimača videa"
 
-#: src/gui/window.rs:806
+#: src/gui/window.rs:839
 msgid "Finished Download"
 msgstr "Preuzimanje je završeno"
 
-#: src/gui/window.rs:1189
+#: src/gui/window.rs:1229
 msgid "Failed to set up application"
 msgstr "Neuspjelo postavljanje aplikacije"
 
@@ -1358,17 +1399,20 @@ msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr "Usput rečeno, mogu se koristiti na Archu."
 
-#: src/splashes.rs:253
-msgid "Did you know?"
-msgstr "Je li ti već poznato?"
-
-#: src/splashes.rs:254
-msgid "Feature Spotlight:"
-msgstr "Pregled funkcija:"
-
-#: src/splashes.rs:255
-msgid "Also try:"
+#: src/splashes.rs:286
+#, fuzzy
+msgctxt "Displayed as a splash text"
+msgid "Also try {}!"
 msgstr "Također isprobaj:"
+
+#~ msgid "Piped Preferences"
+#~ msgstr "Piped postavke"
+
+#~ msgid "Did you know?"
+#~ msgstr "Je li ti već poznato?"
+
+#~ msgid "Feature Spotlight:"
+#~ msgstr "Pregled funkcija:"
 
 #~ msgid ""
 #~ "Filters are currently disabled. Those settings will not have an effect "
@@ -1448,9 +1492,6 @@ msgstr "Također isprobaj:"
 #~ msgid "Your feed will appear once you've added subscriptions"
 #~ msgstr "Tvoj feed će se pojaviti nakon što dodaš pretplate"
 
-#~ msgid "Manage Subscriptions…"
-#~ msgstr "Upravljaj pretplatama …"
-
 #~ msgid "Remove"
 #~ msgstr "Ukloni"
 
@@ -1477,9 +1518,6 @@ msgstr "Također isprobaj:"
 
 #~ msgid "NewPipe"
 #~ msgstr "NewPipe"
-
-#~ msgid "YouTube"
-#~ msgstr "YouTube"
 
 #~ msgid "Player"
 #~ msgstr "Player"

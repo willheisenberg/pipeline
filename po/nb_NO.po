@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-27 16:14+0200\n"
+"POT-Creation-Date: 2025-08-01 17:14+0200\n"
 "PO-Revision-Date: 2023-10-10 18:16+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/"
@@ -22,7 +22,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
-#: data/resources/ui/window.blp:360 src/gui/video_page.rs:502
+#: data/resources/ui/window.blp:360 src/gui/video_page.rs:512
 #, fuzzy
 msgid "Pipeline"
 msgstr "Om"
@@ -107,6 +107,16 @@ msgstr ""
 msgid "Viewing Videos of a Channel"
 msgstr ""
 
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#, fuzzy
+msgid "Managing your Subscriptions"
+msgstr "Legg til abonnement …"
+
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#, fuzzy
+msgid "Listing Videos to Watch Later"
+msgstr "Se senere"
+
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
 msgstr ""
@@ -128,80 +138,88 @@ msgid "The downloader to use"
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
-msgid "The piped api url"
+msgid "Let Pipeline fetch videos from YouTube"
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
-msgid "Automatically manage Piped instances."
+msgid "The piped api url"
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
-msgid "The piped api urls"
+msgid "Automatically manage Piped instances."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
-msgid "The peertube api used for searches"
+msgid "The piped api urls"
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+msgid "Let Pipeline fetch videos from PeerTube"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+msgid "The peertube api used for searches"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 #, fuzzy
 msgid "Only show videos of yesterday."
 msgstr "Vis kun videoer fra i går"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove short videos."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Remove videos which require payment."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Remove videos which have already been watched."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "Whether the filter is enabled."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
 msgid "Whether the application keeps the history of watched videos."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "The type of platform for which the last subscription was added."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:78
 msgid "Whether to reload when starting the application."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:82
 msgid "Whether to play with the external player by default."
 msgstr ""
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:79
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
 msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:83
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:91
 msgid "Whether the setup window was already shown."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:95
 msgid "Whether cairo should be used for rendering."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Stores last volume value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:102
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:110
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 
@@ -209,64 +227,64 @@ msgstr ""
 msgid "Dismiss bottom bar"
 msgstr ""
 
-#: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
+#: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
 msgid "Show Sidebar"
 msgstr ""
 
-#: data/resources/ui/channel_page.blp:28 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
 #, fuzzy
 msgid "Reload"
 msgstr "Last inn igjen"
 
-#: data/resources/ui/channel_page.blp:47 data/resources/ui/video_page.blp:131
+#: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
 #: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Hovedmeny"
 
-#: data/resources/ui/channel_page.blp:52 data/resources/ui/video_page.blp:136
+#: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
 #: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Hovedmeny"
 
-#: data/resources/ui/channel_page.blp:140
+#: data/resources/ui/channel_page.blp:194
 #, fuzzy
 msgid "Description"
 msgstr "Abonnementer"
 
-#: data/resources/ui/channel_page.blp:164 data/resources/ui/window.blp:192
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:192
 msgid "Loading Videos"
 msgstr ""
 
-#: data/resources/ui/channel_page.blp:199 data/resources/ui/setup_window.blp:92
-#: data/resources/ui/video_page.blp:485 data/resources/ui/window.blp:385
+#: data/resources/ui/channel_page.blp:296 data/resources/ui/setup_window.blp:92
+#: data/resources/ui/video_page.blp:475 data/resources/ui/window.blp:385
 #: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
 #: src/gui/import_dialog.rs:138
 #, fuzzy
 msgid "Import"
 msgstr "Importer …"
 
-#: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
+#: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 #, fuzzy
 msgid "Export"
 msgstr "Importer …"
 
-#: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
-#: data/resources/ui/window.blp:395
+#: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
+#: data/resources/ui/window.blp:397
 msgid "Preferences"
 msgstr "Innstillinger"
 
-#: data/resources/ui/channel_page.blp:214 data/resources/ui/video_page.blp:500
-#: data/resources/ui/window.blp:400
+#: data/resources/ui/channel_page.blp:313 data/resources/ui/video_page.blp:492
+#: data/resources/ui/window.blp:402
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/video_page.blp:505
-#: data/resources/ui/window.blp:405
+#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
+#: data/resources/ui/window.blp:407
 #, fuzzy
 msgid "About Pipeline"
 msgstr "Om"
@@ -482,7 +500,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
-msgid "Piped Preferences"
+msgid "YouTube Preferences"
 msgstr "Innstillinger"
 
 #: data/resources/ui/preferences_dialog.blp:62
@@ -496,21 +514,38 @@ msgid ""
 "index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:74
+#: data/resources/ui/preferences_dialog.blp:72
+#, fuzzy
+msgid "Use YouTube"
+msgstr "YouTube"
+
+#: data/resources/ui/preferences_dialog.blp:73
+msgid "Allow Pipeline to fetch videos from YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:90
 #, fuzzy
 msgid "Peertube Preferences"
 msgstr "Innstillinger"
 
-#: data/resources/ui/preferences_dialog.blp:77
+#: data/resources/ui/preferences_dialog.blp:94
+msgid "Use Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:95
+msgid "Allow Pipeline to fetch videos from Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:99
 msgid "Search Instance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:86
+#: data/resources/ui/preferences_dialog.blp:109
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:87
+#: data/resources/ui/preferences_dialog.blp:110
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -519,11 +554,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:90
+#: data/resources/ui/preferences_dialog.blp:113
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:91
+#: data/resources/ui/preferences_dialog.blp:114
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -681,7 +716,7 @@ msgstr ""
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
-#: src/gui/channel_page.rs:313
+#: src/gui/channel_page.rs:324
 msgid "Unsubscribe"
 msgstr ""
 
@@ -806,7 +841,7 @@ msgstr "Navn"
 msgid "Expand Video \"{title}\""
 msgstr "Navn"
 
-#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
+#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:327
 #, fuzzy
 msgid "Subscribe"
 msgstr "Abonnementer"
@@ -916,80 +951,85 @@ msgstr "Importer abonnementer"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Kunne ikke importere abonnementer"
 
-#: src/gui/preferences_dialog.rs:286
+#: src/gui/preferences_dialog.rs:318
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:306
+#: src/gui/preferences_dialog.rs:338
 #, fuzzy
 msgid "New Piped API"
 msgstr "Piped-API"
 
-#: src/gui/utility.rs:60
+#: src/gui/utility.rs:63
 #, fuzzy
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
 msgstr[0] "Abonnementer"
 msgstr[1] "Abonnementer"
 
-#: src/gui/utility.rs:66
+#: src/gui/utility.rs:69
 #, fuzzy
 msgid "No Subscribers"
 msgstr "Abonnementer"
 
-#: src/gui/utility.rs:82
+#: src/gui/utility.rs:85
 #, fuzzy
 msgid "Remove video from Watch Later"
 msgstr "Se senere"
 
-#: src/gui/utility.rs:84
+#: src/gui/utility.rs:87
 #, fuzzy
 msgid "Add video to Watch Later"
 msgstr "Se senere"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:103
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr ""
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:104
+#: src/gui/utility.rs:107
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr ""
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:108
+#: src/gui/utility.rs:111
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr ""
 
-#: src/gui/utility.rs:126
+#: src/gui/utility.rs:129
 #, fuzzy
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "Kunne ikke importere abonnementer"
 
+#. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
+#: src/gui/utility.rs:137
+msgid "{name} with {subscribers} subscribers"
+msgstr ""
+
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:139
+#: src/gui/utility.rs:159
 msgid "%H:%M"
 msgstr ""
 
-#: src/gui/utility.rs:141
+#: src/gui/utility.rs:161
 msgid "Tomorrow"
 msgstr ""
 
-#: src/gui/utility.rs:143
+#: src/gui/utility.rs:163
 msgid "Yesterday"
 msgstr ""
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:146
+#: src/gui/utility.rs:166
 msgid "%a, %d. %B"
 msgstr ""
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:149
+#: src/gui/utility.rs:169
 msgid "%Y-%m-%d"
 msgstr ""
 
@@ -1020,72 +1060,72 @@ msgstr ""
 msgid "Failed to spawn video player"
 msgstr "Kunne ikke importere abonnementer"
 
-#: src/gui/video_page.rs:282
+#: src/gui/video_page.rs:288
 #, fuzzy
 msgid "Failed to populate video information"
 msgstr "Kunne ikke importere abonnementer"
 
-#: src/gui/video_page.rs:293
+#: src/gui/video_page.rs:299
 #, fuzzy
 msgid "Failed to fetch channel information"
 msgstr "Kunne ikke importere abonnementer"
 
-#: src/gui/video_page.rs:332
+#: src/gui/video_page.rs:338
 msgid "Uploaded {}"
 msgstr ""
 
-#: src/gui/video_page.rs:391 src/gui/video_page.rs:404
+#: src/gui/video_page.rs:397 src/gui/video_page.rs:410
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:139
+#: src/gui/window.rs:158
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/window.rs:432
+#: src/gui/window.rs:454
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "Kunne ikke importere abonnementer"
 
-#: src/gui/window.rs:541
+#: src/gui/window.rs:563
 msgid "Switched to channel page {}"
 msgstr ""
 
-#: src/gui/window.rs:622
+#: src/gui/window.rs:655
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "Abonner på en kanal …"
 
-#: src/gui/window.rs:627
+#: src/gui/window.rs:660
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:721 src/gui/window.rs:757
+#: src/gui/window.rs:754 src/gui/window.rs:790
 msgid "Switched to page {}"
 msgstr ""
 
-#: src/gui/window.rs:769
+#: src/gui/window.rs:802
 msgid "Copied URL"
 msgstr ""
 
-#: src/gui/window.rs:789
+#: src/gui/window.rs:822
 #, fuzzy
 msgid "Started Download"
 msgstr "Last ned"
 
-#: src/gui/window.rs:801
+#: src/gui/window.rs:834
 #, fuzzy
 msgid "Failed to spawn video downloader"
 msgstr "Kunne ikke importere abonnementer"
 
-#: src/gui/window.rs:806
+#: src/gui/window.rs:839
 #, fuzzy
 msgid "Finished Download"
 msgstr "Last ned"
 
-#: src/gui/window.rs:1189
+#: src/gui/window.rs:1229
 #, fuzzy
 msgid "Failed to set up application"
 msgstr "Kunne ikke importere abonnementer"
@@ -1321,17 +1361,14 @@ msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:253
-msgid "Did you know?"
+#: src/splashes.rs:286
+msgctxt "Displayed as a splash text"
+msgid "Also try {}!"
 msgstr ""
 
-#: src/splashes.rs:254
-msgid "Feature Spotlight:"
-msgstr ""
-
-#: src/splashes.rs:255
-msgid "Also try:"
-msgstr ""
+#, fuzzy
+#~ msgid "Piped Preferences"
+#~ msgstr "Innstillinger"
 
 #~ msgid "Channel Name"
 #~ msgstr "Kanalnavn"
@@ -1363,10 +1400,6 @@ msgstr ""
 #~ msgid "Reload"
 #~ msgstr "Last inn igjen"
 
-#, fuzzy
-#~ msgid "Manage Subscriptions…"
-#~ msgstr "Legg til abonnement …"
-
 #~ msgid "Remove"
 #~ msgstr "Fjern"
 
@@ -1395,9 +1428,6 @@ msgstr ""
 
 #~ msgid "NewPipe"
 #~ msgstr "NewPipe"
-
-#~ msgid "YouTube"
-#~ msgstr "YouTube"
 
 #~ msgid "Player"
 #~ msgstr "Avspiller"

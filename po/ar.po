@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-27 16:14+0200\n"
+"POT-Creation-Date: 2025-08-01 17:14+0200\n"
 "PO-Revision-Date: 2024-11-07 12:00+0000\n"
 "Last-Translator: Ahmed Mohammed <ira.traq@outlook.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -23,7 +23,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
-#: data/resources/ui/window.blp:360 src/gui/video_page.rs:502
+#: data/resources/ui/window.blp:360 src/gui/video_page.rs:512
 msgid "Pipeline"
 msgstr "بايبلاين"
 
@@ -108,6 +108,16 @@ msgstr "يشغِّل فيديو"
 msgid "Viewing Videos of a Channel"
 msgstr "يعرض مقاطع الفيديو لقناة"
 
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#, fuzzy
+msgid "Managing your Subscriptions"
+msgstr "تعديل الإشتراكات…"
+
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#, fuzzy
+msgid "Listing Videos to Watch Later"
+msgstr "أضِف الفيديو إلى «المشاهدة لاحقًا»"
+
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
 msgstr "عُرض النافذة"
@@ -129,80 +139,88 @@ msgid "The downloader to use"
 msgstr "المُنَزَّل المستخدم"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
+msgid "Let Pipeline fetch videos from YouTube"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
 msgstr "مسار واجهة برمجة تطبيقات Piped"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
 msgstr "مسارات واجهة برمجة تطبيقات Piped"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+msgid "Let Pipeline fetch videos from PeerTube"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The peertube api used for searches"
 msgstr "واجهة برمجة تطبيقات PeerTube المستخدمة للبحث"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Only show videos of yesterday."
 msgstr "اعرض مقاطع الفيديو من البارحة فقط."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove short videos."
 msgstr "أزل مقاطع الفيديو القصيرة."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Remove videos which require payment."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Remove videos which have already been watched."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "Whether the filter is enabled."
 msgstr "فيما إذا كان المرشح مفعلًا."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
 msgid "Whether the application keeps the history of watched videos."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "The type of platform for which the last subscription was added."
 msgstr "نوع المنصة المضاف منها آخر اشتراك."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:78
 msgid "Whether to reload when starting the application."
 msgstr "فيما إذا قام التطبيق بإعادة التحميل عند بدأه."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:82
 msgid "Whether to play with the external player by default."
 msgstr "فيما إذا استخدم مشغِّل الفيديو الخارجي مبدئيًا."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:79
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
 msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:83
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:91
 #, fuzzy
 msgid "Whether the setup window was already shown."
 msgstr "فيما إذا كان المرشح مفعلًا."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:95
 msgid "Whether cairo should be used for rendering."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Stores last volume value to apply on startup"
 msgstr "يخزن آخر قيمة لمستوى الصوت كي يطبقها عند البدء"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid "Stores last speed value to apply on startup"
 msgstr "يخزن آخر قيمة لمستوى السرعة كي يطبقها عند البدء"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:102
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:110
 #, fuzzy
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr "يخزن آخر قيمة لمستوى السرعة كي يطبقها عند البدء"
@@ -211,62 +229,62 @@ msgstr "يخزن آخر قيمة لمستوى السرعة كي يطبقها ع�
 msgid "Dismiss bottom bar"
 msgstr ""
 
-#: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
+#: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
 #, fuzzy
 msgid "Show Sidebar"
 msgstr "الشريط الجانبي"
 
-#: data/resources/ui/channel_page.blp:28 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
 msgid "Reload"
 msgstr "أعِد التحميل"
 
-#: data/resources/ui/channel_page.blp:47 data/resources/ui/video_page.blp:131
+#: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
 #: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "القائمة الأولية"
 
-#: data/resources/ui/channel_page.blp:52 data/resources/ui/video_page.blp:136
+#: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
 #: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "القائمة الأولية"
 
-#: data/resources/ui/channel_page.blp:140
+#: data/resources/ui/channel_page.blp:194
 msgid "Description"
 msgstr "الوصف"
 
-#: data/resources/ui/channel_page.blp:164 data/resources/ui/window.blp:192
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:192
 msgid "Loading Videos"
 msgstr "تُحَمَّل مقاطع الفيديو"
 
-#: data/resources/ui/channel_page.blp:199 data/resources/ui/setup_window.blp:92
-#: data/resources/ui/video_page.blp:485 data/resources/ui/window.blp:385
+#: data/resources/ui/channel_page.blp:296 data/resources/ui/setup_window.blp:92
+#: data/resources/ui/video_page.blp:475 data/resources/ui/window.blp:385
 #: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
 #: src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "استورد"
 
-#: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
+#: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 #, fuzzy
 msgid "Export"
 msgstr "استورد"
 
-#: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
-#: data/resources/ui/window.blp:395
+#: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
+#: data/resources/ui/window.blp:397
 msgid "Preferences"
 msgstr "التفضيلات"
 
-#: data/resources/ui/channel_page.blp:214 data/resources/ui/video_page.blp:500
-#: data/resources/ui/window.blp:400
+#: data/resources/ui/channel_page.blp:313 data/resources/ui/video_page.blp:492
+#: data/resources/ui/window.blp:402
 msgid "Keyboard Shortcuts"
 msgstr "اختصارات لوحة المفاتيح"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/video_page.blp:505
-#: data/resources/ui/window.blp:405
+#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
+#: data/resources/ui/window.blp:407
 msgid "About Pipeline"
 msgstr "عَنْ بايبلاين"
 
@@ -482,8 +500,8 @@ msgstr "مُنَزِّل الفيديو الخارجي"
 
 #: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
-msgid "Piped Preferences"
-msgstr "التفضيلات"
+msgid "YouTube Preferences"
+msgstr "تفضيلات PeerTube"
 
 #: data/resources/ui/preferences_dialog.blp:62
 #, fuzzy
@@ -500,20 +518,37 @@ msgstr ""
 "الكاملة، طالع <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">صفحة المثيلات</a>."
 
-#: data/resources/ui/preferences_dialog.blp:74
+#: data/resources/ui/preferences_dialog.blp:72
+#, fuzzy
+msgid "Use YouTube"
+msgstr "YouTube"
+
+#: data/resources/ui/preferences_dialog.blp:73
+msgid "Allow Pipeline to fetch videos from YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:90
 msgid "Peertube Preferences"
 msgstr "تفضيلات PeerTube"
 
-#: data/resources/ui/preferences_dialog.blp:77
+#: data/resources/ui/preferences_dialog.blp:94
+msgid "Use Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:95
+msgid "Allow Pipeline to fetch videos from Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:99
 msgid "Search Instance"
 msgstr "مثيل البحث"
 
-#: data/resources/ui/preferences_dialog.blp:86
+#: data/resources/ui/preferences_dialog.blp:109
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:87
+#: data/resources/ui/preferences_dialog.blp:110
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -522,11 +557,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:90
+#: data/resources/ui/preferences_dialog.blp:113
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:91
+#: data/resources/ui/preferences_dialog.blp:114
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -681,7 +716,7 @@ msgstr "أعِد تحميل صفحة القناة أو موجز الفيديو"
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
-#: src/gui/channel_page.rs:313
+#: src/gui/channel_page.rs:324
 msgid "Unsubscribe"
 msgstr "ألغِ الاشتراك"
 
@@ -804,7 +839,7 @@ msgstr "عنوان الفيديو"
 msgid "Expand Video \"{title}\""
 msgstr "عنوان الفيديو"
 
-#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
+#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:327
 msgid "Subscribe"
 msgstr "اشترك"
 
@@ -912,15 +947,15 @@ msgstr "استيرادات الاشتراكات"
 msgid "Error importing NewPipe subscriptions"
 msgstr "خطأ في استيراد الاشتراكات"
 
-#: src/gui/preferences_dialog.rs:286
+#: src/gui/preferences_dialog.rs:318
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:306
+#: src/gui/preferences_dialog.rs:338
 msgid "New Piped API"
 msgstr "واجهة برمجة تطبيقات Piped الجديدة"
 
-#: src/gui/utility.rs:60
+#: src/gui/utility.rs:63
 #, fuzzy
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
@@ -931,61 +966,66 @@ msgstr[3] "{} مشتركين"
 msgstr[4] "{} مشتركًا"
 msgstr[5] "{} مشترك"
 
-#: src/gui/utility.rs:66
+#: src/gui/utility.rs:69
 #, fuzzy
 msgid "No Subscribers"
 msgstr "لا مشتركين"
 
-#: src/gui/utility.rs:82
+#: src/gui/utility.rs:85
 msgid "Remove video from Watch Later"
 msgstr "أزِل الفيديو من «المشاهدة لاحقًا»"
 
-#: src/gui/utility.rs:84
+#: src/gui/utility.rs:87
 msgid "Add video to Watch Later"
 msgstr "أضِف الفيديو إلى «المشاهدة لاحقًا»"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:103
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{}ب"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:104
+#: src/gui/utility.rs:107
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{}م"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:108
+#: src/gui/utility.rs:111
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{}أ"
 
-#: src/gui/utility.rs:126
+#: src/gui/utility.rs:129
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "رُفِع {title} من قِبل {channel} بتاريخ {date}"
 
+#. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
+#: src/gui/utility.rs:137
+msgid "{name} with {subscribers} subscribers"
+msgstr ""
+
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:139
+#: src/gui/utility.rs:159
 msgid "%H:%M"
 msgstr "%OH:%OM"
 
-#: src/gui/utility.rs:141
+#: src/gui/utility.rs:161
 msgid "Tomorrow"
 msgstr "غدًا"
 
-#: src/gui/utility.rs:143
+#: src/gui/utility.rs:163
 msgid "Yesterday"
 msgstr "البارحة"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:146
+#: src/gui/utility.rs:166
 msgid "%a, %d. %B"
 msgstr "%Oa، %Od. %OB"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:149
+#: src/gui/utility.rs:169
 msgid "%Y-%m-%d"
 msgstr "%Oy-%Om-%Od"
 
@@ -1013,23 +1053,23 @@ msgstr ""
 msgid "Failed to spawn video player"
 msgstr "تعذَّر توليد مشغِّل الفيديو"
 
-#: src/gui/video_page.rs:282
+#: src/gui/video_page.rs:288
 msgid "Failed to populate video information"
 msgstr "تعذَّر ملئ معلومات الفيديو"
 
-#: src/gui/video_page.rs:293
+#: src/gui/video_page.rs:299
 msgid "Failed to fetch channel information"
 msgstr "تعذَّر استيراد معلومات القناة"
 
-#: src/gui/video_page.rs:332
+#: src/gui/video_page.rs:338
 msgid "Uploaded {}"
 msgstr "رُفِع {}"
 
-#: src/gui/video_page.rs:391 src/gui/video_page.rs:404
+#: src/gui/video_page.rs:397 src/gui/video_page.rs:410
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:139
+#: src/gui/window.rs:158
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "لا أخطاء"
@@ -1039,47 +1079,47 @@ msgstr[3] "{} أخطاء"
 msgstr[4] "{} خطئًا"
 msgstr[5] "{} خطأ"
 
-#: src/gui/window.rs:432
+#: src/gui/window.rs:454
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "انتقل لصفحة الموجز"
 
-#: src/gui/window.rs:541
+#: src/gui/window.rs:563
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "انتقل لصفحة «المشاهدة لاحقًا»"
 
-#: src/gui/window.rs:622
+#: src/gui/window.rs:655
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "اشترك في قناة…"
 
-#: src/gui/window.rs:627
+#: src/gui/window.rs:660
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:721 src/gui/window.rs:757
+#: src/gui/window.rs:754 src/gui/window.rs:790
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "انتقل لصفحة الموجز"
 
-#: src/gui/window.rs:769
+#: src/gui/window.rs:802
 msgid "Copied URL"
 msgstr "نُسِخ المسار"
 
-#: src/gui/window.rs:789
+#: src/gui/window.rs:822
 msgid "Started Download"
 msgstr "بدأَ التنزيل"
 
-#: src/gui/window.rs:801
+#: src/gui/window.rs:834
 msgid "Failed to spawn video downloader"
 msgstr "تعذَّر توليد منزل الفيديو"
 
-#: src/gui/window.rs:806
+#: src/gui/window.rs:839
 msgid "Finished Download"
 msgstr "اكتمل التنزيل"
 
-#: src/gui/window.rs:1189
+#: src/gui/window.rs:1229
 msgid "Failed to set up application"
 msgstr "تعذَّر إعداد التطبيق"
 
@@ -1315,17 +1355,14 @@ msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:253
-msgid "Did you know?"
+#: src/splashes.rs:286
+msgctxt "Displayed as a splash text"
+msgid "Also try {}!"
 msgstr ""
 
-#: src/splashes.rs:254
-msgid "Feature Spotlight:"
-msgstr ""
-
-#: src/splashes.rs:255
-msgid "Also try:"
-msgstr ""
+#, fuzzy
+#~ msgid "Piped Preferences"
+#~ msgstr "التفضيلات"
 
 #~ msgid ""
 #~ "Filters are currently disabled. Those settings will not have an effect "
@@ -1392,9 +1429,6 @@ msgstr ""
 #~ msgid "Your feed will appear once you've added subscriptions"
 #~ msgstr "ستظهر قائمة الموجز الخاصة بك بمجرد إضافتك للإشتراكات"
 
-#~ msgid "Manage Subscriptions…"
-#~ msgstr "تعديل الإشتراكات…"
-
 #~ msgid "Remove"
 #~ msgstr "حذف"
 
@@ -1420,9 +1454,6 @@ msgstr ""
 
 #~ msgid "NewPipe"
 #~ msgstr "NewPipe"
-
-#~ msgid "YouTube"
-#~ msgstr "YouTube"
 
 #~ msgid "Player"
 #~ msgstr "برنامج تشغيل المرئيات"

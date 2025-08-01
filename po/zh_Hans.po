@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-27 16:14+0200\n"
+"POT-Creation-Date: 2025-08-01 17:14+0200\n"
 "PO-Revision-Date: 2025-01-10 01:09+0000\n"
 "Last-Translator: benhaotang <benhaotang@outlook.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -22,7 +22,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
-#: data/resources/ui/window.blp:360 src/gui/video_page.rs:502
+#: data/resources/ui/window.blp:360 src/gui/video_page.rs:512
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -105,6 +105,16 @@ msgstr "播放视频"
 msgid "Viewing Videos of a Channel"
 msgstr "查看频道内的视频"
 
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#, fuzzy
+msgid "Managing your Subscriptions"
+msgstr "订阅"
+
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#, fuzzy
+msgid "Listing Videos to Watch Later"
+msgstr "添加视频到稍后观看"
+
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
 msgstr "窗口宽度"
@@ -126,80 +136,88 @@ msgid "The downloader to use"
 msgstr "将使用的下载器"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
+msgid "Let Pipeline fetch videos from YouTube"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
 msgstr "Piped API url"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
 msgstr "Piped API urls"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+msgid "Let Pipeline fetch videos from PeerTube"
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The peertube api used for searches"
 msgstr "用于搜索的PeerTube API"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
 msgid "Only show videos of yesterday."
 msgstr "仅显示昨天的视频。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
 msgid "Remove short videos."
 msgstr "移除短视频。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
 msgid "Remove videos which require payment."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
 msgid "Remove videos which have already been watched."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
 msgid "Whether the filter is enabled."
 msgstr "筛选器是否已启用。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
 msgid "Whether the application keeps the history of watched videos."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
 msgid "The type of platform for which the last subscription was added."
 msgstr "最后一次新增订阅所用的平台类型。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:78
 msgid "Whether to reload when starting the application."
 msgstr "是否启动应用时刷新。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:82
 msgid "Whether to play with the external player by default."
 msgstr "是否默认使用外置播放器。"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:79
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
 msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:83
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:91
 #, fuzzy
 msgid "Whether the setup window was already shown."
 msgstr "筛选器是否已启用。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:95
 msgid "Whether cairo should be used for rendering."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Stores last volume value to apply on startup"
 msgstr "保存上一次应用于启动的音量信息"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid "Stores last speed value to apply on startup"
 msgstr "保存上一次应用于启动的播放速率信息"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:102
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:110
 #, fuzzy
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr "保存上一次应用于启动的播放速率信息"
@@ -208,62 +226,62 @@ msgstr "保存上一次应用于启动的播放速率信息"
 msgid "Dismiss bottom bar"
 msgstr ""
 
-#: data/resources/ui/channel_page.blp:12 data/resources/ui/video_page.blp:121
+#: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
 #, fuzzy
 msgid "Show Sidebar"
 msgstr "侧边栏"
 
-#: data/resources/ui/channel_page.blp:28 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
 msgid "Reload"
 msgstr "刷新"
 
-#: data/resources/ui/channel_page.blp:47 data/resources/ui/video_page.blp:131
+#: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
 #: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "主菜单"
 
-#: data/resources/ui/channel_page.blp:52 data/resources/ui/video_page.blp:136
+#: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
 #: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "主菜单"
 
-#: data/resources/ui/channel_page.blp:140
+#: data/resources/ui/channel_page.blp:194
 msgid "Description"
 msgstr "简介"
 
-#: data/resources/ui/channel_page.blp:164 data/resources/ui/window.blp:192
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:192
 msgid "Loading Videos"
 msgstr "视频加载中"
 
-#: data/resources/ui/channel_page.blp:199 data/resources/ui/setup_window.blp:92
-#: data/resources/ui/video_page.blp:485 data/resources/ui/window.blp:385
+#: data/resources/ui/channel_page.blp:296 data/resources/ui/setup_window.blp:92
+#: data/resources/ui/video_page.blp:475 data/resources/ui/window.blp:385
 #: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
 #: src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "导入"
 
-#: data/resources/ui/channel_page.blp:204 data/resources/ui/video_page.blp:490
+#: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 #, fuzzy
 msgid "Export"
 msgstr "导入"
 
-#: data/resources/ui/channel_page.blp:209 data/resources/ui/video_page.blp:495
-#: data/resources/ui/window.blp:395
+#: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
+#: data/resources/ui/window.blp:397
 msgid "Preferences"
 msgstr "首选项"
 
-#: data/resources/ui/channel_page.blp:214 data/resources/ui/video_page.blp:500
-#: data/resources/ui/window.blp:400
+#: data/resources/ui/channel_page.blp:313 data/resources/ui/video_page.blp:492
+#: data/resources/ui/window.blp:402
 msgid "Keyboard Shortcuts"
 msgstr "键盘快捷键"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/video_page.blp:505
-#: data/resources/ui/window.blp:405
+#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
+#: data/resources/ui/window.blp:407
 msgid "About Pipeline"
 msgstr "关于Pipeline"
 
@@ -479,8 +497,8 @@ msgstr "外置视频下载器"
 
 #: data/resources/ui/preferences_dialog.blp:61
 #, fuzzy
-msgid "Piped Preferences"
-msgstr "首选项"
+msgid "YouTube Preferences"
+msgstr "PeerTube首选项"
 
 #: data/resources/ui/preferences_dialog.blp:62
 #, fuzzy
@@ -497,20 +515,36 @@ msgstr ""
 "个实例失效时的备用。公共APIs的对比请查看<a href=\"https://github.com/"
 "TeamPiped/Piped/wiki/Instances\">实例页面</a>。"
 
-#: data/resources/ui/preferences_dialog.blp:74
+#: data/resources/ui/preferences_dialog.blp:72
+msgid "Use YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:73
+msgid "Allow Pipeline to fetch videos from YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:90
 msgid "Peertube Preferences"
 msgstr "PeerTube首选项"
 
-#: data/resources/ui/preferences_dialog.blp:77
+#: data/resources/ui/preferences_dialog.blp:94
+msgid "Use Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:95
+msgid "Allow Pipeline to fetch videos from Peertube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:99
 msgid "Search Instance"
 msgstr "搜索实例"
 
-#: data/resources/ui/preferences_dialog.blp:86
+#: data/resources/ui/preferences_dialog.blp:109
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:87
+#: data/resources/ui/preferences_dialog.blp:110
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -519,11 +553,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:90
+#: data/resources/ui/preferences_dialog.blp:113
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:91
+#: data/resources/ui/preferences_dialog.blp:114
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -678,7 +712,7 @@ msgstr "刷新视频Feed或频道页面"
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
-#: src/gui/channel_page.rs:313
+#: src/gui/channel_page.rs:324
 msgid "Unsubscribe"
 msgstr "取消订阅"
 
@@ -796,7 +830,7 @@ msgstr "视频标题"
 msgid "Expand Video \"{title}\""
 msgstr "视频标题"
 
-#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:316
+#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:327
 msgid "Subscribe"
 msgstr "订阅"
 
@@ -900,75 +934,80 @@ msgstr "订阅"
 msgid "Error importing NewPipe subscriptions"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:286
+#: src/gui/preferences_dialog.rs:318
 msgid "Automatically Manage Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:306
+#: src/gui/preferences_dialog.rs:338
 msgid "New Piped API"
 msgstr "新Piped API"
 
-#: src/gui/utility.rs:60
+#: src/gui/utility.rs:63
 #, fuzzy
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
 msgstr[0] "{}位订阅者"
 
-#: src/gui/utility.rs:66
+#: src/gui/utility.rs:69
 #, fuzzy
 msgid "No Subscribers"
 msgstr "{}位订阅者"
 
-#: src/gui/utility.rs:82
+#: src/gui/utility.rs:85
 msgid "Remove video from Watch Later"
 msgstr "从稍后观看中移除视频"
 
-#: src/gui/utility.rs:84
+#: src/gui/utility.rs:87
 msgid "Add video to Watch Later"
 msgstr "添加视频到稍后观看"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:100
+#: src/gui/utility.rs:103
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{}十亿"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:104
+#: src/gui/utility.rs:107
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{}百万"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:108
+#: src/gui/utility.rs:111
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{}千"
 
-#: src/gui/utility.rs:126
+#: src/gui/utility.rs:129
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{title}由{channel}上传于{date}"
 
+#. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
+#: src/gui/utility.rs:137
+msgid "{name} with {subscribers} subscribers"
+msgstr ""
+
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:139
+#: src/gui/utility.rs:159
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/gui/utility.rs:141
+#: src/gui/utility.rs:161
 msgid "Tomorrow"
 msgstr "明天"
 
-#: src/gui/utility.rs:143
+#: src/gui/utility.rs:163
 msgid "Yesterday"
 msgstr "昨天"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:146
+#: src/gui/utility.rs:166
 msgid "%a, %d. %B"
 msgstr "%m月%d日，星期%u"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:149
+#: src/gui/utility.rs:169
 msgid "%Y-%m-%d"
 msgstr "%Y年%m月%d日"
 
@@ -996,68 +1035,68 @@ msgstr ""
 msgid "Failed to spawn video player"
 msgstr "调用视频播放器失败"
 
-#: src/gui/video_page.rs:282
+#: src/gui/video_page.rs:288
 msgid "Failed to populate video information"
 msgstr "获取视频信息失败"
 
-#: src/gui/video_page.rs:293
+#: src/gui/video_page.rs:299
 msgid "Failed to fetch channel information"
 msgstr "获取频道信息失败"
 
-#: src/gui/video_page.rs:332
+#: src/gui/video_page.rs:338
 msgid "Uploaded {}"
 msgstr "上传于{}"
 
-#: src/gui/video_page.rs:391 src/gui/video_page.rs:404
+#: src/gui/video_page.rs:397 src/gui/video_page.rs:410
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:139
+#: src/gui/window.rs:158
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "{}个错误"
 
-#: src/gui/window.rs:432
+#: src/gui/window.rs:454
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "切换到Feed"
 
-#: src/gui/window.rs:541
+#: src/gui/window.rs:563
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "切换到稍后观看"
 
-#: src/gui/window.rs:622
+#: src/gui/window.rs:655
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "请先订阅频道"
 
-#: src/gui/window.rs:627
+#: src/gui/window.rs:660
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:721 src/gui/window.rs:757
+#: src/gui/window.rs:754 src/gui/window.rs:790
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "切换到Feed"
 
-#: src/gui/window.rs:769
+#: src/gui/window.rs:802
 msgid "Copied URL"
 msgstr "URL已复制"
 
-#: src/gui/window.rs:789
+#: src/gui/window.rs:822
 msgid "Started Download"
 msgstr "下载已开始"
 
-#: src/gui/window.rs:801
+#: src/gui/window.rs:834
 msgid "Failed to spawn video downloader"
 msgstr "调用视频下载器失败"
 
-#: src/gui/window.rs:806
+#: src/gui/window.rs:839
 msgid "Finished Download"
 msgstr "下载已完成"
 
-#: src/gui/window.rs:1189
+#: src/gui/window.rs:1229
 msgid "Failed to set up application"
 msgstr "应用设置失败"
 
@@ -1293,17 +1332,14 @@ msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:253
-msgid "Did you know?"
+#: src/splashes.rs:286
+msgctxt "Displayed as a splash text"
+msgid "Also try {}!"
 msgstr ""
 
-#: src/splashes.rs:254
-msgid "Feature Spotlight:"
-msgstr ""
-
-#: src/splashes.rs:255
-msgid "Also try:"
-msgstr ""
+#, fuzzy
+#~ msgid "Piped Preferences"
+#~ msgstr "首选项"
 
 #~ msgid ""
 #~ "Filters are currently disabled. Those settings will not have an effect "
