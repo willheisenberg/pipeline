@@ -63,12 +63,11 @@ template $TFChannelPage: Adw.Bin {
       focusable: true;
       can-focus: true;
       orientation: vertical;
-      spacing: 8;
+      spacing: 6;
       hexpand: true;
       halign: fill;
       vexpand: true;
-      margin-top: 5;
-      margin-bottom: 5;
+      margin-top: 6;
       // TODO
       // Picture banner {
       //     styles [
@@ -195,7 +194,6 @@ template $TFChannelPage: Adw.Bin {
             label: _("Description");
             margin-start: 12;
             margin-end: 12;
-            margin-bottom: 6;
 
             child: Label label_description {
               use-markup: true;
@@ -273,10 +271,9 @@ template $TFChannelPage: Adw.Bin {
             GridView video_list {
               styles [
                 "background-view",
+                "padded-grid-short-top",
               ]
 
-              margin-start: 12;
-              margin-end: 12;
               max-columns: 6;
               vexpand: true;
               valign: fill;
