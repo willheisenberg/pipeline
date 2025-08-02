@@ -427,7 +427,17 @@ pub mod imp {
                 obj,
                 move |_, forward| {
                     // TODO: Maybe configurable duration.
-                    obj.seek_by(if forward { 10.0 } else { -10.0 });
+                    if forward {
+                        obj.seek_by(10.);
+                        obj.imp()
+                            .billboard
+                            .post_message("media-seek-forward", &gettextrs::gettext("10 Seconds"));
+                    } else {
+                        obj.seek_by(-10.);
+                        obj.imp()
+                            .billboard
+                            .post_message("media-seek-backward", &gettextrs::gettext("10 Seconds"));
+                    }
                 }
             ));
 
