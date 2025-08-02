@@ -408,9 +408,12 @@ pub mod imp {
             }
 
             if n_action_rows == 1 {
+                // Skip one child, that is the "automatic" switch.
                 if let Ok(action_row) = self
                     .piped_api_urls
                     .first_child()
+                    .unwrap()
+                    .next_sibling()
                     .and_dynamic_cast::<ActionRow>()
                 {
                     action_row.set_sensitive(false);
