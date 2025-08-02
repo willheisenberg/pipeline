@@ -40,6 +40,7 @@ pub mod imp {
     use gtk::subclass::prelude::*;
     use gtk::Button;
     use gtk::CompositeTemplate;
+    use gtk::Label;
     use gtk::PopoverMenu;
     use std::sync::LazyLock;
 
@@ -60,6 +61,8 @@ pub mod imp {
         btn_more_actions: TemplateChild<Button>,
         #[template_child]
         multi_layout_view: TemplateChild<MultiLayoutView>,
+        #[template_child]
+        label_title: TemplateChild<Label>,
 
         #[property(get, set)]
         video: RefCell<Option<Video>>,
@@ -82,6 +85,7 @@ pub mod imp {
                 popover_menu: Default::default(),
                 btn_more_actions: Default::default(),
                 multi_layout_view: Default::default(),
+                label_title: Default::default(),
                 filter_out_similar_enabled: Default::default(),
                 compact: Default::default(),
                 hovering: Default::default(),
@@ -99,8 +103,12 @@ pub mod imp {
 
             if compact {
                 self.multi_layout_view.set_layout_name("compact");
+                self.label_title.remove_css_class("title-4");
+                self.label_title.add_css_class("heading");
             } else {
                 self.multi_layout_view.set_layout_name("wide");
+                self.label_title.add_css_class("title-4");
+                self.label_title.remove_css_class("heading");
             }
         }
 
