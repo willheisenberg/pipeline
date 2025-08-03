@@ -139,6 +139,11 @@ impl Window {
             return;
         }
 
+        // Ignore Piped internal server errors; nothing we can do about those.
+        if format!("{error:?}").contains("status code 500 Internal Server Error") {
+            return;
+        }
+
         // Ignore errors where the provider was not found.
         // This most likely means the user disabled a provider but still interacted with a video or channel of such a provider.
         // TODO: Maybe consider making it impossible in the first place to interact with such videos or channels, but that is likely pretty hard to do.
