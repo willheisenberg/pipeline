@@ -69,6 +69,7 @@ pub mod imp {
     use url::Url;
 
     use crate::backend::Client;
+    use crate::gspawn;
 
     #[derive(CompositeTemplate, Properties)]
     #[properties(wrapper_type = super::PreferencesDialog)]
@@ -279,38 +280,49 @@ pub mod imp {
         }
 
         fn init_piped_preferences_urls(&self) {
-            let drop_target = DropTarget::new(ActionRow::static_type(), DragAction::MOVE);
+            let is_reset = self.piped_api_urls.first_child().is_some();
+            let automatic = self
+                .settings
+                .boolean("piped-automatically-manage-instances");
 
-            drop_target.connect_drop(clone!(
-                #[weak(rename_to = s)]
-                self,
-                #[weak(rename_to = list)]
-                self.piped_api_urls,
-                #[upgrade_or_default]
-                move |_, value, _, y| {
-                    let Some(target_row) = list.row_at_y(y as i32) else {
-                        return false;
-                    };
-                    if target_row.is::<EntryRow>() {
-                        return false;
+            if is_reset {
+                self.piped_api_urls.remove_all();
+            }
+
+            if !is_reset {
+                let drop_target = DropTarget::new(ActionRow::static_type(), DragAction::MOVE);
+
+                drop_target.connect_drop(clone!(
+                    #[weak(rename_to = s)]
+                    self,
+                    #[weak(rename_to = list)]
+                    self.piped_api_urls,
+                    #[upgrade_or_default]
+                    move |_, value, _, y| {
+                        let Some(target_row) = list.row_at_y(y as i32) else {
+                            return false;
+                        };
+                        if target_row.is::<EntryRow>() {
+                            return false;
+                        }
+                        let target_index = target_row.index();
+
+                        let Ok(row) = value.get::<ListBoxRow>() else {
+                            return false;
+                        };
+
+                        list.remove(&row);
+                        list.insert(&row, target_index);
+                        target_row.set_state_flags(StateFlags::NORMAL, true);
+
+                        s.piped_apis_updated();
+
+                        true
                     }
-                    let target_index = target_row.index();
+                ));
 
-                    let Ok(row) = value.get::<ListBoxRow>() else {
-                        return false;
-                    };
-
-                    list.remove(&row);
-                    list.insert(&row, target_index);
-                    target_row.set_state_flags(StateFlags::NORMAL, true);
-
-                    s.piped_apis_updated();
-
-                    true
-                }
-            ));
-
-            self.piped_api_urls.add_controller(drop_target);
+                self.piped_api_urls.add_controller(drop_target);
+            }
 
             let apis: Vec<String> = self.settings.get("piped-api-urls");
 
@@ -330,6 +342,7 @@ pub mod imp {
             for api in apis {
                 if let Ok(url) = Url::parse(&api) {
                     let row = self.create_piped_row(url);
+                    row.set_visible(!automatic);
                     self.piped_api_urls.append(&row);
                 }
             }
@@ -338,6 +351,7 @@ pub mod imp {
                 .title(gettextrs::gettext("New Piped API"))
                 .show_apply_button(true)
                 .build();
+            create_new_row.set_visible(!automatic);
 
             automatic_row.connect_active_notify(clone!(
                 #[weak(rename_to = s)]
@@ -374,8 +388,10 @@ pub mod imp {
 
             self.piped_api_urls.append(&create_new_row);
 
-            self.piped_apis_updated();
-            self.piped_automatic_changed();
+            if !is_reset {
+                self.piped_apis_updated();
+                self.piped_automatic_changed();
+            }
         }
 
         fn piped_automatic_changed(&self) {
@@ -388,6 +404,21 @@ pub mod imp {
             while let Some(row) = child {
                 row.set_visible(!automatic);
                 child = row.next_sibling();
+            }
+
+            if automatic {
+                let obj = self.obj();
+                let client = self.obj().client();
+                gspawn!(clone!(
+                    #[weak]
+                    client,
+                    #[weak]
+                    obj,
+                    async move {
+                        client.setup_async().await;
+                        obj.imp().init_piped_preferences_urls();
+                    }
+                ));
             }
         }
 
@@ -408,9 +439,12 @@ pub mod imp {
             }
 
             if n_action_rows == 1 {
+                // Skip one child, that is the "automatic" switch.
                 if let Ok(action_row) = self
                     .piped_api_urls
                     .first_child()
+                    .unwrap()
+                    .next_sibling()
                     .and_dynamic_cast::<ActionRow>()
                 {
                     action_row.set_sensitive(false);
