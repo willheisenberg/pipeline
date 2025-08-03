@@ -37,6 +37,7 @@ pub mod imp {
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
     use gtk::CompositeTemplate;
+    use gtk::Label;
     use gtk::PopoverMenu;
 
     use crate::backend::Channel;
@@ -53,6 +54,8 @@ pub mod imp {
         multi_layout_view: TemplateChild<MultiLayoutView>,
         #[template_child]
         avatar: TemplateChild<Avatar>,
+        #[template_child]
+        label_author: TemplateChild<Label>,
 
         #[property(get, set)]
         channel: RefCell<Option<Channel>>,
@@ -77,6 +80,8 @@ pub mod imp {
                 obj.set_margin_bottom(6);
                 self.avatar.set_size(72);
                 self.avatar.set_margin_bottom(0);
+                self.label_author.remove_css_class("title-4");
+                self.label_author.add_css_class("heading");
             } else {
                 self.multi_layout_view.set_layout_name("wide");
                 obj.set_halign(gtk::Align::Center);
@@ -84,6 +89,8 @@ pub mod imp {
                 obj.set_margin_bottom(18);
                 self.avatar.set_size(96);
                 self.avatar.set_margin_bottom(12);
+                self.label_author.add_css_class("title-4");
+                self.label_author.remove_css_class("heading");
             }
         }
 
