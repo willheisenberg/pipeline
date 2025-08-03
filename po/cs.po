@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-07-22 09:17+0000\n"
+"PO-Revision-Date: 2025-08-03 22:02+0000\n"
 "Last-Translator: Fjuro <fjuro@alius.cz>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/cs/>\n"
@@ -111,14 +111,12 @@ msgid "Viewing Videos of a Channel"
 msgstr "Procházení videí na kanálu"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "Přidat odběr"
+msgstr "Správa vašich odběrů"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
-#, fuzzy
 msgid "Listing Videos to Watch Later"
-msgstr "Přidat video do seznamu Přehrát později"
+msgstr "Zobrazování videí v seznamu Přehrát později"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -142,7 +140,7 @@ msgstr "Služba stahování k použití"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "Let Pipeline fetch videos from YouTube"
-msgstr ""
+msgstr "Umožněte Pipeline načíst videa z YouTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
