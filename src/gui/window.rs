@@ -1056,6 +1056,7 @@ pub mod imp {
                         &(env!("CARGO_PKG_AUTHORS").split(':').collect::<Vec<&str>>()),
                     );
                     about_dialog.set_artists(&["David Lapshin <ddaudix@gmail.com>"]);
+                    about_dialog.set_designers(&["Lo"]);
                     about_dialog.set_debug_info(&obj.debug_info());
                     about_dialog.present(Some(&obj));
                 }
