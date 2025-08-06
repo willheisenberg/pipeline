@@ -18,14 +18,14 @@ impl Window {
         app.set_accels_for_action("win.settings", &["<Control>comma"]);
         app.set_accels_for_action("win.about", &["F1"]);
         app.set_accels_for_action("win.show-help-overlay", &["<Control>question"]);
-        app.set_accels_for_action("win.search", &["<Ctrl>f", "F3", "<Control>2"]);
+        app.set_accels_for_action("win.search", &["<Ctrl>f", "F3", "<Alt>2"]);
         app.set_accels_for_action("win.subscribe-or-watch-later", &["<Ctrl>d"]);
         app.set_accels_for_action("window.close", &["<Control>q", "<Control>w"]);
         app.set_accels_for_action("win.reload", &["<Control>r", "F5"]);
 
-        app.set_accels_for_action("win.tab-feed", &["<Control>1"]);
-        app.set_accels_for_action("win.tab-watch-later", &["<Control>3"]);
-        app.set_accels_for_action("win.tab-subscriptions", &["<Control>4"]);
+        app.set_accels_for_action("win.tab-feed", &["<Alt>1"]);
+        app.set_accels_for_action("win.tab-watch-later", &["<Alt>3"]);
+        app.set_accels_for_action("win.tab-subscriptions", &["<Alt>4"]);
 
         Object::builder::<Self>()
             .property("application", app)
