@@ -35,7 +35,7 @@ The release notes of this release will only contain some of the more noteworthy 
 - Ensure all links, both in video descriptions and channel descriptions, are clickable.
 - Fix some UI elements not being visible on a mobile layout.
 - Ignored some Piped errors like internal server errors, which we can do nothing about.
-- When manually managing Piped instances and only having one Piped instance, the "automatically manage instances" was impossible to turn back on until another instance was added.
+- When manually managing Piped instances and only having one Piped instance, the 'automatically manage instances' was impossible to turn back on until another instance was added.
 - When turning on automatically managed Piped instances, the updated list of instances is now directly fetched instead of only after a restart.
 
 ## [2.6.1] - 2025-06-28
