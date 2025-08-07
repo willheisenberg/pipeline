@@ -4,7 +4,7 @@ description = "Follow video creators"
 homepage = "https://mobile.schmidhuberj.de/pipeline"
 repository = "https://gitlab.com/schmiddi-on-mobile/pipeline"
 version = "3.0.0-beta.5"
-authors = ["Julian Schmidhuber <schmidhuberj2@protonmail.com>"]
+authors = ["Julian Schmidhuber <schmidhuberj2@protonmail.com>", "Alexander Frieden"]
 edition = "2021"
 license = "GPL-3.0-or-later"
 
@@ -46,5 +46,7 @@ papi = { package = "pipeline-api", git = "https://gitlab.com/schmiddi-on-mobile/
 ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "c6f4e4f6adb54c386a906d1b55e611e0f388ab89" }
 ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "c6f4e4f6adb54c386a906d1b55e611e0f388ab89" }
 
-clapper = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper", rev = "1b74cb39fe340614672bc1f46c533f520a0f9f0e", features = ["v0_8"] }
+clapper = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper", rev = "1b74cb39fe340614672bc1f46c533f520a0f9f0e", features = [
+    "v0_8",
+] }
 clapper-gtk = { git = "https://gitlab.gnome.org/JanGernert/clapper-rs.git", package = "clapper-gtk", rev = "1b74cb39fe340614672bc1f46c533f520a0f9f0e" }
