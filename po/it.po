@@ -9,10 +9,10 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-08-01 15:13+0000\n"
+"PO-Revision-Date: 2025-08-08 21:01+0000\n"
 "Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Italian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/it/>\n"
+"Language-Team: Italian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -114,14 +114,12 @@ msgid "Viewing Videos of a Channel"
 msgstr "Vedere i video di un canale"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "Gestisci iscrizioni…"
+msgstr "Gestione delle tue iscrizioni"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
-#, fuzzy
 msgid "Listing Videos to Watch Later"
-msgstr "Aggiungi video a Guarda più tardi"
+msgstr "Elenco video da guardare più tardi"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -145,7 +143,7 @@ msgstr "Il gestore degli scaricamenti da usare"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "Let Pipeline fetch videos from YouTube"
-msgstr ""
+msgstr "Consenti a Pipeline di recuperare video da YouTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
@@ -161,7 +159,7 @@ msgstr "Piped API URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "Consenti a Pipeline di recuperare video da PeerTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The peertube api used for searches"
@@ -411,18 +409,16 @@ msgid "Add Filter"
 msgstr "Aggiungi filtro"
 
 #: data/resources/ui/filter_similar_dialog.blp:6
-#, fuzzy
 msgid ""
 "Hide videos from the feed if they contain a specific phrase in their titles "
 "and were uploaded by a specific channel"
 msgstr ""
-"Filtra i video che contengono un determinato titolo e sono stati caricati da "
-"un determinato canale"
+"Nascondi i video dal feed se contengono una frase specifica nei titoli e "
+"sono stati caricati da un canale specifico"
 
 #: data/resources/ui/filter_similar_dialog.blp:15
-#, fuzzy
 msgid "Phrase to Filter"
-msgstr "Filtri personalizzati"
+msgstr "Frase da filtrare"
 
 #: data/resources/ui/filter_similar_dialog.blp:19
 msgid "Channel"
@@ -438,11 +434,13 @@ msgid ""
 "data Pipeline currently stores.</b> A restart after importing the data is "
 "recommended."
 msgstr ""
+"Importa dati da un'esportazione precedente di Pipeline. <b>Questo "
+"sovrascriverà tutti i dati attualmente memorizzati da Pipeline.</b> Si "
+"raccomanda un riavvio dopo l'importazione dei dati."
 
 #: data/resources/ui/import_dialog.blp:46
-#, fuzzy
 msgid "Import from Pipeline"
-msgstr "Importa da NewPipe"
+msgstr "Importa da Pipeline"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -516,9 +514,8 @@ msgid "External Video Downloader"
 msgstr "Gestore di scaricamenti esterno"
 
 #: data/resources/ui/preferences_dialog.blp:61
-#, fuzzy
 msgid "YouTube Preferences"
-msgstr "Preferenze peertube"
+msgstr "Preferenze YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:62
 msgid ""
@@ -539,13 +536,12 @@ msgstr ""
 "public-instances/index.md\">pagina delle Istanze</a>."
 
 #: data/resources/ui/preferences_dialog.blp:72
-#, fuzzy
 msgid "Use YouTube"
-msgstr "YouTube"
+msgstr "Usa YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:73
 msgid "Allow Pipeline to fetch videos from YouTube"
-msgstr ""
+msgstr "Consenti a Pipeline di recuperare video da YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:90
 msgid "Peertube Preferences"
@@ -553,11 +549,11 @@ msgstr "Preferenze peertube"
 
 #: data/resources/ui/preferences_dialog.blp:94
 msgid "Use Peertube"
-msgstr ""
+msgstr "Usa PeerTube"
 
 #: data/resources/ui/preferences_dialog.blp:95
 msgid "Allow Pipeline to fetch videos from Peertube"
-msgstr ""
+msgstr "Consenti a Pipeline di recuperare video da PeerTube"
 
 #: data/resources/ui/preferences_dialog.blp:99
 msgid "Search Instance"
@@ -566,7 +562,7 @@ msgstr "Istanza di ricerca"
 #: data/resources/ui/preferences_dialog.blp:109
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
-msgstr ""
+msgstr "Prestazioni"
 
 #: data/resources/ui/preferences_dialog.blp:110
 msgid ""
@@ -576,32 +572,35 @@ msgid ""
 "to switch to software rendering. Changing these settings require a restart "
 "of Pipeline."
 msgstr ""
+"Se Pipeline funziona male sul tuo dispositivo, potresti voler modificare "
+"alcune di queste impostazioni. In generale, si consiglia di mantenere le "
+"impostazioni predefinite. Per dispositivi più vecchi che non supportano GLES "
+"3.0 come il PinePhone, potresti voler passare al rendering software. La "
+"modifica di queste impostazioni richiede un riavvio di Pipeline."
 
 #: data/resources/ui/preferences_dialog.blp:113
 msgid "Software Rendering"
-msgstr ""
+msgstr "Rendering software"
 
 #: data/resources/ui/preferences_dialog.blp:114
 msgid "Using the Cairo renderer"
-msgstr ""
+msgstr "Utilizzo del renderer Cairo"
 
 #: data/resources/ui/setup_window.blp:13 data/resources/ui/setup_window.blp:19
-#, fuzzy
 msgid "Welcome to Pipeline"
-msgstr "Informazioni su Pipeline"
+msgstr "Benvenuto in Pipeline"
 
 #: data/resources/ui/setup_window.blp:32
-#, fuzzy
 msgid "Import Subscriptions"
-msgstr "Importa iscrizioni YouTube"
+msgstr "Importa iscrizioni"
 
 #: data/resources/ui/setup_window.blp:43
 msgid "Start using Pipeline"
-msgstr ""
+msgstr "Inizia a usare Pipeline"
 
 #: data/resources/ui/setup_window.blp:74
 msgid "Privacy"
-msgstr ""
+msgstr "Privacy"
 
 #: data/resources/ui/setup_window.blp:81
 msgid ""
