@@ -9,8 +9,9 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-08-08 21:01+0000\n"
-"Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2025-08-10 12:01+0000\n"
+"Last-Translator: Marco Ramazzotti "
+"<cuordilava@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/it/>\n"
 "Language: it\n"
@@ -31,7 +32,7 @@ msgstr "Pipeline"
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 #: data/resources/ui/setup_window.blp:63
 msgid "Follow video creators"
-msgstr "Segui creators"
+msgstr "Segui creatori di video"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
 msgid "youtube;peertube;video;"
@@ -61,10 +62,11 @@ msgstr "Cercare e iscriversi ai canali preferiti."
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr "Aggregare i video di tutte le sottoiscrizioni in un feed unico."
+msgstr "Aggregare i video di tutte le iscrizioni in un feed unico."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
+#, fuzzy
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -608,12 +610,17 @@ msgid ""
 "when playing videos. Please use a VPN or similar technology, or another "
 "application, if you are not comfortable with that."
 msgstr ""
+"Si fa presente che, al momento, Pipeline si connette direttamente a YouTube "
+"e PeerTube durante la riproduzione dei video. Si consiglia di utilizzare una "
+"VPN o una tecnologia/applicazione di sorta qualora lo si ritenga necessario."
 
 #: data/resources/ui/setup_window.blp:99
 msgid ""
 "Already have a list of subscriptions from either NewPipe or YouTube? You can "
 "import your subscriptions from those platforms to get started."
 msgstr ""
+"Hai già una lista di iscrizioni su NewPipe o YouTube? Puoi iniziare "
+"importando le tue iscrizioni da queste piattaforme."
 
 #: data/resources/ui/setup_window.blp:117
 msgid ""
@@ -621,6 +628,9 @@ msgid ""
 "very slowly? You can find some settings to potentially improve performance "
 "on weak devices in the preferences."
 msgstr ""
+"Hai un dispositivo poco performante come il PinePhone dove Pipeline è molto "
+"lento? Troverai delle impostazioni che ne possono potenzialmente migliorare "
+"le prestazioni nelle preferenze."
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
@@ -716,9 +726,8 @@ msgid "Toggle Mute"
 msgstr "Attiva/Disattiva muto"
 
 #: data/resources/ui/shortcuts.blp:113
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Attivare o disattivare filtri"
+msgstr "Schermo intero"
 
 #: data/resources/ui/shortcuts.blp:118
 msgid "Application"
@@ -739,9 +748,8 @@ msgid "Unsubscribe"
 msgstr "Annullare iscrizione"
 
 #: data/resources/ui/video_item.blp:174
-#, fuzzy
 msgid "More Actions"
-msgstr "Ulteriori informazioni"
+msgstr "Altre azioni"
 
 #: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
@@ -781,9 +789,8 @@ msgid "Try Reloading"
 msgstr "Provare a ricaricare"
 
 #: data/resources/ui/window.blp:237
-#, fuzzy
 msgid "Explore videos and creators"
-msgstr "Segui creators"
+msgstr "Trova video e creatori"
 
 #: data/resources/ui/window.blp:260
 msgid "Searching"
@@ -829,28 +836,26 @@ msgstr[0] "Errore nel caricamento di un canale"
 msgstr[1] "Errore nel caricamento di {} canali"
 
 #: src/gui/bottom_bar.rs:94
-#, fuzzy
 msgid "Pause Video"
-msgstr "Riprodurre o mettere in pausa il video"
+msgstr "Metti in pausa il video"
 
 #: src/gui/bottom_bar.rs:95
 msgid "Resume Video"
-msgstr ""
+msgstr "Riprendi la riproduzione"
 
 #: src/gui/bottom_bar.rs:96
+#, fuzzy
 msgid "Video is Buffering"
-msgstr ""
+msgstr "Il video sta caricando"
 
 #. Should never happen
 #: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
-#, fuzzy
 msgid "Video is Stopped"
-msgstr "Titolo video"
+msgstr "Il video si è interrotto"
 
 #: src/gui/bottom_bar.rs:114
-#, fuzzy
 msgid "Expand Video \"{title}\""
-msgstr "Titolo video"
+msgstr "Estendi il video \"{title}\""
 
 #: src/gui/channel_item.rs:125 src/gui/channel_page.rs:327
 msgid "Subscribe"
@@ -863,12 +868,12 @@ msgstr "Impossibile caricare i dati del canale"
 #: src/gui/export_dialog.rs:59
 #, fuzzy
 msgid "Export Pipeline"
-msgstr "Informazioni su Pipeline"
+msgstr "Esporta Pipeline"
 
 #: src/gui/export_dialog.rs:74
 #, fuzzy
 msgid "Error exporting pipeline subscriptions"
-msgstr "Errore nell'importazione delle iscrizioni NewPipe"
+msgstr "Errore nell'esportazione delle iscrizioni Pipeline"
 
 #: src/gui/export_dialog.rs:79
 msgid "Successfully exported data"
