@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-08-10 12:01+0000\n"
+"PO-Revision-Date: 2025-08-11 14:02+0000\n"
 "Last-Translator: Philip Goto <philip.goto@gmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
@@ -272,9 +272,8 @@ msgstr "Importeren"
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
-#, fuzzy
 msgid "Export"
-msgstr "Importeren"
+msgstr "Exporteren"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
 #: data/resources/ui/window.blp:397
@@ -554,7 +553,7 @@ msgstr "Instantie doorzoeken"
 #: data/resources/ui/preferences_dialog.blp:109
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
-msgstr ""
+msgstr "Prestaties"
 
 #: data/resources/ui/preferences_dialog.blp:110
 msgid ""
@@ -589,7 +588,7 @@ msgstr ""
 
 #: data/resources/ui/setup_window.blp:74
 msgid "Privacy"
-msgstr ""
+msgstr "Privacy"
 
 #: data/resources/ui/setup_window.blp:81
 msgid ""
@@ -667,19 +666,19 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Increase Speed"
-msgstr ""
+msgstr "Snelheid verhogen"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Decrease Speed"
-msgstr ""
+msgstr "Snelheid verlagen"
 
 #: data/resources/ui/shortcuts.blp:81
 msgid "Increase Volume"
-msgstr ""
+msgstr "Volume verhogen"
 
 #: data/resources/ui/shortcuts.blp:86
 msgid "Decrease Volume"
-msgstr ""
+msgstr "Volume verlagen"
 
 #: data/resources/ui/shortcuts.blp:91
 msgid "Seek Backward"
@@ -772,9 +771,8 @@ msgid "No Videos"
 msgstr "Geen video's"
 
 #: data/resources/ui/window.blp:214
-#, fuzzy
 msgid "Try Reloading"
-msgstr "Herladen"
+msgstr "Probeer te herladen"
 
 #: data/resources/ui/window.blp:237
 #, fuzzy
@@ -1110,7 +1108,7 @@ msgstr "Abonneer op kanalen"
 
 #: src/gui/window.rs:660
 msgid "Undo"
-msgstr ""
+msgstr "Ongedaan maken"
 
 #: src/gui/window.rs:754 src/gui/window.rs:790
 msgid "Switched to page {}"
