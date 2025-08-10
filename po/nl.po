@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-03-07 00:19+0000\n"
-"Last-Translator: luke <cont-misc.xm2mj@aleeas.com>\n"
+"PO-Revision-Date: 2025-08-10 12:01+0000\n"
+"Last-Translator: Philip Goto <philip.goto@gmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
 "Language: nl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.10.3-dev\n"
+"X-Generator: Weblate 5.13-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -38,14 +38,15 @@ msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
-#, fuzzy
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
 "Met Pipeline kunt u video's van YouTube en PeerTube bekĳken en downloaden, "
-"allemaal zonder dat u door verschillende websites hoeft te navigeren."
+"allemaal zonder dat u door verschillende websites hoeft te navigeren. "
+"Dankzij het adaptieve ontwerp kunt u op elk scherm­formaat van content "
+"genieten."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
@@ -113,14 +114,12 @@ msgid "Viewing Videos of a Channel"
 msgstr "Video's van een kanaal bekijken"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "Abonnementen beheren…"
+msgstr "Uw abonnementen beheren"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
-#, fuzzy
 msgid "Listing Videos to Watch Later"
-msgstr "Later bekijken"
+msgstr "Video's opslaan om later te bekĳken"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
