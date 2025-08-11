@@ -209,13 +209,13 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
             )
         }),
         // Other YouTube applications (and other video sharing platforms).
-        Splash::also_try(|| "<a href=\"https://newpipe.net/\">NewPipe</a>.".into()),
-        Splash::also_try(|| "<a href=\"https://invidious.io/\">Invidious</a>.".into()),
-        Splash::also_try(|| "<a href=\"https://piped.video/\">Piped</a>.".into()),
-        Splash::also_try(|| "<a href=\"https://freetubeapp.io/\">FreeTube</a>.".into()),
-        Splash::also_try(|| "<a href=\"https://github.com/yattee/yattee\">Yattee</a>.".into()),
-        Splash::also_try(|| "<a href=\"https://libretube.dev/\">LibreTube</a>.".into()),
-        Splash::also_try(|| "<a href=\"https://joinpeertube.org\">PeerTube</a>.".into()),
+        Splash::also_try(|| "<a href=\"https://newpipe.net/\">NewPipe</a>".into()),
+        Splash::also_try(|| "<a href=\"https://invidious.io/\">Invidious</a>".into()),
+        Splash::also_try(|| "<a href=\"https://piped.video/\">Piped</a>".into()),
+        Splash::also_try(|| "<a href=\"https://freetubeapp.io/\">FreeTube</a>".into()),
+        Splash::also_try(|| "<a href=\"https://github.com/yattee/yattee\">Yattee</a>".into()),
+        Splash::also_try(|| "<a href=\"https://libretube.dev/\">LibreTube</a>".into()),
+        Splash::also_try(|| "<a href=\"https://joinpeertube.org\">PeerTube</a>".into()),
         // Miscellaneous
         Splash::unspecified(|| {
             gettextrs::pgettext(
