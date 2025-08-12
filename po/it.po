@@ -9,9 +9,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-08-10 12:01+0000\n"
-"Last-Translator: Marco Ramazzotti "
-"<cuordilava@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2025-08-13 07:02+0000\n"
+"Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/it/>\n"
 "Language: it\n"
@@ -66,13 +65,12 @@ msgstr "Aggregare i video di tutte le iscrizioni in un feed unico."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
-#, fuzzy
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
-"Filtrare elementi indesiderati dal feed, come video brevi o video da una "
-"serie."
+"Filtra gli elementi indesiderati dal feed, come i video brevi o i video di "
+"una serie."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:422
@@ -844,9 +842,8 @@ msgid "Resume Video"
 msgstr "Riprendi la riproduzione"
 
 #: src/gui/bottom_bar.rs:96
-#, fuzzy
 msgid "Video is Buffering"
-msgstr "Il video sta caricando"
+msgstr "Il video è in caricamento"
 
 #. Should never happen
 #: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
@@ -866,18 +863,16 @@ msgid "Failed to load channel data"
 msgstr "Impossibile caricare i dati del canale"
 
 #: src/gui/export_dialog.rs:59
-#, fuzzy
 msgid "Export Pipeline"
 msgstr "Esporta Pipeline"
 
 #: src/gui/export_dialog.rs:74
-#, fuzzy
 msgid "Error exporting pipeline subscriptions"
-msgstr "Errore nell'esportazione delle iscrizioni Pipeline"
+msgstr "Errore nell'esportazione delle iscrizioni di Pipeline"
 
 #: src/gui/export_dialog.rs:79
 msgid "Successfully exported data"
-msgstr ""
+msgstr "Dati esportati con successo"
 
 #: src/gui/export_dialog.rs:100
 #, fuzzy
