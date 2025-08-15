@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2025-08-15
+
 ### Fixed
 
 - Fix playing Peertube videos using the external player if Clapper is used.
@@ -344,7 +346,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.0...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.1...master
+[3.0.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.0...3.0.1
 [3.0.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.1...3.0.0
 [2.6.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.0...2.6.1
 [2.6.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.5.0...2.6.0
