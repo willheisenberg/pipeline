@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fix playing Peertube videos using the external player if Clapper is used.
 - Fix the setup window being slightly too wide in a narrow layout.
 - Fix punctuation errors in some splash texts.
 
