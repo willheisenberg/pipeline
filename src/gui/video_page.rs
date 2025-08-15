@@ -99,10 +99,18 @@ impl VideoPage {
         self.set_external(true);
 
         if let Some(video) = self.video() {
-            let url = video.playable_url();
             let imp = self.imp();
 
             let player = imp.settings.string("player");
+            let player_is_clapper = player
+                .split_whitespace()
+                .any(|w| w == "clapper" || w == "com.github.rafostar.Clapper");
+            let url = if player_is_clapper {
+                url::Url::parse(&Self::convert_to_clapper_playable_url(&video))
+                    .expect("Clapper playable URL to be a valid URL")
+            } else {
+                video.playable_url()
+            };
             let remove_gsk_renderer_env_variable = imp.settings.boolean("cairo-software-renderer");
 
             gspawn!(clone!(
