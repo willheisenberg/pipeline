@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-08-13 07:02+0000\n"
+"PO-Revision-Date: 2025-09-03 20:01+0000\n"
 "Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/it/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.13.1-rc\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -875,29 +875,24 @@ msgid "Successfully exported data"
 msgstr "Dati esportati con successo"
 
 #: src/gui/export_dialog.rs:100
-#, fuzzy
 msgid "Export YouTube Subscriptions"
-msgstr "Importa iscrizioni YouTube"
+msgstr "Esporta iscrizioni YouTube"
 
 #: src/gui/export_dialog.rs:115
-#, fuzzy
 msgid "Error exporting YouTube subscriptions"
-msgstr "Errore nell'importazione delle iscrizioni YouTube"
+msgstr "Errore durante l'esportazione delle iscrizioni YouTube"
 
 #: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
-#, fuzzy
 msgid "Successfully exported subscriptions"
-msgstr "Selezionare il file delle sottoscrizioni NewPipe"
+msgstr "Iscrizioni esportate con successo"
 
 #: src/gui/export_dialog.rs:142
-#, fuzzy
 msgid "Export NewPipe Subscriptions"
-msgstr "Importa iscrizioni NewPipe"
+msgstr "Esporta iscrizioni NewPipe"
 
 #: src/gui/export_dialog.rs:157
-#, fuzzy
 msgid "Error exporting NewPipe subscriptions"
-msgstr "Errore nell'importazione delle iscrizioni NewPipe"
+msgstr "Errore durante l'esportazione delle iscrizioni NewPipe"
 
 #: src/gui/filter_dialog.rs:89
 msgid ""
@@ -909,34 +904,29 @@ msgstr ""
 "l'attivazione di questo filtro."
 
 #: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
-#, fuzzy
 msgid "Edit Filter"
-msgstr "Aggiungi filtro"
+msgstr "Modifica filtro"
 
 #: src/gui/filter_dialog.rs:181
-#, fuzzy
 msgid "Remove Filter"
-msgstr "Attivare o disattivare filtri"
+msgstr "Rimuovi filtro"
 
 #: src/gui/filter_similar_dialog.rs:35
-#, fuzzy
 msgid "Save Filter"
-msgstr "Gestione filtri"
+msgstr "Salva filtro"
 
 #: src/gui/import_dialog.rs:59
-#, fuzzy
 msgid "Import Pipeline Data"
-msgstr "Informazioni su Pipeline"
+msgstr "Importa dati di Pipeline"
 
 #: src/gui/import_dialog.rs:73
-#, fuzzy
 msgid "Error importing Pipeline Data"
-msgstr "Errore nell'importazione delle iscrizioni NewPipe"
+msgstr "Errore durante l'importazione dei dati di Pipeline"
 
 #: src/gui/import_dialog.rs:78
 msgid ""
 "Successfully imported data. A restart of the application is recommended."
-msgstr ""
+msgstr "Dati importati con successo. Si consiglia di riavviare l'applicazione."
 
 #: src/gui/import_dialog.rs:99
 msgid "Import YouTube Subscriptions"
