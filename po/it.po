@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-09-03 20:01+0000\n"
+"PO-Revision-Date: 2025-09-05 18:02+0000\n"
 "Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/it/>\n"
@@ -937,9 +937,8 @@ msgid "Error importing YouTube subscriptions"
 msgstr "Errore nell'importazione delle iscrizioni YouTube"
 
 #: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
-#, fuzzy
 msgid "Successfully imported subscriptions"
-msgstr "Selezionare il file delle sottoscrizioni NewPipe"
+msgstr "Iscrizioni importate con successo"
 
 #: src/gui/import_dialog.rs:140
 msgid "Import NewPipe Subscriptions"
@@ -964,9 +963,8 @@ msgstr[0] "Un iscritto"
 msgstr[1] "{} iscritti"
 
 #: src/gui/utility.rs:69
-#, fuzzy
 msgid "No Subscribers"
-msgstr "Un iscritto"
+msgstr "Nessun iscritto"
 
 #: src/gui/utility.rs:85
 msgid "Remove video from Watch Later"
@@ -1001,7 +999,7 @@ msgstr "{title} caricato da {channel} il {date}"
 #. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
 #: src/gui/utility.rs:137
 msgid "{name} with {subscribers} subscribers"
-msgstr ""
+msgstr "{name} con {subscribers} iscritti"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:159
@@ -1064,7 +1062,7 @@ msgstr "Caricati {}"
 
 #: src/gui/video_page.rs:397 src/gui/video_page.rs:410
 msgid "10 Seconds"
-msgstr ""
+msgstr "10 secondi"
 
 #: src/gui/window.rs:158
 msgid "One Error"
@@ -1073,9 +1071,8 @@ msgstr[0] "Un errore"
 msgstr[1] "{} errori"
 
 #: src/gui/window.rs:454
-#, fuzzy
 msgid "Switched to video page {}"
-msgstr "Passare alla pagina Feed"
+msgstr "Passato alla pagina video {}"
 
 #: src/gui/window.rs:563
 #, fuzzy
