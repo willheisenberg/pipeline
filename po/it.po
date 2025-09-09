@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-09-05 18:02+0000\n"
+"PO-Revision-Date: 2025-09-10 19:02+0000\n"
 "Last-Translator: Angelo Schirinzi <Odi-3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/it/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.13.1-rc\n"
+"X-Generator: Weblate 5.14-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -1075,23 +1075,20 @@ msgid "Switched to video page {}"
 msgstr "Passato alla pagina video {}"
 
 #: src/gui/window.rs:563
-#, fuzzy
 msgid "Switched to channel page {}"
-msgstr "Passare alla pagina Guarda dopo"
+msgstr "Passato alla pagina del canale {}"
 
 #: src/gui/window.rs:655
-#, fuzzy
 msgid "Unsubscribed from {channel}"
-msgstr "Iscriviti al canale…"
+msgstr "Disiscritto da {channel}"
 
 #: src/gui/window.rs:660
 msgid "Undo"
-msgstr ""
+msgstr "Annulla"
 
 #: src/gui/window.rs:754 src/gui/window.rs:790
-#, fuzzy
 msgid "Switched to page {}"
-msgstr "Passare alla pagina Feed"
+msgstr "Passato alla pagina {}"
 
 #: src/gui/window.rs:802
 msgid "Copied URL"
@@ -1182,6 +1179,8 @@ msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
+"Puoi aiutare a tradurre Pipeline usando <a href="
+"\"https://hosted.weblate.org/engage/schmiddi-on-mobile/\">Weblate</a>."
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
@@ -1189,6 +1188,8 @@ msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
+"Il codice sorgente di Pipeline è ospitato su <a href="
+"\"https://gitlab.com/schmiddi-on-mobile/pipeline\">GitLab</a>."
 
 #: src/splashes.rs:101
 #, c-format
@@ -1197,6 +1198,8 @@ msgid ""
 "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
 "room</a> where you can come and talk with us."
 msgstr ""
+"Abbiamo una <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">stanza "
+"Matrix</a> dove puoi venire a parlare con noi."
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
@@ -1204,6 +1207,8 @@ msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
+"Pipeline ha un <a href=\"https://mobile.schmidhuberj.de/pipeline\">sito "
+"web</a>."
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
@@ -1211,6 +1216,8 @@ msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/de.schmidhuberj."
 "tubefeeder\">Flathub</a>."
 msgstr ""
+"Puoi ottenere Pipeline su <a href="
+"\"https://flathub.org/apps/de.schmidhuberj.tubefeeder\">Flathub</a>."
 
 #: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
@@ -1218,12 +1225,16 @@ msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
+"Usiamo <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> come "
+"lettore video."
 
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
+"Usiamo <a href=\"https://piped.video/\">Piped</a> per ottenere dati da "
+"YouTube."
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
@@ -1232,6 +1243,9 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
+"Il creatore di Pipeline ha anche sviluppato altre applicazioni, come <a href="
+"\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> e <a href="
+"\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -1240,6 +1254,10 @@ msgid ""
 "to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/"
 "docs/self-hosting/\">hosting Piped</a> and making it available for everyone."
 msgstr ""
+"Più istanze pubbliche di Piped ci sono, più velocemente Pipeline riuscirà a "
+"recuperare le tue iscrizioni. Quindi considera di <a href="
+"\"https://docs.piped.video/docs/self-hosting/\">ospitare Piped</a> e "
+"renderlo disponibile per tutti."
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -1247,14 +1265,17 @@ msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
+"Nessun animale è stato maltrattato durante la realizzazione di questa "
+"applicazione. Ma due gatti sono stati coccolati."
 
 #: src/splashes.rs:148
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
-msgstr "Aggiungere video a Guarda dopo per visualizzarli qui in seguito"
+msgstr ""
+"Aggiungi video alla tua lista \"guarda più tardi\" aprendo il loro menu "
+"contestuale, o direttamente mentre guardi i video."
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
@@ -1262,6 +1283,8 @@ msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
+"Vedi qualcosa che non ti piace? Puoi nascondere video dal tuo feed basandoti "
+"sul titolo e sul creatore del video."
 
 #: src/splashes.rs:154
 msgctxt "Displayed as a splash text"
@@ -1269,12 +1292,16 @@ msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters in the primary menu."
 msgstr ""
+"Puoi nascondere i video che hai già guardato. Abilita questa funzione "
+"gestendo i tuoi filtri nel menu principale."
 
 #: src/splashes.rs:159
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the primary menu."
 msgstr ""
+"Puoi attivare e disattivare rapidamente i filtri nel feed dal menu "
+"principale."
 
 #: src/splashes.rs:165
 msgctxt "Displayed as a splash text"
@@ -1282,6 +1309,8 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
+"Vuoi mantenere le tue iscrizioni da YouTube o NewPipe? Puoi importarle in "
+"Pipeline."
 
 #: src/splashes.rs:171
 msgctxt "Displayed as a splash text"
@@ -1290,6 +1319,9 @@ msgid ""
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
 msgstr ""
+"Vuoi usare il tuo lettore video invece di quello integrato? Puoi gestire un "
+"lettore video esterno nelle impostazioni e dire a Pipeline di usarlo come "
+"predefinito."
 
 #: src/splashes.rs:177
 msgctxt "Displayed as a splash text"
@@ -1297,6 +1329,8 @@ msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
+"Vuoi conservare un video che hai guardato? Puoi scaricarlo direttamente "
+"dalla pagina del video."
 
 #: src/splashes.rs:183
 msgctxt "Displayed as a splash text"
@@ -1304,6 +1338,8 @@ msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
+"Vuoi condividere un video? Puoi copiare il suo URL negli appunti "
+"direttamente dalla pagina del video."
 
 #: src/splashes.rs:189
 msgctxt "Displayed as a splash text"
@@ -1311,12 +1347,16 @@ msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
+"Stai ospitando la tua istanza di Piped? Puoi dire a Pipeline di usarla nelle "
+"impostazioni."
 
 #: src/splashes.rs:196
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr ""
+"Non ti interessano questi testi di benvenuto? Puoi disabilitarli nelle "
+"impostazioni."
 
 #: src/splashes.rs:202
 msgctxt "Displayed as a splash text"
@@ -1324,6 +1364,8 @@ msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
+"Non ti piace più YouTube? Pipeline funziona anche con <a href="
+"\"https://joinpeertube.org\">PeerTube</a>."
 
 #: src/splashes.rs:208
 msgctxt "Displayed as a splash text"
@@ -1331,6 +1373,8 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
+"Stai cercando qualcosa? Pipeline può aiutarti e cercare canali e video su "
+"YouTube e PeerTube."
 
 #: src/splashes.rs:223
 #, c-format
@@ -1339,22 +1383,24 @@ msgid ""
 "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
+"Hai idee per altri testi di benvenuto? Diccelo su <a href="
+"\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix</a>."
 
 #: src/splashes.rs:229
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
-msgstr ""
+msgstr "Sono abbastanza sicuro che il {year} sarà l'anno del desktop Linux."
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:235
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
-msgstr ""
+msgstr "Comunque funziono anche su Arch."
 
 #: src/splashes.rs:286
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
-msgstr ""
+msgstr "Prova anche {}!"
 
 #~ msgid "Piped Preferences"
 #~ msgstr "Preferenze Piped"
