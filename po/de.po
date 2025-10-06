@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-07-31 20:02+0000\n"
-"Last-Translator: Jakob Neft <j.neft@proton.me>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/de/>\n"
+"PO-Revision-Date: 2025-10-07 22:02+0000\n"
+"Last-Translator: Tom Spaine <tom.spaine60388+weblate@gmail.com>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.14-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -113,9 +113,8 @@ msgid "Viewing Videos of a Channel"
 msgstr "Schaue Videos von einem Kanal"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "Abonnements verwalten…"
+msgstr "Abonnements verwalten"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
 #, fuzzy
@@ -232,7 +231,7 @@ msgstr ""
 
 #: data/resources/ui/bottom_bar.blp:118
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "Untere Menüleiste schließen"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
@@ -273,9 +272,8 @@ msgstr "Importiere"
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
-#, fuzzy
 msgid "Export"
-msgstr "Importiere"
+msgstr "Exportieren"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
 #: data/resources/ui/window.blp:397
@@ -307,9 +305,8 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/export_dialog.blp:46
-#, fuzzy
 msgid "Export to Pipeline"
-msgstr "Über Pipeline"
+msgstr "In die Pipeline exportieren"
 
 #: data/resources/ui/export_dialog.blp:68
 msgid ""
@@ -319,9 +316,8 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/export_dialog.blp:81
-#, fuzzy
 msgid "Export to YouTube"
-msgstr "Importiere aus YouTube"
+msgstr "Nach YouTube exportieren"
 
 #: data/resources/ui/export_dialog.blp:103
 msgid ""
@@ -330,23 +326,20 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/export_dialog.blp:115
-#, fuzzy
 msgid "Export to NewPipe"
-msgstr "Importiere aus NewPipe"
+msgstr "Nach NewPipe exportieren"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
 msgstr "Verwalte Filter"
 
 #: data/resources/ui/filter_dialog.blp:19
-#, fuzzy
 msgid "Use Filters"
-msgstr "Filter"
+msgstr "Filter verwenden"
 
 #: data/resources/ui/filter_dialog.blp:20
-#, fuzzy
 msgid "Hide videos from the feed"
-msgstr "Videos von heute ausblenden"
+msgstr "Videos vom Feed ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
@@ -357,27 +350,24 @@ msgid "Hide Watched Videos"
 msgstr "Gesehene Videos ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Blende bereits gesehene Videos aus."
+msgstr "Blende bereits im Feed gesehene Videos aus"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Verstecke Kurzvideos"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Versteckt alle Videos kürzer als eine Minute."
+msgstr "Videos kürzer als eine Minute aus dem Feed verbergen"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "Zahlungspflichtige Videos ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Blende zahlungspflichtige Videos aus."
+msgstr "Zahlungspflichtige Videos vom Feed ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
