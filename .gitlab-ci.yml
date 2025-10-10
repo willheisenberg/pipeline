@@ -102,7 +102,7 @@ test:cargo-fmt:
   stage: lint
   image: archlinux:base-devel
   script:
-    - pacman -Syu rustup meson gtk4 git cmake libadwaita libgirepository python-gobject libclapper libclapper-gtk sqlite --noconfirm
+    - pacman -Syu rustup meson gtk4 git cmake libadwaita libgirepository python-gobject libclapper libclapper-gtk sqlite blueprint-compiler --noconfirm
     - rustup default stable
     - rustup component add rustfmt
     - meson setup build
@@ -122,7 +122,7 @@ test:cargo-clippy:
   stage: lint
   image: archlinux:base-devel
   script:
-    - pacman -Syu rustup meson gtk4 git cmake libadwaita libgirepository python-gobject libclapper libclapper-gtk sqlite --noconfirm
+    - pacman -Syu rustup meson gtk4 git cmake libadwaita libgirepository python-gobject libclapper libclapper-gtk sqlite blueprint-compiler --noconfirm
     - rustup default stable
     - rustup component add clippy
     - meson setup build
