@@ -37,6 +37,12 @@
       <default>["https://pipedapi.kavin.rocks", "https://pipedapi-libre.kavin.rocks", "https://pipedapi.leptons.xyz", "https://pipedapi.nosebs.ru", "https://pipedapi.adminforge.de", "https://api.piped.yt/", "https://piapi.ggtyler.dev/", "https://pipedapi.ducks.party/", "https://pipedapi.reallyaweso.me/", "https://api.piped.private.coffee/", "https://pipedapi.orangenet.cc/"]</default>
       <summary>The piped api urls</summary>
     </key>
+    <!-- TODO: Can one make youtube-mode typesave? -->
+    <key name="youtube-mode" type="s">
+      <default>"always-directly"</default>
+      <summary>How to query data from YouTube; can be either "always-directly" or "always-piped" (with potential future values reserved for in the future).</summary>
+    </key>
+
     <key name="enable-source-peertube" type="b">
       <default>true</default>
       <summary>Let Pipeline fetch videos from PeerTube</summary>

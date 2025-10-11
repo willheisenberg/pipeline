@@ -24,7 +24,7 @@ impl Cache {
 
     fn path_for_url(&self, url: &Url) -> PathBuf {
         self.path
-            .join(url.to_string().replace(['/', '?', '%', '=', ':'], "_"))
+            .join(url.to_string().replace(['/', '?', '%', '=', ':', '.'], "_"))
             .with_extension("jpg")
     }
 

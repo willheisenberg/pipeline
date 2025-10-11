@@ -59,7 +59,7 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
 
     Adw.PreferencesGroup {
       title: _("YouTube Preferences");
-      description: _("The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline can maintain this list automatically, which will refresh it on every startup. You can freely modify this list if you have your own Piped instances you want to use. The requests will be balanced across all listed instances. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>.");
+      description: _("How information from YouTube should be retrieved.");
 
       ListBox {
         styles [
@@ -76,13 +76,53 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         margin-bottom: 12;
       }
 
-      ListBox piped_api_urls {
+      ListBox {
         styles [
           "boxed-list",
         ]
 
         selection-mode: none;
         sensitive: bind switch_source_youtube.active;
+
+        Adw.ActionRow {
+          title: _("Fetch Information Direcly from YouTube");
+          subtitle: _("Recommended");
+
+          Gtk.CheckButton check_button_youtube {
+            group: check_button_piped;
+          }
+        }
+
+        Adw.ActionRow {
+          title: _("Fetch Information Using Piped");
+
+          Gtk.CheckButton check_button_piped {}
+        }
+
+        margin-bottom: 12;
+      }
+
+      Gtk.Label {
+        styles [
+          "dimmed",
+        ]
+
+        visible: bind $and(switch_source_youtube.active, check_button_piped.active) as <bool>;
+        label: _("Specify the list of instances to use. Pipeline can maintain this list automatically, which will refresh it on every startup. You can freely modify this list if you have your own Piped instances you want to use. The requests will be balanced across all listed instances. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>.");
+        xalign: 0;
+        use-markup: true;
+        margin-top: 6;
+        margin-bottom: 6;
+        wrap: true;
+      }
+
+      ListBox piped_api_urls {
+        styles [
+          "boxed-list",
+        ]
+
+        visible: bind $and(switch_source_youtube.active, check_button_piped.active) as <bool>;
+        selection-mode: none;
       }
     }
 
