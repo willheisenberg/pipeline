@@ -122,7 +122,7 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                "We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube.",
+                "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube.",
             )
         }),
         Splash::did_you_know(|| {
@@ -134,7 +134,7 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                "The more public Piped instances there are, the faster Pipeline will be able to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it available for everyone.",
+                "The more public Piped instances there are, the faster Pipeline will be able to fetch your subscriptions from Piped. So consider <a href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it available for everyone.",
             )
         }),
         Splash::did_you_know(|| {
@@ -151,12 +151,15 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
             gettextrs::pgettext("Displayed as a splash text", "Seeing something you don't like? You can hide videos from your feed based on the title and uploader of the video.")
         }),
         Splash::feature(|| {
-            gettextrs::pgettext("Displayed as a splash text", "You can hide videos you already watched. Enable this by managing your filters in the primary menu.")
+            gettextrs::pgettext(
+                "Displayed as a splash text",
+                "You can hide videos you already watched. Enable this by managing your filters.",
+            )
         }),
         Splash::feature(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                "You can quickly toggle on and off filters in the feed from the primary menu.",
+                "You can quickly toggle on and off filters in the feed from the filter dialog.",
             )
         }),
         Splash::feature(|| {
