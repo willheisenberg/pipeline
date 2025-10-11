@@ -79,6 +79,16 @@ impl Client {
             ),
         );
         settings.connect_changed(
+            Some("youtube-mode"),
+            clone!(
+                #[weak(rename_to = s)]
+                self,
+                move |_, _| {
+                    gspawn!(async move { s.update_internal().await });
+                }
+            ),
+        );
+        settings.connect_changed(
             Some("enable-source-youtube"),
             clone!(
                 #[weak(rename_to = s)]
@@ -128,7 +138,9 @@ impl Client {
 
     pub async fn setup_async(&self) {
         let settings = &self.imp().settings;
-        if settings.boolean("piped-automatically-manage-instances") {
+        if settings.boolean("piped-automatically-manage-instances")
+            && settings.string("youtube-mode") == "always-piped"
+        {
             self.refresh_piped_instances().await;
         }
         self.update_internal().await;
@@ -253,18 +265,36 @@ impl Client {
         *internal = Default::default();
 
         if source_youtube {
-            // TODO: Some kind of error when anything is not a valid URL?
-            let piped_apis = settings
-                .get::<Vec<String>>("piped-api-urls")
-                .into_iter()
-                .flat_map(|u| Url::parse(&u).ok())
-                .collect();
-            let piped = ppiped::PipedProvider::new(
-                client.clone(),
-                piped_apis,
-                ppiped::RequestOrder::Random,
-            );
-            internal.register(piped);
+            let youtube_mode = settings.string("youtube-mode");
+            match &youtube_mode[..] {
+                "always-piped" => {
+                    // TODO: Some kind of error when anything is not a valid URL?
+                    let piped_apis = settings
+                        .get::<Vec<String>>("piped-api-urls")
+                        .into_iter()
+                        .flat_map(|u| Url::parse(&u).ok())
+                        .collect();
+                    let piped = ppiped::PipedProvider::new(
+                        client.clone(),
+                        piped_apis,
+                        ppiped::RequestOrder::Random,
+                    );
+                    internal.register(piped);
+                }
+                "always-directly" => {
+                    let mut rustypipe_path = glib::user_data_dir();
+                    rustypipe_path.push("tubefeeder");
+                    rustypipe_path.push("rustypipe");
+                    // TODO: Error
+                    let _ = std::fs::create_dir_all(&rustypipe_path);
+                    let rustypipe = prustypipe::RustyPipeProvider::new(rustypipe_path)
+                        .expect("Failed to setup rustypipe");
+                    internal.register(rustypipe);
+                }
+                _ => {
+                    unreachable!("Unknown youtube-mode");
+                }
+            }
         }
 
         if source_peertube {

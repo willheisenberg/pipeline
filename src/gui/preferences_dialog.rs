@@ -50,12 +50,14 @@ pub mod imp {
     use glib::Properties;
     use gtk::glib;
     use gtk::prelude::ButtonExt;
+    use gtk::prelude::CheckButtonExt;
     use gtk::prelude::EditableExt;
     use gtk::prelude::ListBoxRowExt;
     use gtk::prelude::WidgetExt;
     use gtk::subclass::prelude::*;
     use gtk::Align;
     use gtk::Button;
+    use gtk::CheckButton;
     use gtk::CompositeTemplate;
     use gtk::DragIcon;
     use gtk::DragSource;
@@ -70,6 +72,7 @@ pub mod imp {
 
     use crate::backend::Client;
     use crate::gspawn;
+    use crate::gui::utility::Utility;
 
     #[derive(CompositeTemplate, Properties)]
     #[properties(wrapper_type = super::PreferencesDialog)]
@@ -102,6 +105,11 @@ pub mod imp {
 
         #[template_child]
         switch_cairo: TemplateChild<SwitchRow>,
+
+        #[template_child]
+        check_button_youtube: TemplateChild<CheckButton>,
+        #[template_child]
+        check_button_piped: TemplateChild<CheckButton>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -184,6 +192,30 @@ pub mod imp {
                     "sensitive",
                 )
                 .build();
+
+            let youtube_mode = self.settings.string("youtube-mode");
+            self.check_button_youtube
+                .set_active(youtube_mode == "always-directly");
+            self.check_button_piped
+                .set_active(youtube_mode == "always-piped");
+            self.check_button_youtube.connect_toggled(clone!(
+                #[strong(rename_to=settings)]
+                self.settings,
+                move |btn| {
+                    if btn.is_active() {
+                        let _ = settings.set_string("youtube-mode", "always-directly");
+                    }
+                }
+            ));
+            self.check_button_piped.connect_toggled(clone!(
+                #[strong(rename_to=settings)]
+                self.settings,
+                move |btn| {
+                    if btn.is_active() {
+                        let _ = settings.set_string("youtube-mode", "always-piped");
+                    }
+                }
+            ));
         }
 
         fn create_piped_row(&self, api: Url) -> ActionRow {
@@ -327,7 +359,8 @@ pub mod imp {
             let apis: Vec<String> = self.settings.get("piped-api-urls");
 
             let automatic_row = SwitchRow::builder()
-                .title(gettextrs::gettext("Automatically Manage Instances"))
+                .title(gettextrs::gettext("Automatically Manage Piped Instances"))
+                .subtitle(gettextrs::gettext("Recommended"))
                 .build();
             self.piped_api_urls.append(&automatic_row);
             self.settings
@@ -538,6 +571,8 @@ pub mod imp {
                 piped_api_urls: Default::default(),
                 switch_source_peertube: Default::default(),
                 entry_peertube_search_api: Default::default(),
+                check_button_youtube: Default::default(),
+                check_button_piped: Default::default(),
                 client: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
             }
@@ -546,6 +581,7 @@ pub mod imp {
         fn class_init(klass: &mut Self::Class) {
             Self::bind_template(klass);
             Self::bind_template_callbacks(klass);
+            Utility::bind_template_callbacks(klass);
         }
 
         fn instance_init(obj: &InitializingObject<Self>) {

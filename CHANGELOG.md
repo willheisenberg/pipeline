@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Option to directly connect to YouTube instead of proxying over Piped.
+  Note that this option is enabled by default as currently all Piped instances seem to be down.
+
 ## [3.0.1] - 2025-08-15
 
 ### Fixed
