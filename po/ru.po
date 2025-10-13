@@ -8,16 +8,17 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-01 17:14+0200\n"
-"PO-Revision-Date: 2025-09-25 16:01+0000\n"
-"Last-Translator: Vitalii  Odnoiko <kontakt@odnoyko.com>\n"
+"PO-Revision-Date: 2025-10-14 10:07+0000\n"
+"Last-Translator: Richard Balzac <q00f71dx1@mozmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural="
+"(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? "
+"1 : 2);\n"
 "X-Generator: Weblate 5.14-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
@@ -114,14 +115,12 @@ msgid "Viewing Videos of a Channel"
 msgstr "Просмотр видео с канала"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "Изменить подписки…"
+msgstr "Управление вашими подписками…"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
-#, fuzzy
 msgid "Listing Videos to Watch Later"
-msgstr "Добавить видео в список \"Смотреть позже\""
+msgstr "Список видео \"Смотреть позже\""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -161,7 +160,7 @@ msgstr "Ссылки Piped API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "Дайте Pipeline загрузить видео с PeerTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The peertube api used for searches"
@@ -332,23 +331,20 @@ msgstr ""
 "на вкладке «Подписки». При этом будут экспортированы только ваши подписки."
 
 #: data/resources/ui/export_dialog.blp:115
-#, fuzzy
 msgid "Export to NewPipe"
-msgstr "Импорт из NewPipe"
+msgstr "Экспортировать в NewPipe"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
 msgstr "Настройки фильтров"
 
 #: data/resources/ui/filter_dialog.blp:19
-#, fuzzy
 msgid "Use Filters"
-msgstr "Фильтры"
+msgstr "Использовать фильтры"
 
 #: data/resources/ui/filter_dialog.blp:20
-#, fuzzy
 msgid "Hide videos from the feed"
-msgstr "Скрыть сегоодняшние видео"
+msgstr "Скрыть видео из ленты"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
@@ -359,36 +355,32 @@ msgid "Hide Watched Videos"
 msgstr "Скрыть просмотренные видео"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Скрывает уже просмотренные вами видео."
+msgstr "Скрыть просмотренные видео из ленты"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Скрыть короткие видео"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Скрывает все видео короче минуты."
+msgstr "Скрыть видео короче минуты из ленты"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "Скрыть платные видео"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Скрывает видео требующие оплаты."
+msgstr "Скрыть платные видео из ленты"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Скрыть сегоодняшние видео"
 
 #: data/resources/ui/filter_dialog.blp:46
-#, fuzzy
 msgid "Hide videos that came out today from the feed"
-msgstr "Скрывает опубликованные сегодня видео."
+msgstr "Скрыть опубликованные сегодня видео из ленты"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
@@ -402,6 +394,10 @@ msgid ""
 "You can create custom filters either here or prepopulate the information "
 "from a video's context menu"
 msgstr ""
+"Скрыть видео канала, в названии которых есть определённое слово или фраза\n"
+"\n"
+"Можно создать пользовательские фильтры здесь или предварительно заполнить "
+"информацию из контекстного меню видео"
 
 #: data/resources/ui/filter_dialog.blp:69
 #: data/resources/ui/filter_similar_dialog.blp:5
@@ -410,18 +406,16 @@ msgid "Add Filter"
 msgstr "Добавить фильтр"
 
 #: data/resources/ui/filter_similar_dialog.blp:6
-#, fuzzy
 msgid ""
 "Hide videos from the feed if they contain a specific phrase in their titles "
 "and were uploaded by a specific channel"
 msgstr ""
-"Позволяет скрыть видео с определённым названием или загруженые определённым "
-"каналом"
+"Скрыть из ленты видео, содержащие определённую фразу в названии и "
+"загруженные определённым каналом"
 
 #: data/resources/ui/filter_similar_dialog.blp:15
-#, fuzzy
 msgid "Phrase to Filter"
-msgstr "Пользовательские фильтры"
+msgstr "Фильтровать фразу"
 
 #: data/resources/ui/filter_similar_dialog.blp:19
 msgid "Channel"
@@ -437,11 +431,13 @@ msgid ""
 "data Pipeline currently stores.</b> A restart after importing the data is "
 "recommended."
 msgstr ""
+"Импортировать данные из предыдущего экспорта Pipeline <b>Это перепишет все "
+"данные в Pipeline.</b>Рекомендуется перезапустить систему после импорта "
+"данных."
 
 #: data/resources/ui/import_dialog.blp:46
-#, fuzzy
 msgid "Import from Pipeline"
-msgstr "Импорт из NewPipe"
+msgstr "Импорт из Pipeline"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -514,9 +510,8 @@ msgid "External Video Downloader"
 msgstr "Сторонний видео-загрузчик"
 
 #: data/resources/ui/preferences_dialog.blp:61
-#, fuzzy
 msgid "YouTube Preferences"
-msgstr "Параметры Peertube"
+msgstr "Параметры YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:62
 msgid ""
@@ -537,13 +532,12 @@ msgstr ""
 "public-instances/index.md\">здесь</a>."
 
 #: data/resources/ui/preferences_dialog.blp:72
-#, fuzzy
 msgid "Use YouTube"
-msgstr "YouTube"
+msgstr "Использовать YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:73
 msgid "Allow Pipeline to fetch videos from YouTube"
-msgstr ""
+msgstr "Дайте Pipeline загрузить видео из YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:90
 msgid "Peertube Preferences"
@@ -551,11 +545,11 @@ msgstr "Параметры Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:94
 msgid "Use Peertube"
-msgstr ""
+msgstr "Использовать Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:95
 msgid "Allow Pipeline to fetch videos from Peertube"
-msgstr ""
+msgstr "Дайте Pipeline загрузить видео из Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:99
 msgid "Search Instance"
@@ -564,7 +558,7 @@ msgstr "Поиск инстанций"
 #: data/resources/ui/preferences_dialog.blp:109
 #: data/resources/ui/setup_window.blp:110
 msgid "Performance"
-msgstr ""
+msgstr "Производительность"
 
 #: data/resources/ui/preferences_dialog.blp:110
 msgid ""
@@ -574,32 +568,35 @@ msgid ""
 "to switch to software rendering. Changing these settings require a restart "
 "of Pipeline."
 msgstr ""
+"Если Pipeline работает нестабильно на вашем устройстве, возможно, стоит "
+"изменить некоторые из этих настроек. Как правило, рекомендуется сохранить "
+"настройки по умолчанию. Для старых устройств, не поддерживающих GLES 3.0, "
+"таких как PinePhone, может потребоваться переключиться на программный "
+"рендеринг. Изменение этих настроек требует перезапуска Pipeline."
 
 #: data/resources/ui/preferences_dialog.blp:113
 msgid "Software Rendering"
-msgstr ""
+msgstr "Программный рендеринг"
 
 #: data/resources/ui/preferences_dialog.blp:114
 msgid "Using the Cairo renderer"
-msgstr ""
+msgstr "Используется рендерер Cairo"
 
 #: data/resources/ui/setup_window.blp:13 data/resources/ui/setup_window.blp:19
-#, fuzzy
 msgid "Welcome to Pipeline"
-msgstr "О Pipeline"
+msgstr "Добро пожаловать в Pipeline"
 
 #: data/resources/ui/setup_window.blp:32
-#, fuzzy
 msgid "Import Subscriptions"
-msgstr "Импортировать подписки из YouTube"
+msgstr "Импортировать подписки"
 
 #: data/resources/ui/setup_window.blp:43
 msgid "Start using Pipeline"
-msgstr ""
+msgstr "Начать пользоваться Pipeline"
 
 #: data/resources/ui/setup_window.blp:74
 msgid "Privacy"
-msgstr ""
+msgstr "Конфиденциальность"
 
 #: data/resources/ui/setup_window.blp:81
 msgid ""
@@ -607,12 +604,17 @@ msgid ""
 "when playing videos. Please use a VPN or similar technology, or another "
 "application, if you are not comfortable with that."
 msgstr ""
+"Обратите внимание, что в настоящее время Pipeline напрямую подключается к "
+"YouTube и PeerTube при воспроизведении видео. Если вам это не подходит, "
+"используйте VPN или аналогичную технологию, или другое приложение."
 
 #: data/resources/ui/setup_window.blp:99
 msgid ""
 "Already have a list of subscriptions from either NewPipe or YouTube? You can "
 "import your subscriptions from those platforms to get started."
 msgstr ""
+"Уже есть список подписок из NewPipe или YouTube? Можно для начала "
+"импортировать ваши подписки из этих платформ."
 
 #: data/resources/ui/setup_window.blp:117
 msgid ""
@@ -620,6 +622,9 @@ msgid ""
 "very slowly? You can find some settings to potentially improve performance "
 "on weak devices in the preferences."
 msgstr ""
+"У вас слабое устройство, например, PinePhone, и Pipeline работает медленно? "
+"В настройках есть настройки, которые могут улучшить производительность на "
+"слабых устройствах."
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
@@ -715,9 +720,8 @@ msgid "Toggle Mute"
 msgstr "Включить звук"
 
 #: data/resources/ui/shortcuts.blp:113
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Использовать фильтры"
+msgstr "Переключиться на полный экран"
 
 #: data/resources/ui/shortcuts.blp:118
 msgid "Application"
@@ -738,9 +742,8 @@ msgid "Unsubscribe"
 msgstr "Отписаться"
 
 #: data/resources/ui/video_item.blp:174
-#, fuzzy
 msgid "More Actions"
-msgstr "Дополнительная информация"
+msgstr "Больше действий"
 
 #: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
@@ -780,9 +783,8 @@ msgid "Try Reloading"
 msgstr "Попробуйте перезагрузить"
 
 #: data/resources/ui/window.blp:237
-#, fuzzy
 msgid "Explore videos and creators"
-msgstr "Подписывайтесь на авторов видео"
+msgstr "Находить видео и создателей"
 
 #: data/resources/ui/window.blp:260
 msgid "Searching"
@@ -829,9 +831,8 @@ msgstr[1] "Ошибка загрузки {} каналов"
 msgstr[2] "Ошибка загрузки {} каналов"
 
 #: src/gui/bottom_bar.rs:94
-#, fuzzy
 msgid "Pause Video"
-msgstr "Воспроизводить или останавливать видео"
+msgstr "Останавливать видео"
 
 #: src/gui/bottom_bar.rs:95
 msgid "Resume Video"
