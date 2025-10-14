@@ -59,7 +59,6 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
 
     Adw.PreferencesGroup {
       title: _("YouTube Preferences");
-      description: _("How information from YouTube should be retrieved.");
 
       ListBox {
         styles [
@@ -69,8 +68,8 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         selection-mode: none;
 
         Adw.SwitchRow switch_source_youtube {
-          title: _("Use YouTube");
-          subtitle: _("Allow Pipeline to fetch videos from YouTube");
+          title: _("Enable YouTube");
+          subtitle: _("Allow Pipeline to fetch YouTube videos");
         }
 
         margin-bottom: 12;
@@ -131,8 +130,8 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
       separate-rows: true;
 
       Adw.SwitchRow switch_source_peertube {
-        title: _("Use Peertube");
-        subtitle: _("Allow Pipeline to fetch videos from Peertube");
+        title: _("Enable Peertube");
+        subtitle: _("Allow Pipeline to fetch Peertube videos");
       }
 
       Adw.EntryRow entry_peertube_search_api {
