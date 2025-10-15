@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2025-10-15
+
 ### Added
 
 - Option to directly connect to YouTube instead of proxying over Piped.
@@ -351,7 +353,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.1...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.1.0...master
+[3.1.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.1...3.1.0
 [3.0.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.0...3.0.1
 [3.0.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.1...3.0.0
 [2.6.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.0...2.6.1

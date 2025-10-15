@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.1.0" date="2025-10-15">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Option to directly connect to YouTube instead of proxying over Piped. Note that this option is enabled by default as currently all Piped instances seem to be down.</li> </ul>
+      </description>
+    </release>
     <release version="3.0.1" date="2025-08-15">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Fix playing Peertube videos using the external player if Clapper is used.</li> <li>Fix the setup window being slightly too wide in a narrow layout.</li> <li>Fix punctuation errors in some splash texts.</li> </ul>
