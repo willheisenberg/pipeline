@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Channel video count being interpreted as subscriber count.
+
+### Changed
+
+- Removed the setup dialog in favor of a privacy notice dialog.
+
 ## [3.1.0] - 2025-10-15
 
 ### Added
