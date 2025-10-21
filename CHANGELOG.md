@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Channel video count being interpreted as subscriber count.
+- Removing a video from the watch-later list sometimes duplicating the video in the list instead.
 
 ### Changed
 

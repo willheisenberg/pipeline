@@ -55,7 +55,9 @@ impl WatchLaterStore {
                     self,
                     move |video| {
                         log::trace!("Video uploaded changed; reinserting into watch later list");
-                        s.toggle(video.clone());
+                        // Note: One cannot remove the video again by calling "toggle", as it would binary search with the new timestamp and not the old one.
+                        // One has to do a full scan of all videos to find where the video was before.
+                        s.remove_video_full_search(&video);
                         s.toggle(video.clone());
                     }
                 ));
@@ -70,6 +72,22 @@ impl WatchLaterStore {
                 self.notify_is_empty();
                 true
             }
+        }
+    }
+
+    fn remove_video_full_search(&self, video: &Video) {
+        let mut videos = self.imp().videos.borrow_mut();
+        if let Some(index) = videos.iter().position(|v| v == video) {
+            videos.remove(index);
+            drop(videos);
+            self.items_changed(index as u32, 1, 0);
+            // Remove any installed signal handler.
+            if let Some(handler) = self.imp().signal_handlers.borrow_mut().remove(&video.id()) {
+                video.disconnect(handler);
+            } else {
+                log::warn!("Removing a video from the watch later list, which does not have a handler installed. This should not happen.");
+            }
+            self.notify_is_empty();
         }
     }
 
