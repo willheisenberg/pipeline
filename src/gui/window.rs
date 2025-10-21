@@ -190,8 +190,8 @@ pub mod imp {
     use crate::gui::filter_dialog::FilterDialog;
     use crate::gui::import_dialog::ImportDialog;
     use crate::gui::preferences_dialog::PreferencesDialog;
+    use crate::gui::privacy_notice::PrivacyNotice;
     use crate::gui::search_list::SearchList;
-    use crate::gui::setup_window::SetupWindow;
     use crate::gui::subscriptions_list::SubscriptionsList;
     use crate::gui::utility::Utility;
     use crate::gui::video_item::VideoItem;
@@ -1202,6 +1202,14 @@ pub mod imp {
                         .set_show_sidebar(!imp.split_view.shows_sidebar());
                 }
             ));
+            let action_privacy_notice = SimpleAction::new("privacy-notice", None);
+            action_privacy_notice.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.imp().show_privacy_notice();
+                }
+            ));
 
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("win", Some(&actions));
@@ -1223,6 +1231,7 @@ pub mod imp {
             actions.add_action(&action_import);
             actions.add_action(&action_export);
             actions.add_action(&action_toggle_sidebar);
+            actions.add_action(&action_privacy_notice);
         }
 
         fn setup_client(&self) {
@@ -1247,10 +1256,27 @@ pub mod imp {
             ));
         }
 
-        fn show_setup_window(&self) {
+        fn show_privacy_notice(&self) {
             let obj = self.obj();
-            let setup_window = SetupWindow::new(obj.client());
-            setup_window.present(Some(&*obj));
+            let privacy_notice = PrivacyNotice::new();
+            privacy_notice.present(Some(&*obj));
+        }
+
+        fn show_privacy_toast(&self) {
+            let obj = self.obj();
+            let toast = Toast::builder()
+                .title(gettextrs::gettext("Privacy Notice"))
+                .button_label(gettextrs::gettext("More Information"))
+                .build();
+            toast.connect_button_clicked(clone!(
+                #[weak]
+                obj,
+                move |_| {
+                    obj.imp().show_privacy_notice();
+                }
+            ));
+
+            obj.show_toast(toast);
             let _ = self.settings.set_boolean("setup-window-shown", true);
         }
 
@@ -1347,7 +1373,7 @@ pub mod imp {
             obj.load_window_size();
 
             if !self.settings.boolean("setup-window-shown") {
-                self.show_setup_window();
+                self.show_privacy_toast();
             }
         }
     }

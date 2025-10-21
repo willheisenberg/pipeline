@@ -180,8 +180,18 @@ Adw.ViewStack main_stack {
           visible: bind $and(template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty, video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
           hexpand: true;
           title: _("No Subscriptions Yet");
-          description: _("Subscribe to channels first");
+          description: _("Subscribe to channels or import your subscriptions");
           icon-name: "library-artists-symbolic";
+
+          child: Button {
+            styles [
+              "pill",
+            ]
+
+            halign: center;
+            label: _("Import Subscriptions");
+            action-name: "win.import";
+          };
         }
 
         Gtk.Overlay overlay_videos {
@@ -310,8 +320,18 @@ Adw.ViewStack main_stack {
         visible: bind template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty;
         hexpand: true;
         title: _("No Subscriptions Yet");
-        description: _("Subscribe to channels first");
+        description: _("Subscribe to channels or import your subscriptions");
         icon-name: "library-artists-symbolic";
+
+        child: Button {
+          styles [
+            "pill",
+          ]
+
+          halign: center;
+          label: _("Import Subscriptions");
+          action-name: "win.import";
+        };
       }
 
       $TFSubscriptionsList subscription_list {
@@ -396,6 +416,11 @@ menu menubar {
     item {
       label: _("Preferences");
       action: 'win.settings';
+    }
+
+    item {
+      label: _("Privacy Notice");
+      action: 'win.privacy-notice';
     }
 
     item {
