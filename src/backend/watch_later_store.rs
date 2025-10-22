@@ -57,7 +57,7 @@ impl WatchLaterStore {
                         log::trace!("Video uploaded changed; reinserting into watch later list");
                         // Note: One cannot remove the video again by calling "toggle", as it would binary search with the new timestamp and not the old one.
                         // One has to do a full scan of all videos to find where the video was before.
-                        s.remove_video_full_search(&video);
+                        s.remove_video_full_search(video);
                         s.toggle(video.clone());
                     }
                 ));
