@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.1.1" date="2025-10-22">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Channel video count being interpreted as subscriber count.</li> <li>Removing a video from the watch-later list sometimes duplicating the video in the list instead.</li> </ul> <p>Changed</p> <ul> <li>Removed the setup dialog in favor of a privacy notice dialog.</li> </ul>
+      </description>
+    </release>
     <release version="3.1.0" date="2025-10-15">
       <description translate="no">
         <p>Added</p> <ul> <li>Option to directly connect to YouTube instead of proxying over Piped. Note that this option is enabled by default as currently all Piped instances seem to be down.</li> </ul>

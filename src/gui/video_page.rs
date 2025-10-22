@@ -281,35 +281,38 @@ pub mod imp {
                 let client = obj.client();
 
                 // Load additional data
-                gspawn!(clone!(
-                    #[weak]
-                    obj,
-                    #[weak]
-                    client,
-                    #[weak]
-                    video,
-                    async move {
-                        let result = client.populate_video_information(&video.id()).await;
-                        if let Err(e) = result {
-                            log::error!("Failed to populate video information: {e}");
-                            obj.window().display_error(
-                                gettextrs::gettext("Failed to populate video information"),
-                                Box::new(e),
-                            );
-                        }
+                gspawn!(
+                    clone!(
+                        #[weak]
+                        obj,
+                        #[weak]
+                        client,
+                        #[weak]
+                        video,
+                        async move {
+                            let result = client.populate_video_information(&video.id()).await;
+                            if let Err(e) = result {
+                                log::error!("Failed to populate video information: {e}");
+                                obj.window().display_error(
+                                    gettextrs::gettext("Failed to populate video information"),
+                                    Box::new(e),
+                                );
+                            }
 
-                        let result = client
-                            .populate_channel_information(&video.uploader().id())
-                            .await;
-                        if let Err(e) = result {
-                            log::error!("Failed to populate channel information: {e}");
-                            obj.window().display_error(
-                                gettextrs::gettext("Failed to fetch channel information"),
-                                Box::new(e),
-                            );
-                        }
-                    }
-                ));
+                            let result = client
+                                .populate_channel_information(&video.uploader().id())
+                                .await;
+                            if let Err(e) = result {
+                                log::error!("Failed to populate channel information: {e}");
+                                obj.window().display_error(
+                                    gettextrs::gettext("Failed to fetch channel information"),
+                                    Box::new(e),
+                                );
+                            }
+                        },
+                    ),
+                    glib::Priority::LOW
+                );
             }
         }
 

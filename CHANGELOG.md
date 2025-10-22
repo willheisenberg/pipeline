@@ -6,9 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.1] - 2025-10-22
+
 ### Fixed
 
 - Channel video count being interpreted as subscriber count.
+- Removing a video from the watch-later list sometimes duplicating the video in the list instead.
 
 ### Changed
 
@@ -361,7 +364,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.1.0...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.1.1...master
+[3.1.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.1.0...3.1.1
 [3.1.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.1...3.1.0
 [3.0.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.0...3.0.1
 [3.0.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/2.6.1...3.0.0
