@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-20 14:25+0100\n"
-"PO-Revision-Date: 2025-08-03 22:02+0000\n"
+"PO-Revision-Date: 2025-11-21 20:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/et/>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.15-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -161,6 +161,9 @@ msgid ""
 "How to query data from YouTube; can be either \"always-directly\" or "
 "\"always-piped\" (with potential future values reserved for in the future)."
 msgstr ""
+"Eelistus kirjeldab viisi, kuidas YouTube'ist andmeid laaditakse - ja see "
+"saab olla kas „alati otse“ või „alati pipedi kaudu“ "
+"(tulevikus võib küll muidki variante tekkida)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
@@ -288,9 +291,8 @@ msgstr "Eelistused"
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
 #: data/resources/ui/window.blp:422 src/gui/window.rs:1268
-#, fuzzy
 msgid "Privacy Notice"
-msgstr "Privaatsus"
+msgstr "Privaatsusteade"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
 #: data/resources/ui/window.blp:427
@@ -528,30 +530,27 @@ msgid "YouTube Preferences"
 msgstr "YouTube'i eelistused"
 
 #: data/resources/ui/preferences_dialog.blp:71
-#, fuzzy
 msgid "Enable YouTube"
 msgstr "Kasuta YouTube'i"
 
 #: data/resources/ui/preferences_dialog.blp:72
-#, fuzzy
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr "Luba Pipeline'i teenusel laadida YouTube'ist videoid"
+msgstr "Luba Pipeline'il laadida YouTube'ist videoid"
 
 #: data/resources/ui/preferences_dialog.blp:87
 msgid "Fetch Information Direcly from YouTube"
-msgstr ""
+msgstr "Laadi teavet otse YouTube'ist"
 
 #: data/resources/ui/preferences_dialog.blp:88
 #: src/gui/preferences_dialog.rs:363
 msgid "Recommended"
-msgstr ""
+msgstr "Soovitatud"
 
 #: data/resources/ui/preferences_dialog.blp:96
 msgid "Fetch Information Using Piped"
-msgstr ""
+msgstr "Laadi teavet Piped'i vahendusel"
 
 #: data/resources/ui/preferences_dialog.blp:110
-#, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -560,27 +559,25 @@ msgid ""
 "APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/"
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
-"Piped'i serverid, mille kaudu Pipeline laadib YouTube'i videoid. Andmeid "
-"igal käivitamisel uuendades haldab Pipeline seda loendit automaatselt. Kui "
-"sul on mõni oma Piped'i server, mida tahad kasutada, siis muuda seda loendit "
-"vastavalt oma eelistustele. Liikluse jagamiseks jagunevad päringud võrdselt "
-"kõikide loendis olevate serverite vahel. Avalike API serverite loendi <a "
-"href=\"https://github.com/TeamPiped/Piped/wiki/Instances\">leiad siit "
-"lehelt</a>."
+"Sisesta kasutatavad Piped'i serverid, mille kaudu Pipeline laadib YouTube'i "
+"videoid. Andmeid igal käivitamisel uuendades haldab Pipeline seda loendit "
+"automaatselt. Kui sul on mõni oma Piped'i server, mida tahad kasutada, siis "
+"muuda seda loendit vastavalt oma eelistustele. Liikluse jagamiseks jagunevad "
+"päringud võrdselt kõikide loendis olevate serverite vahel. Avalike API "
+"serverite loendi <a href=\"https://github.com/TeamPiped/documentation/blob/"
+"main/content/docs/public-instances/index.md\">leiad siit lehelt</a>."
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "Peertube Preferences"
 msgstr "Peertube'i eelistused"
 
 #: data/resources/ui/preferences_dialog.blp:133
-#, fuzzy
 msgid "Enable Peertube"
 msgstr "Kasuta Peertube'i"
 
 #: data/resources/ui/preferences_dialog.blp:134
-#, fuzzy
 msgid "Allow Pipeline to fetch Peertube videos"
-msgstr "Luba Pipeline'i teenusel laadida Peertube'ist videoid"
+msgstr "Luba Pipeline'il laadida Peertube'ist videoid"
 
 #: data/resources/ui/preferences_dialog.blp:138
 msgid "Search Instance"
@@ -614,7 +611,7 @@ msgstr "Kasuta Cairo esitusvalmendajat"
 
 #: data/resources/ui/privacy_notice.blp:30
 msgid "Dismiss"
-msgstr ""
+msgstr "Loobu"
 
 #: data/resources/ui/privacy_notice.blp:46
 msgid ""
@@ -622,6 +619,9 @@ msgid ""
 "playing videos. Pipeline can be configured to use Piped for retrieving "
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
+"Andmete laadimiseks ja videote esitamiseks teeb Pipeline alati päringu "
+"YouTube'i või PeerTube'i. Pipeline'i saad küll seadistada küsima videote "
+"andmeid Pipedi kaudi, kuid videote esitamine toimub ikka otse YouTube'ist"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
@@ -768,9 +768,8 @@ msgid "No Subscriptions Yet"
 msgstr "Tellimusi veel pole"
 
 #: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
-#, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
-msgstr "Esmalt telli mõni kanal"
+msgstr "Esmalt telli mõni kanal või impordi oma tellimused"
 
 #: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
 msgid "Import Subscriptions"
@@ -946,9 +945,8 @@ msgid "Error importing NewPipe subscriptions"
 msgstr "Viga NewPipe'i videote importimisel"
 
 #: src/gui/preferences_dialog.rs:362
-#, fuzzy
 msgid "Automatically Manage Piped Instances"
-msgstr "Halda Piped'i servereid automaatselt."
+msgstr "Halda Piped'i servereid automaatselt"
 
 #: src/gui/preferences_dialog.rs:384
 msgid "New Piped API"
@@ -1110,9 +1108,8 @@ msgid "Failed to set up application"
 msgstr "Rakenduse ettevalmistamine ei õnnestunud"
 
 #: src/gui/window.rs:1269
-#, fuzzy
 msgid "More Information"
-msgstr "Täiendavad tegevused"
+msgstr "Täiendav teave"
 
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
@@ -1235,14 +1232,14 @@ msgstr ""
 "clapper\">Clapper</a>."
 
 #: src/splashes.rs:125
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
-"YouTube'ist andmete laadimisel on meil kasutusel <a href=\"https://"
-"piped.video/\">Piped</a>."
+"YouTube'ist andmete laadimisel on meil kasutusel <a href="
+"\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> ja <a href="
+"\"https://piped.video/\">Piped</a>."
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
@@ -1256,7 +1253,6 @@ msgstr ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:137
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
@@ -1265,9 +1261,9 @@ msgid ""
 "available for everyone."
 msgstr ""
 "Mida rohkem on Pipedi avalikke servereid, seda kiiremini suudab Pipeline "
-"sinu tellimusi laadida. Seega kaalu oma <a href=\"https://docs.piped.video/"
-"docs/self-hosting/\">Pipedi serveri</a> paigaldamist ja selle avamist "
-"kõigile huvilistele."
+"sinu tellimusi sealt laadida. Seega kaalu oma <a href="
+"\"https://docs.piped.video/docs/self-hosting/\">Pipedi serveri</a> "
+"paigaldamist ja selle avamist kõigile huvilistele."
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -1297,16 +1293,15 @@ msgstr ""
 "alusel videoid oma meediavoost välistada."
 
 #: src/splashes.rs:156
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
-"Võid juba vaadatud videod peita - seda saad seadistada põhimenüü filtritest."
+"Võid juba vaadatud videod peita - seda saad seadistada oma filtrite "
+"haldamisega."
 
 #: src/splashes.rs:162
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
