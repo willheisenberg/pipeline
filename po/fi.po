@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-01 17:14+0200\n"
+"POT-Creation-Date: 2025-11-20 14:25+0100\n"
 "PO-Revision-Date: 2025-06-24 17:01+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -19,25 +19,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.13-dev\n"
 
-#: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
+#: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/setup_window.blp:52 data/resources/ui/window.blp:8
-#: data/resources/ui/window.blp:360 src/gui/video_page.rs:512
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
+#: src/gui/video_page.rs:533
 msgid "Pipeline"
 msgstr "Pipeline"
 
-#: data/de.schmidhuberj.tubefeeder.desktop.in.in:6
+#: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
-#: data/resources/ui/setup_window.blp:63
 msgid "Follow video creators"
 msgstr "Seuraa videoiden tekijöitä"
 
-#: data/de.schmidhuberj.tubefeeder.desktop.in.in:12
+#: data/de.schmidhuberj.tubefeeder.desktop.in.in:11
 msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:405
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -49,70 +48,70 @@ msgstr ""
 "näytöille."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:410
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid "Pipeline allows you to:"
 msgstr "Pipelinen avulla voit:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:416
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Etsiä suosikkikanaviasi ja tilata ne."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:418
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:438
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:420
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:422
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:442
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:424
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
 msgid "Download videos for offline viewing."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:426
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:446
 msgid "Manage videos you want to watch later."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:428
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
 msgid "Playing a Video"
 msgstr "Videon toistaminen"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
 msgid "Viewing Videos of a Channel"
 msgstr "Kanavan videoiden listaus"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
 #, fuzzy
 msgid "Managing your Subscriptions"
 msgstr "Tuo YouTube-tilaukset"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
 #, fuzzy
 msgid "Listing Videos to Watch Later"
 msgstr "Lisää video \"Katso myöhemmin\"-listalle"
@@ -153,72 +152,78 @@ msgstr ""
 msgid "The piped api urls"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:43
+msgid ""
+"How to query data from YouTube; can be either \"always-directly\" or "
+"\"always-piped\" (with potential future values reserved for in the future)."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:52
 msgid "The peertube api used for searches"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:50
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:56
 msgid "Only show videos of yesterday."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:54
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "Remove short videos."
 msgstr "Poista lyhytvideot."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:58
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Remove videos which require payment."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:62
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Remove videos which have already been watched."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:66
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Whether the filter is enabled."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:70
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Whether the application keeps the history of watched videos."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:74
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "The type of platform for which the last subscription was added."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:78
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Whether to reload when starting the application."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:82
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:88
 msgid "Whether to play with the external player by default."
 msgstr ""
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:87
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:91
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
 msgid "Whether the setup window was already shown."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:95
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether cairo should be used for rendering."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:107
 msgid "Stores last volume value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:111
 msgid "Stores last speed value to apply on startup"
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:110
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:116
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 
@@ -237,13 +242,13 @@ msgid "Reload"
 msgstr "Päivitä"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:349
+#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:369
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Ensisijainen valikko"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:353
+#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:373
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Ensisijainen valikko"
@@ -252,36 +257,41 @@ msgstr "Ensisijainen valikko"
 msgid "Description"
 msgstr "Kuvaus"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:192
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:202
 msgid "Loading Videos"
 msgstr "Ladataan videoita"
 
-#: data/resources/ui/channel_page.blp:296 data/resources/ui/setup_window.blp:92
-#: data/resources/ui/video_page.blp:475 data/resources/ui/window.blp:385
-#: src/gui/import_dialog.rs:58 src/gui/import_dialog.rs:97
-#: src/gui/import_dialog.rs:138
+#: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
+#: data/resources/ui/window.blp:405 src/gui/import_dialog.rs:58
+#: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "Tuo"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:390 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:410 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 #, fuzzy
 msgid "Export"
 msgstr "Tuo"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:417
 msgid "Preferences"
 msgstr "Asetukset"
 
-#: data/resources/ui/channel_page.blp:313 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:402
+#: data/resources/ui/channel_page.blp:313
+#: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
+#: data/resources/ui/window.blp:422 src/gui/window.rs:1268
+msgid "Privacy Notice"
+msgstr ""
+
+#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
+#: data/resources/ui/window.blp:427
 msgid "Keyboard Shortcuts"
 msgstr "Pikanäppäimet"
 
-#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:407
+#: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
+#: data/resources/ui/window.blp:432
 msgid "About Pipeline"
 msgstr "Tietoja - Pipeline"
 
@@ -499,16 +509,36 @@ msgstr "Ulkoinen videon latausohjelma"
 msgid "YouTube Preferences"
 msgstr "Peertube-asetukset"
 
-#: data/resources/ui/preferences_dialog.blp:62
+#: data/resources/ui/preferences_dialog.blp:71
+msgid "Enable YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:72
+msgid "Allow Pipeline to fetch YouTube videos"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:87
+msgid "Fetch Information Direcly from YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:88
+#: src/gui/preferences_dialog.rs:363
+msgid "Recommended"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:96
+msgid "Fetch Information Using Piped"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:110
 #, fuzzy
 msgid ""
-"The Piped instances Pipeline will use to fetch YouTube videos from. Pipeline "
-"can maintain this list automatically, which will refresh it on every "
-"startup. You can freely modify this list if you have your own Piped "
-"instances you want to use. The requests will be balanced across all listed "
-"instances. For a complete list of public APIs, see the <a href=\"https://"
-"github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/"
-"index.md\">Instances page</a>."
+"Specify the list of instances to use. Pipeline can maintain this list "
+"automatically, which will refresh it on every startup. You can freely modify "
+"this list if you have your own Piped instances you want to use. The requests "
+"will be balanced across all listed instances. For a complete list of public "
+"APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/"
+"content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
 "Piped-instanssit, joita Pipeline käyttää YouTube-videoiden hakuun. "
 "Ensimmäinen instanssi on ensisijainen, muut olemassa siltä varalta, että "
@@ -516,36 +546,27 @@ msgstr ""
 "<a href=\"https://github.com/TeamPiped/Piped/wiki/Instances\">Instanssit-"
 "sivulla</a>."
 
-#: data/resources/ui/preferences_dialog.blp:72
-msgid "Use YouTube"
-msgstr ""
-
-#: data/resources/ui/preferences_dialog.blp:73
-msgid "Allow Pipeline to fetch videos from YouTube"
-msgstr ""
-
-#: data/resources/ui/preferences_dialog.blp:90
+#: data/resources/ui/preferences_dialog.blp:129
 msgid "Peertube Preferences"
 msgstr "Peertube-asetukset"
 
-#: data/resources/ui/preferences_dialog.blp:94
-msgid "Use Peertube"
+#: data/resources/ui/preferences_dialog.blp:133
+msgid "Enable Peertube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:95
-msgid "Allow Pipeline to fetch videos from Peertube"
+#: data/resources/ui/preferences_dialog.blp:134
+msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:99
+#: data/resources/ui/preferences_dialog.blp:138
 msgid "Search Instance"
 msgstr "Hakuinstanssi"
 
-#: data/resources/ui/preferences_dialog.blp:109
-#: data/resources/ui/setup_window.blp:110
+#: data/resources/ui/preferences_dialog.blp:148
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:110
+#: data/resources/ui/preferences_dialog.blp:149
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -554,50 +575,23 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:113
+#: data/resources/ui/preferences_dialog.blp:152
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:114
+#: data/resources/ui/preferences_dialog.blp:153
 msgid "Using the Cairo renderer"
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:13 data/resources/ui/setup_window.blp:19
-#, fuzzy
-msgid "Welcome to Pipeline"
-msgstr "Tietoja - Pipeline"
-
-#: data/resources/ui/setup_window.blp:32
-#, fuzzy
-msgid "Import Subscriptions"
-msgstr "Tuo YouTube-tilaukset"
-
-#: data/resources/ui/setup_window.blp:43
-msgid "Start using Pipeline"
+#: data/resources/ui/privacy_notice.blp:30
+msgid "Dismiss"
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:74
-msgid "Privacy"
-msgstr ""
-
-#: data/resources/ui/setup_window.blp:81
+#: data/resources/ui/privacy_notice.blp:46
 msgid ""
-"Note that Pipeline at the moment directly connects to YouTube and PeerTube "
-"when playing videos. Please use a VPN or similar technology, or another "
-"application, if you are not comfortable with that."
-msgstr ""
-
-#: data/resources/ui/setup_window.blp:99
-msgid ""
-"Already have a list of subscriptions from either NewPipe or YouTube? You can "
-"import your subscriptions from those platforms to get started."
-msgstr ""
-
-#: data/resources/ui/setup_window.blp:117
-msgid ""
-"Do you have a very weak device like the PinePhone and Pipeline is running "
-"very slowly? You can find some settings to potentially improve performance "
-"on weak devices in the preferences."
+"Pipeline connects directly to YouTube and PeerTube for getting data and when "
+"playing videos. Pipeline can be configured to use Piped for retrieving "
+"Youtube data, but videos are still played over YouTube"
 msgstr ""
 
 #: data/resources/ui/shortcuts.blp:12
@@ -628,8 +622,8 @@ msgstr "Sivut"
 msgid "Switch to Feed Page"
 msgstr "Vaihda syötesivulle"
 
-#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:223
-#: data/resources/ui/window.blp:271
+#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
+#: data/resources/ui/window.blp:281
 msgid "Search"
 msgstr "Hae"
 
@@ -712,7 +706,7 @@ msgid "Reload Video Feed or Channel Page"
 msgstr "Lataa uudelleen videosyöte tai kanavan sivu"
 
 #: data/resources/ui/subscription_item.blp:82
-#: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:120
+#: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:127
 #: src/gui/channel_page.rs:324
 msgid "Unsubscribe"
 msgstr "Lopeta tilaus"
@@ -725,8 +719,8 @@ msgstr ""
 msgid "Video is Playing Externally"
 msgstr "Videota toistetaan ulkoisesti"
 
-#: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:265
-#: src/gui/video_item.rs:299
+#: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:273
+#: src/gui/video_item.rs:307
 msgid "Download"
 msgstr "Lataa"
 
@@ -743,55 +737,61 @@ msgstr "Lisää suodatin"
 msgid "Feed"
 msgstr "Syöte"
 
-#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:312
+#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
 msgid "No Subscriptions Yet"
 msgstr "Ei tilauksia vielä"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:313
-msgid "Subscribe to channels first"
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#, fuzzy
+msgid "Subscribe to channels or import your subscriptions"
 msgstr "Tilaa kanavat ensin"
 
-#: data/resources/ui/window.blp:213 data/resources/ui/window.blp:296
+#: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
+#, fuzzy
+msgid "Import Subscriptions"
+msgstr "Tuo YouTube-tilaukset"
+
+#: data/resources/ui/window.blp:223 data/resources/ui/window.blp:306
 msgid "No Videos"
 msgstr "Ei videoita"
 
-#: data/resources/ui/window.blp:214
+#: data/resources/ui/window.blp:224
 msgid "Try Reloading"
 msgstr "Kokeile ladata uudelleen"
 
-#: data/resources/ui/window.blp:237
+#: data/resources/ui/window.blp:247
 #, fuzzy
 msgid "Explore videos and creators"
 msgstr "Seuraa videoiden tekijöitä"
 
-#: data/resources/ui/window.blp:260
+#: data/resources/ui/window.blp:270
 msgid "Searching"
 msgstr "Haetaan"
 
-#: data/resources/ui/window.blp:279 src/gui/video_item.rs:242
+#: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "Katso myöhemmin"
 
-#: data/resources/ui/window.blp:297
+#: data/resources/ui/window.blp:307
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
 "Lisää videoita \"Katso myöhemmin\"-listallesi, jolloin ne näkyvät täällä"
 
-#: data/resources/ui/window.blp:305
+#: data/resources/ui/window.blp:315
 msgid "Subscriptions"
 msgstr "Tilaukset"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:331
+#: data/resources/ui/window.blp:351
 msgid "Sidebar"
 msgstr "Sivupalkki"
 
-#: data/resources/ui/window.blp:339
+#: data/resources/ui/window.blp:359
 #, fuzzy
 msgid "Hide Sidebar"
 msgstr "Sivupalkki"
 
-#: data/resources/ui/window.blp:377
+#: data/resources/ui/window.blp:397
 msgid "Show"
 msgstr "Näytä"
 
@@ -833,7 +833,7 @@ msgstr "Videon nimi"
 msgid "Expand Video \"{title}\""
 msgstr "Videon nimi"
 
-#: src/gui/channel_item.rs:125 src/gui/channel_page.rs:327
+#: src/gui/channel_item.rs:132 src/gui/channel_page.rs:327
 msgid "Subscribe"
 msgstr "Tilaa"
 
@@ -936,11 +936,12 @@ msgstr "Tuo NewPipe-tilaukset"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Virhe tuotaessa NewPipe-tilauksia"
 
-#: src/gui/preferences_dialog.rs:318
-msgid "Automatically Manage Instances"
+#: src/gui/preferences_dialog.rs:362
+#, fuzzy
+msgid "Automatically Manage Piped Instances"
 msgstr "Hallitse instansseja automaattisesti"
 
-#: src/gui/preferences_dialog.rs:338
+#: src/gui/preferences_dialog.rs:384
 msgid "New Piped API"
 msgstr "Uusi Piped-rajapinta"
 
@@ -1014,94 +1015,99 @@ msgstr ""
 msgid "%Y-%m-%d"
 msgstr ""
 
-#: src/gui/video_item.rs:237
+#: src/gui/video_item.rs:245
 msgid "Remove from Watch Later"
 msgstr "Poista \"Katso myöhemmin\"-listalta"
 
-#: src/gui/video_item.rs:249 src/gui/video_item.rs:283
+#: src/gui/video_item.rs:257 src/gui/video_item.rs:291
 msgid "Play with Internal Player"
 msgstr "Toista sisäisellä soittimella"
 
-#: src/gui/video_item.rs:254 src/gui/video_item.rs:288
+#: src/gui/video_item.rs:262 src/gui/video_item.rs:296
 msgid "Play with External Player"
 msgstr "Poista ulkoisella soittimella"
 
-#: src/gui/video_item.rs:260 src/gui/video_item.rs:294
+#: src/gui/video_item.rs:268 src/gui/video_item.rs:302
 msgid "Copy Video URL"
 msgstr "Kopioi videon osoite"
 
-#: src/gui/video_item.rs:271 src/gui/video_item.rs:305
+#: src/gui/video_item.rs:279 src/gui/video_item.rs:313
 msgid "Filter out Similar Videos"
 msgstr ""
 
-#: src/gui/video_page.rs:117
+#: src/gui/video_page.rs:125
 msgid "Failed to spawn video player"
 msgstr ""
 
-#: src/gui/video_page.rs:288
+#: src/gui/video_page.rs:297
 msgid "Failed to populate video information"
 msgstr ""
 
-#: src/gui/video_page.rs:299
+#: src/gui/video_page.rs:308
 msgid "Failed to fetch channel information"
 msgstr "Kanavan tietojen noutaminen epäonnistui"
 
-#: src/gui/video_page.rs:338
+#: src/gui/video_page.rs:349
 msgid "Uploaded {}"
 msgstr "Lähetetty {}"
 
-#: src/gui/video_page.rs:397 src/gui/video_page.rs:410
+#: src/gui/video_page.rs:408 src/gui/video_page.rs:421
+#: src/gui/video_page.rs:445 src/gui/video_page.rs:450
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:158
+#: src/gui/window.rs:163
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "Yksi virhe"
 msgstr[1] "{} virhettä"
 
-#: src/gui/window.rs:454
+#: src/gui/window.rs:459
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "Vaihda syötesivulle"
 
-#: src/gui/window.rs:563
+#: src/gui/window.rs:568
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "Vaihda \"Katso myöhemmin\"-sivulle"
 
-#: src/gui/window.rs:655
+#: src/gui/window.rs:660
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "Tilaa kanavat ensin"
 
-#: src/gui/window.rs:660
+#: src/gui/window.rs:665
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:754 src/gui/window.rs:790
+#: src/gui/window.rs:759 src/gui/window.rs:795
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "Vaihda syötesivulle"
 
-#: src/gui/window.rs:802
+#: src/gui/window.rs:807
 msgid "Copied URL"
 msgstr "Osoite kopioitu"
 
-#: src/gui/window.rs:822
+#: src/gui/window.rs:827
 msgid "Started Download"
 msgstr "Lataus käynnistetty"
 
-#: src/gui/window.rs:834
+#: src/gui/window.rs:839
 msgid "Failed to spawn video downloader"
 msgstr ""
 
-#: src/gui/window.rs:839
+#: src/gui/window.rs:844
 msgid "Finished Download"
 msgstr "Lataus valmistui"
 
-#: src/gui/window.rs:1229
+#: src/gui/window.rs:1244
 msgid "Failed to set up application"
+msgstr ""
+
+#: src/gui/window.rs:1269
+msgid "More Information"
 msgstr ""
 
 #: src/splashes.rs:9
@@ -1195,8 +1201,8 @@ msgstr ""
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
 msgid ""
-"You can get Pipeline on <a href=\"https://flathub.org/apps/de.schmidhuberj."
-"tubefeeder\">Flathub</a>."
+"You can get Pipeline on <a href=\"https://flathub.org/apps/"
+"de.schmidhuberj.tubefeeder\">Flathub</a>."
 msgstr ""
 
 #: src/splashes.rs:119
@@ -1209,7 +1215,8 @@ msgstr ""
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
 msgid ""
-"We use <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
+"We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
+"and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
 
 #: src/splashes.rs:131
@@ -1224,8 +1231,9 @@ msgstr ""
 msgctxt "Displayed as a splash text"
 msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
-"to fetch your subscriptions. So consider <a href=\"https://docs.piped.video/"
-"docs/self-hosting/\">hosting Piped</a> and making it available for everyone."
+"to fetch your subscriptions from Piped. So consider <a href=\"https://"
+"docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it "
+"available for everyone."
 msgstr ""
 
 #: src/splashes.rs:143
@@ -1251,27 +1259,27 @@ msgid ""
 "the title and uploader of the video."
 msgstr ""
 
-#: src/splashes.rs:154
+#: src/splashes.rs:156
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
-"filters in the primary menu."
+"filters."
 msgstr ""
 
-#: src/splashes.rs:159
+#: src/splashes.rs:162
 msgctxt "Displayed as a splash text"
 msgid ""
-"You can quickly toggle on and off filters in the feed from the primary menu."
+"You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
 
-#: src/splashes.rs:165
+#: src/splashes.rs:168
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
 
-#: src/splashes.rs:171
+#: src/splashes.rs:174
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to bring your own video player instead of the one built-in? You can "
@@ -1279,48 +1287,48 @@ msgid ""
 "by default."
 msgstr ""
 
-#: src/splashes.rs:177
+#: src/splashes.rs:180
 msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
 
-#: src/splashes.rs:183
+#: src/splashes.rs:186
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
 
-#: src/splashes.rs:189
+#: src/splashes.rs:192
 msgctxt "Displayed as a splash text"
 msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
 
-#: src/splashes.rs:196
+#: src/splashes.rs:199
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr ""
 
-#: src/splashes.rs:202
+#: src/splashes.rs:205
 msgctxt "Displayed as a splash text"
 msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
 
-#: src/splashes.rs:208
+#: src/splashes.rs:211
 msgctxt "Displayed as a splash text"
 msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
 
-#: src/splashes.rs:223
+#: src/splashes.rs:226
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1328,22 +1336,26 @@ msgid ""
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
 
-#: src/splashes.rs:229
+#: src/splashes.rs:232
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
 msgstr ""
 
 #. Translators: A reference to the "I use Arch btw" meme.
-#: src/splashes.rs:235
+#: src/splashes.rs:238
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:286
+#: src/splashes.rs:289
 #, fuzzy
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
 msgstr "Kokeile myös:"
+
+#, fuzzy
+#~ msgid "Welcome to Pipeline"
+#~ msgstr "Tietoja - Pipeline"
 
 #~ msgid "Piped Preferences"
 #~ msgstr "Piped-asetukset"

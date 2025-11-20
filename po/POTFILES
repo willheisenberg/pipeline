@@ -14,9 +14,9 @@ data/resources/ui/filter_dialog.blp
 data/resources/ui/filter_similar_dialog.blp
 data/resources/ui/import_dialog.blp
 data/resources/ui/preferences_dialog.blp
+data/resources/ui/privacy_notice.blp
 data/resources/ui/search_list.blp
 data/resources/ui/search_list_item.blp
-data/resources/ui/setup_window.blp
 data/resources/ui/shortcuts.blp
 data/resources/ui/subscription_item.blp
 data/resources/ui/subscriptions_list.blp
@@ -47,9 +47,9 @@ src/gui/filter_similar_dialog.rs
 src/gui/import_dialog.rs
 src/gui/mod.rs
 src/gui/preferences_dialog.rs
+src/gui/privacy_notice.rs
 src/gui/search_list.rs
 src/gui/search_list_item.rs
-src/gui/setup_window.rs
 src/gui/subscription_item.rs
 src/gui/subscriptions_list.rs
 src/gui/utility.rs
