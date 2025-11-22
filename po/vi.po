@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-20 14:25+0100\n"
-"PO-Revision-Date: 2024-10-07 14:16+0000\n"
-"Last-Translator: Hữu Quốc Kiệt Nguyễn <huuquockietn@gmail.com>\n"
-"Language-Team: Vietnamese <https://hosted.weblate.org/projects/schmiddi-on-"
-"mobile/pipeline/vi/>\n"
+"PO-Revision-Date: 2025-11-22 05:38+0000\n"
+"Last-Translator: Loc Huynh <huynhloc.contact@gmail.com>\n"
+"Language-Team: Vietnamese <https://hosted.weblate.org/projects/"
+"schmiddi-on-mobile/pipeline/vi/>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 5.15-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -33,7 +33,7 @@ msgstr "Theo dõi các nhà sáng tạo nội dung"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:11
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
