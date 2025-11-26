@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-20 14:25+0100\n"
-"PO-Revision-Date: 2025-01-10 01:09+0000\n"
-"Last-Translator: benhaotang <benhaotang@outlook.com>\n"
+"PO-Revision-Date: 2025-11-27 08:00+0000\n"
+"Last-Translator: MM 喵了个 <mimiaominecraft@outlook.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/schmiddi-on-mobile/pipeline/zh_Hans/>\n"
 "Language: zh_Hans\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.10-dev\n"
+"X-Generator: Weblate 5.15-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -105,9 +105,8 @@ msgid "Viewing Videos of a Channel"
 msgstr "查看频道内的视频"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "订阅"
+msgstr "管理您的订阅"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
 #, fuzzy
@@ -174,11 +173,11 @@ msgstr "移除短视频。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "删除需要付款的视频。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "删除已观看视频。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Whether the filter is enabled."
@@ -202,8 +201,9 @@ msgstr "是否默认使用外置播放器。"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#, fuzzy
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "是否在重新加载提要时显示闪烁标语。"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:97
 #, fuzzy
