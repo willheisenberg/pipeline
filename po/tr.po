@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: de.schmidhuberj.tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-20 14:25+0100\n"
-"PO-Revision-Date: 2024-11-02 20:00+0000\n"
-"Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
+"PO-Revision-Date: 2025-12-13 19:00+0000\n"
+"Last-Translator: Q3bit <bcc20tc@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/tr/>\n"
 "Language: tr\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 5.15-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -80,7 +80,7 @@ msgstr "Videoları istediğiniz oynatıcıyla izleyin."
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Videoları çevrimdışı izlemek için indirin."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:446
@@ -98,6 +98,8 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"YouTube ve PeerTube'u destekler, talep üzerine diğer platformlara da "
+"genişletilebilir."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
 msgid "Playing a Video"
@@ -139,7 +141,7 @@ msgstr "Kullanılacak indirici"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "Let Pipeline fetch videos from YouTube"
-msgstr ""
+msgstr "Pipeline'ın YouTube'dan videolar çekmesine izin verin."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
@@ -147,7 +149,7 @@ msgstr "Piped api bağlantısı"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Piped örneklerini otomatik olarak yönetin."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
@@ -158,10 +160,13 @@ msgid ""
 "How to query data from YouTube; can be either \"always-directly\" or "
 "\"always-piped\" (with potential future values reserved for in the future)."
 msgstr ""
+"YouTube'dan veri sorgulama nasıl yapılır; bu işlem \"her zaman doğrudan\" "
+"veya \"her zaman yönlendirilmiş\" (gelecekteki potansiyel değerler için "
+"ayrılmış) şekilde gerçekleştirilebilir."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "Pipeline'ın PeerTube'dan videoları indirmesine izin verin."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:52
 msgid "The peertube api used for searches"
@@ -177,11 +182,11 @@ msgstr "Shortları kaldır."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Ücretli videoları kaldırın."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Daha önce izlenmiş videoları kaldırın."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Whether the filter is enabled."
@@ -189,7 +194,7 @@ msgstr "Filtrenin etkin olup olmadığı."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Uygulamanın izlenen videoların geçmişini saklayıp saklamadığı."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "The type of platform for which the last subscription was added."
@@ -207,6 +212,7 @@ msgstr "Varsayılan olarak harici bir oynatıcı kullanımı."
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
+"Ana sayfa yeniden yüklendiğinde açılış metninin gösterilip gösterilmeyeceği."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:97
 #, fuzzy
@@ -216,6 +222,7 @@ msgstr "Filtrenin etkin olup olmadığı."
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether cairo should be used for rendering."
 msgstr ""
+"Kahire'nin render işlemleri için kullanılıp kullanılmaması gerektiği konusu."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:107
 msgid "Stores last volume value to apply on startup"
@@ -232,7 +239,7 @@ msgstr "Başlangıçta uygulamak üzere hız ayarını depolar"
 
 #: data/resources/ui/bottom_bar.blp:118
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "Alt çubuğu kapat"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
@@ -287,7 +294,7 @@ msgstr "Tercihler"
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
 #: data/resources/ui/window.blp:422 src/gui/window.rs:1268
 msgid "Privacy Notice"
-msgstr ""
+msgstr "Gizlilik Bildirimi"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
 #: data/resources/ui/window.blp:427
@@ -324,6 +331,9 @@ msgid ""
 "can be used in other applications. This only exports YouTube subscriptions "
 "and not subscriptions from any other platform."
 msgstr ""
+"YouTube CSV formatında dışa aktarın. YouTube'un kendisi bunu içe aktaramasa "
+"da, diğer uygulamalarda kullanılabilir. Bu yalnızca YouTube aboneliklerini "
+"dışa aktarır, diğer platformlardaki abonelikleri dışa aktarmaz."
 
 #: data/resources/ui/export_dialog.blp:81
 msgid "Export to YouTube"
@@ -337,7 +347,7 @@ msgstr ""
 
 #: data/resources/ui/export_dialog.blp:115
 msgid "Export to NewPipe"
-msgstr ""
+msgstr "NewPipe'a Aktar"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
