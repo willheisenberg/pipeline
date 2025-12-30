@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-20 14:25+0100\n"
-"PO-Revision-Date: 2025-08-28 01:02+0000\n"
+"PO-Revision-Date: 2025-12-31 21:01+0000\n"
 "Last-Translator: John Peter Sa <johnppetersa@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/pt_BR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.13\n"
+"X-Generator: Weblate 5.15.1\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -160,6 +160,9 @@ msgid ""
 "How to query data from YouTube; can be either \"always-directly\" or "
 "\"always-piped\" (with potential future values reserved for in the future)."
 msgstr ""
+"Como consultar dados do YouTube; pode ser \"sempre diretamente\" ou \"sempre "
+"por meio de um pipeline\" (com valores potenciais reservados para uso futuro)"
+"."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
@@ -288,9 +291,8 @@ msgstr "Preferências"
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
 #: data/resources/ui/window.blp:422 src/gui/window.rs:1268
-#, fuzzy
 msgid "Privacy Notice"
-msgstr "Privacidade"
+msgstr "Aviso de Privacidade"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
 #: data/resources/ui/window.blp:427
@@ -529,30 +531,27 @@ msgid "YouTube Preferences"
 msgstr "Preferências do YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:71
-#, fuzzy
 msgid "Enable YouTube"
-msgstr "Use o YouTube"
+msgstr "Ative o YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:72
-#, fuzzy
 msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Permitir que o Pipeline busque vídeos do YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:87
 msgid "Fetch Information Direcly from YouTube"
-msgstr ""
+msgstr "Obtenha informações diretamente do YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
 #: src/gui/preferences_dialog.rs:363
 msgid "Recommended"
-msgstr ""
+msgstr "Recomendado"
 
 #: data/resources/ui/preferences_dialog.blp:96
 msgid "Fetch Information Using Piped"
-msgstr ""
+msgstr "Obter informações usando o comando piped"
 
 #: data/resources/ui/preferences_dialog.blp:110
-#, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -561,28 +560,25 @@ msgid ""
 "APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/"
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
-"As instâncias do Piped que o Pipeline usará para buscar vídeos do YouTube. O "
-"Pipeline pode manter essa lista automaticamente, que será atualizada a cada "
-"inicialização. Você pode modificar essa lista livremente se tiver suas "
-"próprias instâncias do Piped que deseja usar. As solicitações serão "
-"balanceadas entre todas as instâncias listadas. Para obter uma lista "
-"completa de APIs públicas, consulte a <a href=\"https://github.com/TeamPiped/"
-"documentation/blob/main/content/docs/public-instances/index.md\">página "
-"Instâncias</a>."
+"Especifique a lista de instâncias a serem usadas. O Pipeline pode manter "
+"essa lista automaticamente, atualizando-a a cada inicialização. Você pode "
+"modificar essa lista livremente se tiver suas próprias instâncias do Piped "
+"que deseja usar. As solicitações serão balanceadas entre todas as instâncias "
+"listadas. Para obter uma lista completa das APIs públicas, consulte a <a "
+"href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/"
+"public-instances/index.md\">página de instâncias</a>."
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "Peertube Preferences"
 msgstr "Preferências do PeerTube"
 
 #: data/resources/ui/preferences_dialog.blp:133
-#, fuzzy
 msgid "Enable Peertube"
-msgstr "Use o Peertube"
+msgstr "Ativar Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:134
-#, fuzzy
 msgid "Allow Pipeline to fetch Peertube videos"
-msgstr "Permitir que Pipeline atraia vídeos do Peertube"
+msgstr "Permitir que o Pipeline busque vídeos do Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:138
 msgid "Search Instance"
@@ -617,7 +613,7 @@ msgstr "Usando o renderizador do Cairo"
 
 #: data/resources/ui/privacy_notice.blp:30
 msgid "Dismiss"
-msgstr ""
+msgstr "Liberar"
 
 #: data/resources/ui/privacy_notice.blp:46
 msgid ""
@@ -625,6 +621,9 @@ msgid ""
 "playing videos. Pipeline can be configured to use Piped for retrieving "
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
+"O Pipeline se conecta diretamente ao YouTube e ao PeerTube para obter dados "
+"e reproduzir vídeos. O Pipeline pode ser configurado para usar o Piped para "
+"recuperar dados do YouTube, mas os vídeos ainda são reproduzidos pelo YouTube"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
@@ -771,9 +770,8 @@ msgid "No Subscriptions Yet"
 msgstr "Nenhuma inscrição ainda"
 
 #: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
-#, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
-msgstr "Inscreva-se em canais"
+msgstr "Inscreva-se em canais ou importe suas inscrições"
 
 #: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
 msgid "Import Subscriptions"
@@ -950,9 +948,8 @@ msgid "Error importing NewPipe subscriptions"
 msgstr "Erro ao importar assinaturas do NewPipe"
 
 #: src/gui/preferences_dialog.rs:362
-#, fuzzy
 msgid "Automatically Manage Piped Instances"
-msgstr "Gerencie instâncias com Piped automaticamente."
+msgstr "Gerenciar instâncias encadeadas automaticamente"
 
 #: src/gui/preferences_dialog.rs:384
 msgid "New Piped API"
@@ -1114,9 +1111,8 @@ msgid "Failed to set up application"
 msgstr "Falha ao configurar aplicativo"
 
 #: src/gui/window.rs:1269
-#, fuzzy
 msgid "More Information"
-msgstr "Informações sobre o vídeo"
+msgstr "Mais informações"
 
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
@@ -1240,14 +1236,13 @@ msgstr ""
 "player de vídeo."
 
 #: src/splashes.rs:125
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
-"Usamos <a href=\"https://piped.video/\">Piped</a> para obter dados do "
-"YouTube."
+"Usamos o <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
+"e o <a href=\"https://piped.video/\">Piped</a> para obter dados do YouTube."
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
@@ -1261,7 +1256,6 @@ msgstr ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:137
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "The more public Piped instances there are, the faster Pipeline will be able "
@@ -1269,10 +1263,10 @@ msgid ""
 "docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it "
 "available for everyone."
 msgstr ""
-"Quanto mais instâncias públicas do Piped houver, mais rápido o Pipeline "
-"poderá buscar suas assinaturas. Portanto, considere <a href=\"https://"
-"docs.piped.video/docs/self-hosting/\">hospedar o Piped</a> e disponibilizá-"
-"lo para todos."
+"Quanto mais instâncias públicas do Piped existirem, mais rápido o Pipeline "
+"conseguirá buscar suas assinaturas no Piped. Portanto, considere <a "
+"href=\"https://docs.piped.video/docs/self-hosting/\">hospedar o Piped</a> e "
+"torná-lo disponível para todos."
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -1302,23 +1296,21 @@ msgstr ""
 "título e no autor do vídeo."
 
 #: src/splashes.rs:156
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
-"Você pode ocultar vídeos que já assistiu. Habilite essa opção gerenciando "
-"seus filtros no menu principal."
+"Você pode ocultar vídeos que já assistiu. Ative essa opção gerenciando seus "
+"filtros."
 
 #: src/splashes.rs:162
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
-"Você pode ativar e desativar rapidamente os filtros no feed no menu "
-"principal."
+"Você pode ativar e desativar filtros rapidamente no feed a partir da caixa "
+"de diálogo de filtros."
 
 #: src/splashes.rs:168
 msgctxt "Displayed as a splash text"
