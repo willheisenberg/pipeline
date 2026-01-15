@@ -8,30 +8,34 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-20 14:25+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-01-16 11:01+0000\n"
+"Last-Translator: Àlex Bravo <alexbravobosch@gmail.com>\n"
+"Language-Team: Catalan <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/ca/>\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.15.2\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
 #: src/gui/video_page.rs:533
+#, fuzzy
 msgid "Pipeline"
-msgstr ""
+msgstr "Pipeline"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "Segueix a creadors de vídeos"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:11
+#, fuzzy
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
@@ -40,21 +44,24 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
+"Pipeline et permet veure i baixar vídeos de YouTube i PeerTube, tot sense "
+"necessitat de navegar per diferents llocs web. El seu disseny adaptatiu et "
+"permet gaudir de contingut en pantalles de qualsevol mida."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Pipeline et permet:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Buscar els teus canals preferits i subscriure-t'hi."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:438
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Agrupar els vídeos de totes les subscripcions en un sol canal."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
@@ -62,6 +69,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Filtrar els elements no desitjats del feed, com ara vídeos curts o vídeos "
+"d'una sèrie."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:442
@@ -69,21 +78,23 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Reproduir els vídeos al reproductor de vídeo integrat o amb qualsevol altre "
+"reproductor que triïs."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Baixar vídeos per veure'ls fora de línia."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:446
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Gestionar els vídeos que vulguis veure més tard."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
+msgstr "Importar les teves subscripcions de NewPipe o YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
@@ -91,22 +102,24 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Admet YouTube, PeerTube amb la possibilitat d'estendre a altres plataformes "
+"a petició."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
 msgid "Playing a Video"
-msgstr ""
+msgstr "Reproduïnt un vídeo"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Veient els vídeos d'un canal"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
 msgid "Managing your Subscriptions"
-msgstr ""
+msgstr "Gestionant les subscripcions"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
 msgid "Listing Videos to Watch Later"
-msgstr ""
+msgstr "Llistant vídeos per visualitzar més tard"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -246,7 +259,7 @@ msgstr ""
 
 #: data/resources/ui/channel_page.blp:194
 msgid "Description"
-msgstr ""
+msgstr "Descripció"
 
 #: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:202
 msgid "Loading Videos"
@@ -267,7 +280,7 @@ msgstr ""
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
 #: data/resources/ui/window.blp:417
 msgid "Preferences"
-msgstr ""
+msgstr "Preferències"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
@@ -451,7 +464,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
-msgstr ""
+msgstr "Torna a carregar a l'inici"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
@@ -465,39 +478,39 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Mantenir l'historial de visualitzacions"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
-msgstr ""
+msgstr "Programari extern"
 
 #: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
-msgstr ""
+msgstr "Reprodueix amb reproductor extern per defecte"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
-msgstr ""
+msgstr "Reproductor de vídeo extern"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Video Downloader"
-msgstr ""
+msgstr "Descarregador de vídeo extern"
 
 #: data/resources/ui/preferences_dialog.blp:61
 msgid "YouTube Preferences"
-msgstr ""
+msgstr "Preferències de YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:71
 msgid "Enable YouTube"
-msgstr ""
+msgstr "Habilitar YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:72
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr ""
+msgstr "Permet que Pipeline utilitzi vídeos de YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:87
 msgid "Fetch Information Direcly from YouTube"
-msgstr ""
+msgstr "Rebre l'informació directament des de YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
 #: src/gui/preferences_dialog.rs:363
@@ -506,7 +519,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:96
 msgid "Fetch Information Using Piped"
-msgstr ""
+msgstr "Rebre l'informació fent servir Piped"
 
 #: data/resources/ui/preferences_dialog.blp:110
 msgid ""
@@ -520,23 +533,23 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "Peertube Preferences"
-msgstr ""
+msgstr "Preferències de PeerTube"
 
 #: data/resources/ui/preferences_dialog.blp:133
 msgid "Enable Peertube"
-msgstr ""
+msgstr "Habilitar PeerTube"
 
 #: data/resources/ui/preferences_dialog.blp:134
 msgid "Allow Pipeline to fetch Peertube videos"
-msgstr ""
+msgstr "Permet que Pipeline utilitzi vídeos de PeerTube"
 
 #: data/resources/ui/preferences_dialog.blp:138
 msgid "Search Instance"
-msgstr ""
+msgstr "Instància per cercar"
 
 #: data/resources/ui/preferences_dialog.blp:148
 msgid "Performance"
-msgstr ""
+msgstr "Rendiment"
 
 #: data/resources/ui/preferences_dialog.blp:149
 msgid ""
@@ -597,7 +610,7 @@ msgstr ""
 #: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
 #: data/resources/ui/window.blp:281
 msgid "Search"
-msgstr ""
+msgstr "Cerca"
 
 #: data/resources/ui/shortcuts.blp:51
 msgid "Switch to Watch-Later Page"
@@ -679,7 +692,7 @@ msgstr ""
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:127
 #: src/gui/channel_page.rs:324
 msgid "Unsubscribe"
-msgstr ""
+msgstr "Cancel·la la subscripció"
 
 #: data/resources/ui/video_item.blp:174
 msgid "More Actions"
@@ -692,11 +705,11 @@ msgstr ""
 #: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:273
 #: src/gui/video_item.rs:307
 msgid "Download"
-msgstr ""
+msgstr "Baixa"
 
 #: data/resources/ui/video_page.blp:347
 msgid "Copy Video Link"
-msgstr ""
+msgstr "Copia l'enllaç del vídeo"
 
 #: data/resources/ui/window.blp:138
 msgid "Filters"
@@ -708,19 +721,19 @@ msgstr ""
 
 #: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
 msgid "No Subscriptions Yet"
-msgstr ""
+msgstr "Cap subscripció encara"
 
 #: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
 msgid "Subscribe to channels or import your subscriptions"
-msgstr ""
+msgstr "Subscriu-te a canals o importa les teves subscripcions"
 
 #: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
 msgid "Import Subscriptions"
-msgstr ""
+msgstr "Importa subscripcions"
 
 #: data/resources/ui/window.blp:223 data/resources/ui/window.blp:306
 msgid "No Videos"
-msgstr ""
+msgstr "Cap vídeo"
 
 #: data/resources/ui/window.blp:224
 msgid "Try Reloading"
@@ -732,19 +745,21 @@ msgstr ""
 
 #: data/resources/ui/window.blp:270
 msgid "Searching"
-msgstr ""
+msgstr "Cercant"
 
 #: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
 msgid "Watch Later"
-msgstr ""
+msgstr "Visualitza més tard"
 
 #: data/resources/ui/window.blp:307
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
+"Afegeix vídeos a la teva llista de \"visualitza més tard\" per mostrar-los "
+"aquí"
 
 #: data/resources/ui/window.blp:315
 msgid "Subscriptions"
-msgstr ""
+msgstr "Subscripcions"
 
 #. I don't think this will ever be shown.
 #: data/resources/ui/window.blp:351
@@ -796,7 +811,7 @@ msgstr ""
 
 #: src/gui/channel_item.rs:132 src/gui/channel_page.rs:327
 msgid "Subscribe"
-msgstr ""
+msgstr "Subscriu't-hi"
 
 #: src/gui/channel_page.rs:44
 msgid "Failed to load channel data"
@@ -896,12 +911,12 @@ msgstr ""
 #: src/gui/utility.rs:63
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Un subscriptor"
+msgstr[1] "{} subscriptors"
 
 #: src/gui/utility.rs:69
 msgid "No Subscribers"
-msgstr ""
+msgstr "Cap subscriptor"
 
 #: src/gui/utility.rs:85
 msgid "Remove video from Watch Later"
@@ -909,7 +924,7 @@ msgstr ""
 
 #: src/gui/utility.rs:87
 msgid "Add video to Watch Later"
-msgstr ""
+msgstr "Afegeix el vídeo a \"Visualitza més tard\""
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:103
@@ -963,7 +978,7 @@ msgstr ""
 
 #: src/gui/video_item.rs:245
 msgid "Remove from Watch Later"
-msgstr ""
+msgstr "Treu el vídeo de \"Visualitza més tard\""
 
 #: src/gui/video_item.rs:257 src/gui/video_item.rs:291
 msgid "Play with Internal Player"
@@ -971,11 +986,11 @@ msgstr ""
 
 #: src/gui/video_item.rs:262 src/gui/video_item.rs:296
 msgid "Play with External Player"
-msgstr ""
+msgstr "Reprodueix amb reproductor extern"
 
 #: src/gui/video_item.rs:268 src/gui/video_item.rs:302
 msgid "Copy Video URL"
-msgstr ""
+msgstr "Copia l'URL del vídeo"
 
 #: src/gui/video_item.rs:279 src/gui/video_item.rs:313
 msgid "Filter out Similar Videos"
@@ -995,7 +1010,7 @@ msgstr ""
 
 #: src/gui/video_page.rs:349
 msgid "Uploaded {}"
-msgstr ""
+msgstr "Pujat el {}"
 
 #: src/gui/video_page.rs:408 src/gui/video_page.rs:421
 #: src/gui/video_page.rs:445 src/gui/video_page.rs:450
