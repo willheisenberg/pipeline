@@ -146,5 +146,10 @@ fn build_ui(app: &gtk::Application) {
     // Create new window and present it
     let window = crate::gui::window::Window::new(app);
     init_icons(&window.display());
+
+    glib::set_prgname(Some("tubefeeder"));
+    glib::set_application_name(&gettextrs::gettext("Pipeline"));
+    window.set_icon_name(Some(APP_ID));
+
     window.present();
 }

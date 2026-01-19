@@ -1,7 +1,8 @@
 use gdk::glib::Object;
-use glib::subclass::types::ObjectSubclassIsExt;
+use glib::{object::Cast, subclass::types::ObjectSubclassIsExt};
+use gtk::prelude::WidgetExt;
 
-use crate::backend::Client;
+use crate::{backend::Client, gui::window::Window};
 
 gtk::glib::wrapper! {
     pub struct PreferencesDialog(ObjectSubclass<imp::PreferencesDialog>)
@@ -17,6 +18,10 @@ impl PreferencesDialog {
         s.imp().init_watch_button_and_switch();
         s
     }
+
+    fn window(&self) -> Window {
+        self.root().unwrap().dynamic_cast().unwrap()
+    }
 }
 
 pub mod imp {
@@ -25,14 +30,18 @@ pub mod imp {
     use std::rc::Rc;
 
     use adw::prelude::ActionRowExt;
+    use adw::prelude::AlertDialogExt;
+    use adw::prelude::AlertDialogExtManual;
     use adw::prelude::EntryRowExt;
     use adw::prelude::PreferencesRowExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
     use adw::ActionRow;
+    use adw::AlertDialog;
     use adw::ButtonRow;
     use adw::EntryRow;
     use adw::SwitchRow;
+    use gdk::gio::prelude::FileExt;
     use gdk::gio::Settings;
     use gdk::gio::SettingsBindFlags;
     use gdk::prelude::DragExt;
@@ -63,6 +72,8 @@ pub mod imp {
     use gtk::DragSource;
     use gtk::DropControllerMotion;
     use gtk::DropTarget;
+    use gtk::FileDialog;
+    use gtk::FileFilter;
     use gtk::Image;
     use gtk::InputHints;
     use gtk::ListBox;
@@ -99,6 +110,13 @@ pub mod imp {
         piped_api_urls: TemplateChild<ListBox>,
 
         #[template_child]
+        row_youtube_cookies: TemplateChild<ActionRow>,
+        #[template_child]
+        img_youtube_cookies_choose: TemplateChild<Image>,
+        #[template_child]
+        img_youtube_cookies_remove: TemplateChild<Image>,
+
+        #[template_child]
         switch_source_peertube: TemplateChild<SwitchRow>,
         #[template_child]
         entry_peertube_search_api: TemplateChild<EntryRow>,
@@ -115,6 +133,7 @@ pub mod imp {
         client: RefCell<Client>,
 
         settings: Settings,
+        yt_dlp_settings: Option<Settings>,
     }
 
     #[gtk::template_callbacks]
@@ -427,6 +446,116 @@ pub mod imp {
             }
         }
 
+        fn prompt_youtube_cookies(&self) {
+            let obj = self.obj();
+            if let Some(yt_dlp) = &self.yt_dlp_settings {
+                let confirmation_dialog = AlertDialog::builder()
+                    .body(gettextrs::gettext("If watching too many YouTube videos, YouTube can require confirmation that you are a real person. This is done by logging into your account using cookies stored in your browser. Refer to the <a href=\"https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp\">yt-dlp documentation</a> on how to obtain such a file. Note that this associates the videos you watch with your account. Furthermore, this may get your account deactivated due to not using offical YouTube applications. The developers of Pipeline are not responsible for your account being deactivated."))
+                    .body_use_markup(true)
+                    .prefer_wide_layout(true)
+                    .build();
+                confirmation_dialog.add_response(
+                    "set-cookies",
+                    &gettextrs::gettext("Accept the Risk and Continue"),
+                );
+                confirmation_dialog
+                    .set_response_appearance("set-cookies", adw::ResponseAppearance::Destructive);
+                confirmation_dialog.add_response("cancel", &gettextrs::gettext("Cancel"));
+                confirmation_dialog.set_default_response(Some("cancel"));
+
+                confirmation_dialog.choose(
+                    Some(&obj.window()),
+                    None::<&gdk::gio::Cancellable>,
+                    clone!(
+                        #[strong]
+                        obj,
+                        #[strong]
+                        yt_dlp,
+                        move |response| {
+                            if response == "set-cookies" {
+                                let plain_filter = FileFilter::new();
+                                plain_filter.add_mime_type("text/plain");
+
+                                let dialog = FileDialog::builder()
+                                    .accept_label(gettextrs::gettext("Select File"))
+                                    .title(gettextrs::gettext("Select Cookies File"))
+                                    .default_filter(&plain_filter)
+                                    .build();
+                                dialog.open(
+                                    Some(&obj.window()),
+                                    None::<&gdk::gio::Cancellable>,
+                                    clone!(
+                                        #[strong]
+                                        obj,
+                                        #[strong]
+                                        yt_dlp,
+                                        move |res| if let Ok(file) = res {
+                                            let _ = yt_dlp.set_string(
+                                                "cookies-file",
+                                                &file
+                                                    .path()
+                                                    .as_ref()
+                                                    .map(|p| p.to_string_lossy())
+                                                    .unwrap_or_default(),
+                                            );
+                                            obj.imp().youtube_cookies_changed();
+                                        }
+                                    ),
+                                );
+                            }
+                        }
+                    ),
+                );
+            }
+        }
+
+        fn init_youtube_cookies(&self) {
+            self.youtube_cookies_changed();
+
+            if let Some(yt_dlp) = &self.yt_dlp_settings {
+                let obj = self.obj();
+                self.row_youtube_cookies.connect_activated(clone!(
+                    #[strong]
+                    obj,
+                    #[strong]
+                    yt_dlp,
+                    move |_| {
+                        let current_file = yt_dlp.string("cookies-file");
+
+                        if current_file.is_empty() {
+                            obj.imp().prompt_youtube_cookies();
+                        } else {
+                            let _ = yt_dlp.set_string("cookies-file", "");
+                            obj.imp().youtube_cookies_changed();
+                        }
+                    }
+                ));
+            }
+        }
+
+        fn youtube_cookies_changed(&self) {
+            if let Some(yt_dlp) = &self.yt_dlp_settings {
+                let file = yt_dlp.string("cookies-file");
+
+                if file.is_empty() {
+                    self.img_youtube_cookies_choose.set_visible(true);
+                    self.img_youtube_cookies_remove.set_visible(false);
+                    self.row_youtube_cookies
+                        .set_activatable_widget(Some(&self.img_youtube_cookies_choose.get()));
+
+                    self.row_youtube_cookies
+                        .set_subtitle("No cookies file used");
+                } else {
+                    self.img_youtube_cookies_choose.set_visible(false);
+                    self.img_youtube_cookies_remove.set_visible(true);
+                    self.row_youtube_cookies
+                        .set_activatable_widget(Some(&self.img_youtube_cookies_remove.get()));
+
+                    self.row_youtube_cookies.set_subtitle(&file);
+                }
+            }
+        }
+
         fn piped_automatic_changed(&self) {
             let automatic = self
                 .settings
@@ -569,12 +698,18 @@ pub mod imp {
                 btn_clear_watch_history: Default::default(),
                 switch_source_youtube: Default::default(),
                 piped_api_urls: Default::default(),
+                row_youtube_cookies: Default::default(),
+                img_youtube_cookies_choose: Default::default(),
+                img_youtube_cookies_remove: Default::default(),
                 switch_source_peertube: Default::default(),
                 entry_peertube_search_api: Default::default(),
                 check_button_youtube: Default::default(),
                 check_button_piped: Default::default(),
                 client: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
+                yt_dlp_settings: clapper::global_enhancer_proxies()
+                    .and_then(|p| p.proxy_by_module("clapper_yt_dlp"))
+                    .and_then(|p| p.settings()),
             }
         }
 
@@ -595,6 +730,7 @@ pub mod imp {
             self.parent_constructed();
             self.init_settings();
             self.init_piped_preferences_urls();
+            self.init_youtube_cookies();
         }
     }
     impl WidgetImpl for PreferencesDialog {}
