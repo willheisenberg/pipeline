@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-19 13:12+0100\n"
-"PO-Revision-Date: 2026-01-19 12:10+0000\n"
+"PO-Revision-Date: 2026-01-20 13:01+0000\n"
 "Last-Translator: pacavarn <nahadster@gmail.com>\n"
 "Language-Team: Bosnian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/bs/>\n"
@@ -541,8 +541,6 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Dozvoli Pipeline-u da preuzima YouTube videozapise"
 
 #: data/resources/ui/preferences_dialog.blp:87
-#, fuzzy
-#| msgid "Fetch Information Direcly from YouTube"
 msgid "Fetch Information Directly from YouTube"
 msgstr "Preuzimanje informacija direktno sa YouTube-a"
 
@@ -886,242 +884,247 @@ msgstr "Izvezi YouTube pretplate"
 
 #: src/gui/export_dialog.rs:115
 msgid "Error exporting YouTube subscriptions"
-msgstr ""
+msgstr "Greška pri izvozu YouTube pretplata"
 
 #: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
 msgid "Successfully exported subscriptions"
-msgstr ""
+msgstr "Pretplate su uspješno izvezene"
 
 #: src/gui/export_dialog.rs:142
 msgid "Export NewPipe Subscriptions"
-msgstr ""
+msgstr "Izvoz NewPipe pretplata"
 
 #: src/gui/export_dialog.rs:157
 msgid "Error exporting NewPipe subscriptions"
-msgstr ""
+msgstr "Greška pri izvozu NewPipe pretplata"
 
 #: src/gui/filter_dialog.rs:89
 msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"Ovaj filter je onemogućen zbog vaše postavke da ne pohranjujete historiju "
+"gledanja. Omogućite postavku da biste dozvolili omogućavanje ovog filtera."
 
 #: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
 msgid "Edit Filter"
-msgstr ""
+msgstr "Uredi filter"
 
 #: src/gui/filter_dialog.rs:181
 msgid "Remove Filter"
-msgstr ""
+msgstr "Ukloni filter"
 
 #: src/gui/filter_similar_dialog.rs:35
 msgid "Save Filter"
-msgstr ""
+msgstr "Sačuvaj filter"
 
 #: src/gui/import_dialog.rs:59
 msgid "Import Pipeline Data"
-msgstr ""
+msgstr "Uvoz podataka Pipeline-a"
 
 #: src/gui/import_dialog.rs:73
 msgid "Error importing Pipeline Data"
-msgstr ""
+msgstr "Greška pri uvozu podataka Pipeline-a"
 
 #: src/gui/import_dialog.rs:78
 msgid ""
 "Successfully imported data. A restart of the application is recommended."
 msgstr ""
+"Podaci su uspješno uvezeni. Preporučuje se ponovno pokretanje aplikacije."
 
 #: src/gui/import_dialog.rs:99
 msgid "Import YouTube Subscriptions"
-msgstr ""
+msgstr "Uvoz YouTube pretplata"
 
 #: src/gui/import_dialog.rs:113
 msgid "Error importing YouTube subscriptions"
-msgstr ""
+msgstr "Greška pri uvozu YouTube pretplata"
 
 #: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
 msgid "Successfully imported subscriptions"
-msgstr ""
+msgstr "Uspješno uvezene pretplate"
 
 #: src/gui/import_dialog.rs:140
 msgid "Import NewPipe Subscriptions"
-msgstr ""
+msgstr "Uvoz pretplata NewPipe-a"
 
 #: src/gui/import_dialog.rs:154
 msgid "Error importing NewPipe subscriptions"
-msgstr ""
+msgstr "Greška pri uvozu NewPipe pretplata"
 
 #: src/gui/preferences_dialog.rs:362
 msgid "Automatically Manage Piped Instances"
-msgstr ""
+msgstr "Automatsko upravljanje Pipe primjerima"
 
 #: src/gui/preferences_dialog.rs:384
 msgid "New Piped API"
-msgstr ""
+msgstr "Novi API za Pipe"
 
 #: src/gui/utility.rs:63
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Jedan pretplatnik"
+msgstr[1] "{} Pretplatnika"
+msgstr[2] "{} Pretplatnika"
 
 #: src/gui/utility.rs:69
 msgid "No Subscribers"
-msgstr ""
+msgstr "Nema pretplatnika"
 
 #: src/gui/utility.rs:85
 msgid "Remove video from Watch Later"
-msgstr ""
+msgstr "Ukloni video iz liste Gledaj kasnije"
 
 #: src/gui/utility.rs:87
 msgid "Add video to Watch Later"
-msgstr ""
+msgstr "Dodaj video na listu Gledaj kasnije"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:103
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr ""
+msgstr "{}B"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:107
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr ""
+msgstr "{}M"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:111
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr ""
+msgstr "{}H/T"
 
 #: src/gui/utility.rs:129
 msgid "{title} uploaded by {channel} on {date}"
-msgstr ""
+msgstr "{title} je postavio {channel} dana {date}"
 
 #. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
 #: src/gui/utility.rs:137
 msgid "{name} with {subscribers} subscribers"
-msgstr ""
+msgstr "{name} sa {subscribers} pretplatnika"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:159
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:161
 msgid "Tomorrow"
-msgstr ""
+msgstr "Sutra"
 
 #: src/gui/utility.rs:163
 msgid "Yesterday"
-msgstr ""
+msgstr "Jučer"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:166
 msgid "%a, %d. %B"
-msgstr ""
+msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:169
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%Y-%m-%d"
 
 #: src/gui/video_item.rs:245
 msgid "Remove from Watch Later"
-msgstr ""
+msgstr "Ukloni iz rubrike Gledaj kasnije"
 
 #: src/gui/video_item.rs:257 src/gui/video_item.rs:291
 msgid "Play with Internal Player"
-msgstr ""
+msgstr "Reprodukuj s internim čitačem"
 
 #: src/gui/video_item.rs:262 src/gui/video_item.rs:296
 msgid "Play with External Player"
-msgstr ""
+msgstr "Reprodukuj s vanjskim čitačem"
 
 #: src/gui/video_item.rs:268 src/gui/video_item.rs:302
 msgid "Copy Video URL"
-msgstr ""
+msgstr "Kopiraj URL videa"
 
 #: src/gui/video_item.rs:279 src/gui/video_item.rs:313
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Filtriraj slične videozapise"
 
 #: src/gui/video_page.rs:125
 msgid "Failed to spawn video player"
-msgstr ""
+msgstr "Pokretanje video čitača nije uspjelo"
 
 #: src/gui/video_page.rs:297
 msgid "Failed to populate video information"
-msgstr ""
+msgstr "Popunjavanje informacija o videu nije uspjelo"
 
 #: src/gui/video_page.rs:308
 msgid "Failed to fetch channel information"
-msgstr ""
+msgstr "Nije uspjelo dohvatiti informacije o kanalu"
 
 #: src/gui/video_page.rs:349
 msgid "Uploaded {}"
-msgstr ""
+msgstr "Otpremljeno {}"
 
 #: src/gui/video_page.rs:408 src/gui/video_page.rs:421
 #: src/gui/video_page.rs:445 src/gui/video_page.rs:450
 msgid "10 Seconds"
-msgstr ""
+msgstr "10 Sekundi"
 
 #: src/gui/window.rs:163
 msgid "One Error"
 msgid_plural "{} Errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Jedna greška"
+msgstr[1] "{} Greške"
+msgstr[2] "{} Grešaka"
 
 #: src/gui/window.rs:459
 msgid "Switched to video page {}"
-msgstr ""
+msgstr "Prebačeno na stranicu s videom {}"
 
 #: src/gui/window.rs:568
 msgid "Switched to channel page {}"
-msgstr ""
+msgstr "Prebačeno na stranicu kanala {}"
 
 #: src/gui/window.rs:660
 msgid "Unsubscribed from {channel}"
-msgstr ""
+msgstr "Odjavljen/a sa kanala {channel}"
 
 #: src/gui/window.rs:665
 msgid "Undo"
-msgstr ""
+msgstr "Poništi"
 
 #: src/gui/window.rs:759 src/gui/window.rs:795
 msgid "Switched to page {}"
-msgstr ""
+msgstr "Prebačeno na stranicu {}"
 
 #: src/gui/window.rs:807
 msgid "Copied URL"
-msgstr ""
+msgstr "Kopirani URL"
 
 #: src/gui/window.rs:827
 msgid "Started Download"
-msgstr ""
+msgstr "Preuzimanje je započeto"
 
 #: src/gui/window.rs:839
 msgid "Failed to spawn video downloader"
-msgstr ""
+msgstr "Pokretanje programa za preuzimanje videa nije uspjelo"
 
 #: src/gui/window.rs:844
 msgid "Finished Download"
-msgstr ""
+msgstr "Preuzimanje završeno"
 
 #: src/gui/window.rs:1244
 msgid "Failed to set up application"
-msgstr ""
+msgstr "Postavljanje aplikacije nije uspjelo"
 
 #: src/gui/window.rs:1269
 msgid "More Information"
-msgstr ""
+msgstr "Više informacija"
 
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "Pipeline se nekada zvao Tubefeeder."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -1129,36 +1132,38 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
+"Pipeline je napravljen za mobilne Linux uređaje poput PinePhone-a. To što "
+"radi na desktop računarima je samo srećna nuspojava."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
-msgstr ""
+msgstr "Prvo ažuriranje Pipeline-a je bilo prije {} dana."
 
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
-msgstr ""
+msgstr "Koristite potvrđeni broj {} Pipeline-a."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "Koristite verziju broj {} Pipeline-a."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "Pipeline je izgrađen od {} linija Rust koda."
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
+msgstr "Pipeline je izgrađen od {} linija Blueprint UI markup-a."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
-msgstr ""
+msgstr "Ovdje se može prikazati {} različitih uvodnih tekstova."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -1167,6 +1172,8 @@ msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
+"Očekuje se da ćete morati ponovo učitati {} puta da biste barem jednom "
+"vidjeli sve uvodne tekstove."
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
@@ -1174,6 +1181,8 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
+"Pipeline je preveden na {languages} različitih jezika od strane "
+"{translators} prevodilaca"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
@@ -1181,6 +1190,8 @@ msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
+"Možete pomoći u prevođenju Pipeline-a koristeći <a href=\"https://"
+"hosted.weblate.org/engage/schmiddi-on-mobile/\">Weblate</a>."
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
@@ -1188,6 +1199,8 @@ msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
+"Izvorni kod Pipeline-a se nalazi na <a href=\"https://gitlab.com/schmiddi-on-"
+"mobile/pipeline\">GitLabu</a>."
 
 #: src/splashes.rs:101
 #, c-format
@@ -1196,6 +1209,8 @@ msgid ""
 "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
 "room</a> where you can come and talk with us."
 msgstr ""
+"Imamo <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix sobu</"
+"a> gdje možete doći i razgovarati s nama."
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
@@ -1203,6 +1218,8 @@ msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
+"Pipeline ima <a href=\"https://mobile.schmidhuberj.de/pipeline\">web "
+"stranicu</a>."
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
@@ -1210,6 +1227,8 @@ msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/"
 "de.schmidhuberj.tubefeeder\">Flathub</a>."
 msgstr ""
+"Pipeline možete nabaviti na <a href=\"https://flathub.org/apps/"
+"de.schmidhuberj.tubefeeder\">Flathubu</a>."
 
 #: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
@@ -1217,6 +1236,8 @@ msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
+"Kao video čitač koristimo <a href=\"https://github.com/Rafostar/clapper\">"
+"Clapper</a>."
 
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
@@ -1224,6 +1245,9 @@ msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
+"Koristimo <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
+"i <a href=\"https://piped.video/\">Piped</a> za dobijanje podataka sa "
+"YouTubea."
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
@@ -1232,6 +1256,9 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
+"Tvorac Pipeline-a je također izgradio i druge aplikacije, kao što su <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> i <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -1241,6 +1268,10 @@ msgid ""
 "docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it "
 "available for everyone."
 msgstr ""
+"Što više javnih Piped primjeraka postoji, Pipeline će brže moći preuzeti "
+"vaše pretplate s Piped-a. Stoga razmislite o <a href=\"https://"
+"docs.piped.video/docs/self-hosting/\">hostovanju Piped-a</a> i njegovom "
+"omogućavanju svima."
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -1248,6 +1279,8 @@ msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
+"Nijedna životinja nije povrijeđena tokom pravljenja ove aplikacije. Ali "
+"dvije mačke su mažene."
 
 #: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
@@ -1255,6 +1288,8 @@ msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
 msgstr ""
+"Dodajte videozapise na listu za gledaj-kasnije otvaranjem njihovog "
+"kontekstnog menija ili direktno tokom gledanja videozapisa."
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
@@ -1262,6 +1297,8 @@ msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
+"Vidite nešto što vam se ne sviđa? Možete sakriti videozapise iz svog "
+"napajanja na osnovu naslova i osobe koja ih je postavila."
 
 #: src/splashes.rs:156
 msgctxt "Displayed as a splash text"
@@ -1269,12 +1306,16 @@ msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
+"Možete sakriti videozapise koje ste već gledali. Omogućite to upravljanjem "
+"filterima."
 
 #: src/splashes.rs:162
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
+"Filtere u napajanju možete brzo uključiti i isključiti iz dijaloga za "
+"filtere."
 
 #: src/splashes.rs:168
 msgctxt "Displayed as a splash text"
@@ -1282,6 +1323,8 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
+"Želite li zadržati svoje pretplate s YouTubea ili NewPipea? Možete ih uvesti "
+"u Pipeline."
 
 #: src/splashes.rs:174
 msgctxt "Displayed as a splash text"
@@ -1290,6 +1333,9 @@ msgid ""
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
 msgstr ""
+"Želite li koristiti vlastiti video čitač umjesto ugrađenog? Možete "
+"upravljati eksternim video čitačem u postavkama i reći Pipeline-u da ga "
+"koristi po zadanim postavkama."
 
 #: src/splashes.rs:180
 msgctxt "Displayed as a splash text"
@@ -1297,6 +1343,8 @@ msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
+"Želite sačuvati video koji ste pogledali? Možete ga direktno preuzeti sa "
+"stranice videa."
 
 #: src/splashes.rs:186
 msgctxt "Displayed as a splash text"
@@ -1304,6 +1352,8 @@ msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
+"Želite li podijeliti video? Možete kopirati njegov URL u međuspremnik "
+"direktno sa stranice videa."
 
 #: src/splashes.rs:192
 msgctxt "Displayed as a splash text"
@@ -1311,12 +1361,14 @@ msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
+"Da li držite vlastiti Piped primjerak? Možete reći Pipeline-u da je koristi "
+"u postavkama."
 
 #: src/splashes.rs:199
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
-msgstr ""
+msgstr "Ne zanimaju vas te uvodne poruke? Možete ih onemogućiti u postavkama."
 
 #: src/splashes.rs:205
 msgctxt "Displayed as a splash text"
@@ -1324,6 +1376,8 @@ msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
+"Više vam se ne sviđa YouTube? Pipeline također radi sa <a href=\"https://"
+"joinpeertube.org\">PeerTubeom</a>."
 
 #: src/splashes.rs:211
 msgctxt "Displayed as a splash text"
@@ -1331,6 +1385,8 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
+"Tražite nešto? Pipeline vam može pomoći u tome i pretraživati kanale i "
+"videozapise na YouTubeu i Peertubeu."
 
 #: src/splashes.rs:226
 #, c-format
@@ -1339,19 +1395,21 @@ msgid ""
 "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
+"Imate li ideja za daljnji splash tekst? Recite nam na <a href=\"https://"
+"matrix.to/#/%23pipelineapp:matrix.org\">Matrixu</a>."
 
 #: src/splashes.rs:232
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
-msgstr ""
+msgstr "Prilično sam siguran da će {year} biti godina Linux desktop računara."
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:238
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
-msgstr ""
+msgstr "Usput, mogu se koristiti na Archu."
 
 #: src/splashes.rs:289
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
-msgstr ""
+msgstr "Također probajte {}!"
