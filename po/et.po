@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-19 13:12+0100\n"
-"PO-Revision-Date: 2025-11-21 20:51+0000\n"
+"PO-Revision-Date: 2026-01-20 13:01+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -538,8 +538,6 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Luba Pipeline'il laadida YouTube'ist videoid"
 
 #: data/resources/ui/preferences_dialog.blp:87
-#, fuzzy
-#| msgid "Fetch Information Direcly from YouTube"
 msgid "Fetch Information Directly from YouTube"
 msgstr "Laadi teavet otse YouTube'ist"
 
