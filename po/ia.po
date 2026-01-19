@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-20 14:25+0100\n"
+"POT-Creation-Date: 2026-01-19 13:12+0100\n"
 "PO-Revision-Date: 2025-08-05 23:02+0000\n"
 "Last-Translator: \"Emilio S.\" <emism.translations@gmail.com>\n"
 "Language-Team: Interlingua <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -508,8 +508,10 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:87
-msgid "Fetch Information Direcly from YouTube"
-msgstr ""
+#, fuzzy
+#| msgid "Import from YouTube"
+msgid "Fetch Information Directly from YouTube"
+msgstr "Importar ab YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
 #: src/gui/preferences_dialog.rs:363

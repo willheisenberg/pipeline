@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-20 14:25+0100\n"
+"POT-Creation-Date: 2026-01-19 13:12+0100\n"
 "PO-Revision-Date: 2026-01-17 14:12+0000\n"
 "Last-Translator: Дмитрий <silaevd661@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -536,8 +536,10 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Дайте Pipeline загрузить видео из YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:87
-msgid "Fetch Information Direcly from YouTube"
-msgstr ""
+#, fuzzy
+#| msgid "Import from YouTube"
+msgid "Fetch Information Directly from YouTube"
+msgstr "Импорт из YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
 #: src/gui/preferences_dialog.rs:363
