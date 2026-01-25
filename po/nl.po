@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-19 13:12+0100\n"
-"PO-Revision-Date: 2025-08-11 14:02+0000\n"
-"Last-Translator: Philip Goto <philip.goto@gmail.com>\n"
+"PO-Revision-Date: 2026-01-25 23:33+0000\n"
+"Last-Translator: MiloBeenhakker <milo@beenhakker.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
 "Language: nl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -142,7 +142,7 @@ msgstr "Te gebruiken downloader"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "Let Pipeline fetch videos from YouTube"
-msgstr ""
+msgstr "Laat Pipeline video's ophalen van YouTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
@@ -150,7 +150,7 @@ msgstr "Piped-API-URL"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Automatisch beheer van Piped-instanties."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
@@ -161,10 +161,13 @@ msgid ""
 "How to query data from YouTube; can be either \"always-directly\" or "
 "\"always-piped\" (with potential future values reserved for in the future)."
 msgstr ""
+"Hoe data van YouTube op te vragen; dit kan \"altijd direct\" of \"altijd via "
+"een pipe\" (waarbij potentiële toekomstige waarden worden gereserveerd voor "
+"later gebruik)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "Laat Pipeline video's ophalen van PeerTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:52
 msgid "The peertube api used for searches"
@@ -180,11 +183,11 @@ msgstr "Korte video's verwĳderen"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Verwijder video's waarvoor betaald moet worden."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Verwijder video's die al bekeken zijn."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Whether the filter is enabled."
@@ -192,7 +195,7 @@ msgstr "Of de filter is geactiveerd."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Of de applicatie de kijkgeschiedenis van video's bijhoudt."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "The type of platform for which the last subscription was added."
@@ -200,7 +203,7 @@ msgstr "Het type platform waarvoor het laatste abonnement is toegevoegd"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Of er moet worden herladen bij het opstarten van de applicatie."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:88
 msgid "Whether to play with the external player by default."
@@ -210,15 +213,15 @@ msgstr "Of de video automatisch af te spelen met de externe video speler."
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Whether to show the splash text when reloading the feed."
 msgstr ""
+"Of de \"Splashteksten\" moet worden weergegeven bij het herladen van de feed."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:97
-#, fuzzy
 msgid "Whether the setup window was already shown."
-msgstr "Of de filter is geactiveerd."
+msgstr "Of het installatie venster al werd weergegeven."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether cairo should be used for rendering."
-msgstr ""
+msgstr "Of cairo moet worden gebruikt voor rendering."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:107
 msgid "Stores last volume value to apply on startup"
@@ -229,19 +232,19 @@ msgid "Stores last speed value to apply on startup"
 msgstr "De laatste afspeelsnelheid opslaan om toe te passen bij het opstarten"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:116
-#, fuzzy
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
-msgstr "De laatste afspeelsnelheid opslaan om toe te passen bij het opstarten"
+msgstr ""
+"Slaat de initiële adaptieve streamingbitrate op die bij het opstarten moet "
+"worden toegepast"
 
 #: data/resources/ui/bottom_bar.blp:118
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "Sluit de onderste balk"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
-#, fuzzy
 msgid "Show Sidebar"
-msgstr "Zĳbalk"
+msgstr "Zijbalk weergeven"
 
 #: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
 msgid "Reload"
@@ -287,9 +290,8 @@ msgstr "Voorkeuren"
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
 #: data/resources/ui/window.blp:422 src/gui/window.rs:1268
-#, fuzzy
 msgid "Privacy Notice"
-msgstr "Privacy"
+msgstr "Privacyverklaring"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
 #: data/resources/ui/window.blp:427
@@ -314,11 +316,12 @@ msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance."
 msgstr ""
+"Exporteer alle gegevens die in Pipeline zijn opgeslagen, om een back-up van "
+"de gegevens te maken of deze in een andere Pipeline-instantie te importeren."
 
 #: data/resources/ui/export_dialog.blp:46
-#, fuzzy
 msgid "Export to Pipeline"
-msgstr "Over Pipeline"
+msgstr "Exporteren naar Pipeline"
 
 #: data/resources/ui/export_dialog.blp:68
 msgid ""
@@ -326,76 +329,74 @@ msgid ""
 "can be used in other applications. This only exports YouTube subscriptions "
 "and not subscriptions from any other platform."
 msgstr ""
+"Exporteer als een YouTube CSV-bestand. Hoewel YouTube zelf het bestand niet "
+"kan importeren, kan het wel in andere applicaties worden gebruikt. Deze "
+"export betreft alleen YouTube-abonnementen en geen abonnementen van andere "
+"platforms."
 
 #: data/resources/ui/export_dialog.blp:81
 msgid "Export to YouTube"
-msgstr ""
+msgstr "Exporteer naar YouTube"
 
 #: data/resources/ui/export_dialog.blp:103
 msgid ""
 "This will produce a JSON file which you can import into NewPipe in the "
 "subscriptions tab. This will only export your subscriptions."
 msgstr ""
+"Dit genereert een JSON-bestand dat je in NewPipe kunt importeren via het "
+"tabblad 'Abonnementen'. Hiermee worden alleen je abonnementen geëxporteerd."
 
 #: data/resources/ui/export_dialog.blp:115
 msgid "Export to NewPipe"
-msgstr ""
+msgstr "Exporteren naar NewPipe"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
 msgstr "Filters beheren"
 
 #: data/resources/ui/filter_dialog.blp:19
-#, fuzzy
 msgid "Use Filters"
-msgstr "Filters"
+msgstr "Gebruik Filters"
 
 #: data/resources/ui/filter_dialog.blp:20
-#, fuzzy
 msgid "Hide videos from the feed"
-msgstr "Verberg video's van vandaag"
+msgstr "Verberg video's in de feed"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
 msgstr "Algemene filters"
 
 #: data/resources/ui/filter_dialog.blp:30
-#, fuzzy
 msgid "Hide Watched Videos"
-msgstr "Korte video's verbergen"
+msgstr "Verberg bekeken video's"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Verberg video's die vandaag zijn uitgekomen"
+msgstr "Verberg video's die je al hebt bekeken uit de feed"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Korte video's verbergen"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Verstop alle video's korter dan één minuut."
+msgstr "Verberg video's korter dan één minuut uit de feed"
 
 #: data/resources/ui/filter_dialog.blp:40
-#, fuzzy
 msgid "Hide Payed Videos"
-msgstr "Korte video's verbergen"
+msgstr "Verberg betaalde video's"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Verberg video's die vandaag zijn uitgekomen"
+msgstr "Verberg video's waarvoor betaald moet worden uit de feed"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Verberg video's van vandaag"
 
 #: data/resources/ui/filter_dialog.blp:46
-#, fuzzy
 msgid "Hide videos that came out today from the feed"
-msgstr "Verberg video's die vandaag zijn uitgekomen"
+msgstr "Verberg video's die vandaag zijn uitgekomen uit de feed"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
@@ -409,6 +410,10 @@ msgid ""
 "You can create custom filters either here or prepopulate the information "
 "from a video's context menu"
 msgstr ""
+"Verberg video's van een kanaal waarvan de titel een bepaald woord of een "
+"bepaalde zin bevat\n"
+"Je kunt hier aangepaste filters maken of deze informatie automatisch laten "
+"invullen via het contextmenu van een video"
 
 #: data/resources/ui/filter_dialog.blp:69
 #: data/resources/ui/filter_similar_dialog.blp:5
@@ -417,18 +422,16 @@ msgid "Add Filter"
 msgstr "Filter toevoegen"
 
 #: data/resources/ui/filter_similar_dialog.blp:6
-#, fuzzy
 msgid ""
 "Hide videos from the feed if they contain a specific phrase in their titles "
 "and were uploaded by a specific channel"
 msgstr ""
-"Filter video's uit die een bepaalde titel bevatten en zijn geüpload door een "
-"bepaalde kanaalnaam"
+"Verberg video's uit de feed als ze een specifieke zin in hun titel bevatten "
+"en door een specifiek kanaal zijn geüpload"
 
 #: data/resources/ui/filter_similar_dialog.blp:15
-#, fuzzy
 msgid "Phrase to Filter"
-msgstr "Aangepaste filters"
+msgstr "Zin om te filteren"
 
 #: data/resources/ui/filter_similar_dialog.blp:19
 msgid "Channel"
@@ -444,11 +447,14 @@ msgid ""
 "data Pipeline currently stores.</b> A restart after importing the data is "
 "recommended."
 msgstr ""
+"Importeer gegevens uit een eerdere Pipeline-data-export. <b>Hierdoor worden "
+"alle huidige opgelagen gegevens van Pipeline overschreven.</b> Het wordt "
+"aanbevolen om de applicatie na het importeren van de gegevens opnieuw op te "
+"starten."
 
 #: data/resources/ui/import_dialog.blp:46
-#, fuzzy
 msgid "Import from Pipeline"
-msgstr "Over Pipeline"
+msgstr "Importeer uit Pipeline"
 
 #: data/resources/ui/import_dialog.blp:68
 msgid ""
@@ -460,7 +466,7 @@ msgstr ""
 
 #: data/resources/ui/import_dialog.blp:81
 msgid "Import from YouTube"
-msgstr ""
+msgstr "Importeer uit YouTube"
 
 #: data/resources/ui/import_dialog.blp:103
 msgid ""
@@ -468,10 +474,13 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline."
 msgstr ""
+"Om abonnementen vanuit NewPipe te importeren, moet je jouw abonnementen "
+"exporteren naar een JSON-bestand. Selecteer vervolgens het gedownloade "
+"bestand om het in Pipeline te importeren."
 
 #: data/resources/ui/import_dialog.blp:115
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Importeer vanuit NewPipe"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -486,24 +495,24 @@ msgstr "Herlaad tijdens het opstarten"
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:18
 msgid "Show Splash Text"
-msgstr ""
+msgstr "Toon splashtekst"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:20
 msgid "A random splash text is shown when reloading the feed."
-msgstr ""
+msgstr "Bij het herladen van de feed wordt een willekeurige tekst weergegeven."
 
 #: data/resources/ui/preferences_dialog.blp:24
 msgid "Keep Watch History"
-msgstr ""
+msgstr "Bewaar de Gezien Geschiedenis"
 
 #: data/resources/ui/preferences_dialog.blp:39
 msgid "External Programs"
-msgstr "Externe apps"
+msgstr "Externe programma's"
 
 #: data/resources/ui/preferences_dialog.blp:42
 msgid "Play with External Player by Default"
-msgstr "Automatisch met externe speler afspelen"
+msgstr "Automatisch in de externe speler afspelen"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Player"
@@ -514,34 +523,31 @@ msgid "External Video Downloader"
 msgstr "Externe video-downloader"
 
 #: data/resources/ui/preferences_dialog.blp:61
-#, fuzzy
 msgid "YouTube Preferences"
-msgstr "PeerTube-voorkeuren"
+msgstr "YouTube voorkeuren"
 
 #: data/resources/ui/preferences_dialog.blp:71
-#, fuzzy
 msgid "Enable YouTube"
-msgstr "YouTube"
+msgstr "YouTube inschakelen"
 
 #: data/resources/ui/preferences_dialog.blp:72
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr ""
+msgstr "Sta Pipeline toe om YouTube-video's op te halen"
 
 #: data/resources/ui/preferences_dialog.blp:87
 msgid "Fetch Information Directly from YouTube"
-msgstr ""
+msgstr "Haal informatie rechtstreeks van YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
 #: src/gui/preferences_dialog.rs:363
 msgid "Recommended"
-msgstr ""
+msgstr "Aanbevolen"
 
 #: data/resources/ui/preferences_dialog.blp:96
 msgid "Fetch Information Using Piped"
-msgstr ""
+msgstr "Informatie ophalen met behulp van Pipe"
 
 #: data/resources/ui/preferences_dialog.blp:110
-#, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -550,32 +556,33 @@ msgid ""
 "APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/"
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
-"De Piped instanties die Pipeline zal gebruiken om YouTube-video's op te "
-"halen. De eerste instantie zal primair worden gebruikt, terwijl de andere "
-"instanties reserve zijn voor het geval dat de vorige instanties allemaal "
-"faalden. Voor een volledige lijst van openbare API's, zie de <a "
-"href=\"https://github.com/TeamPiped/Piped/wiki/Instances\"> Instances "
-"pagina</a>."
+"Geef de lijst met te gebruiken instanties op. Pipeline kan deze lijst "
+"automatisch bijhouden en vernieuwt deze bij elke opstart. Je kan deze lijst "
+"naar eigen inzicht aanpassen als je jouw eigen Piped-instanties wilt "
+"gebruiken. De verzoeken worden verdeeld over alle vermelde instanties. Voor "
+"een volledige lijst met openbare API's, zie de <a href=\"https://github.com/"
+"TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">"
+"Instantiespagina</a>."
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "Peertube Preferences"
-msgstr "PeerTube-voorkeuren"
+msgstr "PeerTube voorkeuren"
 
 #: data/resources/ui/preferences_dialog.blp:133
 msgid "Enable Peertube"
-msgstr ""
+msgstr "Peertube aanzetten"
 
 #: data/resources/ui/preferences_dialog.blp:134
 msgid "Allow Pipeline to fetch Peertube videos"
-msgstr ""
+msgstr "Sta Pipeline toe om Peertube video's op te halen"
 
 #: data/resources/ui/preferences_dialog.blp:138
 msgid "Search Instance"
-msgstr "Instantie doorzoeken"
+msgstr "Voorbeeld doorzoeken"
 
 #: data/resources/ui/preferences_dialog.blp:148
 msgid "Performance"
-msgstr "Prestaties"
+msgstr "Prestatie"
 
 #: data/resources/ui/preferences_dialog.blp:149
 msgid ""
@@ -585,18 +592,24 @@ msgid ""
 "to switch to software rendering. Changing these settings require a restart "
 "of Pipeline."
 msgstr ""
+"Als Pipeline slecht presteert op uw apparaat, kunt u enkele van deze "
+"instellingen wijzigen. Over het algemeen wordt aangeraden de "
+"standaardinstellingen te behouden. Voor oudere apparaten die GLES 3.0 niet "
+"ondersteunen, zoals de PinePhone, kunt u overschakelen naar softwarematige "
+"rendering. Het wijzigen van deze instellingen vereist een herstart van "
+"Pipeline."
 
 #: data/resources/ui/preferences_dialog.blp:152
 msgid "Software Rendering"
-msgstr ""
+msgstr "Software weergave"
 
 #: data/resources/ui/preferences_dialog.blp:153
 msgid "Using the Cairo renderer"
-msgstr ""
+msgstr "De Cairo-renderer gebruiken"
 
 #: data/resources/ui/privacy_notice.blp:30
 msgid "Dismiss"
-msgstr ""
+msgstr "Afwijzen"
 
 #: data/resources/ui/privacy_notice.blp:46
 msgid ""
@@ -604,22 +617,26 @@ msgid ""
 "playing videos. Pipeline can be configured to use Piped for retrieving "
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
+"Pipeline maakt rechtstreeks verbinding met YouTube en PeerTube voor het "
+"ophalen van gegevens en het afspelen van video's. Pipeline kan worden "
+"geconfigureerd om Piped te gebruiken voor het ophalen van YouTube-gegevens, "
+"maar de video's worden nog steeds via YouTube afgespeeld"
 
 #: data/resources/ui/shortcuts.blp:12
 msgid "Go Back"
-msgstr "Terug"
+msgstr "Ga terug"
 
 #: data/resources/ui/shortcuts.blp:17
 msgid "Quit"
-msgstr "Afsluiten"
+msgstr "Verlaten"
 
 #: data/resources/ui/shortcuts.blp:22
 msgid "Show Shortcuts"
-msgstr "Snel­toetsen tonen"
+msgstr "Snelkoppelingen weergeven"
 
 #: data/resources/ui/shortcuts.blp:27
 msgid "Show Preferences"
-msgstr "Voorkeuren tonen"
+msgstr "Voorkeuren weergeven"
 
 #: data/resources/ui/shortcuts.blp:32
 msgid "Open Menu"
@@ -631,7 +648,7 @@ msgstr "Pagina's"
 
 #: data/resources/ui/shortcuts.blp:41
 msgid "Switch to Feed Page"
-msgstr ""
+msgstr "Overschakel naar de feed pagina"
 
 #: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
 #: data/resources/ui/window.blp:281
@@ -640,32 +657,31 @@ msgstr "Zoeken"
 
 #: data/resources/ui/shortcuts.blp:51
 msgid "Switch to Watch-Later Page"
-msgstr ""
+msgstr "Schakel naar Later-bekijken pagina"
 
 #: data/resources/ui/shortcuts.blp:56
-#, fuzzy
 msgid "Switch to Subscriptions Page"
-msgstr "U heeft geen abonnementen"
+msgstr "Ga naar de abonnementspagina"
 
 #: data/resources/ui/shortcuts.blp:61
 msgid "Playback"
-msgstr ""
+msgstr "Afspelen"
 
 #: data/resources/ui/shortcuts.blp:65
 msgid "Play or Pause the Video"
-msgstr ""
+msgstr "De video afspelen of pauzeren"
 
 #: data/resources/ui/shortcuts.blp:66
 msgid "Only when the video page is in focus"
-msgstr ""
+msgstr "Alleen wanneer de videopagina is geselecteerd"
 
 #: data/resources/ui/shortcuts.blp:71
 msgid "Increase Speed"
-msgstr "Snelheid verhogen"
+msgstr "Verhoog de snelheid"
 
 #: data/resources/ui/shortcuts.blp:76
 msgid "Decrease Speed"
-msgstr "Snelheid verlagen"
+msgstr "Verlaag de snelheid"
 
 #: data/resources/ui/shortcuts.blp:81
 msgid "Increase Volume"
@@ -677,71 +693,66 @@ msgstr "Volume verlagen"
 
 #: data/resources/ui/shortcuts.blp:91
 msgid "Seek Backward"
-msgstr ""
+msgstr "Zoek achterwaarts"
 
 #: data/resources/ui/shortcuts.blp:92
 msgid "Or double tap (left side)"
-msgstr ""
+msgstr "Of dubbelklikken (linkerzijde)"
 
 #: data/resources/ui/shortcuts.blp:97
 msgid "Seek Forward"
-msgstr ""
+msgstr "Zoek voorwaards"
 
 #: data/resources/ui/shortcuts.blp:98
 msgid "Or double tap (right side)"
-msgstr ""
+msgstr "Of dubbelklikken (rechterkant)"
 
 #: data/resources/ui/shortcuts.blp:103
 msgid "Seek to Percentage"
-msgstr ""
+msgstr "Zoek naar percentage"
 
 #: data/resources/ui/shortcuts.blp:108
-#, fuzzy
 msgid "Toggle Mute"
-msgstr "Filters omschakelen"
+msgstr "Dempen in-/uitschakelen"
 
 #: data/resources/ui/shortcuts.blp:113
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Filters omschakelen"
+msgstr "Volledig scherm in-/uitschakelen"
 
 #: data/resources/ui/shortcuts.blp:118
 msgid "Application"
-msgstr "App"
+msgstr "Applicatie"
 
 #: data/resources/ui/shortcuts.blp:122
-#, fuzzy
 msgid "Bookmark Video or Subscribe to Channel"
-msgstr "Abonneer op kanalen"
+msgstr "Voeg de video toe aan je favorieten of abonneer je op het kanaal"
 
 #: data/resources/ui/shortcuts.blp:127
 msgid "Reload Video Feed or Channel Page"
-msgstr ""
+msgstr "Vernieuw de video feed of kanaalpagina"
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:127
 #: src/gui/channel_page.rs:324
 msgid "Unsubscribe"
-msgstr "Deabonneren"
+msgstr "Uitschrijven"
 
 #: data/resources/ui/video_item.blp:174
-#, fuzzy
 msgid "More Actions"
-msgstr "Meer informatie"
+msgstr "Meer acties"
 
 #: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
-msgstr ""
+msgstr "Video wordt extern afgespeeld"
 
 #: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:273
 #: src/gui/video_item.rs:307
 msgid "Download"
-msgstr "Downloaden"
+msgstr "Download"
 
 #: data/resources/ui/video_page.blp:347
-#, fuzzy
 msgid "Copy Video Link"
-msgstr "Er zijn geen video's gevonden"
+msgstr "Kopieer de video link"
 
 #: data/resources/ui/window.blp:138
 msgid "Filters"
@@ -752,14 +763,12 @@ msgid "Feed"
 msgstr "Feed"
 
 #: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
-#, fuzzy
 msgid "No Subscriptions Yet"
-msgstr "U heeft geen abonnementen"
+msgstr "Nog geen abonnementen beschikbaar"
 
 #: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
-#, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
-msgstr "Abonneer op kanalen"
+msgstr "Abonneer je op kanalen of importeer je abonnementen"
 
 #: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
 #, fuzzy
@@ -772,16 +781,15 @@ msgstr "Geen video's"
 
 #: data/resources/ui/window.blp:224
 msgid "Try Reloading"
-msgstr "Probeer te herladen"
+msgstr "Probeer opnieuw te laden"
 
 #: data/resources/ui/window.blp:247
-#, fuzzy
 msgid "Explore videos and creators"
-msgstr "Volg video­makers"
+msgstr "Ontdek video's en makers"
 
 #: data/resources/ui/window.blp:270
 msgid "Searching"
-msgstr "Aan het zoeken"
+msgstr "Zoeken"
 
 #: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
 msgid "Watch Later"
@@ -789,7 +797,7 @@ msgstr "Later bekijken"
 
 #: data/resources/ui/window.blp:307
 msgid "Add videos to your watch later list to display them here"
-msgstr ""
+msgstr "Voeg video's toe aan je 'later bekijken'-lijst om ze hier weer te geven"
 
 #: data/resources/ui/window.blp:315
 msgid "Subscriptions"
@@ -801,9 +809,8 @@ msgid "Sidebar"
 msgstr "Zĳbalk"
 
 #: data/resources/ui/window.blp:359
-#, fuzzy
 msgid "Hide Sidebar"
-msgstr "Zĳbalk"
+msgstr "Verberg de zĳbalk"
 
 #: data/resources/ui/window.blp:397
 msgid "Show"
@@ -814,9 +821,8 @@ msgid "Unknown Channel"
 msgstr "Onbekend kanaal"
 
 #: src/backend/search_stream.rs:100
-#, fuzzy
 msgid "Error searching one platform"
-msgstr "Eén abonnement kan niet worden verwerkt"
+msgstr "Fout bij het zoeken op één platform"
 
 #: src/backend/video_fetcher_stream.rs:144
 #, fuzzy
@@ -826,23 +832,21 @@ msgstr[0] "Eén abonnement kan niet worden verwerkt"
 msgstr[1] "{} abonnementen kunnen niet worden verwerkt"
 
 #: src/gui/bottom_bar.rs:94
-#, fuzzy
 msgid "Pause Video"
-msgstr "Korte video's verbergen"
+msgstr "Video pauzeren"
 
 #: src/gui/bottom_bar.rs:95
 msgid "Resume Video"
-msgstr ""
+msgstr "Video hervatten"
 
 #: src/gui/bottom_bar.rs:96
 msgid "Video is Buffering"
-msgstr ""
+msgstr "Video wordt gebufferd"
 
 #. Should never happen
 #: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
-#, fuzzy
 msgid "Video is Stopped"
-msgstr "Video­titel"
+msgstr "Video is gestopt"
 
 #: src/gui/bottom_bar.rs:114
 #, fuzzy
@@ -854,168 +858,148 @@ msgid "Subscribe"
 msgstr "Abonneren"
 
 #: src/gui/channel_page.rs:44
-#, fuzzy
 msgid "Failed to load channel data"
-msgstr "Video downloaden mislukt"
+msgstr "Het laden van de kanaalgegevens is mislukt"
 
 #: src/gui/export_dialog.rs:59
-#, fuzzy
 msgid "Export Pipeline"
-msgstr "Over Pipeline"
+msgstr "Pipeline exporteren"
 
 #: src/gui/export_dialog.rs:74
-#, fuzzy
 msgid "Error exporting pipeline subscriptions"
-msgstr "De abonnementen kunnen niet worden geïmporteerd"
+msgstr "Fout bij het exporteren van pipeline-abonnementen"
 
 #: src/gui/export_dialog.rs:79
 msgid "Successfully exported data"
-msgstr ""
+msgstr "Gegevens succesvol geëxporteerd"
 
 #: src/gui/export_dialog.rs:100
-#, fuzzy
 msgid "Export YouTube Subscriptions"
-msgstr "Abonnementen importeren"
+msgstr "YouTube abonnementen exporteren"
 
 #: src/gui/export_dialog.rs:115
-#, fuzzy
 msgid "Error exporting YouTube subscriptions"
-msgstr "De abonnementen kunnen niet worden geïmporteerd"
+msgstr "Fout bij het exporteren van YouTube abonnementen"
 
 #: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
-#, fuzzy
 msgid "Successfully exported subscriptions"
-msgstr "Kies het NewPipe-abonnementsbestand"
+msgstr "Abonnementen succesvol geëxporteerd"
 
 #: src/gui/export_dialog.rs:142
-#, fuzzy
 msgid "Export NewPipe Subscriptions"
-msgstr "Abonnementen importeren"
+msgstr "Exporteer NewPipe abonnementen"
 
 #: src/gui/export_dialog.rs:157
-#, fuzzy
 msgid "Error exporting NewPipe subscriptions"
-msgstr "De abonnementen kunnen niet worden geïmporteerd"
+msgstr "Fout bij het exporteren van NewPipe abonnementen"
 
 #: src/gui/filter_dialog.rs:89
 msgid ""
 "This filter is disabled due to your preference to not save your watch "
 "history. Enable the preference to allow for enabling this filter."
 msgstr ""
+"Dit filter is uitgeschakeld omdat je jouw kijkgeschiedenis liever niet "
+"opslaat. Schakel deze voorkeur in om dit filter te kunnen gebruiken."
 
 #: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
-#, fuzzy
 msgid "Edit Filter"
-msgstr "Filter toevoegen"
+msgstr "Filter bewerken"
 
 #: src/gui/filter_dialog.rs:181
-#, fuzzy
 msgid "Remove Filter"
-msgstr "Filters omschakelen"
+msgstr "Filter verwijderen"
 
 #: src/gui/filter_similar_dialog.rs:35
-#, fuzzy
 msgid "Save Filter"
-msgstr "Filters beheren"
+msgstr "Filter opslaan"
 
 #: src/gui/import_dialog.rs:59
-#, fuzzy
 msgid "Import Pipeline Data"
-msgstr "Over Pipeline"
+msgstr "Pipeline gegevens importeren"
 
 #: src/gui/import_dialog.rs:73
-#, fuzzy
 msgid "Error importing Pipeline Data"
-msgstr "De abonnementen kunnen niet worden geïmporteerd"
+msgstr "Fout bij het importeren van Pipeline gegevens"
 
 #: src/gui/import_dialog.rs:78
 msgid ""
 "Successfully imported data. A restart of the application is recommended."
 msgstr ""
+"De gegevens zijn succesvol geïmporteerd. Het wordt aanbevolen de applicatie "
+"opnieuw op te starten."
 
 #: src/gui/import_dialog.rs:99
-#, fuzzy
 msgid "Import YouTube Subscriptions"
-msgstr "Abonnementen importeren"
+msgstr "YouTube abonnementen importeren"
 
 #: src/gui/import_dialog.rs:113
-#, fuzzy
 msgid "Error importing YouTube subscriptions"
-msgstr "De abonnementen kunnen niet worden geïmporteerd"
+msgstr "Fout bij het importeren van YouTube abonnementen"
 
 #: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
-#, fuzzy
 msgid "Successfully imported subscriptions"
-msgstr "Kies het NewPipe-abonnementsbestand"
+msgstr "Abonnementen succesvol geïmporteerd"
 
 #: src/gui/import_dialog.rs:140
-#, fuzzy
 msgid "Import NewPipe Subscriptions"
-msgstr "Abonnementen importeren"
+msgstr "NewPipe abonnementen importeren"
 
 #: src/gui/import_dialog.rs:154
-#, fuzzy
 msgid "Error importing NewPipe subscriptions"
-msgstr "De abonnementen kunnen niet worden geïmporteerd"
+msgstr "Fout bij het importeren van NewPipe abonnementen"
 
 #: src/gui/preferences_dialog.rs:362
 msgid "Automatically Manage Piped Instances"
-msgstr ""
+msgstr "Automatisch beheer van Piped verzoeken"
 
 #: src/gui/preferences_dialog.rs:384
-#, fuzzy
 msgid "New Piped API"
-msgstr "Piped-api"
+msgstr "Nieuwe Piped API"
 
 #: src/gui/utility.rs:63
-#, fuzzy
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
-msgstr[0] "Abonneren"
-msgstr[1] "Abonneren"
+msgstr[0] "Eén abonnee"
+msgstr[1] "{} abonnees"
 
 #: src/gui/utility.rs:69
-#, fuzzy
 msgid "No Subscribers"
-msgstr "Abonneren"
+msgstr "Geen abonnees"
 
 #: src/gui/utility.rs:85
-#, fuzzy
 msgid "Remove video from Watch Later"
-msgstr "Later bekijken"
+msgstr "Verwijder de video uit 'Later bekijken'"
 
 #: src/gui/utility.rs:87
-#, fuzzy
 msgid "Add video to Watch Later"
-msgstr "Later bekijken"
+msgstr "Voeg een video toe vanuit 'Later bekijken'"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:103
 msgctxt "number-formatting"
 msgid "{}B"
-msgstr "{} mld."
+msgstr "{}mld"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
 #: src/gui/utility.rs:107
 msgctxt "number-formatting"
 msgid "{}M"
-msgstr "{} mln."
+msgstr "{}mln"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
 #: src/gui/utility.rs:111
 msgctxt "number-formatting"
 msgid "{}K"
-msgstr "dznd."
+msgstr "{}k"
 
 #: src/gui/utility.rs:129
-#, fuzzy
 msgid "{title} uploaded by {channel} on {date}"
-msgstr "Video downloaden mislukt"
+msgstr "{title} geüpload door {channel} op {date}"
 
 #. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
 #: src/gui/utility.rs:137
 msgid "{name} with {subscribers} subscribers"
-msgstr ""
+msgstr "{name} met {subscribers} abonnees"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:159
