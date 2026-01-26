@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-19 13:12+0100\n"
-"PO-Revision-Date: 2026-01-25 23:33+0000\n"
+"PO-Revision-Date: 2026-01-26 00:42+0000\n"
 "Last-Translator: MiloBeenhakker <milo@beenhakker.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
@@ -122,15 +122,15 @@ msgstr "Video's opslaan om later te bekĳken"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr "Venster­breedte"
+msgstr "Vensterbreedte"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr "Venster­hoogte"
+msgstr "Vensterhoogte"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr "Maximalisatie­staat van venster"
+msgstr "Gemaximaliseerde venster staat"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
@@ -146,11 +146,11 @@ msgstr "Laat Pipeline video's ophalen van YouTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
-msgstr "Piped-API-URL"
+msgstr "URL voor de Piped-API"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
-msgstr "Automatisch beheer van Piped-instanties."
+msgstr "Beheer automatisch Piped instanties."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
@@ -411,9 +411,8 @@ msgid ""
 "from a video's context menu"
 msgstr ""
 "Verberg video's van een kanaal waarvan de titel een bepaald woord of een "
-"bepaalde zin bevat\n"
-"Je kunt hier aangepaste filters maken of deze informatie automatisch laten "
-"invullen via het contextmenu van een video"
+"bepaalde zin bevat. Je kunt hier aangepaste filters maken of deze informatie "
+"automatisch laten invullen via het contextmenu van een video"
 
 #: data/resources/ui/filter_dialog.blp:69
 #: data/resources/ui/filter_similar_dialog.blp:5
@@ -463,6 +462,10 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
+"Om abonnementen van YouTube te importeren, moet je jouw abonnementen "
+"exporteren als een CSV-bestand via <a href=\"https://takeout.google.com/"
+"settings/takeout/downloads\">Google Takeout</a>. Selecteer vervolgens het "
+"gedownloade bestand om het in Pipeline te importeren."
 
 #: data/resources/ui/import_dialog.blp:81
 msgid "Import from YouTube"
@@ -825,11 +828,10 @@ msgid "Error searching one platform"
 msgstr "Fout bij het zoeken op één platform"
 
 #: src/backend/video_fetcher_stream.rs:144
-#, fuzzy
 msgid "Error loading one channel"
 msgid_plural "Error loading {} channels"
-msgstr[0] "Eén abonnement kan niet worden verwerkt"
-msgstr[1] "{} abonnementen kunnen niet worden verwerkt"
+msgstr[0] "Eén abonnement kan niet worden geladen"
+msgstr[1] "{} abonnementen kunnen niet worden geladen"
 
 #: src/gui/bottom_bar.rs:94
 msgid "Pause Video"
@@ -849,9 +851,8 @@ msgid "Video is Stopped"
 msgstr "Video is gestopt"
 
 #: src/gui/bottom_bar.rs:114
-#, fuzzy
 msgid "Expand Video \"{title}\""
-msgstr "Video­titel"
+msgstr "Video \"{title}\" uitbreiden"
 
 #: src/gui/channel_item.rs:132 src/gui/channel_page.rs:327
 msgid "Subscribe"
@@ -1017,79 +1018,71 @@ msgstr "Gisteren"
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:166
 msgid "%a, %d. %B"
-msgstr ""
+msgstr "%v"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:169
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%d-%m-%Y"
 
 #: src/gui/video_item.rs:245
-#, fuzzy
 msgid "Remove from Watch Later"
-msgstr "Later bekijken"
+msgstr "Verwijderen uit 'Later bekijken'"
 
 #: src/gui/video_item.rs:257 src/gui/video_item.rs:291
-#, fuzzy
 msgid "Play with Internal Player"
-msgstr "Speel video's af met elke video­speler"
+msgstr "Afspelen met de interne speler"
 
 #: src/gui/video_item.rs:262 src/gui/video_item.rs:296
 msgid "Play with External Player"
-msgstr ""
+msgstr "Afspelen met de externe speler"
 
 #: src/gui/video_item.rs:268 src/gui/video_item.rs:302
-#, fuzzy
 msgid "Copy Video URL"
-msgstr "Er zijn geen video's gevonden"
+msgstr "Kopieer de video URL"
 
 #: src/gui/video_item.rs:279 src/gui/video_item.rs:313
 msgid "Filter out Similar Videos"
-msgstr ""
+msgstr "Vergelijkbare video's filteren"
 
 #: src/gui/video_page.rs:125
-#, fuzzy
 msgid "Failed to spawn video player"
-msgstr "Speel video's af met elke video­speler"
+msgstr "Het is niet gelukt om de videospeler te starten"
 
 #: src/gui/video_page.rs:297
-#, fuzzy
 msgid "Failed to populate video information"
-msgstr "Video afspelen mislukt"
+msgstr "Het laden van de video informatie is mislukt"
 
 #: src/gui/video_page.rs:308
-#, fuzzy
 msgid "Failed to fetch channel information"
-msgstr "Abonnement toevoegen mislukt"
+msgstr "Het ophalen van kanaalinformatie is mislukt"
 
 #: src/gui/video_page.rs:349
 msgid "Uploaded {}"
-msgstr "{} geüpload"
+msgstr "{} Geüpload"
 
 #: src/gui/video_page.rs:408 src/gui/video_page.rs:421
 #: src/gui/video_page.rs:445 src/gui/video_page.rs:450
 msgid "10 Seconds"
-msgstr ""
+msgstr "10 seconden"
 
 #: src/gui/window.rs:163
 msgid "One Error"
 msgid_plural "{} Errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Eén fout"
+msgstr[1] "{} fouten"
 
 #: src/gui/window.rs:459
-#, fuzzy
 msgid "Switched to video page {}"
-msgstr "Speel video's af met elke video­speler"
+msgstr "Overgeschakeld naar videopagina {}"
 
 #: src/gui/window.rs:568
 msgid "Switched to channel page {}"
-msgstr ""
+msgstr "Overgeschakeld naar kanaalpagina {}"
 
 #: src/gui/window.rs:660
-#, fuzzy
 msgid "Unsubscribed from {channel}"
-msgstr "Abonneer op kanalen"
+msgstr "Afgemeld voor {channel}"
 
 #: src/gui/window.rs:665
 msgid "Undo"
@@ -1097,39 +1090,36 @@ msgstr "Ongedaan maken"
 
 #: src/gui/window.rs:759 src/gui/window.rs:795
 msgid "Switched to page {}"
-msgstr ""
+msgstr "Overgeschakeld naar pagina {}"
 
 #: src/gui/window.rs:807
 msgid "Copied URL"
-msgstr "URL gekopieerd"
+msgstr "Gekopieerde URL"
 
 #: src/gui/window.rs:827
 msgid "Started Download"
 msgstr "Download gestart"
 
 #: src/gui/window.rs:839
-#, fuzzy
 msgid "Failed to spawn video downloader"
-msgstr "Speel video's af met elke video­speler"
+msgstr "Het is niet gelukt om de video downloader te starten"
 
 #: src/gui/window.rs:844
 msgid "Finished Download"
 msgstr "Download voltooid"
 
 #: src/gui/window.rs:1244
-#, fuzzy
 msgid "Failed to set up application"
-msgstr "Abonnement toevoegen mislukt"
+msgstr "Het instellen van de applicatie is mislukt"
 
 #: src/gui/window.rs:1269
-#, fuzzy
 msgid "More Information"
-msgstr "Video­informatie"
+msgstr "Meer informatie"
 
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "Pipeline heette vroeger Tubefeeder."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -1137,36 +1127,39 @@ msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
+"Pipeline is ontwikkeld voor mobiele Linux apparaten zoals de PinePhone. Dat "
+"het ook op desktops werkt, is slechts een prettige bijkomstigheid."
 
 #: src/splashes.rs:18
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
-msgstr ""
+msgstr "De eerste verbinding van Pipeline was {} dagen geleden."
 
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
-msgstr ""
+msgstr "Je voert verbinding nummer {} van Pipeline uit."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "Je gebruikt versienummer {} van Pipeline."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
-msgstr ""
+msgstr "De pipeline is opgebouwd uit {} regels Rust code."
 
 #: src/splashes.rs:51
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
-msgstr ""
+msgstr "De pipeline is opgebouwd uit {} regels Blueprint UI opmaak."
 
 #: src/splashes.rs:59
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
 msgstr ""
+"Er zijn {} verschillende splash teksten die hier kunnen worden weergegeven."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: src/splashes.rs:69
@@ -1175,6 +1168,8 @@ msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
+"Naar verwachting moet je {} keer opnieuw laden om alle splash teksten "
+"minstens één keer te hebben gezien."
 
 #: src/splashes.rs:75
 msgctxt "Displayed as a splash text"
@@ -1182,6 +1177,8 @@ msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
+"Pipeline wordt in {languages} verschillende talen vertaald door "
+"{translators} vertalers"
 
 #: src/splashes.rs:89
 msgctxt "Displayed as a splash text"
@@ -1189,6 +1186,8 @@ msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
+"Je kan meehelpen bij het vertalen van Pipeline met behulp van <a "
+"href=\"https://hosted.weblate.org/engage/schmiddi-on-mobile/\">Weblate</a>."
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
@@ -1196,6 +1195,8 @@ msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
+"De broncode van Pipeline is te vinden op <a href=\"https://gitlab.com/"
+"schmiddi-on-mobile/pipeline\">GitLab</a>."
 
 #: src/splashes.rs:101
 #, c-format
@@ -1204,6 +1205,8 @@ msgid ""
 "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
 "room</a> where you can come and talk with us."
 msgstr ""
+"We hebben een <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">"
+"Matrix room</a> waar je met ons kunt komen praten."
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
@@ -1211,6 +1214,8 @@ msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
+"Pipeline heeft een <a href=\"https://mobile.schmidhuberj.de/pipeline\">"
+"website</a>."
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
@@ -1218,6 +1223,8 @@ msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/"
 "de.schmidhuberj.tubefeeder\">Flathub</a>."
 msgstr ""
+"Je kunt Pipeline verkrijgen via <a href=\"https://flathub.org/apps/"
+"de.schmidhuberj.tubefeeder\">Flathub</a>."
 
 #: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
@@ -1225,6 +1232,8 @@ msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
+"We gebruiken <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> als "
+"videospeler."
 
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
@@ -1232,6 +1241,9 @@ msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
+"We gebruiken <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</"
+"a> en <a href=\"https://piped.video/\">Piped</a> om gegevens van YouTube te "
+"verkrijgen."
 
 #: src/splashes.rs:131
 msgctxt "Displayed as a splash text"
@@ -1240,6 +1252,9 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> and <a "
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
+"De maker van Pipeline heeft ook andere applicaties ontwikkeld, zoals <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> en <a "
+"href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:137
 msgctxt "Displayed as a splash text"
@@ -1249,6 +1264,10 @@ msgid ""
 "docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it "
 "available for everyone."
 msgstr ""
+"Hoe meer openbare Piped-instanties er zijn, hoe sneller Pipeline uw "
+"abonnementen van Piped kan ophalen. Overweeg daarom om <a href=\"https://"
+"docs.piped.video/docs/self-hosting/\">Piped zelf te hosten</a> en voor "
+"iedereen beschikbaar te maken."
 
 #: src/splashes.rs:143
 msgctxt "Displayed as a splash text"
@@ -1256,6 +1275,8 @@ msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
+"Er zijn geen dieren kwaad aangedaan bij het maken van deze applicatie. Er "
+"zijn wel twee katten geaaid."
 
 #: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
@@ -1263,6 +1284,8 @@ msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
 msgstr ""
+"Voeg video's toe aan je 'later bekijken' lijst door het contextmenu te "
+"openen of direct tijdens het afspelen van video's."
 
 #: src/splashes.rs:151
 msgctxt "Displayed as a splash text"
@@ -1270,6 +1293,8 @@ msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
+"Zie je iets wat je niet leuk vindt? Je kunt video's in je feed verbergen op "
+"basis van de titel en de uploader van de video."
 
 #: src/splashes.rs:156
 msgctxt "Displayed as a splash text"
@@ -1277,12 +1302,16 @@ msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
+"Je kunt video's die je al hebt bekeken verbergen. Schakel deze functie in "
+"via je filters."
 
 #: src/splashes.rs:162
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
+"Je kunt filters in de feed snel in- en uitschakelen via het "
+"filterdialoogvenster."
 
 #: src/splashes.rs:168
 msgctxt "Displayed as a splash text"
@@ -1290,6 +1319,8 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
+"Wil je jouw abonnementen van YouTube of NewPipe behouden? Je kunt ze "
+"importeren in Pipeline."
 
 #: src/splashes.rs:174
 msgctxt "Displayed as a splash text"
@@ -1298,6 +1329,9 @@ msgid ""
 "manage an external video player in the settings and tell Pipeline to use it "
 "by default."
 msgstr ""
+"Wil je liever je eigen videospeler gebruiken in plaats van de ingebouwde? Je "
+"kunt een externe videospeler beheren in de instellingen en Pipeline laten "
+"weten dat deze standaard moet worden gebruikt."
 
 #: src/splashes.rs:180
 msgctxt "Displayed as a splash text"
@@ -1305,6 +1339,8 @@ msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
+"Wil je een video die je hebt bekeken bewaren? Je kunt hem direct downloaden "
+"van de videopagina."
 
 #: src/splashes.rs:186
 msgctxt "Displayed as a splash text"
@@ -1312,6 +1348,8 @@ msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
+"Wil je een video delen? Je kunt de URL direct vanaf de videopagina naar het "
+"klembord kopiëren."
 
 #: src/splashes.rs:192
 msgctxt "Displayed as a splash text"
@@ -1319,12 +1357,16 @@ msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
+"Beheer je jouw eigen Piped instantie? Je kunt Pipeline in de instellingen "
+"laten weten dat je die wilt gebruiken."
 
 #: src/splashes.rs:199
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr ""
+"Geen interesse in die pop-up teksten? Je kunt ze uitschakelen in de "
+"instellingen."
 
 #: src/splashes.rs:205
 msgctxt "Displayed as a splash text"
@@ -1332,6 +1374,8 @@ msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
+"Vind je YouTube niet meer leuk? Pipeline werkt ook met <a href=\"https://"
+"joinpeertube.org\">PeerTube</a>."
 
 #: src/splashes.rs:211
 msgctxt "Displayed as a splash text"
@@ -1339,6 +1383,8 @@ msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
+"Ben je op zoek naar iets? Pipeline kan je daarbij helpen en zoekt naar "
+"kanalen en video's op YouTube en Peertube."
 
 #: src/splashes.rs:226
 #, c-format
@@ -1347,22 +1393,25 @@ msgid ""
 "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
+"Heb je ideeën voor meer splash tekst? Laat het ons weten via <a "
+"href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix</a>."
 
 #: src/splashes.rs:232
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
 msgstr ""
+"Ik ben er vrij zeker van dat {jaar} het jaar van de Linux-desktop zal zijn."
 
 #. Translators: A reference to the "I use Arch btw" meme.
 #: src/splashes.rs:238
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
-msgstr ""
+msgstr "Ik kan ook op Arch Linux gebruikt worden."
 
 #: src/splashes.rs:289
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
-msgstr ""
+msgstr "Probeer ook eens {}!"
 
 #, fuzzy
 #~ msgid "Welcome to Pipeline"
