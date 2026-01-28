@@ -277,12 +277,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "clapper"
-version = "0.1.1"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f#3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f"
+name = "clapper-player"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "714045124cebb92816bf1ca6f7c52154aed662ec921d375b0d29df9acb449bdb"
 dependencies = [
  "bitflags",
- "clapper-sys",
+ "clapper-player-sys",
  "gio",
  "glib",
  "gstreamer",
@@ -290,13 +291,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "clapper-gtk"
-version = "0.1.1"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f#3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f"
+name = "clapper-player-gtk"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84e700146415af689ace2f46dae0a66b10a0f29f35379f6f2c42fd75649c760f"
 dependencies = [
  "bitflags",
- "clapper",
- "clapper-gtk-sys",
+ "clapper-player",
+ "clapper-player-gtk-sys",
  "gdk4",
  "gio",
  "glib",
@@ -305,11 +307,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "clapper-gtk-sys"
-version = "0.1.1"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f#3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f"
+name = "clapper-player-gtk-sys"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f60cd10d334d57151715518ee912c5b516e629f119009ea268a6cb389a0ba8f5"
 dependencies = [
- "clapper-sys",
+ "clapper-player-sys",
  "gio-sys",
  "glib-sys",
  "gtk4-sys",
@@ -318,9 +321,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "clapper-sys"
-version = "0.1.1"
-source = "git+https://gitlab.gnome.org/JanGernert/clapper-rs.git?rev=3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f#3eb57f8a13d9e849d2f3df6d7fcf11362100ac5f"
+name = "clapper-player-sys"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e23464624340b6d7c41963242ce64a01df4bbac60537d2846a0ab207d7d401b1"
 dependencies = [
  "gio-sys",
  "glib-sys",
@@ -2975,8 +2979,8 @@ name = "tubefeeder"
 version = "3.1.1"
 dependencies = [
  "chrono",
- "clapper",
- "clapper-gtk",
+ "clapper-player",
+ "clapper-player-gtk",
  "csv",
  "env_logger",
  "futures",

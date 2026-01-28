@@ -1,6 +1,7 @@
 use std::borrow::Borrow;
 
 use clapper::MediaItem;
+use clapper_gtk::prelude::AvExt;
 use gdk::prelude::SettingsExt;
 use glib::{clone, object::Cast, subclass::types::ObjectSubclassIsExt, Object};
 use gtk::prelude::WidgetExt;
@@ -184,12 +185,13 @@ impl VideoPage {
 pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
+    use std::collections::HashMap;
     use std::marker::PhantomData;
     use std::sync::atomic::AtomicUsize;
     use std::sync::atomic::Ordering;
 
     use adw::subclass::bin::BinImpl;
-    use clapper::Mpris;
+    use clapper_gtk::prelude::AvExt;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
     use glib::clone;
@@ -209,6 +211,7 @@ pub mod imp {
     use crate::backend::Channel;
     use crate::backend::Client;
     use crate::backend::Video;
+    use crate::config::APP_ID;
     use crate::config::BASE_ID;
     use crate::gspawn;
     use crate::gui::utility::Utility;
@@ -525,16 +528,26 @@ pub mod imp {
             // Set up MPRIS
             // Make sure that every instance of VideoPage gets its own own_name, otherwise having multiple videos opened at the same time (e.g. one in the bottom bar and one in the navigation stack) would overwrite each other.
             let player = self.clapper.player().expect("Clapper to have a Player");
-            let mpris = Mpris::new(
-                &format!(
-                    "org.mpris.MediaPlayer2.tubefeeder.instance{}",
-                    INSTANCE_COUNT.fetch_add(1, Ordering::Relaxed)
-                ),
-                &gettextrs::gettext("Pipeline"),
-                Some("de.schmidhuberj.tubefeeder"),
-            );
+            let proxies = player.enhancer_proxies();
+            let mpris = proxies.and_then(|p| p.proxy_by_module("clapper-mpris"));
 
-            player.add_feature(&mpris);
+            if let Some(mpris) = mpris {
+                mpris.set_locally(HashMap::from([
+                    ("app-id", &APP_ID.to_value()),
+                    (
+                        "own-name",
+                        &format!(
+                            "org.mpris.MediaPlayer2.tubefeeder.instance{}",
+                            INSTANCE_COUNT.fetch_add(1, Ordering::Relaxed)
+                        )
+                        .to_value(),
+                    ),
+                    ("identity", &gettextrs::gettext("Pipeline").to_value()),
+                    ("desktop-entry", &APP_ID.to_value()),
+                ]));
+                mpris.set_target_creation_allowed(true);
+            }
+
             player.connect_state_notify(clone!(
                 #[weak]
                 settings,

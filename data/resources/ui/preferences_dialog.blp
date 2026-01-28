@@ -101,6 +101,33 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         margin-bottom: 12;
       }
 
+      ListBox {
+        styles [
+          "boxed-list",
+        ]
+
+        selection-mode: none;
+
+        Adw.ActionRow row_youtube_cookies {
+          title: _("YouTube Cookies File");
+          subtitle: _("No cookies file used");
+
+          [suffix]
+          Gtk.Image img_youtube_cookies_choose {
+            icon-name: "document-open-symbolic";
+            tooltip-text: _("Choose a cookies file");
+          }
+
+          [suffix]
+          Gtk.Image img_youtube_cookies_remove {
+            icon-name: "user-trash-symbolic";
+            tooltip-text: _("Remove cookies file");
+          }
+        }
+
+        margin-bottom: 12;
+      }
+
       Gtk.Label {
         styles [
           "dimmed",

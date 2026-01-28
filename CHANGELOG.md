@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Option to give a cookies file for video playback to confirm that you are not a bot.
+
+### Changed
+
+- Updated the internal video player to the newest version.
+
 ## [3.1.1] - 2025-10-22
 
 ### Fixed
