@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-19 13:12+0100\n"
+"POT-Creation-Date: 2026-01-28 18:33+0100\n"
 "PO-Revision-Date: 2024-09-22 19:15+0000\n"
 "Last-Translator: rdbende <rdbende@proton.me>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -22,7 +22,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
-#: src/gui/video_page.rs:533
+#: src/gui/video_page.rs:545 src/main.rs:151
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -433,6 +433,7 @@ msgid "Channel"
 msgstr "Csatorna"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
+#: src/gui/preferences_dialog.rs:463
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -530,7 +531,7 @@ msgid "Fetch Information Directly from YouTube"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:363
+#: src/gui/preferences_dialog.rs:382
 msgid "Recommended"
 msgstr ""
 
@@ -538,7 +539,24 @@ msgstr ""
 msgid "Fetch Information Using Piped"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:110
+#: data/resources/ui/preferences_dialog.blp:112
+msgid "YouTube Cookies File"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:113
+msgid "No cookies file used"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:118
+msgid "Choose a cookies file"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:124
+#, fuzzy
+msgid "Remove cookies file"
+msgstr "Nincsenek szűrők"
+
+#: data/resources/ui/preferences_dialog.blp:137
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -548,27 +566,27 @@ msgid ""
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:129
+#: data/resources/ui/preferences_dialog.blp:156
 msgid "Peertube Preferences"
 msgstr "Peertube beállítások"
 
-#: data/resources/ui/preferences_dialog.blp:133
+#: data/resources/ui/preferences_dialog.blp:160
 msgid "Enable Peertube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:134
+#: data/resources/ui/preferences_dialog.blp:161
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:138
+#: data/resources/ui/preferences_dialog.blp:165
 msgid "Search Instance"
 msgstr "Keresési példány"
 
-#: data/resources/ui/preferences_dialog.blp:148
+#: data/resources/ui/preferences_dialog.blp:175
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:149
+#: data/resources/ui/preferences_dialog.blp:176
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -577,11 +595,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:152
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:153
+#: data/resources/ui/preferences_dialog.blp:180
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -952,14 +970,39 @@ msgstr "Feliratkozások importálása"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Nem sikerült a felirtkozások importálása"
 
-#: src/gui/preferences_dialog.rs:362
+#: src/gui/preferences_dialog.rs:381
 msgid "Automatically Manage Piped Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:384
+#: src/gui/preferences_dialog.rs:403
 #, fuzzy
 msgid "New Piped API"
 msgstr "Piped API"
+
+#: src/gui/preferences_dialog.rs:453
+msgid ""
+"If watching too many YouTube videos, YouTube can require confirmation that "
+"you are a real person. This is done by logging into your account using "
+"cookies stored in your browser. Refer to the <a href=\"https://github.com/yt-"
+"dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp\">yt-dlp documentation</"
+"a> on how to obtain such a file. Note that this associates the videos you "
+"watch with your account. Furthermore, this may get your account deactivated "
+"due to not using offical YouTube applications. The developers of Pipeline "
+"are not responsible for your account being deactivated."
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:459
+msgid "Accept the Risk and Continue"
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:480
+#, fuzzy
+msgid "Select File"
+msgstr "Nincsenek szűrők"
+
+#: src/gui/preferences_dialog.rs:481
+msgid "Select Cookies File"
+msgstr ""
 
 #: src/gui/utility.rs:63
 #, fuzzy
@@ -1057,27 +1100,27 @@ msgstr "Nem találtunk videókat"
 msgid "Filter out Similar Videos"
 msgstr ""
 
-#: src/gui/video_page.rs:125
+#: src/gui/video_page.rs:126
 #, fuzzy
 msgid "Failed to spawn video player"
 msgstr "Videók lejátszása bármilyen lejátszóprogrammal"
 
-#: src/gui/video_page.rs:297
+#: src/gui/video_page.rs:300
 #, fuzzy
 msgid "Failed to populate video information"
 msgstr "A videó lejátszása sikertelen"
 
-#: src/gui/video_page.rs:308
+#: src/gui/video_page.rs:311
 #, fuzzy
 msgid "Failed to fetch channel information"
 msgstr "Feliratkozás hozzáadása sikertelen"
 
-#: src/gui/video_page.rs:349
+#: src/gui/video_page.rs:352
 msgid "Uploaded {}"
 msgstr ""
 
-#: src/gui/video_page.rs:408 src/gui/video_page.rs:421
-#: src/gui/video_page.rs:445 src/gui/video_page.rs:450
+#: src/gui/video_page.rs:411 src/gui/video_page.rs:424
+#: src/gui/video_page.rs:448 src/gui/video_page.rs:453
 msgid "10 Seconds"
 msgstr ""
 

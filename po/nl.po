@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-19 13:12+0100\n"
+"POT-Creation-Date: 2026-01-28 18:33+0100\n"
 "PO-Revision-Date: 2026-01-26 00:42+0000\n"
 "Last-Translator: MiloBeenhakker <milo@beenhakker.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
@@ -22,7 +22,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
-#: src/gui/video_page.rs:533
+#: src/gui/video_page.rs:545 src/main.rs:151
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -437,6 +437,7 @@ msgid "Channel"
 msgstr "Kanaal"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
+#: src/gui/preferences_dialog.rs:463
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -542,7 +543,7 @@ msgid "Fetch Information Directly from YouTube"
 msgstr "Haal informatie rechtstreeks van YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:363
+#: src/gui/preferences_dialog.rs:382
 msgid "Recommended"
 msgstr "Aanbevolen"
 
@@ -550,7 +551,25 @@ msgstr "Aanbevolen"
 msgid "Fetch Information Using Piped"
 msgstr "Informatie ophalen met behulp van Pipe"
 
-#: data/resources/ui/preferences_dialog.blp:110
+#: data/resources/ui/preferences_dialog.blp:112
+msgid "YouTube Cookies File"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:113
+msgid "No cookies file used"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:118
+msgid "Choose a cookies file"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:124
+#, fuzzy
+#| msgid "Remove Filter"
+msgid "Remove cookies file"
+msgstr "Filter verwijderen"
+
+#: data/resources/ui/preferences_dialog.blp:137
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -564,30 +583,30 @@ msgstr ""
 "naar eigen inzicht aanpassen als je jouw eigen Piped-instanties wilt "
 "gebruiken. De verzoeken worden verdeeld over alle vermelde instanties. Voor "
 "een volledige lijst met openbare API's, zie de <a href=\"https://github.com/"
-"TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">"
-"Instantiespagina</a>."
+"TeamPiped/documentation/blob/main/content/docs/public-instances/"
+"index.md\">Instantiespagina</a>."
 
-#: data/resources/ui/preferences_dialog.blp:129
+#: data/resources/ui/preferences_dialog.blp:156
 msgid "Peertube Preferences"
 msgstr "PeerTube voorkeuren"
 
-#: data/resources/ui/preferences_dialog.blp:133
+#: data/resources/ui/preferences_dialog.blp:160
 msgid "Enable Peertube"
 msgstr "Peertube aanzetten"
 
-#: data/resources/ui/preferences_dialog.blp:134
+#: data/resources/ui/preferences_dialog.blp:161
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr "Sta Pipeline toe om Peertube video's op te halen"
 
-#: data/resources/ui/preferences_dialog.blp:138
+#: data/resources/ui/preferences_dialog.blp:165
 msgid "Search Instance"
 msgstr "Voorbeeld doorzoeken"
 
-#: data/resources/ui/preferences_dialog.blp:148
+#: data/resources/ui/preferences_dialog.blp:175
 msgid "Performance"
 msgstr "Prestatie"
 
-#: data/resources/ui/preferences_dialog.blp:149
+#: data/resources/ui/preferences_dialog.blp:176
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -602,11 +621,11 @@ msgstr ""
 "rendering. Het wijzigen van deze instellingen vereist een herstart van "
 "Pipeline."
 
-#: data/resources/ui/preferences_dialog.blp:152
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Software Rendering"
 msgstr "Software weergave"
 
-#: data/resources/ui/preferences_dialog.blp:153
+#: data/resources/ui/preferences_dialog.blp:180
 msgid "Using the Cairo renderer"
 msgstr "De Cairo-renderer gebruiken"
 
@@ -800,7 +819,8 @@ msgstr "Later bekijken"
 
 #: data/resources/ui/window.blp:307
 msgid "Add videos to your watch later list to display them here"
-msgstr "Voeg video's toe aan je 'later bekijken'-lijst om ze hier weer te geven"
+msgstr ""
+"Voeg video's toe aan je 'later bekijken'-lijst om ze hier weer te geven"
 
 #: data/resources/ui/window.blp:315
 msgid "Subscriptions"
@@ -949,13 +969,39 @@ msgstr "NewPipe abonnementen importeren"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Fout bij het importeren van NewPipe abonnementen"
 
-#: src/gui/preferences_dialog.rs:362
+#: src/gui/preferences_dialog.rs:381
 msgid "Automatically Manage Piped Instances"
 msgstr "Automatisch beheer van Piped verzoeken"
 
-#: src/gui/preferences_dialog.rs:384
+#: src/gui/preferences_dialog.rs:403
 msgid "New Piped API"
 msgstr "Nieuwe Piped API"
+
+#: src/gui/preferences_dialog.rs:453
+msgid ""
+"If watching too many YouTube videos, YouTube can require confirmation that "
+"you are a real person. This is done by logging into your account using "
+"cookies stored in your browser. Refer to the <a href=\"https://github.com/yt-"
+"dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp\">yt-dlp documentation</"
+"a> on how to obtain such a file. Note that this associates the videos you "
+"watch with your account. Furthermore, this may get your account deactivated "
+"due to not using offical YouTube applications. The developers of Pipeline "
+"are not responsible for your account being deactivated."
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:459
+msgid "Accept the Risk and Continue"
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:480
+#, fuzzy
+#| msgid "Save Filter"
+msgid "Select File"
+msgstr "Filter opslaan"
+
+#: src/gui/preferences_dialog.rs:481
+msgid "Select Cookies File"
+msgstr ""
 
 #: src/gui/utility.rs:63
 msgid "One Subscriber"
@@ -1045,24 +1091,24 @@ msgstr "Kopieer de video URL"
 msgid "Filter out Similar Videos"
 msgstr "Vergelijkbare video's filteren"
 
-#: src/gui/video_page.rs:125
+#: src/gui/video_page.rs:126
 msgid "Failed to spawn video player"
 msgstr "Het is niet gelukt om de videospeler te starten"
 
-#: src/gui/video_page.rs:297
+#: src/gui/video_page.rs:300
 msgid "Failed to populate video information"
 msgstr "Het laden van de video informatie is mislukt"
 
-#: src/gui/video_page.rs:308
+#: src/gui/video_page.rs:311
 msgid "Failed to fetch channel information"
 msgstr "Het ophalen van kanaalinformatie is mislukt"
 
-#: src/gui/video_page.rs:349
+#: src/gui/video_page.rs:352
 msgid "Uploaded {}"
 msgstr "{} Geüpload"
 
-#: src/gui/video_page.rs:408 src/gui/video_page.rs:421
-#: src/gui/video_page.rs:445 src/gui/video_page.rs:450
+#: src/gui/video_page.rs:411 src/gui/video_page.rs:424
+#: src/gui/video_page.rs:448 src/gui/video_page.rs:453
 msgid "10 Seconds"
 msgstr "10 seconden"
 
@@ -1205,8 +1251,9 @@ msgid ""
 "We have a <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix "
 "room</a> where you can come and talk with us."
 msgstr ""
-"We hebben een <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">"
-"Matrix room</a> waar je met ons kunt komen praten."
+"We hebben een <a href=\"https://matrix.to/#/"
+"%23pipelineapp:matrix.org\">Matrix room</a> waar je met ons kunt komen "
+"praten."
 
 #: src/splashes.rs:107
 msgctxt "Displayed as a splash text"
@@ -1214,8 +1261,8 @@ msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
-"Pipeline heeft een <a href=\"https://mobile.schmidhuberj.de/pipeline\">"
-"website</a>."
+"Pipeline heeft een <a href=\"https://mobile.schmidhuberj.de/"
+"pipeline\">website</a>."
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
