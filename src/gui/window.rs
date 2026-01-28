@@ -745,6 +745,7 @@ pub mod imp {
                     async move {
                         glib::timeout_future(std::time::Duration::from_millis(50)).await;
                         search_entry.grab_focus();
+                        search_entry.select_region(0, -1);
                     }
                 ));
             }
@@ -1148,6 +1149,8 @@ pub mod imp {
                 obj,
                 move |_, _| {
                     obj.imp().main_stack.set_visible_child_name("search");
+                    // Explicitly notify that the sidebar child changed, otherwise the shortcut will not work in the search page.
+                    obj.imp().sidebar_child_changed();
                 }
             ));
             let action_reload = SimpleAction::new("reload", None);

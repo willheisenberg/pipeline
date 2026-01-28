@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Low-resolution thumbnails for YouTube.
 - Rare crash when searching.
+- Search keyboard shortcut not being usable in the search page.
 
 ## [3.1.1] - 2025-10-22
 
