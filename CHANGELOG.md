@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated the internal video player to the newest version.
 - Disabled creating error files for the backend.
+- Updated the shortcuts dialog to the new one in libadwaita.
 
 ### Fixed
 

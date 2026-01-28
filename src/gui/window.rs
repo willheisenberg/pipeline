@@ -227,12 +227,13 @@ pub mod imp {
     use gtk::subclass::prelude::*;
     use gtk::{
         glib, AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
-        SearchEntry, ShortcutsWindow,
+        SearchEntry,
     };
     use gtk::{prelude::*, Image, Orientation};
 
     use adw::subclass::prelude::AdwApplicationWindowImpl;
     use adw::subclass::prelude::AdwWindowImpl;
+    use adw::ShortcutsDialog;
     use gtk::CompositeTemplate;
 
     #[derive(CompositeTemplate, Properties)]
@@ -1102,11 +1103,10 @@ pub mod imp {
                 obj,
                 move |_, _| {
                     let builder = Builder::from_resource("/ui/shortcuts.ui");
-                    let shortcuts_window: ShortcutsWindow = builder
+                    let shortcuts_window: ShortcutsDialog = builder
                         .object("help_overlay")
                         .expect("shortcuts.ui to have at least one object help_overlay");
-                    shortcuts_window.set_transient_for(Some(&obj));
-                    shortcuts_window.present();
+                    shortcuts_window.present(Some(&obj));
                 }
             ));
 
