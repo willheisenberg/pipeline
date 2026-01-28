@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated the internal video player to the newest version.
+- Disabled creating error files for the backend.
+
+### Fixed
+
+- Low-resolution thumbnails for YouTube.
+- Rare crash when searching.
 
 ## [3.1.1] - 2025-10-22
 
