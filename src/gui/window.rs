@@ -22,6 +22,7 @@ impl Window {
         app.set_accels_for_action("win.subscribe-or-watch-later", &["<Ctrl>d"]);
         app.set_accels_for_action("window.close", &["<Control>q", "<Control>w"]);
         app.set_accels_for_action("win.reload", &["<Control>r", "F5"]);
+        app.set_accels_for_action("win.toggle-sidebar", &["F9"]);
 
         app.set_accels_for_action("win.tab-feed", &["<Alt>1"]);
         app.set_accels_for_action("win.tab-watch-later", &["<Alt>3"]);

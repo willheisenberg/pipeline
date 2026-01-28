@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Option to give a cookies file for video playback to confirm that you are not a bot.
 - Keyboard shortcut F11 to fullscreen.
+- Keyboard shortcut F9 to toggle the sidebar.
 
 ### Changed
 
