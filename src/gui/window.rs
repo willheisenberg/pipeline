@@ -100,14 +100,28 @@ impl Window {
             "    - PeerTube Enabled: {}",
             settings.boolean("enable-source-peertube")
         ));
-        lines.push(format!(
-            "    - Piped instances managed automatically: {}",
-            settings.boolean("piped-automatically-manage-instances")
-        ));
-        lines.push("    - Piped instances:".to_string());
-        for instance in settings.get::<Vec<String>>("piped-api-urls") {
-            lines.push(format!("        - {instance}"));
+
+        let youtube_mode = settings.string("youtube-mode");
+        lines.push(format!("    - YouTube Method: {}", youtube_mode));
+        if youtube_mode == "always-piped" {
+            lines.push(format!(
+                "    - Piped instances managed automatically: {}",
+                settings.boolean("piped-automatically-manage-instances")
+            ));
+            lines.push("    - Piped instances:".to_string());
+            for instance in settings.get::<Vec<String>>("piped-api-urls") {
+                lines.push(format!("        - {instance}"));
+            }
         }
+        lines.push(format!(
+            "    - YouTube Cookies Set: {}",
+            clapper::global_enhancer_proxies()
+                .and_then(|p| p.proxy_by_module("clapper_yt_dlp"))
+                .and_then(|p| p.settings())
+                .map(|s| s.string("cookies-file"))
+                .map(|c| if c.is_empty() { "None" } else { "Set" })
+                .unwrap_or("Cannot access Clapper settings")
+        ));
         lines.push(format!(
             "    - Peertube search API: {}",
             settings.string("peertube-search-api")
