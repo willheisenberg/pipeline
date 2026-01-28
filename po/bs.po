@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-28 18:33+0100\n"
-"PO-Revision-Date: 2026-01-20 13:01+0000\n"
+"PO-Revision-Date: 2026-01-29 14:22+0000\n"
 "Last-Translator: pacavarn <nahadster@gmail.com>\n"
 "Language-Team: Bosnian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/bs/>\n"
@@ -146,7 +146,7 @@ msgstr "Dozvoli Pipeline-u da preuzima video zapise sa YouTube-a"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
-msgstr "URL API-ja koji je usmjeren putem kanala"
+msgstr "Pipeline API url"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
@@ -154,7 +154,7 @@ msgstr "Automatsko upravljanje instancama u kanalu."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
-msgstr "URL-ovi API-ja koji su usmjereni preko kanala"
+msgstr "Pipeline api URL-ovi"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
 msgid ""
@@ -171,7 +171,7 @@ msgstr "Dozvoli Pipeline-u da preuzima video zapise sa PeerTube-a"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:52
 msgid "The peertube api used for searches"
-msgstr "Peertube API korišten za pretrage"
+msgstr "Peertube API korišten za pretraživanje"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:56
 msgid "Only show videos of yesterday."
@@ -556,21 +556,19 @@ msgstr "Dohvati informacije korištenjem Piped-a"
 
 #: data/resources/ui/preferences_dialog.blp:112
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "Datoteka YouTube kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:113
 msgid "No cookies file used"
-msgstr ""
+msgstr "Nije korištena datoteka kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:118
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "Odaberite datoteku kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:124
-#, fuzzy
-#| msgid "Remove Filter"
 msgid "Remove cookies file"
-msgstr "Ukloni filter"
+msgstr "Uklonite datoteku kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:137
 msgid ""
@@ -990,20 +988,26 @@ msgid ""
 "due to not using offical YouTube applications. The developers of Pipeline "
 "are not responsible for your account being deactivated."
 msgstr ""
+"Ako gledate previše YouTube videozapisa, YouTube može zahtijevati potvrdu da "
+"ste prava osoba. To se radi tako što se prijavite na svoj račun pomoću "
+"kolačića pohranjenih u vašem pretraživaču. Pogledajte <a href=\"https://"
+"github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp\">yt-dlp "
+"dokumentaciju</a> o tome kako doći do takve datoteke. Imajte na umu da ovo "
+"povezuje videozapise koje gledate s vašim računom. Nadalje, ovo može dovesti "
+"do deaktivacije vašeg računa zbog nekorištenja službenih YouTube aplikacija. "
+"Programeri Pipeline-a nisu odgovorni za deaktivaciju vašeg naloga."
 
 #: src/gui/preferences_dialog.rs:459
 msgid "Accept the Risk and Continue"
-msgstr ""
+msgstr "Prihvatite rizik i nastavite"
 
 #: src/gui/preferences_dialog.rs:480
-#, fuzzy
-#| msgid "Save Filter"
 msgid "Select File"
-msgstr "Sačuvaj filter"
+msgstr "Odaberite Datoteku"
 
 #: src/gui/preferences_dialog.rs:481
 msgid "Select Cookies File"
-msgstr ""
+msgstr "Odaberite datoteku kolačića"
 
 #: src/gui/utility.rs:63
 msgid "One Subscriber"
