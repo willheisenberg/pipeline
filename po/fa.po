@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-28 18:33+0100\n"
-"PO-Revision-Date: 2025-12-20 17:00+0000\n"
+"PO-Revision-Date: 2026-01-29 14:21+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fa/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -231,7 +231,7 @@ msgstr "ذخیرهٔ نرخ بیت ابتدایی جریان سازوار برا
 
 #: data/resources/ui/bottom_bar.blp:118
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "دور انداختن نوار پایینی"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:89
@@ -575,7 +575,7 @@ msgstr "جست‌وجوی نمونه"
 
 #: data/resources/ui/preferences_dialog.blp:175
 msgid "Performance"
-msgstr ""
+msgstr "کارایی"
 
 #: data/resources/ui/preferences_dialog.blp:176
 msgid ""
@@ -592,7 +592,7 @@ msgstr "پرداخت نرم‌افزاری"
 
 #: data/resources/ui/preferences_dialog.blp:180
 msgid "Using the Cairo renderer"
-msgstr ""
+msgstr "استفاده کردن از پرداختگر کایرو"
 
 #: data/resources/ui/privacy_notice.blp:30
 msgid "Dismiss"
@@ -822,7 +822,7 @@ msgstr "از سر گیری ویدیو"
 
 #: src/gui/bottom_bar.rs:96
 msgid "Video is Buffering"
-msgstr ""
+msgstr "ویدیو دارد میانگیری می‌شود"
 
 #. Should never happen
 #: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
@@ -830,9 +830,8 @@ msgid "Video is Stopped"
 msgstr "ویدیو متوقّف شده"
 
 #: src/gui/bottom_bar.rs:114
-#, fuzzy
 msgid "Expand Video \"{title}\""
-msgstr "عنوان ویدیو"
+msgstr "گسترش ویدیو «{title}»"
 
 #: src/gui/channel_item.rs:132 src/gui/channel_page.rs:327
 msgid "Subscribe"
@@ -853,12 +852,11 @@ msgstr "خطای درون ریزی اشتراک‌های نیوپایپ"
 
 #: src/gui/export_dialog.rs:79
 msgid "Successfully exported data"
-msgstr ""
+msgstr "داده‌ها با موفّقیت برون‌ریخته شد"
 
 #: src/gui/export_dialog.rs:100
-#, fuzzy
 msgid "Export YouTube Subscriptions"
-msgstr "درون‌ریزی اشتراک‌های یوتوب"
+msgstr "برون‌ریزی اشتراک‌های یوتوب"
 
 #: src/gui/export_dialog.rs:115
 #, fuzzy
@@ -961,10 +959,8 @@ msgid "Accept the Risk and Continue"
 msgstr ""
 
 #: src/gui/preferences_dialog.rs:480
-#, fuzzy
-#| msgid "Save Filter"
 msgid "Select File"
-msgstr "ذخیرهٔ پالایه"
+msgstr "گزینش پرونده"
 
 #: src/gui/preferences_dialog.rs:481
 msgid "Select Cookies File"
