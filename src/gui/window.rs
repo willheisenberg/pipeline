@@ -22,6 +22,7 @@ impl Window {
         app.set_accels_for_action("win.subscribe-or-watch-later", &["<Ctrl>d"]);
         app.set_accels_for_action("window.close", &["<Control>q", "<Control>w"]);
         app.set_accels_for_action("win.reload", &["<Control>r", "F5"]);
+        app.set_accels_for_action("win.toggle-sidebar", &["F9"]);
 
         app.set_accels_for_action("win.tab-feed", &["<Alt>1"]);
         app.set_accels_for_action("win.tab-watch-later", &["<Alt>3"]);
@@ -100,14 +101,28 @@ impl Window {
             "    - PeerTube Enabled: {}",
             settings.boolean("enable-source-peertube")
         ));
-        lines.push(format!(
-            "    - Piped instances managed automatically: {}",
-            settings.boolean("piped-automatically-manage-instances")
-        ));
-        lines.push("    - Piped instances:".to_string());
-        for instance in settings.get::<Vec<String>>("piped-api-urls") {
-            lines.push(format!("        - {instance}"));
+
+        let youtube_mode = settings.string("youtube-mode");
+        lines.push(format!("    - YouTube Method: {}", youtube_mode));
+        if youtube_mode == "always-piped" {
+            lines.push(format!(
+                "    - Piped instances managed automatically: {}",
+                settings.boolean("piped-automatically-manage-instances")
+            ));
+            lines.push("    - Piped instances:".to_string());
+            for instance in settings.get::<Vec<String>>("piped-api-urls") {
+                lines.push(format!("        - {instance}"));
+            }
         }
+        lines.push(format!(
+            "    - YouTube Cookies Set: {}",
+            clapper::global_enhancer_proxies()
+                .and_then(|p| p.proxy_by_module("clapper_yt_dlp"))
+                .and_then(|p| p.settings())
+                .map(|s| s.string("cookies-file"))
+                .map(|c| if c.is_empty() { "None" } else { "Set" })
+                .unwrap_or("Cannot access Clapper settings")
+        ));
         lines.push(format!(
             "    - Peertube search API: {}",
             settings.string("peertube-search-api")
@@ -212,12 +227,13 @@ pub mod imp {
     use gtk::subclass::prelude::*;
     use gtk::{
         glib, AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
-        SearchEntry, ShortcutsWindow,
+        SearchEntry,
     };
     use gtk::{prelude::*, Image, Orientation};
 
     use adw::subclass::prelude::AdwApplicationWindowImpl;
     use adw::subclass::prelude::AdwWindowImpl;
+    use adw::ShortcutsDialog;
     use gtk::CompositeTemplate;
 
     #[derive(CompositeTemplate, Properties)]
@@ -731,6 +747,7 @@ pub mod imp {
                     async move {
                         glib::timeout_future(std::time::Duration::from_millis(50)).await;
                         search_entry.grab_focus();
+                        search_entry.select_region(0, -1);
                     }
                 ));
             }
@@ -1086,11 +1103,10 @@ pub mod imp {
                 obj,
                 move |_, _| {
                     let builder = Builder::from_resource("/ui/shortcuts.ui");
-                    let shortcuts_window: ShortcutsWindow = builder
+                    let shortcuts_window: ShortcutsDialog = builder
                         .object("help_overlay")
                         .expect("shortcuts.ui to have at least one object help_overlay");
-                    shortcuts_window.set_transient_for(Some(&obj));
-                    shortcuts_window.present();
+                    shortcuts_window.present(Some(&obj));
                 }
             ));
 
@@ -1134,6 +1150,8 @@ pub mod imp {
                 obj,
                 move |_, _| {
                     obj.imp().main_stack.set_visible_child_name("search");
+                    // Explicitly notify that the sidebar child changed, otherwise the shortcut will not work in the search page.
+                    obj.imp().sidebar_child_changed();
                 }
             ));
             let action_reload = SimpleAction::new("reload", None);

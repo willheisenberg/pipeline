@@ -86,6 +86,7 @@ Adw.NavigationPage main_page {
       [start]
       Gtk.ToggleButton main_toggle_sidebar {
         visible: bind template.main-show-sidebar-visible;
+        focus-on-click: false;
         tooltip-text: _("Show Sidebar");
         action-name: "win.toggle-sidebar";
         icon-name: "sidebar-show-symbolic";
@@ -356,6 +357,7 @@ Adw.NavigationPage sidebar_page {
       [start]
       Gtk.ToggleButton sidebar_toggle_sidebar {
         visible: bind split_view.collapsed inverted;
+        focus-on-click: false;
         tooltip-text: _("Hide Sidebar");
         action-name: "win.toggle-sidebar";
         icon-name: "sidebar-show-symbolic";

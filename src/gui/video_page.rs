@@ -508,7 +508,10 @@ pub mod imp {
                 ))),
             );
             let shortcut_fullscreen = Shortcut::new(
-                Some(ShortcutTrigger::parse_string("F").expect("F to be a valid shortcut trigger")),
+                Some(
+                    ShortcutTrigger::parse_string("F|F11")
+                        .expect("F|F11 to be a valid shortcut trigger"),
+                ),
                 Some(CallbackAction::new(clone!(
                     #[weak]
                     obj,

@@ -16,7 +16,7 @@ debug = false
 [dependencies]
 gtk = { version = "0.10.3", package = "gtk4", features = ["v4_14"] }
 gdk = { version = "0.10.3", package = "gdk4" }
-adw = { version = "0.8.1", package = "libadwaita", features = ["v1_7"] }
+adw = { version = "0.8.1", package = "libadwaita", features = ["v1_8"] }
 glib = "0.21.5"
 
 tokio = { version = "1.48.0", features = ["full"] }
@@ -41,11 +41,11 @@ serde_json = "1.0"
 rusqlite = { version = "0.37.0", features = ["url", "chrono", "backup"] }
 rusqlite_migration = "2.3"
 
-pcore = { package = "pipeline-core", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "5d57869a86bcdd7a63f5864c115d243475ef1c56" }
-papi = { package = "pipeline-api", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "5d57869a86bcdd7a63f5864c115d243475ef1c56" }
-ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "5d57869a86bcdd7a63f5864c115d243475ef1c56" }
-prustypipe = { package = "pipeline-provider-rustypipe", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "5d57869a86bcdd7a63f5864c115d243475ef1c56" }
-ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "5d57869a86bcdd7a63f5864c115d243475ef1c56" }
+pcore = { package = "pipeline-core", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "69f34fda2fe1e76fc5de49941e3eece886f1d262" }
+papi = { package = "pipeline-api", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "69f34fda2fe1e76fc5de49941e3eece886f1d262" }
+ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "69f34fda2fe1e76fc5de49941e3eece886f1d262" }
+prustypipe = { package = "pipeline-provider-rustypipe", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "69f34fda2fe1e76fc5de49941e3eece886f1d262" }
+ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "69f34fda2fe1e76fc5de49941e3eece886f1d262" }
 
 clapper = { package = "clapper-player", version = "0.10", features = ["v0_10"] }
 clapper-gtk = { package = "clapper-player-gtk", version = "0.10", features = ["v0_10"]  }

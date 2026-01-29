@@ -8,11 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Keyboard shortcut F11 to fullscreen.
+- Keyboard shortcut F9 to toggle the sidebar.
 - Option to give a cookies file for video playback to confirm that you are not a bot.
+- Option to set extractor arguments for internal video player.
 
 ### Changed
 
 - Updated the internal video player to the newest version.
+- Disabled creating error files for the backend.
+- Updated the shortcuts dialog to the new one in libadwaita.
+
+### Fixed
+
+- Low-resolution thumbnails for YouTube.
+- Rare crash when searching.
+- Search keyboard shortcut not being usable in the search page.
+- Focus changing when toggling the sidebar.
 
 ## [3.1.1] - 2025-10-22
 
