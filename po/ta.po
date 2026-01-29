@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-28 18:33+0100\n"
+"POT-Creation-Date: 2026-01-29 15:21+0100\n"
 "PO-Revision-Date: 2025-07-11 00:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
@@ -21,8 +21,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
-#: src/gui/video_page.rs:545 src/main.rs:151
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
+#: src/gui/video_page.rs:548 src/main.rs:151
 msgid "Pipeline"
 msgstr "குழாய்"
 
@@ -237,22 +237,22 @@ msgid "Dismiss bottom bar"
 msgstr ""
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
-#: data/resources/ui/window.blp:89
+#: data/resources/ui/window.blp:90
 msgid "Show Sidebar"
 msgstr "பக்கப்பட்டியைக் காட்டு"
 
-#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
 msgid "Reload"
 msgstr "ஏற்றவும்"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:369
+#: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "முதன்மை பட்டியல்"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:373
+#: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "முதன்மை பட்டியல்"
@@ -261,41 +261,41 @@ msgstr "முதன்மை பட்டியல்"
 msgid "Description"
 msgstr "விவரம்"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:202
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
 msgid "Loading Videos"
 msgstr "வீடியோக்களை ஏற்றுகிறது"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:405 src/gui/import_dialog.rs:58
+#: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "இறக்குமதி"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:410 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 #, fuzzy
 msgid "Export"
 msgstr "இறக்குமதி"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:417
+#: data/resources/ui/window.blp:419
 msgid "Preferences"
 msgstr "விருப்பத்தேர்வுகள்"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:422 src/gui/window.rs:1268
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
 msgid "Privacy Notice"
 msgstr ""
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:427
+#: data/resources/ui/window.blp:429
 msgid "Keyboard Shortcuts"
 msgstr "விசைப்பலகை குறுக்குவழிகள்"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:432
+#: data/resources/ui/window.blp:434
 msgid "About Pipeline"
 msgstr "குழாய் பற்றி"
 
@@ -433,7 +433,7 @@ msgid "Channel"
 msgstr "வாய்க்கால்"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:463
+#: src/gui/preferences_dialog.rs:475
 msgid "Cancel"
 msgstr ""
 
@@ -481,7 +481,7 @@ msgstr "நியூபைப்பிலிருந்து இறக்க�
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
+#: data/resources/ui/shortcuts.blp:6
 msgid "General"
 msgstr "பொது"
 
@@ -539,7 +539,7 @@ msgid "Fetch Information Directly from YouTube"
 msgstr "YouTube இலிருந்து இறக்குமதி செய்யுங்கள்"
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:382
+#: src/gui/preferences_dialog.rs:394
 msgid "Recommended"
 msgstr ""
 
@@ -564,7 +564,11 @@ msgstr ""
 msgid "Remove cookies file"
 msgstr "வடிப்பான்களை மாற்றவும்"
 
-#: data/resources/ui/preferences_dialog.blp:137
+#: data/resources/ui/preferences_dialog.blp:129
+msgid "Extractor Arguments for yt-dlp"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:141
 #, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
@@ -582,27 +586,27 @@ msgstr ""
 "github.com/teampiped/documentation/blob/main/content/docs/public-instances/"
 "index.md\"> நிகழ்வு பக்கம் </a> ஐப் பார்க்கவும்."
 
-#: data/resources/ui/preferences_dialog.blp:156
+#: data/resources/ui/preferences_dialog.blp:160
 msgid "Peertube Preferences"
 msgstr "PEERTUBE விருப்பத்தேர்வுகள்"
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:164
 msgid "Enable Peertube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:161
+#: data/resources/ui/preferences_dialog.blp:165
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:169
 msgid "Search Instance"
 msgstr "தேடல் சான்று"
 
-#: data/resources/ui/preferences_dialog.blp:175
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:176
+#: data/resources/ui/preferences_dialog.blp:180
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -611,11 +615,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:183
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:184
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -630,113 +634,119 @@ msgid ""
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:12
+#: data/resources/ui/shortcuts.blp:10
 msgid "Go Back"
 msgstr "திரும்பிச் செல்லுங்கள்"
 
-#: data/resources/ui/shortcuts.blp:17
+#: data/resources/ui/shortcuts.blp:15
 msgid "Quit"
 msgstr "வெளியேறு"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:20
 msgid "Show Shortcuts"
 msgstr "குறுக்குவழிகளைக் காட்டு"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:25
 msgid "Show Preferences"
 msgstr "விருப்பங்களைக் காட்டு"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:30
 msgid "Open Menu"
 msgstr "திறந்த பட்டியல்"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:35
+#, fuzzy
+#| msgid "Hide Sidebar"
+msgid "Toggle Sidebar"
+msgstr "பக்கப்பட்டியை மறைக்கவும்"
+
+#: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
 msgstr "பக்கங்கள்"
 
-#: data/resources/ui/shortcuts.blp:41
+#: data/resources/ui/shortcuts.blp:44
 msgid "Switch to Feed Page"
 msgstr "ஊட்ட பக்கத்திற்கு மாறவும்"
 
-#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
-#: data/resources/ui/window.blp:281
+#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:234
+#: data/resources/ui/window.blp:282
 msgid "Search"
 msgstr "தேடல்"
 
-#: data/resources/ui/shortcuts.blp:51
+#: data/resources/ui/shortcuts.blp:54
 msgid "Switch to Watch-Later Page"
 msgstr "வாட்ச்-லேட்டர் பக்கத்திற்கு மாறவும்"
 
-#: data/resources/ui/shortcuts.blp:56
+#: data/resources/ui/shortcuts.blp:59
 msgid "Switch to Subscriptions Page"
 msgstr "சந்தாக்கள் பக்கத்திற்கு மாறவும்"
 
-#: data/resources/ui/shortcuts.blp:61
+#: data/resources/ui/shortcuts.blp:64
 msgid "Playback"
 msgstr "பின்னணி"
 
-#: data/resources/ui/shortcuts.blp:65
+#: data/resources/ui/shortcuts.blp:68
 msgid "Play or Pause the Video"
 msgstr "வீடியோவை இயக்கவும் அல்லது இடைநிறுத்தவும்"
 
-#: data/resources/ui/shortcuts.blp:66
+#: data/resources/ui/shortcuts.blp:69
 msgid "Only when the video page is in focus"
 msgstr "வீடியோ பக்கம் கவனம் செலுத்தும்போது மட்டுமே"
 
-#: data/resources/ui/shortcuts.blp:71
+#: data/resources/ui/shortcuts.blp:74
 msgid "Increase Speed"
 msgstr "வேகத்தை அதிகரிக்கவும்"
 
-#: data/resources/ui/shortcuts.blp:76
+#: data/resources/ui/shortcuts.blp:79
 msgid "Decrease Speed"
 msgstr "வேகத்தைக் குறைக்கவும்"
 
-#: data/resources/ui/shortcuts.blp:81
+#: data/resources/ui/shortcuts.blp:84
 msgid "Increase Volume"
 msgstr "அளவை அதிகரிக்கவும்"
 
-#: data/resources/ui/shortcuts.blp:86
+#: data/resources/ui/shortcuts.blp:89
 msgid "Decrease Volume"
 msgstr "அளவைக் குறைக்கவும்"
 
-#: data/resources/ui/shortcuts.blp:91
+#: data/resources/ui/shortcuts.blp:94
 msgid "Seek Backward"
 msgstr "பின்தங்கிய தேடுங்கள்"
 
-#: data/resources/ui/shortcuts.blp:92
+#: data/resources/ui/shortcuts.blp:95
 msgid "Or double tap (left side)"
 msgstr "அல்லது இரட்டை குழாய் (இடது பக்கம்)"
 
-#: data/resources/ui/shortcuts.blp:97
+#: data/resources/ui/shortcuts.blp:100
 msgid "Seek Forward"
 msgstr "முன்னோக்கி தேடுங்கள்"
 
-#: data/resources/ui/shortcuts.blp:98
+#: data/resources/ui/shortcuts.blp:101
 msgid "Or double tap (right side)"
 msgstr "அல்லது இரட்டை தட்டு (வலது பக்கம்)"
 
-#: data/resources/ui/shortcuts.blp:103
+#: data/resources/ui/shortcuts.blp:106
 msgid "Seek to Percentage"
 msgstr "விழுக்காடு தேடுங்கள்"
 
-#: data/resources/ui/shortcuts.blp:108
+#: data/resources/ui/shortcuts.blp:111
 msgid "Toggle Mute"
 msgstr "ஊமியை மாற்றவும்"
 
-#: data/resources/ui/shortcuts.blp:113
+#: data/resources/ui/shortcuts.blp:116
 #, fuzzy
 msgid "Toggle Fullscreen"
 msgstr "வடிப்பான்களை மாற்றவும்"
 
-#: data/resources/ui/shortcuts.blp:118
+#: data/resources/ui/shortcuts.blp:121
 msgid "Application"
 msgstr "பயன்பாடு"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:125
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "வீடியோவை புக்மார்க்கு செய்யுங்கள் அல்லது சேனலுக்கு குழுசேரவும்"
 
-#: data/resources/ui/shortcuts.blp:127
+#: data/resources/ui/shortcuts.blp:130
 msgid "Reload Video Feed or Channel Page"
 msgstr "வீடியோ ஊட்டம் அல்லது சேனல் பக்கத்தை மீண்டும் ஏற்றவும்"
 
@@ -763,68 +773,68 @@ msgstr "பதிவிறக்கம்"
 msgid "Copy Video Link"
 msgstr "வீடியோ இணைப்பை நகலெடுக்கவும்"
 
-#: data/resources/ui/window.blp:138
+#: data/resources/ui/window.blp:139
 #, fuzzy
 msgid "Filters"
 msgstr "வடிகட்டியைச் சேர்க்கவும்"
 
-#: data/resources/ui/window.blp:154
+#: data/resources/ui/window.blp:155
 msgid "Feed"
 msgstr "தீவனம்"
 
-#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
 msgid "No Subscriptions Yet"
 msgstr "இன்னும் சந்தாக்கள் இல்லை"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#: data/resources/ui/window.blp:184 data/resources/ui/window.blp:324
 #, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "முதலில் சேனல்களுக்கு குழுசேரவும்"
 
-#: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
+#: data/resources/ui/window.blp:193 data/resources/ui/window.blp:333
 #, fuzzy
 msgid "Import Subscriptions"
 msgstr "YouTube சந்தாக்களை இறக்குமதி செய்க"
 
-#: data/resources/ui/window.blp:223 data/resources/ui/window.blp:306
+#: data/resources/ui/window.blp:224 data/resources/ui/window.blp:307
 msgid "No Videos"
 msgstr "வீடியோக்கள் இல்லை"
 
-#: data/resources/ui/window.blp:224
+#: data/resources/ui/window.blp:225
 msgid "Try Reloading"
 msgstr "மீண்டும் ஏற்ற முயற்சிக்கவும்"
 
-#: data/resources/ui/window.blp:247
+#: data/resources/ui/window.blp:248
 #, fuzzy
 msgid "Explore videos and creators"
 msgstr "வீடியோ படைப்பாளர்களைப் பின்தொடரவும்"
 
-#: data/resources/ui/window.blp:270
+#: data/resources/ui/window.blp:271
 msgid "Searching"
 msgstr "தேடுகிறது"
 
-#: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:290 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "பின்னர் பாருங்கள்"
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:308
 msgid "Add videos to your watch later list to display them here"
 msgstr "அவற்றை இங்கே காண்பிக்க உங்கள் கடிகாரத்தின் பின்னர் பட்டியலில் வீடியோக்களைச் சேர்க்கவும்"
 
-#: data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:316
 msgid "Subscriptions"
 msgstr "சந்தாக்கள்"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:351
+#: data/resources/ui/window.blp:352
 msgid "Sidebar"
 msgstr "பக்கப்பட்டி"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:361
 msgid "Hide Sidebar"
 msgstr "பக்கப்பட்டியை மறைக்கவும்"
 
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:399
 msgid "Show"
 msgstr "காட்டு"
 
@@ -969,16 +979,16 @@ msgstr "நியூபிப்பிப் சந்தாக்களை இ�
 msgid "Error importing NewPipe subscriptions"
 msgstr "நியூபைப் சந்தாக்களை இறக்குமதி செய்வதில் பிழை"
 
-#: src/gui/preferences_dialog.rs:381
+#: src/gui/preferences_dialog.rs:393
 #, fuzzy
 msgid "Automatically Manage Piped Instances"
 msgstr "குழாய் நிகழ்வுகளை தானாக நிர்வகிக்கவும்."
 
-#: src/gui/preferences_dialog.rs:403
+#: src/gui/preferences_dialog.rs:415
 msgid "New Piped API"
 msgstr "புதிய குழாய் பநிஇ"
 
-#: src/gui/preferences_dialog.rs:453
+#: src/gui/preferences_dialog.rs:465
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -990,16 +1000,16 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:459
+#: src/gui/preferences_dialog.rs:471
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:480
+#: src/gui/preferences_dialog.rs:492
 #, fuzzy
 msgid "Select File"
 msgstr "வடிப்பான்களை நிர்வகிக்கவும்"
 
-#: src/gui/preferences_dialog.rs:481
+#: src/gui/preferences_dialog.rs:493
 msgid "Select Cookies File"
 msgstr ""
 
@@ -1113,57 +1123,57 @@ msgstr "பதிவேற்றப்பட்டது {}"
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:163
+#: src/gui/window.rs:178
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "ஒரு பிழை"
 msgstr[1] "{} பிழைகள்"
 
-#: src/gui/window.rs:459
+#: src/gui/window.rs:475
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "ஊட்ட பக்கத்திற்கு மாறவும்"
 
-#: src/gui/window.rs:568
+#: src/gui/window.rs:584
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "வாட்ச்-லேட்டர் பக்கத்திற்கு மாறவும்"
 
-#: src/gui/window.rs:660
+#: src/gui/window.rs:676
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "முதலில் சேனல்களுக்கு குழுசேரவும்"
 
-#: src/gui/window.rs:665
+#: src/gui/window.rs:681
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:759 src/gui/window.rs:795
+#: src/gui/window.rs:776 src/gui/window.rs:812
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "ஊட்ட பக்கத்திற்கு மாறவும்"
 
-#: src/gui/window.rs:807
+#: src/gui/window.rs:824
 msgid "Copied URL"
 msgstr "நகலெடுக்கப்பட்ட முகவரி"
 
-#: src/gui/window.rs:827
+#: src/gui/window.rs:844
 msgid "Started Download"
 msgstr "பதிவிறக்கம் தொடங்கியது"
 
-#: src/gui/window.rs:839
+#: src/gui/window.rs:856
 msgid "Failed to spawn video downloader"
 msgstr "வீடியோ பதிவிறக்கத்தை உருவாக்குவதில் தோல்வி"
 
-#: src/gui/window.rs:844
+#: src/gui/window.rs:861
 msgid "Finished Download"
 msgstr "பதிவிறக்கம் முடிந்தது"
 
-#: src/gui/window.rs:1244
+#: src/gui/window.rs:1262
 msgid "Failed to set up application"
 msgstr "விண்ணப்பத்தை அமைப்பதில் தோல்வி"
 
-#: src/gui/window.rs:1269
+#: src/gui/window.rs:1287
 msgid "More Information"
 msgstr ""
 

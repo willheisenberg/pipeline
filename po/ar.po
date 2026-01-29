@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-28 18:33+0100\n"
+"POT-Creation-Date: 2026-01-29 15:21+0100\n"
 "PO-Revision-Date: 2024-11-07 12:00+0000\n"
 "Last-Translator: Ahmed Mohammed <ira.traq@outlook.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -22,8 +22,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
-#: src/gui/video_page.rs:545 src/main.rs:151
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
+#: src/gui/video_page.rs:548 src/main.rs:151
 msgid "Pipeline"
 msgstr "بايبلاين"
 
@@ -235,23 +235,23 @@ msgid "Dismiss bottom bar"
 msgstr ""
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
-#: data/resources/ui/window.blp:89
+#: data/resources/ui/window.blp:90
 #, fuzzy
 msgid "Show Sidebar"
 msgstr "الشريط الجانبي"
 
-#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
 msgid "Reload"
 msgstr "أعِد التحميل"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:369
+#: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "القائمة الأولية"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:373
+#: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "القائمة الأولية"
@@ -260,41 +260,41 @@ msgstr "القائمة الأولية"
 msgid "Description"
 msgstr "الوصف"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:202
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
 msgid "Loading Videos"
 msgstr "تُحَمَّل مقاطع الفيديو"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:405 src/gui/import_dialog.rs:58
+#: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "استورد"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:410 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 #, fuzzy
 msgid "Export"
 msgstr "استورد"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:417
+#: data/resources/ui/window.blp:419
 msgid "Preferences"
 msgstr "التفضيلات"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:422 src/gui/window.rs:1268
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
 msgid "Privacy Notice"
 msgstr ""
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:427
+#: data/resources/ui/window.blp:429
 msgid "Keyboard Shortcuts"
 msgstr "اختصارات لوحة المفاتيح"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:432
+#: data/resources/ui/window.blp:434
 msgid "About Pipeline"
 msgstr "عَنْ بايبلاين"
 
@@ -430,7 +430,7 @@ msgid "Channel"
 msgstr "القناة"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:463
+#: src/gui/preferences_dialog.rs:475
 msgid "Cancel"
 msgstr "ألغِ"
 
@@ -471,7 +471,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
+#: data/resources/ui/shortcuts.blp:6
 msgid "General"
 msgstr "عام"
 
@@ -528,7 +528,7 @@ msgid "Fetch Information Directly from YouTube"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:382
+#: src/gui/preferences_dialog.rs:394
 msgid "Recommended"
 msgstr ""
 
@@ -553,7 +553,11 @@ msgstr ""
 msgid "Remove cookies file"
 msgstr "بدِّل المرشِّحات"
 
-#: data/resources/ui/preferences_dialog.blp:137
+#: data/resources/ui/preferences_dialog.blp:129
+msgid "Extractor Arguments for yt-dlp"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:141
 #, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
@@ -567,27 +571,27 @@ msgstr ""
 "الكاملة، طالع <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">صفحة المثيلات</a>."
 
-#: data/resources/ui/preferences_dialog.blp:156
+#: data/resources/ui/preferences_dialog.blp:160
 msgid "Peertube Preferences"
 msgstr "تفضيلات PeerTube"
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:164
 msgid "Enable Peertube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:161
+#: data/resources/ui/preferences_dialog.blp:165
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:169
 msgid "Search Instance"
 msgstr "مثيل البحث"
 
-#: data/resources/ui/preferences_dialog.blp:175
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:176
+#: data/resources/ui/preferences_dialog.blp:180
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -596,11 +600,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:183
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:184
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -615,114 +619,119 @@ msgid ""
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:12
+#: data/resources/ui/shortcuts.blp:10
 msgid "Go Back"
 msgstr "عُد"
 
-#: data/resources/ui/shortcuts.blp:17
+#: data/resources/ui/shortcuts.blp:15
 msgid "Quit"
 msgstr "أنهِ"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:20
 msgid "Show Shortcuts"
 msgstr "اعرض الاختصارات"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:25
 msgid "Show Preferences"
 msgstr "اعرض التفضيلات"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:30
 msgid "Open Menu"
 msgstr "افتح القائمة"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:35
+#, fuzzy
+msgid "Toggle Sidebar"
+msgstr "الشريط الجانبي"
+
+#: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
 msgstr "الصفحات"
 
-#: data/resources/ui/shortcuts.blp:41
+#: data/resources/ui/shortcuts.blp:44
 msgid "Switch to Feed Page"
 msgstr "انتقل لصفحة الموجز"
 
-#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
-#: data/resources/ui/window.blp:281
+#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:234
+#: data/resources/ui/window.blp:282
 msgid "Search"
 msgstr "البحث"
 
-#: data/resources/ui/shortcuts.blp:51
+#: data/resources/ui/shortcuts.blp:54
 msgid "Switch to Watch-Later Page"
 msgstr "انتقل لصفحة «المشاهدة لاحقًا»"
 
-#: data/resources/ui/shortcuts.blp:56
+#: data/resources/ui/shortcuts.blp:59
 msgid "Switch to Subscriptions Page"
 msgstr "انتقل لصفحة الاشتراكات"
 
-#: data/resources/ui/shortcuts.blp:61
+#: data/resources/ui/shortcuts.blp:64
 msgid "Playback"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:65
+#: data/resources/ui/shortcuts.blp:68
 msgid "Play or Pause the Video"
 msgstr "شَغِّل أو ألبِث الفيديو"
 
-#: data/resources/ui/shortcuts.blp:66
+#: data/resources/ui/shortcuts.blp:69
 msgid "Only when the video page is in focus"
 msgstr "عندما تكون صفحة الفيديو في موضع التركيز حصرًا"
 
-#: data/resources/ui/shortcuts.blp:71
+#: data/resources/ui/shortcuts.blp:74
 msgid "Increase Speed"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:76
+#: data/resources/ui/shortcuts.blp:79
 msgid "Decrease Speed"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:81
+#: data/resources/ui/shortcuts.blp:84
 msgid "Increase Volume"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:86
+#: data/resources/ui/shortcuts.blp:89
 msgid "Decrease Volume"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:91
+#: data/resources/ui/shortcuts.blp:94
 msgid "Seek Backward"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:92
+#: data/resources/ui/shortcuts.blp:95
 msgid "Or double tap (left side)"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:97
+#: data/resources/ui/shortcuts.blp:100
 msgid "Seek Forward"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:98
+#: data/resources/ui/shortcuts.blp:101
 msgid "Or double tap (right side)"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:103
+#: data/resources/ui/shortcuts.blp:106
 msgid "Seek to Percentage"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:108
+#: data/resources/ui/shortcuts.blp:111
 #, fuzzy
 msgid "Toggle Mute"
 msgstr "بدِّل المرشِّحات"
 
-#: data/resources/ui/shortcuts.blp:113
+#: data/resources/ui/shortcuts.blp:116
 #, fuzzy
 msgid "Toggle Fullscreen"
 msgstr "بدِّل المرشِّحات"
 
-#: data/resources/ui/shortcuts.blp:118
+#: data/resources/ui/shortcuts.blp:121
 msgid "Application"
 msgstr "التطبيق"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:125
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "علِّم الفيديو أو اشترك بالقناة"
 
-#: data/resources/ui/shortcuts.blp:127
+#: data/resources/ui/shortcuts.blp:130
 msgid "Reload Video Feed or Channel Page"
 msgstr "أعِد تحميل صفحة القناة أو موجز الفيديو"
 
@@ -750,68 +759,68 @@ msgstr "نزِّل"
 msgid "Copy Video Link"
 msgstr "انسِخ رابط الفيديو"
 
-#: data/resources/ui/window.blp:138
+#: data/resources/ui/window.blp:139
 msgid "Filters"
 msgstr "مُرشِّحات"
 
-#: data/resources/ui/window.blp:154
+#: data/resources/ui/window.blp:155
 msgid "Feed"
 msgstr "الموجز"
 
-#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
 msgid "No Subscriptions Yet"
 msgstr "لا اشتراكات حتى الآن"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#: data/resources/ui/window.blp:184 data/resources/ui/window.blp:324
 #, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "اشترك بالقنوات أولًا"
 
-#: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
+#: data/resources/ui/window.blp:193 data/resources/ui/window.blp:333
 #, fuzzy
 msgid "Import Subscriptions"
 msgstr "استيرادات الاشتراكات"
 
-#: data/resources/ui/window.blp:223 data/resources/ui/window.blp:306
+#: data/resources/ui/window.blp:224 data/resources/ui/window.blp:307
 msgid "No Videos"
 msgstr "لا مقاطع فيديو"
 
-#: data/resources/ui/window.blp:224
+#: data/resources/ui/window.blp:225
 msgid "Try Reloading"
 msgstr "جرب إعادة التحميل"
 
-#: data/resources/ui/window.blp:247
+#: data/resources/ui/window.blp:248
 #, fuzzy
 msgid "Explore videos and creators"
 msgstr "تابِّع صناع الفيديو"
 
-#: data/resources/ui/window.blp:270
+#: data/resources/ui/window.blp:271
 msgid "Searching"
 msgstr "يبحث"
 
-#: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:290 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "المشاهدة لاحقًا"
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:308
 msgid "Add videos to your watch later list to display them here"
 msgstr "أضِف مقاطع الفيديو إلى قائمة «المشاهدة لاحقًا» لعرضهم هنا"
 
-#: data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:316
 msgid "Subscriptions"
 msgstr "الاشتراكات"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:351
+#: data/resources/ui/window.blp:352
 msgid "Sidebar"
 msgstr "الشريط الجانبي"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:361
 #, fuzzy
 msgid "Hide Sidebar"
 msgstr "الشريط الجانبي"
 
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:399
 msgid "Show"
 msgstr "اعرض"
 
@@ -965,15 +974,15 @@ msgstr "استيرادات الاشتراكات"
 msgid "Error importing NewPipe subscriptions"
 msgstr "خطأ في استيراد الاشتراكات"
 
-#: src/gui/preferences_dialog.rs:381
+#: src/gui/preferences_dialog.rs:393
 msgid "Automatically Manage Piped Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:403
+#: src/gui/preferences_dialog.rs:415
 msgid "New Piped API"
 msgstr "واجهة برمجة تطبيقات Piped الجديدة"
 
-#: src/gui/preferences_dialog.rs:453
+#: src/gui/preferences_dialog.rs:465
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -985,16 +994,16 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:459
+#: src/gui/preferences_dialog.rs:471
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:480
+#: src/gui/preferences_dialog.rs:492
 #, fuzzy
 msgid "Select File"
 msgstr "أدِر المرشِّحات"
 
-#: src/gui/preferences_dialog.rs:481
+#: src/gui/preferences_dialog.rs:493
 msgid "Select Cookies File"
 msgstr ""
 
@@ -1113,7 +1122,7 @@ msgstr "رُفِع {}"
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:163
+#: src/gui/window.rs:178
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "لا أخطاء"
@@ -1123,51 +1132,51 @@ msgstr[3] "{} أخطاء"
 msgstr[4] "{} خطئًا"
 msgstr[5] "{} خطأ"
 
-#: src/gui/window.rs:459
+#: src/gui/window.rs:475
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "انتقل لصفحة الموجز"
 
-#: src/gui/window.rs:568
+#: src/gui/window.rs:584
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "انتقل لصفحة «المشاهدة لاحقًا»"
 
-#: src/gui/window.rs:660
+#: src/gui/window.rs:676
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "اشترك في قناة…"
 
-#: src/gui/window.rs:665
+#: src/gui/window.rs:681
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:759 src/gui/window.rs:795
+#: src/gui/window.rs:776 src/gui/window.rs:812
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "انتقل لصفحة الموجز"
 
-#: src/gui/window.rs:807
+#: src/gui/window.rs:824
 msgid "Copied URL"
 msgstr "نُسِخ المسار"
 
-#: src/gui/window.rs:827
+#: src/gui/window.rs:844
 msgid "Started Download"
 msgstr "بدأَ التنزيل"
 
-#: src/gui/window.rs:839
+#: src/gui/window.rs:856
 msgid "Failed to spawn video downloader"
 msgstr "تعذَّر توليد منزل الفيديو"
 
-#: src/gui/window.rs:844
+#: src/gui/window.rs:861
 msgid "Finished Download"
 msgstr "اكتمل التنزيل"
 
-#: src/gui/window.rs:1244
+#: src/gui/window.rs:1262
 msgid "Failed to set up application"
 msgstr "تعذَّر إعداد التطبيق"
 
-#: src/gui/window.rs:1269
+#: src/gui/window.rs:1287
 #, fuzzy
 msgid "More Information"
 msgstr "معلومات الفيديو"

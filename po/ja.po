@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-28 18:33+0100\n"
+"POT-Creation-Date: 2026-01-29 15:21+0100\n"
 "PO-Revision-Date: 2025-08-13 07:02+0000\n"
 "Last-Translator: maboroshin <maboroshin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -21,8 +21,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
-#: src/gui/video_page.rs:545 src/main.rs:151
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
+#: src/gui/video_page.rs:548 src/main.rs:151
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -231,22 +231,22 @@ msgid "Dismiss bottom bar"
 msgstr "下部のバーを非表示"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
-#: data/resources/ui/window.blp:89
+#: data/resources/ui/window.blp:90
 msgid "Show Sidebar"
 msgstr "サイドバーを表示"
 
-#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
 msgid "Reload"
 msgstr "再読み込み"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:369
+#: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "メインメニュー"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:373
+#: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "メインメニュー"
@@ -255,41 +255,41 @@ msgstr "メインメニュー"
 msgid "Description"
 msgstr "説明"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:202
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
 msgid "Loading Videos"
 msgstr "動画の一覧を読込中"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:405 src/gui/import_dialog.rs:58
+#: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "インポート"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:410 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
 msgstr "エクスポート"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:417
+#: data/resources/ui/window.blp:419
 msgid "Preferences"
 msgstr "設定"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:422 src/gui/window.rs:1268
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
 #, fuzzy
 msgid "Privacy Notice"
 msgstr "個人情報保護方針"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:427
+#: data/resources/ui/window.blp:429
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:432
+#: data/resources/ui/window.blp:434
 msgid "About Pipeline"
 msgstr "Pipeline について"
 
@@ -427,7 +427,7 @@ msgid "Channel"
 msgstr "チャンネル"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:463
+#: src/gui/preferences_dialog.rs:475
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -477,7 +477,7 @@ msgstr "NewPipeからインポート"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
+#: data/resources/ui/shortcuts.blp:6
 msgid "General"
 msgstr "一般"
 
@@ -536,7 +536,7 @@ msgid "Fetch Information Directly from YouTube"
 msgstr "YouTubeからインポート"
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:382
+#: src/gui/preferences_dialog.rs:394
 msgid "Recommended"
 msgstr ""
 
@@ -562,7 +562,11 @@ msgstr ""
 msgid "Remove cookies file"
 msgstr "除外条件を削除"
 
-#: data/resources/ui/preferences_dialog.blp:137
+#: data/resources/ui/preferences_dialog.blp:129
+msgid "Extractor Arguments for yt-dlp"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:141
 #, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
@@ -579,29 +583,29 @@ msgstr ""
 "href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/"
 "public-instances/index.md\">インスタンスのページ</a>をご覧ください。"
 
-#: data/resources/ui/preferences_dialog.blp:156
+#: data/resources/ui/preferences_dialog.blp:160
 msgid "Peertube Preferences"
 msgstr "PeerTube の設定"
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:164
 #, fuzzy
 msgid "Enable Peertube"
 msgstr "PeerTubeを使用"
 
-#: data/resources/ui/preferences_dialog.blp:161
+#: data/resources/ui/preferences_dialog.blp:165
 #, fuzzy
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr "PipelineでPeerTubeから動画を取得"
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:169
 msgid "Search Instance"
 msgstr "インスタンスを検索"
 
-#: data/resources/ui/preferences_dialog.blp:175
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Performance"
 msgstr "動作性能"
 
-#: data/resources/ui/preferences_dialog.blp:176
+#: data/resources/ui/preferences_dialog.blp:180
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -614,11 +618,11 @@ msgstr ""
 "PinePhone）では、ソフトウェアでの描画に切り替えてみてください。これらの設定を"
 "変更には、Pipelineの再起動が必要です。"
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:183
 msgid "Software Rendering"
 msgstr "ソフトウェアによる描画"
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:184
 msgid "Using the Cairo renderer"
 msgstr "Cairo 描画機能を使用"
 
@@ -633,112 +637,118 @@ msgid ""
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:12
+#: data/resources/ui/shortcuts.blp:10
 msgid "Go Back"
 msgstr "戻る"
 
-#: data/resources/ui/shortcuts.blp:17
+#: data/resources/ui/shortcuts.blp:15
 msgid "Quit"
 msgstr "終了"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:20
 msgid "Show Shortcuts"
 msgstr "ショートカットを表示"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:25
 msgid "Show Preferences"
 msgstr "設定を表示"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:30
 msgid "Open Menu"
 msgstr "メニューを開く"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:35
+#, fuzzy
+#| msgid "Hide Sidebar"
+msgid "Toggle Sidebar"
+msgstr "サイドバーを非表示"
+
+#: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
 msgstr "ページ"
 
-#: data/resources/ui/shortcuts.blp:41
+#: data/resources/ui/shortcuts.blp:44
 msgid "Switch to Feed Page"
 msgstr "新着ページに切替"
 
-#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
-#: data/resources/ui/window.blp:281
+#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:234
+#: data/resources/ui/window.blp:282
 msgid "Search"
 msgstr "検索"
 
-#: data/resources/ui/shortcuts.blp:51
+#: data/resources/ui/shortcuts.blp:54
 msgid "Switch to Watch-Later Page"
 msgstr "後で見るページに切替"
 
-#: data/resources/ui/shortcuts.blp:56
+#: data/resources/ui/shortcuts.blp:59
 msgid "Switch to Subscriptions Page"
 msgstr "登録チャンネルのページに切替"
 
-#: data/resources/ui/shortcuts.blp:61
+#: data/resources/ui/shortcuts.blp:64
 msgid "Playback"
 msgstr "再生"
 
-#: data/resources/ui/shortcuts.blp:65
+#: data/resources/ui/shortcuts.blp:68
 msgid "Play or Pause the Video"
 msgstr "動画を再生・停止"
 
-#: data/resources/ui/shortcuts.blp:66
+#: data/resources/ui/shortcuts.blp:69
 msgid "Only when the video page is in focus"
 msgstr "映像ページに焦点時にがある時のみ"
 
-#: data/resources/ui/shortcuts.blp:71
+#: data/resources/ui/shortcuts.blp:74
 msgid "Increase Speed"
 msgstr "速度を上昇"
 
-#: data/resources/ui/shortcuts.blp:76
+#: data/resources/ui/shortcuts.blp:79
 msgid "Decrease Speed"
 msgstr "速度を低下"
 
-#: data/resources/ui/shortcuts.blp:81
+#: data/resources/ui/shortcuts.blp:84
 msgid "Increase Volume"
 msgstr "音量を上げる"
 
-#: data/resources/ui/shortcuts.blp:86
+#: data/resources/ui/shortcuts.blp:89
 msgid "Decrease Volume"
 msgstr "音量を下げる"
 
-#: data/resources/ui/shortcuts.blp:91
+#: data/resources/ui/shortcuts.blp:94
 msgid "Seek Backward"
 msgstr "後ろへシーク"
 
-#: data/resources/ui/shortcuts.blp:92
+#: data/resources/ui/shortcuts.blp:95
 msgid "Or double tap (left side)"
 msgstr "またはダブルタップ (左側)"
 
-#: data/resources/ui/shortcuts.blp:97
+#: data/resources/ui/shortcuts.blp:100
 msgid "Seek Forward"
 msgstr "前へシーク"
 
-#: data/resources/ui/shortcuts.blp:98
+#: data/resources/ui/shortcuts.blp:101
 msgid "Or double tap (right side)"
 msgstr "またはダブルタップ (右側)"
 
-#: data/resources/ui/shortcuts.blp:103
+#: data/resources/ui/shortcuts.blp:106
 msgid "Seek to Percentage"
 msgstr "比率へシーク"
 
-#: data/resources/ui/shortcuts.blp:108
+#: data/resources/ui/shortcuts.blp:111
 msgid "Toggle Mute"
 msgstr "ミュートの切替"
 
-#: data/resources/ui/shortcuts.blp:113
+#: data/resources/ui/shortcuts.blp:116
 msgid "Toggle Fullscreen"
 msgstr "全画面を切替"
 
-#: data/resources/ui/shortcuts.blp:118
+#: data/resources/ui/shortcuts.blp:121
 msgid "Application"
 msgstr "アプリ"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:125
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "動画をブックマーク・チャンネル登録"
 
-#: data/resources/ui/shortcuts.blp:127
+#: data/resources/ui/shortcuts.blp:130
 msgid "Reload Video Feed or Channel Page"
 msgstr "動画新着やチャンネルページを再読込"
 
@@ -765,65 +775,65 @@ msgstr "ダウンロード"
 msgid "Copy Video Link"
 msgstr "動画のリンクをコピー"
 
-#: data/resources/ui/window.blp:138
+#: data/resources/ui/window.blp:139
 msgid "Filters"
 msgstr "除外"
 
-#: data/resources/ui/window.blp:154
+#: data/resources/ui/window.blp:155
 msgid "Feed"
 msgstr "新着"
 
-#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
 msgid "No Subscriptions Yet"
 msgstr "まだ登録チャンネルなし"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#: data/resources/ui/window.blp:184 data/resources/ui/window.blp:324
 #, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "最初にチャンネル登録しよう"
 
-#: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
+#: data/resources/ui/window.blp:193 data/resources/ui/window.blp:333
 msgid "Import Subscriptions"
 msgstr "登録チャンネルをインポート"
 
-#: data/resources/ui/window.blp:223 data/resources/ui/window.blp:306
+#: data/resources/ui/window.blp:224 data/resources/ui/window.blp:307
 msgid "No Videos"
 msgstr "新着動画なし"
 
-#: data/resources/ui/window.blp:224
+#: data/resources/ui/window.blp:225
 msgid "Try Reloading"
 msgstr "再読み込みもお試しください"
 
-#: data/resources/ui/window.blp:247
+#: data/resources/ui/window.blp:248
 msgid "Explore videos and creators"
 msgstr "動画と作成者を探索"
 
-#: data/resources/ui/window.blp:270
+#: data/resources/ui/window.blp:271
 msgid "Searching"
 msgstr "検索中"
 
-#: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:290 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "後で見る"
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:308
 msgid "Add videos to your watch later list to display them here"
 msgstr "ここに表示するには、動画を後で見るに追加します"
 
-#: data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:316
 msgid "Subscriptions"
 msgstr "登録チャンネル"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:351
+#: data/resources/ui/window.blp:352
 msgid "Sidebar"
 msgstr "サイドバー"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:361
 msgid "Hide Sidebar"
 msgstr "サイドバーを非表示"
 
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:399
 msgid "Show"
 msgstr "表示"
 
@@ -954,16 +964,16 @@ msgstr "NewPipe の登録チャンネルをインポート"
 msgid "Error importing NewPipe subscriptions"
 msgstr "NewPipe の登録チャンネルのインポートに失敗"
 
-#: src/gui/preferences_dialog.rs:381
+#: src/gui/preferences_dialog.rs:393
 #, fuzzy
 msgid "Automatically Manage Piped Instances"
 msgstr "Pipedのインスタンスを自動管理。"
 
-#: src/gui/preferences_dialog.rs:403
+#: src/gui/preferences_dialog.rs:415
 msgid "New Piped API"
 msgstr "新しい Piped の API"
 
-#: src/gui/preferences_dialog.rs:453
+#: src/gui/preferences_dialog.rs:465
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -975,17 +985,17 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:459
+#: src/gui/preferences_dialog.rs:471
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:480
+#: src/gui/preferences_dialog.rs:492
 #, fuzzy
 #| msgid "Save Filter"
 msgid "Select File"
 msgstr "除外条件を保存"
 
-#: src/gui/preferences_dialog.rs:481
+#: src/gui/preferences_dialog.rs:493
 msgid "Select Cookies File"
 msgstr ""
 
@@ -1097,52 +1107,52 @@ msgstr "公開日 {}"
 msgid "10 Seconds"
 msgstr "10秒"
 
-#: src/gui/window.rs:163
+#: src/gui/window.rs:178
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "{} 個のエラー"
 
-#: src/gui/window.rs:459
+#: src/gui/window.rs:475
 msgid "Switched to video page {}"
 msgstr "動画ページに切替 {}"
 
-#: src/gui/window.rs:568
+#: src/gui/window.rs:584
 msgid "Switched to channel page {}"
 msgstr "チャンネルのページに切替 {}"
 
-#: src/gui/window.rs:660
+#: src/gui/window.rs:676
 msgid "Unsubscribed from {channel}"
 msgstr "登録解除 {channel}"
 
-#: src/gui/window.rs:665
+#: src/gui/window.rs:681
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/gui/window.rs:759 src/gui/window.rs:795
+#: src/gui/window.rs:776 src/gui/window.rs:812
 msgid "Switched to page {}"
 msgstr "ページに切替 {}"
 
-#: src/gui/window.rs:807
+#: src/gui/window.rs:824
 msgid "Copied URL"
 msgstr "URLをコピーしました"
 
-#: src/gui/window.rs:827
+#: src/gui/window.rs:844
 msgid "Started Download"
 msgstr "ダウンロードを開始しました"
 
-#: src/gui/window.rs:839
+#: src/gui/window.rs:856
 msgid "Failed to spawn video downloader"
 msgstr "ダウンローダーの起動に失敗"
 
-#: src/gui/window.rs:844
+#: src/gui/window.rs:861
 msgid "Finished Download"
 msgstr "ダウンロード完了"
 
-#: src/gui/window.rs:1244
+#: src/gui/window.rs:1262
 msgid "Failed to set up application"
 msgstr "アプリのセットアップに失敗"
 
-#: src/gui/window.rs:1269
+#: src/gui/window.rs:1287
 #, fuzzy
 msgid "More Information"
 msgstr "動画の情報"

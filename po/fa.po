@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-28 18:33+0100\n"
+"POT-Creation-Date: 2026-01-29 15:21+0100\n"
 "PO-Revision-Date: 2026-01-29 14:21+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -21,8 +21,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
-#: src/gui/video_page.rs:545 src/main.rs:151
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
+#: src/gui/video_page.rs:548 src/main.rs:151
 msgid "Pipeline"
 msgstr "خط لوله"
 
@@ -234,22 +234,22 @@ msgid "Dismiss bottom bar"
 msgstr "دور انداختن نوار پایینی"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
-#: data/resources/ui/window.blp:89
+#: data/resources/ui/window.blp:90
 msgid "Show Sidebar"
 msgstr "نمایش نوار کناری"
 
-#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
 msgid "Reload"
 msgstr "بازخوانی"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:369
+#: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "فهرست اصلی"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:373
+#: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "فهرست اصلی"
@@ -258,40 +258,40 @@ msgstr "فهرست اصلی"
 msgid "Description"
 msgstr "شرح"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:202
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
 msgid "Loading Videos"
 msgstr "بار کردن ویدیوها"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:405 src/gui/import_dialog.rs:58
+#: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "درون‌ریزی"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:410 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
 msgstr "برون‌ریزی"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:417
+#: data/resources/ui/window.blp:419
 msgid "Preferences"
 msgstr "ترجیحات"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:422 src/gui/window.rs:1268
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
 msgid "Privacy Notice"
 msgstr "یادداشت محرمانگی"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:427
+#: data/resources/ui/window.blp:429
 msgid "Keyboard Shortcuts"
 msgstr "میان‌برهای صفحه‌کلید"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:432
+#: data/resources/ui/window.blp:434
 msgid "About Pipeline"
 msgstr "دربارهٔ خط لوله"
 
@@ -418,7 +418,7 @@ msgid "Channel"
 msgstr "کانال"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:463
+#: src/gui/preferences_dialog.rs:475
 msgid "Cancel"
 msgstr "لغو"
 
@@ -464,7 +464,7 @@ msgstr "درون‌ریزی از نیوپایپ"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
+#: data/resources/ui/shortcuts.blp:6
 msgid "General"
 msgstr "عمومی"
 
@@ -521,7 +521,7 @@ msgid "Fetch Information Directly from YouTube"
 msgstr "درون‌ریزی از یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:382
+#: src/gui/preferences_dialog.rs:394
 msgid "Recommended"
 msgstr "توصیه شده"
 
@@ -547,7 +547,11 @@ msgstr ""
 msgid "Remove cookies file"
 msgstr "برداشتن پالایه‌ها"
 
-#: data/resources/ui/preferences_dialog.blp:137
+#: data/resources/ui/preferences_dialog.blp:129
+msgid "Extractor Arguments for yt-dlp"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:141
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -557,27 +561,27 @@ msgid ""
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:156
+#: data/resources/ui/preferences_dialog.blp:160
 msgid "Peertube Preferences"
 msgstr "ترجیحات پیرتیوب"
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:164
 msgid "Enable Peertube"
 msgstr "به کار انداختن پیرتیوب"
 
-#: data/resources/ui/preferences_dialog.blp:161
+#: data/resources/ui/preferences_dialog.blp:165
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:169
 msgid "Search Instance"
 msgstr "جست‌وجوی نمونه"
 
-#: data/resources/ui/preferences_dialog.blp:175
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Performance"
 msgstr "کارایی"
 
-#: data/resources/ui/preferences_dialog.blp:176
+#: data/resources/ui/preferences_dialog.blp:180
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -586,11 +590,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:183
 msgid "Software Rendering"
 msgstr "پرداخت نرم‌افزاری"
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:184
 msgid "Using the Cairo renderer"
 msgstr "استفاده کردن از پرداختگر کایرو"
 
@@ -605,112 +609,118 @@ msgid ""
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:12
+#: data/resources/ui/shortcuts.blp:10
 msgid "Go Back"
 msgstr "بازکشت"
 
-#: data/resources/ui/shortcuts.blp:17
+#: data/resources/ui/shortcuts.blp:15
 msgid "Quit"
 msgstr "خروج"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:20
 msgid "Show Shortcuts"
 msgstr "نمایش میان‌برها"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:25
 msgid "Show Preferences"
 msgstr "نمایش ترجیحات"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:30
 msgid "Open Menu"
 msgstr "گشودن فهرست"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:35
+#, fuzzy
+#| msgid "Hide Sidebar"
+msgid "Toggle Sidebar"
+msgstr "نهفتن نوار کناری"
+
+#: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
 msgstr "صفحه"
 
-#: data/resources/ui/shortcuts.blp:41
+#: data/resources/ui/shortcuts.blp:44
 msgid "Switch to Feed Page"
 msgstr "تعویض به صفحهٔ خوراک"
 
-#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
-#: data/resources/ui/window.blp:281
+#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:234
+#: data/resources/ui/window.blp:282
 msgid "Search"
 msgstr "جست‌وجو"
 
-#: data/resources/ui/shortcuts.blp:51
+#: data/resources/ui/shortcuts.blp:54
 msgid "Switch to Watch-Later Page"
 msgstr "تعویض به صفحهٔ بعداً"
 
-#: data/resources/ui/shortcuts.blp:56
+#: data/resources/ui/shortcuts.blp:59
 msgid "Switch to Subscriptions Page"
 msgstr "تعویض به صفحهٔ اشتراک‌ها"
 
-#: data/resources/ui/shortcuts.blp:61
+#: data/resources/ui/shortcuts.blp:64
 msgid "Playback"
 msgstr "پخش"
 
-#: data/resources/ui/shortcuts.blp:65
+#: data/resources/ui/shortcuts.blp:68
 msgid "Play or Pause the Video"
 msgstr "پخش یا مکث ویدیو"
 
-#: data/resources/ui/shortcuts.blp:66
+#: data/resources/ui/shortcuts.blp:69
 msgid "Only when the video page is in focus"
 msgstr "تنها هنگام متمرکز بودن صفحهٔ ویدیو"
 
-#: data/resources/ui/shortcuts.blp:71
+#: data/resources/ui/shortcuts.blp:74
 msgid "Increase Speed"
 msgstr "افزایش سرعت"
 
-#: data/resources/ui/shortcuts.blp:76
+#: data/resources/ui/shortcuts.blp:79
 msgid "Decrease Speed"
 msgstr "کاهش سرعت"
 
-#: data/resources/ui/shortcuts.blp:81
+#: data/resources/ui/shortcuts.blp:84
 msgid "Increase Volume"
 msgstr "افزایش حجم صدا"
 
-#: data/resources/ui/shortcuts.blp:86
+#: data/resources/ui/shortcuts.blp:89
 msgid "Decrease Volume"
 msgstr "کاهش حجم صدا"
 
-#: data/resources/ui/shortcuts.blp:91
+#: data/resources/ui/shortcuts.blp:94
 msgid "Seek Backward"
 msgstr "عقب رفتن"
 
-#: data/resources/ui/shortcuts.blp:92
+#: data/resources/ui/shortcuts.blp:95
 msgid "Or double tap (left side)"
 msgstr "یا دو ضربه (سمت چپ)"
 
-#: data/resources/ui/shortcuts.blp:97
+#: data/resources/ui/shortcuts.blp:100
 msgid "Seek Forward"
 msgstr "جلو رفتن"
 
-#: data/resources/ui/shortcuts.blp:98
+#: data/resources/ui/shortcuts.blp:101
 msgid "Or double tap (right side)"
 msgstr "یا دو ضربه (سمت راست)"
 
-#: data/resources/ui/shortcuts.blp:103
+#: data/resources/ui/shortcuts.blp:106
 msgid "Seek to Percentage"
 msgstr "جویش درصد"
 
-#: data/resources/ui/shortcuts.blp:108
+#: data/resources/ui/shortcuts.blp:111
 msgid "Toggle Mute"
 msgstr "تغییر وضعیت خموشی"
 
-#: data/resources/ui/shortcuts.blp:113
+#: data/resources/ui/shortcuts.blp:116
 msgid "Toggle Fullscreen"
 msgstr "تغییر وضعیت تمام‌صفحه"
 
-#: data/resources/ui/shortcuts.blp:118
+#: data/resources/ui/shortcuts.blp:121
 msgid "Application"
 msgstr "برنامه"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:125
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "نشانه گذاری ویدیو یا اشتراک کانال"
 
-#: data/resources/ui/shortcuts.blp:127
+#: data/resources/ui/shortcuts.blp:130
 msgid "Reload Video Feed or Channel Page"
 msgstr "بازخوانی خوراک ویدیو یا صفحهٔ کانال"
 
@@ -737,64 +747,64 @@ msgstr "بارگیری"
 msgid "Copy Video Link"
 msgstr "رونوشت از پیوند ویدیو"
 
-#: data/resources/ui/window.blp:138
+#: data/resources/ui/window.blp:139
 msgid "Filters"
 msgstr "پالایه‌ها"
 
-#: data/resources/ui/window.blp:154
+#: data/resources/ui/window.blp:155
 msgid "Feed"
 msgstr "خوراک"
 
-#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
 msgid "No Subscriptions Yet"
 msgstr "هنوز بدون اشتراک"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#: data/resources/ui/window.blp:184 data/resources/ui/window.blp:324
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "اشتراک کانال‌ها یا درون‌ریزی اشتراک‌هایتان"
 
-#: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
+#: data/resources/ui/window.blp:193 data/resources/ui/window.blp:333
 msgid "Import Subscriptions"
 msgstr "درون‌ریزی اشتراک‌ها"
 
-#: data/resources/ui/window.blp:223 data/resources/ui/window.blp:306
+#: data/resources/ui/window.blp:224 data/resources/ui/window.blp:307
 msgid "No Videos"
 msgstr "بدون ویدیو"
 
-#: data/resources/ui/window.blp:224
+#: data/resources/ui/window.blp:225
 msgid "Try Reloading"
 msgstr "تلاش برای بازخوانی"
 
-#: data/resources/ui/window.blp:247
+#: data/resources/ui/window.blp:248
 msgid "Explore videos and creators"
 msgstr "کشف ویدیوها و سازندگان"
 
-#: data/resources/ui/window.blp:270
+#: data/resources/ui/window.blp:271
 msgid "Searching"
 msgstr "جست‌وجو کردن"
 
-#: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:290 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "بعداً"
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:308
 msgid "Add videos to your watch later list to display them here"
 msgstr "افزودن ویدیو به سیاههٔ تماشا برای نمایش در این‌جا"
 
-#: data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:316
 msgid "Subscriptions"
 msgstr "اشتراک‌ها"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:351
+#: data/resources/ui/window.blp:352
 msgid "Sidebar"
 msgstr "نوار کناری"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:361
 msgid "Hide Sidebar"
 msgstr "نهفتن نوار کناری"
 
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:399
 msgid "Show"
 msgstr "نمایش"
 
@@ -934,15 +944,15 @@ msgstr "درون‌ریزی اشتراک‌های نیوپایپ"
 msgid "Error importing NewPipe subscriptions"
 msgstr "خطای درون ریزی اشتراک‌های نیوپایپ"
 
-#: src/gui/preferences_dialog.rs:381
+#: src/gui/preferences_dialog.rs:393
 msgid "Automatically Manage Piped Instances"
 msgstr "مدیریت خودکار نمونه‌های پایپد"
 
-#: src/gui/preferences_dialog.rs:403
+#: src/gui/preferences_dialog.rs:415
 msgid "New Piped API"
 msgstr "میانای برنامه‌نویسی جدید پایپد"
 
-#: src/gui/preferences_dialog.rs:453
+#: src/gui/preferences_dialog.rs:465
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -954,15 +964,15 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:459
+#: src/gui/preferences_dialog.rs:471
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:480
+#: src/gui/preferences_dialog.rs:492
 msgid "Select File"
 msgstr "گزینش پرونده"
 
-#: src/gui/preferences_dialog.rs:481
+#: src/gui/preferences_dialog.rs:493
 msgid "Select Cookies File"
 msgstr ""
 
@@ -1075,56 +1085,56 @@ msgstr "{} بار گذاشته"
 msgid "10 Seconds"
 msgstr "۱۰ ثانیه"
 
-#: src/gui/window.rs:163
+#: src/gui/window.rs:178
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "یک خطا"
 msgstr[1] "{} خطا"
 
-#: src/gui/window.rs:459
+#: src/gui/window.rs:475
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "تعویض به صفحهٔ خوراک"
 
-#: src/gui/window.rs:568
+#: src/gui/window.rs:584
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "تعویض به صفحهٔ بعداً"
 
-#: src/gui/window.rs:660
+#: src/gui/window.rs:676
 msgid "Unsubscribed from {channel}"
 msgstr "لغو اشتراک {channel}"
 
-#: src/gui/window.rs:665
+#: src/gui/window.rs:681
 msgid "Undo"
 msgstr "بازگردان"
 
-#: src/gui/window.rs:759 src/gui/window.rs:795
+#: src/gui/window.rs:776 src/gui/window.rs:812
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "تعویض به صفحهٔ خوراک"
 
-#: src/gui/window.rs:807
+#: src/gui/window.rs:824
 msgid "Copied URL"
 msgstr "نشانی رونوشت شده"
 
-#: src/gui/window.rs:827
+#: src/gui/window.rs:844
 msgid "Started Download"
 msgstr "بارگیری آغاز شد"
 
-#: src/gui/window.rs:839
+#: src/gui/window.rs:856
 msgid "Failed to spawn video downloader"
 msgstr "شکست در اجرای بارگیر ویدیو"
 
-#: src/gui/window.rs:844
+#: src/gui/window.rs:861
 msgid "Finished Download"
 msgstr "بارگیری پایان یافت"
 
-#: src/gui/window.rs:1244
+#: src/gui/window.rs:1262
 msgid "Failed to set up application"
 msgstr "شکست در برپایی برنامه"
 
-#: src/gui/window.rs:1269
+#: src/gui/window.rs:1287
 msgid "More Information"
 msgstr "اطّلاعات بیش‌تر"
 

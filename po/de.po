@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-28 18:33+0100\n"
+"POT-Creation-Date: 2026-01-29 15:21+0100\n"
 "PO-Revision-Date: 2025-10-25 01:02+0000\n"
 "Last-Translator: Janek Ilsen <bananek@ik.me>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -21,8 +21,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:380
-#: src/gui/video_page.rs:545 src/main.rs:151
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
+#: src/gui/video_page.rs:548 src/main.rs:151
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -239,22 +239,22 @@ msgid "Dismiss bottom bar"
 msgstr "Untere Menüleiste schließen"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
-#: data/resources/ui/window.blp:89
+#: data/resources/ui/window.blp:90
 msgid "Show Sidebar"
 msgstr "Seitenleiste einblenden"
 
-#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:106
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
 msgid "Reload"
 msgstr "Lade neu"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:125 data/resources/ui/window.blp:369
+#: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Hauptmenü"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:129 data/resources/ui/window.blp:373
+#: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Hauptmenü"
@@ -263,40 +263,40 @@ msgstr "Hauptmenü"
 msgid "Description"
 msgstr "Beschreibung"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:202
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
 msgid "Loading Videos"
 msgstr "Lade Videos"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:405 src/gui/import_dialog.rs:58
+#: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "Importiere"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:410 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
 msgstr "Exportieren"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:417
+#: data/resources/ui/window.blp:419
 msgid "Preferences"
 msgstr "Einstellungen"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:422 src/gui/window.rs:1268
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
 msgid "Privacy Notice"
 msgstr ""
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:427
+#: data/resources/ui/window.blp:429
 msgid "Keyboard Shortcuts"
 msgstr "Tastenkürzel"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:432
+#: data/resources/ui/window.blp:434
 msgid "About Pipeline"
 msgstr "Über Pipeline"
 
@@ -430,7 +430,7 @@ msgid "Channel"
 msgstr "Kanal"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:463
+#: src/gui/preferences_dialog.rs:475
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -478,7 +478,7 @@ msgstr "Importiere aus NewPipe"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
-#: data/resources/ui/shortcuts.blp:8
+#: data/resources/ui/shortcuts.blp:6
 msgid "General"
 msgstr "Allgemein"
 
@@ -537,7 +537,7 @@ msgid "Fetch Information Directly from YouTube"
 msgstr "Importiere aus YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:382
+#: src/gui/preferences_dialog.rs:394
 msgid "Recommended"
 msgstr ""
 
@@ -562,7 +562,11 @@ msgstr ""
 msgid "Remove cookies file"
 msgstr "Filter ein/aus"
 
-#: data/resources/ui/preferences_dialog.blp:137
+#: data/resources/ui/preferences_dialog.blp:129
+msgid "Extractor Arguments for yt-dlp"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:141
 #, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
@@ -580,28 +584,28 @@ msgstr ""
 "kann <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/"
 "docs/public-instances/index.md\">hier</a> gefunden werden."
 
-#: data/resources/ui/preferences_dialog.blp:156
+#: data/resources/ui/preferences_dialog.blp:160
 msgid "Peertube Preferences"
 msgstr "Peertube Einstellungen"
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:164
 #, fuzzy
 msgid "Enable Peertube"
 msgstr "Peertube nutzen"
 
-#: data/resources/ui/preferences_dialog.blp:161
+#: data/resources/ui/preferences_dialog.blp:165
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:169
 msgid "Search Instance"
 msgstr "Suchinstanz"
 
-#: data/resources/ui/preferences_dialog.blp:175
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:176
+#: data/resources/ui/preferences_dialog.blp:180
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -610,11 +614,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:183
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:184
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -629,113 +633,119 @@ msgid ""
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
 
-#: data/resources/ui/shortcuts.blp:12
+#: data/resources/ui/shortcuts.blp:10
 msgid "Go Back"
 msgstr "Gehe zurück"
 
-#: data/resources/ui/shortcuts.blp:17
+#: data/resources/ui/shortcuts.blp:15
 msgid "Quit"
 msgstr "Beenden"
 
-#: data/resources/ui/shortcuts.blp:22
+#: data/resources/ui/shortcuts.blp:20
 msgid "Show Shortcuts"
 msgstr "Zeige Tastenkürzel"
 
-#: data/resources/ui/shortcuts.blp:27
+#: data/resources/ui/shortcuts.blp:25
 msgid "Show Preferences"
 msgstr "Zeige Einstellungen"
 
-#: data/resources/ui/shortcuts.blp:32
+#: data/resources/ui/shortcuts.blp:30
 msgid "Open Menu"
 msgstr "Öffne das Menü"
 
-#: data/resources/ui/shortcuts.blp:37
+#: data/resources/ui/shortcuts.blp:35
+#, fuzzy
+#| msgid "Hide Sidebar"
+msgid "Toggle Sidebar"
+msgstr "Seitenleiste ausblenden"
+
+#: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
 msgstr "Seiten"
 
-#: data/resources/ui/shortcuts.blp:41
+#: data/resources/ui/shortcuts.blp:44
 msgid "Switch to Feed Page"
 msgstr "Wechsle zur Feed Seite"
 
-#: data/resources/ui/shortcuts.blp:46 data/resources/ui/window.blp:233
-#: data/resources/ui/window.blp:281
+#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:234
+#: data/resources/ui/window.blp:282
 msgid "Search"
 msgstr "Suche"
 
-#: data/resources/ui/shortcuts.blp:51
+#: data/resources/ui/shortcuts.blp:54
 msgid "Switch to Watch-Later Page"
 msgstr "Wechsle zur Später-Ansehen Seite"
 
-#: data/resources/ui/shortcuts.blp:56
+#: data/resources/ui/shortcuts.blp:59
 msgid "Switch to Subscriptions Page"
 msgstr "Wechsle zur Abonnement Seite"
 
-#: data/resources/ui/shortcuts.blp:61
+#: data/resources/ui/shortcuts.blp:64
 msgid "Playback"
 msgstr "Wiedergabe"
 
-#: data/resources/ui/shortcuts.blp:65
+#: data/resources/ui/shortcuts.blp:68
 msgid "Play or Pause the Video"
 msgstr "Starte oder pausiere das Video"
 
-#: data/resources/ui/shortcuts.blp:66
+#: data/resources/ui/shortcuts.blp:69
 msgid "Only when the video page is in focus"
 msgstr "Nur wenn die Videoseite fokussiert ist"
 
-#: data/resources/ui/shortcuts.blp:71
+#: data/resources/ui/shortcuts.blp:74
 msgid "Increase Speed"
 msgstr "Geschwindigkeit erhöhen"
 
-#: data/resources/ui/shortcuts.blp:76
+#: data/resources/ui/shortcuts.blp:79
 msgid "Decrease Speed"
 msgstr "Geschwindigkeit verringern"
 
-#: data/resources/ui/shortcuts.blp:81
+#: data/resources/ui/shortcuts.blp:84
 msgid "Increase Volume"
 msgstr "Lautstärke erhöhen"
 
-#: data/resources/ui/shortcuts.blp:86
+#: data/resources/ui/shortcuts.blp:89
 msgid "Decrease Volume"
 msgstr "Lautstärke verringern"
 
-#: data/resources/ui/shortcuts.blp:91
+#: data/resources/ui/shortcuts.blp:94
 msgid "Seek Backward"
 msgstr "Zurückspringen"
 
-#: data/resources/ui/shortcuts.blp:92
+#: data/resources/ui/shortcuts.blp:95
 msgid "Or double tap (left side)"
 msgstr "Oder doppelt tippen (linke Seite)"
 
-#: data/resources/ui/shortcuts.blp:97
+#: data/resources/ui/shortcuts.blp:100
 msgid "Seek Forward"
 msgstr "Vorspringen"
 
-#: data/resources/ui/shortcuts.blp:98
+#: data/resources/ui/shortcuts.blp:101
 msgid "Or double tap (right side)"
 msgstr "Oder doppelt tippen (rechte Seite)"
 
-#: data/resources/ui/shortcuts.blp:103
+#: data/resources/ui/shortcuts.blp:106
 msgid "Seek to Percentage"
 msgstr "Springe zu Prozent"
 
-#: data/resources/ui/shortcuts.blp:108
+#: data/resources/ui/shortcuts.blp:111
 msgid "Toggle Mute"
 msgstr "Ton stummschalten/aktivieren"
 
-#: data/resources/ui/shortcuts.blp:113
+#: data/resources/ui/shortcuts.blp:116
 #, fuzzy
 msgid "Toggle Fullscreen"
 msgstr "Filter ein/aus"
 
-#: data/resources/ui/shortcuts.blp:118
+#: data/resources/ui/shortcuts.blp:121
 msgid "Application"
 msgstr "Anwendung"
 
-#: data/resources/ui/shortcuts.blp:122
+#: data/resources/ui/shortcuts.blp:125
 msgid "Bookmark Video or Subscribe to Channel"
 msgstr "Markiere Video oder abonniere Kanal"
 
-#: data/resources/ui/shortcuts.blp:127
+#: data/resources/ui/shortcuts.blp:130
 msgid "Reload Video Feed or Channel Page"
 msgstr "Lade Video Feed oder Kanalseite neu"
 
@@ -763,67 +773,67 @@ msgstr "Herunterladen"
 msgid "Copy Video Link"
 msgstr "Kopiere Video Link"
 
-#: data/resources/ui/window.blp:138
+#: data/resources/ui/window.blp:139
 msgid "Filters"
 msgstr "Filter"
 
-#: data/resources/ui/window.blp:154
+#: data/resources/ui/window.blp:155
 msgid "Feed"
 msgstr "Feed"
 
-#: data/resources/ui/window.blp:182 data/resources/ui/window.blp:322
+#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
 msgid "No Subscriptions Yet"
 msgstr "Noch keine Abonnements"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#: data/resources/ui/window.blp:184 data/resources/ui/window.blp:324
 #, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "Abonniere zuerst Kanäle"
 
-#: data/resources/ui/window.blp:192 data/resources/ui/window.blp:332
+#: data/resources/ui/window.blp:193 data/resources/ui/window.blp:333
 #, fuzzy
 msgid "Import Subscriptions"
 msgstr "Youtube-Abonnements importieren"
 
-#: data/resources/ui/window.blp:223 data/resources/ui/window.blp:306
+#: data/resources/ui/window.blp:224 data/resources/ui/window.blp:307
 msgid "No Videos"
 msgstr "Keine Videos"
 
-#: data/resources/ui/window.blp:224
+#: data/resources/ui/window.blp:225
 msgid "Try Reloading"
 msgstr "Versuche neu laden"
 
-#: data/resources/ui/window.blp:247
+#: data/resources/ui/window.blp:248
 #, fuzzy
 msgid "Explore videos and creators"
 msgstr "Folge Video-Erstellern"
 
-#: data/resources/ui/window.blp:270
+#: data/resources/ui/window.blp:271
 msgid "Searching"
 msgstr "Suche"
 
-#: data/resources/ui/window.blp:289 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:290 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "Später ansehen"
 
-#: data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:308
 msgid "Add videos to your watch later list to display them here"
 msgstr "Füge Videos deiner Später-Ansehen Liste hinzu, um sie hier zu sehen"
 
-#: data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:316
 msgid "Subscriptions"
 msgstr "Abonnements"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:351
+#: data/resources/ui/window.blp:352
 msgid "Sidebar"
 msgstr "Seitenleiste"
 
-#: data/resources/ui/window.blp:359
+#: data/resources/ui/window.blp:361
 msgid "Hide Sidebar"
 msgstr "Seitenleiste ausblenden"
 
-#: data/resources/ui/window.blp:397
+#: data/resources/ui/window.blp:399
 msgid "Show"
 msgstr "Anzeigen"
 
@@ -972,16 +982,16 @@ msgstr "NewPipe-Abonnements importieren"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Fehler beim Importieren von NewPipe-Abonnements"
 
-#: src/gui/preferences_dialog.rs:381
+#: src/gui/preferences_dialog.rs:393
 #, fuzzy
 msgid "Automatically Manage Piped Instances"
 msgstr "Automatische Verwaltung von Piped-Instanzen."
 
-#: src/gui/preferences_dialog.rs:403
+#: src/gui/preferences_dialog.rs:415
 msgid "New Piped API"
 msgstr "Neue Piped API"
 
-#: src/gui/preferences_dialog.rs:453
+#: src/gui/preferences_dialog.rs:465
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -993,16 +1003,16 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:459
+#: src/gui/preferences_dialog.rs:471
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:480
+#: src/gui/preferences_dialog.rs:492
 #, fuzzy
 msgid "Select File"
 msgstr "Verwalte Filter"
 
-#: src/gui/preferences_dialog.rs:481
+#: src/gui/preferences_dialog.rs:493
 msgid "Select Cookies File"
 msgstr ""
 
@@ -1116,57 +1126,57 @@ msgstr "Hinaufgeladen {}"
 msgid "10 Seconds"
 msgstr ""
 
-#: src/gui/window.rs:163
+#: src/gui/window.rs:178
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "Ein Fehler"
 msgstr[1] "{} Fehler"
 
-#: src/gui/window.rs:459
+#: src/gui/window.rs:475
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "Wechsle zur Feed Seite"
 
-#: src/gui/window.rs:568
+#: src/gui/window.rs:584
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "Wechsle zur Später-Ansehen Seite"
 
-#: src/gui/window.rs:660
+#: src/gui/window.rs:676
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "Kanäle abonnieren"
 
-#: src/gui/window.rs:665
+#: src/gui/window.rs:681
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:759 src/gui/window.rs:795
+#: src/gui/window.rs:776 src/gui/window.rs:812
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "Wechsle zur Feed Seite"
 
-#: src/gui/window.rs:807
+#: src/gui/window.rs:824
 msgid "Copied URL"
 msgstr "URL kopiert"
 
-#: src/gui/window.rs:827
+#: src/gui/window.rs:844
 msgid "Started Download"
 msgstr "Herunterladen begonnen"
 
-#: src/gui/window.rs:839
+#: src/gui/window.rs:856
 msgid "Failed to spawn video downloader"
 msgstr "Konnte Video Downloader nicht starten"
 
-#: src/gui/window.rs:844
+#: src/gui/window.rs:861
 msgid "Finished Download"
 msgstr "Herunterladen abgeschlossen"
 
-#: src/gui/window.rs:1244
+#: src/gui/window.rs:1262
 msgid "Failed to set up application"
 msgstr "Konnte Anwendung nicht vorbereiten"
 
-#: src/gui/window.rs:1269
+#: src/gui/window.rs:1287
 #, fuzzy
 msgid "More Information"
 msgstr "Videoinformationen"
