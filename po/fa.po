@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-29 15:21+0100\n"
-"PO-Revision-Date: 2026-01-29 14:21+0000\n"
+"PO-Revision-Date: 2026-01-30 15:01+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fa/>\n"
@@ -162,7 +162,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "اجازه به خط لوله برای واکشی ویدیوها از پیرتیوب"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:52
 msgid "The peertube api used for searches"
@@ -215,7 +215,7 @@ msgstr "این که پنجرهٔ برپایی پیش‌تر نشان داده ش
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether cairo should be used for rendering."
-msgstr ""
+msgstr "این که برای پرداخت باید از کایرو استفاده شود یا نه."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:107
 msgid "Stores last volume value to apply on startup"
@@ -512,13 +512,11 @@ msgstr "به کار انداختن یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:72
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr ""
+msgstr "اجازه به خط لوله برای واکشی ویدیوهای یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:87
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Fetch Information Directly from YouTube"
-msgstr "درون‌ریزی از یوتوب"
+msgstr "واکشی مستقیم اطّلاعات از یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:88
 #: src/gui/preferences_dialog.rs:394
@@ -527,25 +525,23 @@ msgstr "توصیه شده"
 
 #: data/resources/ui/preferences_dialog.blp:96
 msgid "Fetch Information Using Piped"
-msgstr ""
+msgstr "واکشی اطّلاعات با استفاده از پایپد"
 
 #: data/resources/ui/preferences_dialog.blp:112
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "پروندهٔ کلوچک‌های یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:113
 msgid "No cookies file used"
-msgstr ""
+msgstr "بدون استفاده از پروندهٔ کلوچک"
 
 #: data/resources/ui/preferences_dialog.blp:118
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "گزینش پروندهٔ کلوچک"
 
 #: data/resources/ui/preferences_dialog.blp:124
-#, fuzzy
-#| msgid "Remove Filter"
 msgid "Remove cookies file"
-msgstr "برداشتن پالایه‌ها"
+msgstr "برداشتن پروندهٔ کلوچک‌ها"
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "Extractor Arguments for yt-dlp"
@@ -571,7 +567,7 @@ msgstr "به کار انداختن پیرتیوب"
 
 #: data/resources/ui/preferences_dialog.blp:165
 msgid "Allow Pipeline to fetch Peertube videos"
-msgstr ""
+msgstr "اجازه به خط لوله برای واکشی ویدیوهای پیرتیوب"
 
 #: data/resources/ui/preferences_dialog.blp:169
 msgid "Search Instance"
@@ -630,10 +626,8 @@ msgid "Open Menu"
 msgstr "گشودن فهرست"
 
 #: data/resources/ui/shortcuts.blp:35
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Toggle Sidebar"
-msgstr "نهفتن نوار کناری"
+msgstr "تغییر وضعیت نوار کناری"
 
 #: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
@@ -856,9 +850,8 @@ msgid "Export Pipeline"
 msgstr "برون‌ریزی خط لوله"
 
 #: src/gui/export_dialog.rs:74
-#, fuzzy
 msgid "Error exporting pipeline subscriptions"
-msgstr "خطای درون ریزی اشتراک‌های نیوپایپ"
+msgstr "خطا در برون‌رریزی اشتراک‌های خط لوله"
 
 #: src/gui/export_dialog.rs:79
 msgid "Successfully exported data"
@@ -869,24 +862,20 @@ msgid "Export YouTube Subscriptions"
 msgstr "برون‌ریزی اشتراک‌های یوتوب"
 
 #: src/gui/export_dialog.rs:115
-#, fuzzy
 msgid "Error exporting YouTube subscriptions"
-msgstr "خطای درون ریزی اشتراک‌های یوتوب"
+msgstr "خطا در برون‌رریزی اشتراک‌های یوتوب"
 
 #: src/gui/export_dialog.rs:120 src/gui/export_dialog.rs:162
-#, fuzzy
 msgid "Successfully exported subscriptions"
-msgstr "گزینش پروندهٔ اشتراک‌های نیوپایپ"
+msgstr "برون‌ریزی موفّق اشتراک‌ها"
 
 #: src/gui/export_dialog.rs:142
-#, fuzzy
 msgid "Export NewPipe Subscriptions"
-msgstr "درون‌ریزی اشتراک‌های نیوپایپ"
+msgstr "برون‌ریزی اشتراک‌های نیوپایپ"
 
 #: src/gui/export_dialog.rs:157
-#, fuzzy
 msgid "Error exporting NewPipe subscriptions"
-msgstr "خطای درون ریزی اشتراک‌های نیوپایپ"
+msgstr "خطا در برون‌رریزی اشتراک‌های نیوپایپ"
 
 #: src/gui/filter_dialog.rs:89
 msgid ""
@@ -909,14 +898,12 @@ msgid "Save Filter"
 msgstr "ذخیرهٔ پالایه"
 
 #: src/gui/import_dialog.rs:59
-#, fuzzy
 msgid "Import Pipeline Data"
-msgstr "دربارهٔ خط لوله"
+msgstr "درون‌ریزی داده‌های خط لوله"
 
 #: src/gui/import_dialog.rs:73
-#, fuzzy
 msgid "Error importing Pipeline Data"
-msgstr "خطای درون ریزی اشتراک‌های نیوپایپ"
+msgstr "خطا در درون‌ریزی داده‌های خط لوله"
 
 #: src/gui/import_dialog.rs:78
 msgid ""
@@ -932,9 +919,8 @@ msgid "Error importing YouTube subscriptions"
 msgstr "خطای درون ریزی اشتراک‌های یوتوب"
 
 #: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
-#, fuzzy
 msgid "Successfully imported subscriptions"
-msgstr "گزینش پروندهٔ اشتراک‌های نیوپایپ"
+msgstr "درون‌ریزی موفّق اشتراک‌ها"
 
 #: src/gui/import_dialog.rs:140
 msgid "Import NewPipe Subscriptions"
@@ -966,7 +952,7 @@ msgstr ""
 
 #: src/gui/preferences_dialog.rs:471
 msgid "Accept the Risk and Continue"
-msgstr ""
+msgstr "پذیرش ریسک و ادامه"
 
 #: src/gui/preferences_dialog.rs:492
 msgid "Select File"
@@ -974,7 +960,7 @@ msgstr "گزینش پرونده"
 
 #: src/gui/preferences_dialog.rs:493
 msgid "Select Cookies File"
-msgstr ""
+msgstr "گزینش پروندهٔ کلوچک‌ها"
 
 #: src/gui/utility.rs:63
 msgid "One Subscriber"
@@ -1019,7 +1005,7 @@ msgstr "{title} در {date} روی {channel} بار گذاشته شد"
 #. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
 #: src/gui/utility.rs:137
 msgid "{name} with {subscribers} subscribers"
-msgstr ""
+msgstr "‫‏{name} با {subscribers} مشترک"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:159
@@ -1092,14 +1078,12 @@ msgstr[0] "یک خطا"
 msgstr[1] "{} خطا"
 
 #: src/gui/window.rs:475
-#, fuzzy
 msgid "Switched to video page {}"
-msgstr "تعویض به صفحهٔ خوراک"
+msgstr "تعویض به صفحهٔ ویدیوی {}"
 
 #: src/gui/window.rs:584
-#, fuzzy
 msgid "Switched to channel page {}"
-msgstr "تعویض به صفحهٔ بعداً"
+msgstr "تعویض به صفحهٔ کانال {}"
 
 #: src/gui/window.rs:676
 msgid "Unsubscribed from {channel}"
@@ -1110,9 +1094,8 @@ msgid "Undo"
 msgstr "بازگردان"
 
 #: src/gui/window.rs:776 src/gui/window.rs:812
-#, fuzzy
 msgid "Switched to page {}"
-msgstr "تعویض به صفحهٔ خوراک"
+msgstr "تعویض به صفحهٔ {}"
 
 #: src/gui/window.rs:824
 msgid "Copied URL"
@@ -1141,7 +1124,7 @@ msgstr "اطّلاعات بیش‌تر"
 #: src/splashes.rs:9
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
-msgstr ""
+msgstr "خط لوله زمانی Tubefeeder نامیده می‌شد."
 
 #: src/splashes.rs:13
 msgctxt "Displayed as a splash text"
@@ -1158,12 +1141,12 @@ msgstr ""
 #: src/splashes.rs:30
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
-msgstr ""
+msgstr "دارید شمارهٔ ثبت {} خط لوله را اجرا می‌کنید."
 
 #: src/splashes.rs:37
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
-msgstr ""
+msgstr "دارید شمارهٔ ارائه {} خط لوله را اجرا می‌کنید."
 
 #: src/splashes.rs:44
 msgctxt "Displayed as a splash text"
@@ -1201,6 +1184,8 @@ msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
+"می‌توانید با استفاده از <a href=\"https://hosted.weblate.org/engage/schmiddi-"
+"on-mobile/\">وب‌لیت</a> به ترجمهٔ خط لوله کمک کنید."
 
 #: src/splashes.rs:95
 msgctxt "Displayed as a splash text"
@@ -1223,6 +1208,8 @@ msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
+"خط لوله <a href=\"https://mobile.schmidhuberj.de/pipeline\">پایگاه وب</a> "
+"دارد."
 
 #: src/splashes.rs:113
 msgctxt "Displayed as a splash text"
@@ -1230,6 +1217,8 @@ msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/"
 "de.schmidhuberj.tubefeeder\">Flathub</a>."
 msgstr ""
+"می‌توانید خط لوله را از <a href=\"https://flathub.org/fa/apps/"
+"de.schmidhuberj.tubefeeder\">فلت‌هاب</a> بگیرید."
 
 #: src/splashes.rs:119
 msgctxt "Displayed as a splash text"
@@ -1237,6 +1226,8 @@ msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
+"برای پخش ویدیو از <a href=\"https://github.com/Rafostar/clapper\">تخته‌نشان</"
+"a> استفاده می‌کنیم."
 
 #: src/splashes.rs:125
 msgctxt "Displayed as a splash text"
