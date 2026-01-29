@@ -115,6 +115,8 @@ pub mod imp {
         img_youtube_cookies_choose: TemplateChild<Image>,
         #[template_child]
         img_youtube_cookies_remove: TemplateChild<Image>,
+        #[template_child]
+        entry_youtube_extractor_args: TemplateChild<EntryRow>,
 
         #[template_child]
         switch_source_peertube: TemplateChild<SwitchRow>,
@@ -235,6 +237,16 @@ pub mod imp {
                     }
                 }
             ));
+
+            if let Some(yt_dlp) = &self.yt_dlp_settings {
+                yt_dlp
+                    .bind(
+                        "extractor-args",
+                        &self.entry_youtube_extractor_args.get(),
+                        "text",
+                    )
+                    .build();
+            }
         }
 
         fn create_piped_row(&self, api: Url) -> ActionRow {
@@ -701,6 +713,7 @@ pub mod imp {
                 row_youtube_cookies: Default::default(),
                 img_youtube_cookies_choose: Default::default(),
                 img_youtube_cookies_remove: Default::default(),
+                entry_youtube_extractor_args: Default::default(),
                 switch_source_peertube: Default::default(),
                 entry_peertube_search_api: Default::default(),
                 check_button_youtube: Default::default(),
