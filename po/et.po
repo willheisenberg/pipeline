@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-29 15:21+0100\n"
-"PO-Revision-Date: 2026-01-20 13:01+0000\n"
+"PO-Revision-Date: 2026-01-30 15:01+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -553,25 +553,23 @@ msgstr "Laadi teavet Piped'i vahendusel"
 
 #: data/resources/ui/preferences_dialog.blp:112
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "YouTube'i küpsiste fail"
 
 #: data/resources/ui/preferences_dialog.blp:113
 msgid "No cookies file used"
-msgstr ""
+msgstr "Ühtegi küpsiste fail pole kasutusel"
 
 #: data/resources/ui/preferences_dialog.blp:118
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "Vali küpsiste fail"
 
 #: data/resources/ui/preferences_dialog.blp:124
-#, fuzzy
-#| msgid "Remove Filter"
 msgid "Remove cookies file"
-msgstr "Eemalda filter"
+msgstr "Eemalda küpsiste fail"
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "Extractor Arguments for yt-dlp"
-msgstr ""
+msgstr "Argumendid yt-dlp jaoks"
 
 #: data/resources/ui/preferences_dialog.blp:141
 msgid ""
@@ -667,10 +665,8 @@ msgid "Open Menu"
 msgstr "Ava menüü"
 
 #: data/resources/ui/shortcuts.blp:35
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Toggle Sidebar"
-msgstr "Peida külgriba"
+msgstr "Lülita külgriba sisse/välja"
 
 #: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
@@ -992,20 +988,27 @@ msgid ""
 "due to not using offical YouTube applications. The developers of Pipeline "
 "are not responsible for your account being deactivated."
 msgstr ""
+"Kui vaatad liiga palju YouTube'i videoid, siis võib YouTube soovida sinu "
+"tuvastamist tegeliku inimesena. Seda tehakse logides sisse sinu "
+"kasutajakontoga ja kasutades veebibrauseris salvestatud küpsiseid. <a "
+"href=\"https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-"
+"dlp\">Yt-dlp juhendist</a> leiad teavet sellise faili hankimise kohta. Palun "
+"arvesta, et sel juhul sinu vaadatud videod seostuvad sinu kasutajakontoga. "
+"Lisaks võib YouTube tuvastada, et kasutad mitteametlikke kliente ja sinu "
+"kasutajakonto võidakse üldse välja lülitada. Pipeline'i arendajatel ei lasu "
+"vastutust sinu kasutajakonto keelamise eest."
 
 #: src/gui/preferences_dialog.rs:471
 msgid "Accept the Risk and Continue"
-msgstr ""
+msgstr "Nõustu riskiga ja jätka"
 
 #: src/gui/preferences_dialog.rs:492
-#, fuzzy
-#| msgid "Save Filter"
 msgid "Select File"
-msgstr "Salvesta filter"
+msgstr "Vali fail"
 
 #: src/gui/preferences_dialog.rs:493
 msgid "Select Cookies File"
-msgstr ""
+msgstr "Vali küpsiste fail"
 
 #: src/gui/utility.rs:63
 msgid "One Subscriber"
