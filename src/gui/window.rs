@@ -1339,6 +1339,15 @@ pub mod imp {
                 }
             ));
         }
+
+        fn allow_all_clapper_enhancers(&self) {
+            for proxy in clapper::global_enhancer_proxies()
+                .iter()
+                .flat_map(|p| (0..p.n_proxies()).flat_map(|i| p.peek_proxy(i)))
+            {
+                proxy.set_target_creation_allowed(true);
+            }
+        }
     }
 
     #[glib::object_subclass]
@@ -1380,6 +1389,7 @@ pub mod imp {
             self.setup_compute_properties();
             self.setup_filter_icon();
             self.setup_fullscreen();
+            self.allow_all_clapper_enhancers();
 
             self.setup_client();
             self.sidebar_child_changed();
