@@ -31,12 +31,12 @@
                 lockFile = ./Cargo.lock;
 
                 outputHashes = {
-                  "clapper-0.1.0" = "sha256-WDvME6aKcv7QYbBvrzVXgV3s+lSlJ4e+Mv1H2qvrtzg=";
-                  "pipeline-api-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
-                  "pipeline-core-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
-                  "pipeline-provider-piped-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
-                  "pipeline-provider-peertube-0.1.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
-                  "piped-openapi-sdk-1.0.0" = "sha256-rnmcM+O8O3hg38n0WTq5bevcK4IjCM8SomGjRnGyqO8=";
+                  "pipeline-api-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
+                  "pipeline-core-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
+                  "pipeline-provider-piped-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
+                  "pipeline-provider-peertube-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
+                  "piped-openapi-sdk-1.0.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
+                  "rustypipe-0.11.4" = "sha256-PFI2/cDAO/ahIf6rt/JDvu5INbHBK7PWMTYhjrvlObc=";
                 };
               };
               src = let fs = lib.fileset; in fs.toSource {
