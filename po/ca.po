@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-29 15:21+0100\n"
-"PO-Revision-Date: 2026-01-16 11:01+0000\n"
+"PO-Revision-Date: 2026-02-02 11:01+0000\n"
 "Last-Translator: Àlex Bravo <alexbravobosch@gmail.com>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/ca/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -61,7 +61,7 @@ msgstr "Buscar els teus canals preferits i subscriure-t'hi."
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:438
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr "Agrupar els vídeos de totes les subscripcions en un sol canal."
+msgstr "Agrupar els vídeos de totes les subscripcions en un sol fil."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
@@ -69,7 +69,7 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
-"Filtrar els elements no desitjats del feed, com ara vídeos curts o vídeos "
+"Filtrar els elements no desitjats del fil, com ara vídeos curts o vídeos "
 "d'una sèrie."
 
 #. Translators: Part of the description of the application in the metainfo.
@@ -239,23 +239,23 @@ msgstr ""
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:90
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Mostra la barra lateral"
 
 #: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
 msgid "Reload"
-msgstr ""
+msgstr "Torna a carregar"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
 #: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
 msgctxt "accessibility"
 msgid "Primary menu"
-msgstr ""
+msgstr "Menú principal"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
 #: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
 msgctxt "tooltip"
 msgid "Primary menu"
-msgstr ""
+msgstr "Menú principal"
 
 #: data/resources/ui/channel_page.blp:194
 msgid "Description"
@@ -269,13 +269,13 @@ msgstr ""
 #: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
-msgstr ""
+msgstr "Importa"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
-msgstr ""
+msgstr "Exporta"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
 #: data/resources/ui/window.blp:419
@@ -286,17 +286,17 @@ msgstr "Preferències"
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
 #: data/resources/ui/window.blp:424 src/gui/window.rs:1286
 msgid "Privacy Notice"
-msgstr ""
+msgstr "Avís de privadesa"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
 #: data/resources/ui/window.blp:429
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Dreceres de teclat"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
 #: data/resources/ui/window.blp:434
 msgid "About Pipeline"
-msgstr ""
+msgstr "Quant al Pipeline"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
@@ -339,15 +339,15 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
-msgstr ""
+msgstr "Gestiona els filtres"
 
 #: data/resources/ui/filter_dialog.blp:19
 msgid "Use Filters"
-msgstr ""
+msgstr "Utilitza els filtres"
 
 #: data/resources/ui/filter_dialog.blp:20
 msgid "Hide videos from the feed"
-msgstr ""
+msgstr "Amaga vídeos del fil"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
@@ -355,40 +355,40 @@ msgstr ""
 
 #: data/resources/ui/filter_dialog.blp:30
 msgid "Hide Watched Videos"
-msgstr ""
+msgstr "Amaga els vídeos vists"
 
 #: data/resources/ui/filter_dialog.blp:31
 msgid "Hide videos you have already watched from the feed"
-msgstr ""
+msgstr "Amaga els vídeos que ja has vist del fil"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
-msgstr ""
+msgstr "Amaga vídeos curts"
 
 #: data/resources/ui/filter_dialog.blp:36
 msgid "Hide videos shorter than one minute from the feed"
-msgstr ""
+msgstr "Amaga els vídeos de menys d'un minut del fil"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
-msgstr ""
+msgstr "Amaga vídeos de pagament"
 
 #: data/resources/ui/filter_dialog.blp:41
 msgid "Hide videos that require a payment from the feed"
-msgstr ""
+msgstr "Amaga els vídeos que requereixen un pagament del fil"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
-msgstr ""
+msgstr "Amaga vídeos d'avui"
 
 #: data/resources/ui/filter_dialog.blp:46
 msgid "Hide videos that came out today from the feed"
-msgstr ""
+msgstr "Amaga els vídeos que han sortit avui del fil"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
 msgid "Custom Filters"
-msgstr ""
+msgstr "Filtres personalitzats"
 
 #: data/resources/ui/filter_dialog.blp:58
 msgid ""
@@ -397,6 +397,11 @@ msgid ""
 "You can create custom filters either here or prepopulate the information "
 "from a video's context menu"
 msgstr ""
+"Amaga els vídeos d'un canal els títols que continguin una paraula o frase "
+"determinada.\n"
+"\n"
+"Pots crear filtres personalitzats aquí o emplenar prèviament la informació "
+"des del menú contextual d'un vídeo"
 
 #: data/resources/ui/filter_dialog.blp:69
 #: data/resources/ui/filter_similar_dialog.blp:5
@@ -409,6 +414,8 @@ msgid ""
 "Hide videos from the feed if they contain a specific phrase in their titles "
 "and were uploaded by a specific channel"
 msgstr ""
+"Amaga els vídeos del fil si contenen una frase específica als seus títols i "
+"els ha penjat un canal concret"
 
 #: data/resources/ui/filter_similar_dialog.blp:15
 msgid "Phrase to Filter"
@@ -461,7 +468,7 @@ msgstr ""
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:6
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: data/resources/ui/preferences_dialog.blp:13
 msgid "Reload on Startup"
@@ -612,11 +619,11 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:20
 msgid "Show Shortcuts"
-msgstr ""
+msgstr "Mostra les dreceres"
 
 #: data/resources/ui/shortcuts.blp:25
 msgid "Show Preferences"
-msgstr ""
+msgstr "Mostra les preferències"
 
 #: data/resources/ui/shortcuts.blp:30
 msgid "Open Menu"
@@ -628,7 +635,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
-msgstr ""
+msgstr "Pàgines"
 
 #: data/resources/ui/shortcuts.blp:44
 msgid "Switch to Feed Page"
@@ -649,7 +656,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:64
 msgid "Playback"
-msgstr ""
+msgstr "Reproducció"
 
 #: data/resources/ui/shortcuts.blp:68
 msgid "Play or Pause the Video"
@@ -705,7 +712,7 @@ msgstr ""
 
 #: data/resources/ui/shortcuts.blp:121
 msgid "Application"
-msgstr ""
+msgstr "Aplicació"
 
 #: data/resources/ui/shortcuts.blp:125
 msgid "Bookmark Video or Subscribe to Channel"
@@ -740,11 +747,11 @@ msgstr "Copia l'enllaç del vídeo"
 
 #: data/resources/ui/window.blp:139
 msgid "Filters"
-msgstr ""
+msgstr "Filtres"
 
 #: data/resources/ui/window.blp:155
 msgid "Feed"
-msgstr ""
+msgstr "Fil"
 
 #: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
 msgid "No Subscriptions Yet"
@@ -768,7 +775,7 @@ msgstr ""
 
 #: data/resources/ui/window.blp:248
 msgid "Explore videos and creators"
-msgstr ""
+msgstr "Cerca vídeos i creadors"
 
 #: data/resources/ui/window.blp:271
 msgid "Searching"
@@ -781,7 +788,7 @@ msgstr "Visualitza més tard"
 #: data/resources/ui/window.blp:308
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
-"Afegeix vídeos a la teva llista de \"visualitza més tard\" per mostrar-los "
+"Afegeix vídeos a la teva llista de \"Visualitza més tard\" per mostrar-los "
 "aquí"
 
 #: data/resources/ui/window.blp:316
@@ -795,7 +802,7 @@ msgstr ""
 
 #: data/resources/ui/window.blp:361
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "Amaga la barra lateral"
 
 #: data/resources/ui/window.blp:399
 msgid "Show"
@@ -971,7 +978,7 @@ msgstr "Cap subscriptor"
 
 #: src/gui/utility.rs:85
 msgid "Remove video from Watch Later"
-msgstr ""
+msgstr "Treu de \"Visualitza més tard\""
 
 #: src/gui/utility.rs:87
 msgid "Add video to Watch Later"
@@ -1029,7 +1036,7 @@ msgstr ""
 
 #: src/gui/video_item.rs:245
 msgid "Remove from Watch Later"
-msgstr "Treu el vídeo de \"Visualitza més tard\""
+msgstr "Treu de \"Visualitza més tard\""
 
 #: src/gui/video_item.rs:257 src/gui/video_item.rs:291
 msgid "Play with Internal Player"
@@ -1084,11 +1091,11 @@ msgstr ""
 
 #: src/gui/window.rs:676
 msgid "Unsubscribed from {channel}"
-msgstr ""
+msgstr "S'ha cancel·lat la subscripció del canal {channel}"
 
 #: src/gui/window.rs:681
 msgid "Undo"
-msgstr ""
+msgstr "Desfés"
 
 #: src/gui/window.rs:776 src/gui/window.rs:812
 msgid "Switched to page {}"
@@ -1269,6 +1276,8 @@ msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
+"Pots amagar els vídeos que ja has vist. Activa-ho gestionant els teus "
+"filtres."
 
 #: src/splashes.rs:162
 msgctxt "Displayed as a splash text"
