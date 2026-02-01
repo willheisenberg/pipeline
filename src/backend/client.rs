@@ -8,7 +8,7 @@ use glib::object::ObjectExt;
 use glib::{clone, Bytes};
 use glib::{subclass::types::ObjectSubclassIsExt, Object};
 use gtk::prelude::FilterExt;
-use pcore::{ChannelId, Provider, VideoId};
+use pcore::{ChannelId, Provider, ProviderExt, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
@@ -139,7 +139,7 @@ impl Client {
     pub async fn setup_async(&self) {
         let settings = &self.imp().settings;
         if settings.boolean("piped-automatically-manage-instances")
-            && settings.string("youtube-mode") == "always-piped"
+            && settings.string("youtube-mode") != "rustypipe"
         {
             self.refresh_piped_instances().await;
         }
@@ -265,34 +265,52 @@ impl Client {
         *internal = Default::default();
 
         if source_youtube {
+            // TODO: Some kind of error when anything is not a valid URL?
+            let piped_apis = settings
+                .get::<Vec<String>>("piped-api-urls")
+                .into_iter()
+                .flat_map(|u| Url::parse(&u).ok())
+                .collect();
+            let piped = ppiped::PipedProvider::new(
+                client.clone(),
+                piped_apis,
+                ppiped::RequestOrder::Random,
+            );
+
+            let mut rustypipe_path = glib::user_data_dir();
+            rustypipe_path.push("tubefeeder");
+            rustypipe_path.push("rustypipe");
+            // TODO: Error
+            let _ = std::fs::create_dir_all(&rustypipe_path);
+            let rustypipe = prustypipe::RustyPipeProvider::new(rustypipe_path)
+                .expect("Failed to setup rustypipe")
+                .retry_once();
+
             let youtube_mode = settings.string("youtube-mode");
             match &youtube_mode[..] {
-                "always-piped" => {
-                    // TODO: Some kind of error when anything is not a valid URL?
-                    let piped_apis = settings
-                        .get::<Vec<String>>("piped-api-urls")
-                        .into_iter()
-                        .flat_map(|u| Url::parse(&u).ok())
-                        .collect();
-                    let piped = ppiped::PipedProvider::new(
-                        client.clone(),
-                        piped_apis,
-                        ppiped::RequestOrder::Random,
-                    );
+                "piped" => {
                     internal.register(piped);
                 }
-                "always-directly" => {
-                    let mut rustypipe_path = glib::user_data_dir();
-                    rustypipe_path.push("tubefeeder");
-                    rustypipe_path.push("rustypipe");
-                    // TODO: Error
-                    let _ = std::fs::create_dir_all(&rustypipe_path);
-                    let rustypipe = prustypipe::RustyPipeProvider::new(rustypipe_path)
-                        .expect("Failed to setup rustypipe");
+                "rustypipe" => {
                     internal.register(rustypipe);
                 }
-                _ => {
-                    unreachable!("Unknown youtube-mode");
+                "piped-then-rustypipe" => {
+                    internal.register(piped.fallback_to(rustypipe));
+                }
+                "rustypipe-then-piped" => {
+                    internal.register(rustypipe.fallback_to(piped));
+                }
+                // Legacy values
+                "always-directly" => {
+                    internal.register(rustypipe.fallback_to(piped));
+                    let _ = settings.set_string("youtube-mode", "rustypipe-then-piped");
+                }
+                "always-piped" => {
+                    internal.register(piped);
+                    let _ = settings.set_string("youtube-mode", "piped");
+                }
+                v => {
+                    unreachable!("Unknown youtube-mode: {v}");
                 }
             }
         }

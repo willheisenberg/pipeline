@@ -39,8 +39,8 @@
     </key>
     <!-- TODO: Can one make youtube-mode typesave? -->
     <key name="youtube-mode" type="s">
-      <default>"always-directly"</default>
-      <summary>How to query data from YouTube; can be either "always-directly" or "always-piped" (with potential future values reserved for in the future).</summary>
+      <default>"rustypipe-then-piped"</default>
+      <summary>How to query data from YouTube; can be either "rustyipe", "piped", "rustypipe-then-piped", or "piped-then-rustypipe" (with potential future values reserved for in the future).</summary>
     </key>
 
     <key name="enable-source-peertube" type="b">
