@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-02 20:04+0100\n"
-"PO-Revision-Date: 2026-01-30 15:01+0000\n"
+"PO-Revision-Date: 2026-02-03 22:02+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -157,19 +157,14 @@ msgid "The piped api urls"
 msgstr "Piped'i teenuse API võrguaadressid"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
-#, fuzzy
-#| msgid ""
-#| "How to query data from YouTube; can be either \"always-directly\" or "
-#| "\"always-piped\" (with potential future values reserved for in the "
-#| "future)."
 msgid ""
 "How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
 "Eelistus kirjeldab viisi, kuidas YouTube'ist andmeid laaditakse - ja see "
-"saab olla kas „alati otse“ või „alati pipedi kaudu“ (tulevikus võib küll "
-"muidki variante tekkida)."
+"saab olla kas „rustyipe“ „piped“, „rustypipe-then-piped“ või „piped-then-"
+"rustypipe“ (tulevikus võib küll muidki variante tekkida)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
@@ -545,38 +540,28 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Luba Pipeline'il laadida YouTube'ist videoid"
 
 #: data/resources/ui/preferences_dialog.blp:87
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "Prefer Fetching Information Directly from YouTube"
-msgstr "Laadi teavet otse YouTube'ist"
+msgstr "Eelista teabe laadimist otse YouTube'ist"
 
 #: data/resources/ui/preferences_dialog.blp:88
 msgid "On errors, try to fetch information using Piped. Recommended."
-msgstr ""
+msgstr "Soovitame, et vigade puhul proovi laadida teavet Pipedi abil."
 
 #: data/resources/ui/preferences_dialog.blp:96
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Prefer Fetching Information Using Piped"
-msgstr "Laadi teavet Piped'i vahendusel"
+msgstr "Eelista teabe laadimist Piped'i vahendusel"
 
 #: data/resources/ui/preferences_dialog.blp:97
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "On errors, try to fetch information from YouTube"
-msgstr "Laadi teavet otse YouTube'ist"
+msgstr "Vigade puhul proovi laadida teavet otse YouTube'ist"
 
 #: data/resources/ui/preferences_dialog.blp:105
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "Always Fetch Information Directly from YouTube"
-msgstr "Laadi teavet otse YouTube'ist"
+msgstr "Alati laadi teavet otse YouTube'ist"
 
 #: data/resources/ui/preferences_dialog.blp:113
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Always Fetch Information Using Piped"
-msgstr "Laadi teavet Piped'i vahendusel"
+msgstr "Alati laadi teavet Piped'i vahendusel"
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "YouTube Cookies File"
