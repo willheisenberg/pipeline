@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Remember video position when restarting a video.
+- Option to use Piped as a fallback to fetching from YouTube, and vice versa.
+  This is activated by default on new installations, and if you previously set to query from YouTube.
 
 ## [3.2.0] - 2026-01-29
 

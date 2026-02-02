@@ -84,16 +84,33 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         sensitive: bind switch_source_youtube.active;
 
         Adw.ActionRow {
-          title: _("Fetch Information Directly from YouTube");
-          subtitle: _("Recommended");
+          title: _("Prefer Fetching Information Directly from YouTube");
+          subtitle: _("On errors, try to fetch information using Piped. Recommended.");
 
-          Gtk.CheckButton check_button_youtube {
+          Gtk.CheckButton check_button_rustypipe_then_piped {
             group: check_button_piped;
           }
         }
 
         Adw.ActionRow {
-          title: _("Fetch Information Using Piped");
+          title: _("Prefer Fetching Information Using Piped");
+          subtitle: _("On errors, try to fetch information from YouTube");
+
+          Gtk.CheckButton check_button_piped_then_rustypipe {
+            group: check_button_piped;
+          }
+        }
+
+        Adw.ActionRow {
+          title: _("Always Fetch Information Directly from YouTube");
+
+          Gtk.CheckButton check_button_rustypipe {
+            group: check_button_piped;
+          }
+        }
+
+        Adw.ActionRow {
+          title: _("Always Fetch Information Using Piped");
 
           Gtk.CheckButton check_button_piped {}
         }
@@ -137,7 +154,7 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
           "dimmed",
         ]
 
-        visible: bind $and(switch_source_youtube.active, check_button_piped.active) as <bool>;
+        visible: bind $and(switch_source_youtube.active, $not(check_button_rustypipe.active) as <bool>) as <bool>;
         label: _("Specify the list of instances to use. Pipeline can maintain this list automatically, which will refresh it on every startup. You can freely modify this list if you have your own Piped instances you want to use. The requests will be balanced across all listed instances. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>.");
         xalign: 0;
         use-markup: true;
@@ -151,7 +168,7 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
           "boxed-list",
         ]
 
-        visible: bind $and(switch_source_youtube.active, check_button_piped.active) as <bool>;
+        visible: bind $and(switch_source_youtube.active, $not(check_button_rustypipe.active) as <bool>) as <bool>;
         selection-mode: none;
       }
     }

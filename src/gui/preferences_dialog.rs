@@ -127,7 +127,11 @@ pub mod imp {
         switch_cairo: TemplateChild<SwitchRow>,
 
         #[template_child]
-        check_button_youtube: TemplateChild<CheckButton>,
+        check_button_rustypipe_then_piped: TemplateChild<CheckButton>,
+        #[template_child]
+        check_button_piped_then_rustypipe: TemplateChild<CheckButton>,
+        #[template_child]
+        check_button_rustypipe: TemplateChild<CheckButton>,
         #[template_child]
         check_button_piped: TemplateChild<CheckButton>,
 
@@ -215,16 +219,19 @@ pub mod imp {
                 .build();
 
             let youtube_mode = self.settings.string("youtube-mode");
-            self.check_button_youtube
-                .set_active(youtube_mode == "always-directly");
-            self.check_button_piped
-                .set_active(youtube_mode == "always-piped");
-            self.check_button_youtube.connect_toggled(clone!(
+            self.check_button_rustypipe
+                .set_active(youtube_mode == "rustypipe");
+            self.check_button_piped.set_active(youtube_mode == "piped");
+            self.check_button_rustypipe_then_piped
+                .set_active(youtube_mode == "rustypipe-then-piped");
+            self.check_button_piped_then_rustypipe
+                .set_active(youtube_mode == "piped-then-rustypipe");
+            self.check_button_rustypipe.connect_toggled(clone!(
                 #[strong(rename_to=settings)]
                 self.settings,
                 move |btn| {
                     if btn.is_active() {
-                        let _ = settings.set_string("youtube-mode", "always-directly");
+                        let _ = settings.set_string("youtube-mode", "rustypipe");
                     }
                 }
             ));
@@ -233,10 +240,30 @@ pub mod imp {
                 self.settings,
                 move |btn| {
                     if btn.is_active() {
-                        let _ = settings.set_string("youtube-mode", "always-piped");
+                        let _ = settings.set_string("youtube-mode", "piped");
                     }
                 }
             ));
+            self.check_button_rustypipe_then_piped
+                .connect_toggled(clone!(
+                    #[strong(rename_to=settings)]
+                    self.settings,
+                    move |btn| {
+                        if btn.is_active() {
+                            let _ = settings.set_string("youtube-mode", "rustypipe-then-piped");
+                        }
+                    }
+                ));
+            self.check_button_piped_then_rustypipe
+                .connect_toggled(clone!(
+                    #[strong(rename_to=settings)]
+                    self.settings,
+                    move |btn| {
+                        if btn.is_active() {
+                            let _ = settings.set_string("youtube-mode", "piped-then-rustypipe");
+                        }
+                    }
+                ));
 
             if let Some(yt_dlp) = &self.yt_dlp_settings {
                 yt_dlp
@@ -716,8 +743,10 @@ pub mod imp {
                 entry_youtube_extractor_args: Default::default(),
                 switch_source_peertube: Default::default(),
                 entry_peertube_search_api: Default::default(),
-                check_button_youtube: Default::default(),
+                check_button_rustypipe: Default::default(),
                 check_button_piped: Default::default(),
+                check_button_rustypipe_then_piped: Default::default(),
+                check_button_piped_then_rustypipe: Default::default(),
                 client: Default::default(),
                 settings: Settings::new(crate::config::BASE_ID),
                 yt_dlp_settings: clapper::global_enhancer_proxies()
