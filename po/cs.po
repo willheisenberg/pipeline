@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-29 15:21+0100\n"
+"POT-Creation-Date: 2026-02-02 20:04+0100\n"
 "PO-Revision-Date: 2025-08-03 22:02+0000\n"
 "Last-Translator: Fjuro <fjuro@alius.cz>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
@@ -35,7 +35,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -46,22 +46,22 @@ msgstr ""
 "designu si můžete užít obsah na obrazovce jakékoli velikosti."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:435
 msgid "Pipeline allows you to:"
 msgstr "Pipeline Vám umožňuje:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:441
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Najděte svoje oblíbené kanály a dejte jim odběr."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:438
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:443
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Získejte sjednocený přehled nových videí od všech vašich odběrů."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -69,7 +69,7 @@ msgstr ""
 "Skryjte nežádoucí položky jako je krátkometrážní obsah nebo videa ze série."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:442
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:447
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -78,22 +78,22 @@ msgstr ""
 "dle vaší volby."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:449
 msgid "Download videos for offline viewing."
 msgstr "Stahujte videa pro sledování bez internetu."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:446
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:451
 msgid "Manage videos you want to watch later."
 msgstr "Označte videa, která chcete zhlédnout později."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:453
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Importujte odběry z aplikace NewPipe nebo webu YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:455
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -101,19 +101,19 @@ msgstr ""
 "Podporuje YouTube a PeerTube s možností rozšířit podporu o jiné platformy, "
 "kdyby byl zájem."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:461
 msgid "Playing a Video"
 msgstr "Přehrávání videa"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
 msgid "Viewing Videos of a Channel"
 msgstr "Procházení videí na kanálu"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:469
 msgid "Managing your Subscriptions"
 msgstr "Správa vašich odběrů"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
 msgid "Listing Videos to Watch Later"
 msgstr "Zobrazování videí v seznamu Přehrát později"
 
@@ -155,8 +155,9 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
 msgid ""
-"How to query data from YouTube; can be either \"always-directly\" or "
-"\"always-piped\" (with potential future values reserved for in the future)."
+"How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
+"\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
+"values reserved for in the future)."
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
@@ -424,7 +425,7 @@ msgid "Channel"
 msgstr "Kanál"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:475
+#: src/gui/preferences_dialog.rs:502
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -519,40 +520,51 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Umožněte Pipeline načíst videa z YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:87
-msgid "Fetch Information Directly from YouTube"
+msgid "Prefer Fetching Information Directly from YouTube"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:394
-msgid "Recommended"
+msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:96
-msgid "Fetch Information Using Piped"
+msgid "Prefer Fetching Information Using Piped"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:112
-msgid "YouTube Cookies File"
+#: data/resources/ui/preferences_dialog.blp:97
+msgid "On errors, try to fetch information from YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:105
+msgid "Always Fetch Information Directly from YouTube"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:113
+msgid "Always Fetch Information Using Piped"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:129
+msgid "YouTube Cookies File"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:130
 msgid "No cookies file used"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:118
+#: data/resources/ui/preferences_dialog.blp:135
 msgid "Choose a cookies file"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:124
+#: data/resources/ui/preferences_dialog.blp:141
 #, fuzzy
 msgid "Remove cookies file"
 msgstr "Přepnout filtry"
 
-#: data/resources/ui/preferences_dialog.blp:129
+#: data/resources/ui/preferences_dialog.blp:146
 msgid "Extractor Arguments for yt-dlp"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:141
+#: data/resources/ui/preferences_dialog.blp:158
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -562,27 +574,27 @@ msgid ""
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:177
 msgid "Peertube Preferences"
 msgstr "Předvolby PeerTube"
 
-#: data/resources/ui/preferences_dialog.blp:164
+#: data/resources/ui/preferences_dialog.blp:181
 msgid "Enable Peertube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:182
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:169
+#: data/resources/ui/preferences_dialog.blp:186
 msgid "Search Instance"
 msgstr "Instance vyhledávání"
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:196
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:197
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -591,11 +603,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:183
+#: data/resources/ui/preferences_dialog.blp:200
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:184
+#: data/resources/ui/preferences_dialog.blp:201
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -957,15 +969,19 @@ msgstr "Importovat odběry NewPipe"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Chyba při importování odběrů NewPipe"
 
-#: src/gui/preferences_dialog.rs:393
+#: src/gui/preferences_dialog.rs:420
 msgid "Automatically Manage Piped Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:415
+#: src/gui/preferences_dialog.rs:421
+msgid "Recommended"
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:442
 msgid "New Piped API"
 msgstr "Nové API Piped"
 
-#: src/gui/preferences_dialog.rs:465
+#: src/gui/preferences_dialog.rs:492
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -977,16 +993,16 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:471
+#: src/gui/preferences_dialog.rs:498
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:492
+#: src/gui/preferences_dialog.rs:519
 #, fuzzy
 msgid "Select File"
 msgstr "Spravovat filtry"
 
-#: src/gui/preferences_dialog.rs:493
+#: src/gui/preferences_dialog.rs:520
 msgid "Select Cookies File"
 msgstr ""
 

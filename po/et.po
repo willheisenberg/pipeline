@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-29 15:21+0100\n"
+"POT-Creation-Date: 2026-02-02 20:04+0100\n"
 "PO-Revision-Date: 2026-01-30 15:01+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;muusikavideo;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -48,22 +48,22 @@ msgstr ""
 "arvutites ja nutiseadmetes."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:435
 msgid "Pipeline allows you to:"
 msgstr "Pipeline annab võimaluse sul:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:441
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Otsida lemmikkanaleid ja neid tellida/jälgida."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:438
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:443
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Koondada kõikide tellimuste videod ühte meediavoogu."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -72,7 +72,7 @@ msgstr ""
 "seriaalide sisu."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:442
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:447
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -80,23 +80,23 @@ msgstr ""
 "Vaadata videoid kas rakenduse sees või sulle sobiva välise meediamängijaga."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:449
 msgid "Download videos for offline viewing."
 msgstr ""
 "Laadida videoid alla vallasrežiimis (ehk ilma võrguühenduseta) vaatamiseks."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:446
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:451
 msgid "Manage videos you want to watch later."
 msgstr "Hallata hiljemvaadatavaid videoid."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:453
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Importida oma tellimusi YouTube'i ja PeerTube'i teenustest."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:455
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -104,19 +104,19 @@ msgstr ""
 "Toetab YouTube'i ja PeerTube'i teenuseid, aga huviliste korral saab lisada "
 "teisi sarnaseid teenuseid."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:461
 msgid "Playing a Video"
 msgstr "Esitame videot"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
 msgid "Viewing Videos of a Channel"
 msgstr "Vaatame kanali videoid"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:469
 msgid "Managing your Subscriptions"
 msgstr "Halda oma tellimusi"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
 msgid "Listing Videos to Watch Later"
 msgstr "Videote loend hiljem vaatamiseks"
 
@@ -157,9 +157,15 @@ msgid "The piped api urls"
 msgstr "Piped'i teenuse API võrguaadressid"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
+#, fuzzy
+#| msgid ""
+#| "How to query data from YouTube; can be either \"always-directly\" or "
+#| "\"always-piped\" (with potential future values reserved for in the "
+#| "future)."
 msgid ""
-"How to query data from YouTube; can be either \"always-directly\" or "
-"\"always-piped\" (with potential future values reserved for in the future)."
+"How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
+"\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
+"values reserved for in the future)."
 msgstr ""
 "Eelistus kirjeldab viisi, kuidas YouTube'ist andmeid laaditakse - ja see "
 "saab olla kas „alati otse“ või „alati pipedi kaudu“ (tulevikus võib küll "
@@ -439,7 +445,7 @@ msgid "Channel"
 msgstr "Kanal"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:475
+#: src/gui/preferences_dialog.rs:502
 msgid "Cancel"
 msgstr "Katkesta"
 
@@ -539,39 +545,60 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Luba Pipeline'il laadida YouTube'ist videoid"
 
 #: data/resources/ui/preferences_dialog.blp:87
-msgid "Fetch Information Directly from YouTube"
+#, fuzzy
+#| msgid "Fetch Information Directly from YouTube"
+msgid "Prefer Fetching Information Directly from YouTube"
 msgstr "Laadi teavet otse YouTube'ist"
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:394
-msgid "Recommended"
-msgstr "Soovitatud"
+msgid "On errors, try to fetch information using Piped. Recommended."
+msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:96
-msgid "Fetch Information Using Piped"
+#, fuzzy
+#| msgid "Fetch Information Using Piped"
+msgid "Prefer Fetching Information Using Piped"
 msgstr "Laadi teavet Piped'i vahendusel"
 
-#: data/resources/ui/preferences_dialog.blp:112
+#: data/resources/ui/preferences_dialog.blp:97
+#, fuzzy
+#| msgid "Fetch Information Directly from YouTube"
+msgid "On errors, try to fetch information from YouTube"
+msgstr "Laadi teavet otse YouTube'ist"
+
+#: data/resources/ui/preferences_dialog.blp:105
+#, fuzzy
+#| msgid "Fetch Information Directly from YouTube"
+msgid "Always Fetch Information Directly from YouTube"
+msgstr "Laadi teavet otse YouTube'ist"
+
+#: data/resources/ui/preferences_dialog.blp:113
+#, fuzzy
+#| msgid "Fetch Information Using Piped"
+msgid "Always Fetch Information Using Piped"
+msgstr "Laadi teavet Piped'i vahendusel"
+
+#: data/resources/ui/preferences_dialog.blp:129
 msgid "YouTube Cookies File"
 msgstr "YouTube'i küpsiste fail"
 
-#: data/resources/ui/preferences_dialog.blp:113
+#: data/resources/ui/preferences_dialog.blp:130
 msgid "No cookies file used"
 msgstr "Ühtegi küpsiste fail pole kasutusel"
 
-#: data/resources/ui/preferences_dialog.blp:118
+#: data/resources/ui/preferences_dialog.blp:135
 msgid "Choose a cookies file"
 msgstr "Vali küpsiste fail"
 
-#: data/resources/ui/preferences_dialog.blp:124
+#: data/resources/ui/preferences_dialog.blp:141
 msgid "Remove cookies file"
 msgstr "Eemalda küpsiste fail"
 
-#: data/resources/ui/preferences_dialog.blp:129
+#: data/resources/ui/preferences_dialog.blp:146
 msgid "Extractor Arguments for yt-dlp"
 msgstr "Argumendid yt-dlp jaoks"
 
-#: data/resources/ui/preferences_dialog.blp:141
+#: data/resources/ui/preferences_dialog.blp:158
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -588,27 +615,27 @@ msgstr ""
 "serverite loendi <a href=\"https://github.com/TeamPiped/documentation/blob/"
 "main/content/docs/public-instances/index.md\">leiad siit lehelt</a>."
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:177
 msgid "Peertube Preferences"
 msgstr "Peertube'i eelistused"
 
-#: data/resources/ui/preferences_dialog.blp:164
+#: data/resources/ui/preferences_dialog.blp:181
 msgid "Enable Peertube"
 msgstr "Kasuta Peertube'i"
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:182
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr "Luba Pipeline'il laadida Peertube'ist videoid"
 
-#: data/resources/ui/preferences_dialog.blp:169
+#: data/resources/ui/preferences_dialog.blp:186
 msgid "Search Instance"
 msgstr "Otsi serverit"
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:196
 msgid "Performance"
 msgstr "Jõudlus"
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:197
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -622,11 +649,11 @@ msgstr ""
 "võid proovida kasutada tarkvaralist renderdust. Nende seadistuste muutmine "
 "eeldab Pipeline'i uuesti käivitamist."
 
-#: data/resources/ui/preferences_dialog.blp:183
+#: data/resources/ui/preferences_dialog.blp:200
 msgid "Software Rendering"
 msgstr "Tarkvaraline renderdus"
 
-#: data/resources/ui/preferences_dialog.blp:184
+#: data/resources/ui/preferences_dialog.blp:201
 msgid "Using the Cairo renderer"
 msgstr "Kasuta Cairo esitusvalmendajat"
 
@@ -969,15 +996,19 @@ msgstr "Impordi NewPipe'i tellimusi"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Viga NewPipe'i videote importimisel"
 
-#: src/gui/preferences_dialog.rs:393
+#: src/gui/preferences_dialog.rs:420
 msgid "Automatically Manage Piped Instances"
 msgstr "Halda Piped'i servereid automaatselt"
 
-#: src/gui/preferences_dialog.rs:415
+#: src/gui/preferences_dialog.rs:421
+msgid "Recommended"
+msgstr "Soovitatud"
+
+#: src/gui/preferences_dialog.rs:442
 msgid "New Piped API"
 msgstr "Uus Piped'i API"
 
-#: src/gui/preferences_dialog.rs:465
+#: src/gui/preferences_dialog.rs:492
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -998,15 +1029,15 @@ msgstr ""
 "kasutajakonto võidakse üldse välja lülitada. Pipeline'i arendajatel ei lasu "
 "vastutust sinu kasutajakonto keelamise eest."
 
-#: src/gui/preferences_dialog.rs:471
+#: src/gui/preferences_dialog.rs:498
 msgid "Accept the Risk and Continue"
 msgstr "Nõustu riskiga ja jätka"
 
-#: src/gui/preferences_dialog.rs:492
+#: src/gui/preferences_dialog.rs:519
 msgid "Select File"
 msgstr "Vali fail"
 
-#: src/gui/preferences_dialog.rs:493
+#: src/gui/preferences_dialog.rs:520
 msgid "Select Cookies File"
 msgstr "Vali küpsiste fail"
 

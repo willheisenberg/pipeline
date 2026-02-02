@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de.schmidhuberj.tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-29 15:21+0100\n"
+"POT-Creation-Date: 2026-02-02 20:04+0100\n"
 "PO-Revision-Date: 2026-01-27 17:01+0000\n"
 "Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -37,7 +37,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;vidyo;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:425
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -48,22 +48,22 @@ msgstr ""
 "tür ekranda içeriklerin keyfini çıkarmanızı sağlar."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:435
 msgid "Pipeline allows you to:"
 msgstr "Pipeline'ın yapmanıza izin verdikleri:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:436
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:441
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Gözde kanallarınızı arayıp abone olun."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:438
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:443
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Bütün aboneliklerinizin videolarını tek bir akışta toplayın."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:440
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -71,29 +71,29 @@ msgstr ""
 "Kısa videolar ve video serileri gibi istenmeyen ögeleri beslemeden süz."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:442
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:447
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr "Videoları istediğiniz oynatıcıyla izleyin."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:444
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:449
 msgid "Download videos for offline viewing."
 msgstr "Videoları çevrimdışı izlemek için indirin."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:446
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:451
 msgid "Manage videos you want to watch later."
 msgstr "Daha sonra izlemek istediğiniz videoları yönetin."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:448
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:453
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Aboneliklerinizi YouTube veya NewPipe'dan içeri aktarın."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:455
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -101,19 +101,19 @@ msgstr ""
 "YouTube ve PeerTube'u destekler, talep üzerine diğer platformlara da "
 "genişletilebilir."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:461
 msgid "Playing a Video"
 msgstr "Video oynatma"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
 msgid "Viewing Videos of a Channel"
 msgstr "Bir kanalın videolarını izleme"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:469
 msgid "Managing your Subscriptions"
 msgstr "Abonelikleri Yönet"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
 #, fuzzy
 msgid "Listing Videos to Watch Later"
 msgstr "Daha Sonra İzleden Kaldır"
@@ -155,9 +155,15 @@ msgid "The piped api urls"
 msgstr "Piped api bağlantıları"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
+#, fuzzy
+#| msgid ""
+#| "How to query data from YouTube; can be either \"always-directly\" or "
+#| "\"always-piped\" (with potential future values reserved for in the "
+#| "future)."
 msgid ""
-"How to query data from YouTube; can be either \"always-directly\" or "
-"\"always-piped\" (with potential future values reserved for in the future)."
+"How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
+"\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
+"values reserved for in the future)."
 msgstr ""
 "YouTube'dan veri sorgulama nasıl yapılır; bu işlem \"her zaman doğrudan\" "
 "veya \"her zaman yönlendirilmiş\" (gelecekteki potansiyel değerler için "
@@ -441,7 +447,7 @@ msgid "Channel"
 msgstr "Kanal"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:475
+#: src/gui/preferences_dialog.rs:502
 msgid "Cancel"
 msgstr "İptal"
 
@@ -535,40 +541,51 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:87
-msgid "Fetch Information Directly from YouTube"
+msgid "Prefer Fetching Information Directly from YouTube"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:88
-#: src/gui/preferences_dialog.rs:394
-msgid "Recommended"
+msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:96
-msgid "Fetch Information Using Piped"
+msgid "Prefer Fetching Information Using Piped"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:112
-msgid "YouTube Cookies File"
+#: data/resources/ui/preferences_dialog.blp:97
+msgid "On errors, try to fetch information from YouTube"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:105
+msgid "Always Fetch Information Directly from YouTube"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:113
+msgid "Always Fetch Information Using Piped"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:129
+msgid "YouTube Cookies File"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:130
 msgid "No cookies file used"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:118
+#: data/resources/ui/preferences_dialog.blp:135
 msgid "Choose a cookies file"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:124
+#: data/resources/ui/preferences_dialog.blp:141
 #, fuzzy
 msgid "Remove cookies file"
 msgstr "Filtreleri Ayarla"
 
-#: data/resources/ui/preferences_dialog.blp:129
+#: data/resources/ui/preferences_dialog.blp:146
 msgid "Extractor Arguments for yt-dlp"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:141
+#: data/resources/ui/preferences_dialog.blp:158
 #, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
@@ -583,27 +600,27 @@ msgstr ""
 "listesine ulaşmak için <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">Sunucu sayfasına</a> göz atın."
 
-#: data/resources/ui/preferences_dialog.blp:160
+#: data/resources/ui/preferences_dialog.blp:177
 msgid "Peertube Preferences"
 msgstr "Peertube Tercihleri"
 
-#: data/resources/ui/preferences_dialog.blp:164
+#: data/resources/ui/preferences_dialog.blp:181
 msgid "Enable Peertube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:165
+#: data/resources/ui/preferences_dialog.blp:182
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:169
+#: data/resources/ui/preferences_dialog.blp:186
 msgid "Search Instance"
 msgstr "Arama Örnekleri"
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:196
 msgid "Performance"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:180
+#: data/resources/ui/preferences_dialog.blp:197
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -612,11 +629,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:183
+#: data/resources/ui/preferences_dialog.blp:200
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:184
+#: data/resources/ui/preferences_dialog.blp:201
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -983,15 +1000,19 @@ msgstr "Abonelikleri İçe Aktar"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Abonelikler içe aktarılamadı"
 
-#: src/gui/preferences_dialog.rs:393
+#: src/gui/preferences_dialog.rs:420
 msgid "Automatically Manage Piped Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:415
+#: src/gui/preferences_dialog.rs:421
+msgid "Recommended"
+msgstr ""
+
+#: src/gui/preferences_dialog.rs:442
 msgid "New Piped API"
 msgstr "Yeni Piped API'si"
 
-#: src/gui/preferences_dialog.rs:465
+#: src/gui/preferences_dialog.rs:492
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -1003,16 +1024,16 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:471
+#: src/gui/preferences_dialog.rs:498
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:492
+#: src/gui/preferences_dialog.rs:519
 #, fuzzy
 msgid "Select File"
 msgstr "Filtreleri Yönet"
 
-#: src/gui/preferences_dialog.rs:493
+#: src/gui/preferences_dialog.rs:520
 msgid "Select Cookies File"
 msgstr ""
 
