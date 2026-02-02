@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-02-02
+
 ### Added
 
 - Remember video position when restarting a video.
@@ -392,7 +394,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.0...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.1...master
+[3.2.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.0...3.2.1
 [3.2.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.1.1...3.2.0
 [3.1.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.1.0...3.1.1
 [3.1.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.0.1...3.1.0

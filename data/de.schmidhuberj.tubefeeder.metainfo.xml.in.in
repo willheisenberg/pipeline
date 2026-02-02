@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.2.1" date="2026-02-02">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Remember video position when restarting a video.</li> <li>Option to use Piped as a fallback to fetching from YouTube, and vice versa. This is activated by default on new installations, and if you previously set to query from YouTube.</li> </ul>
+      </description>
+    </release>
     <release version="3.2.0" date="2026-01-29">
       <description translate="no">
         <p>Added</p> <ul> <li>Keyboard shortcut F11 to fullscreen.</li> <li>Keyboard shortcut F9 to toggle the sidebar.</li> <li>Option to give a cookies file for video playback to confirm that you are not a bot.</li> <li>Option to set extractor arguments for internal video player.</li> </ul> <p>Changed</p> <ul> <li>Updated the internal video player to the newest version.</li> <li>Disabled creating error files for the backend.</li> <li>Updated the shortcuts dialog to the new one in libadwaita.</li> </ul> <p>Fixed</p> <ul> <li>Low-resolution thumbnails for YouTube.</li> <li>Rare crash when searching.</li> <li>Search keyboard shortcut not being usable in the search page.</li> <li>Focus changing when toggling the sidebar.</li> </ul>
