@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-02 20:04+0100\n"
-"PO-Revision-Date: 2026-01-30 15:01+0000\n"
+"PO-Revision-Date: 2026-02-03 22:02+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fa/>\n"
@@ -516,38 +516,28 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "اجازه به خط لوله برای واکشی ویدیوهای یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:87
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "Prefer Fetching Information Directly from YouTube"
-msgstr "واکشی مستقیم اطّلاعات از یوتوب"
+msgstr "ترجیح واکشی کردن مستقیم اطّلاعات از یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:88
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:96
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Prefer Fetching Information Using Piped"
-msgstr "واکشی اطّلاعات با استفاده از پایپد"
+msgstr "ترجیح واکشی کردن اطّلاعات با استفاده از پایپد"
 
 #: data/resources/ui/preferences_dialog.blp:97
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "On errors, try to fetch information from YouTube"
-msgstr "واکشی مستقیم اطّلاعات از یوتوب"
+msgstr "واکشی اطّلاعات از یوتوب هنگام خطا"
 
 #: data/resources/ui/preferences_dialog.blp:105
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "Always Fetch Information Directly from YouTube"
-msgstr "واکشی مستقیم اطّلاعات از یوتوب"
+msgstr "واکشی همیشگی مستقیم اطّلاعات از یوتوب"
 
 #: data/resources/ui/preferences_dialog.blp:113
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Always Fetch Information Using Piped"
-msgstr "واکشی اطّلاعات با استفاده از پایپد"
+msgstr "واکشی همیشگی اطّلاعات با استفاده از پایپد"
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "YouTube Cookies File"
