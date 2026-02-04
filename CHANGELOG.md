@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### HOTFIX
+
+- Fixed videos failing to fetch from YouTube.
+
 ## [3.2.1] - 2026-02-02
 
 ### Added
