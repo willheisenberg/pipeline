@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.2.2" date="2026-02-04">
+      <description translate="no">
+        <p>HOTFIX</p> <ul> <li>Fixed videos failing to fetch from YouTube.</li> </ul>
+      </description>
+    </release>
     <release version="3.2.1" date="2026-02-02">
       <description translate="no">
         <p>Added</p> <ul> <li>Remember video position when restarting a video.</li> <li>Option to use Piped as a fallback to fetching from YouTube, and vice versa. This is activated by default on new installations, and if you previously set to query from YouTube.</li> </ul>
