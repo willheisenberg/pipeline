@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Pipeline can now use `yt-dlp` as a fallback to other providers.
+
 ## [3.2.2] - 2026-02-04
 
 ### HOTFIX

@@ -284,7 +284,7 @@ impl Client {
             let _ = std::fs::create_dir_all(&rustypipe_path);
             let rustypipe = prustypipe::RustyPipeProvider::new(rustypipe_path)
                 .expect("Failed to setup rustypipe")
-                .retry_once();
+                .fallback_to(pytdlp::YtdlpYouTubeProvider::new());
 
             let youtube_mode = settings.string("youtube-mode");
             match &youtube_mode[..] {
