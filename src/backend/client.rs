@@ -283,8 +283,11 @@ impl Client {
             // TODO: Error
             let _ = std::fs::create_dir_all(&rustypipe_path);
             let rustypipe = prustypipe::RustyPipeProvider::new(rustypipe_path)
-                .expect("Failed to setup rustypipe")
-                .fallback_to(pytdlp::YtdlpYouTubeProvider::new());
+                .expect("Failed to setup rustypipe");
+
+            let direct = rustypipe
+                .fallback_to(pytdlp::YtdlpYouTubeProvider::new())
+                .fallback_to(pyoutuberss::YouTubeRssProvider::new(client.clone()));
 
             let youtube_mode = settings.string("youtube-mode");
             match &youtube_mode[..] {
@@ -292,17 +295,17 @@ impl Client {
                     internal.register(piped);
                 }
                 "rustypipe" => {
-                    internal.register(rustypipe);
+                    internal.register(direct);
                 }
                 "piped-then-rustypipe" => {
-                    internal.register(piped.fallback_to(rustypipe));
+                    internal.register(piped.fallback_to(direct));
                 }
                 "rustypipe-then-piped" => {
-                    internal.register(rustypipe.fallback_to(piped));
+                    internal.register(direct.fallback_to(piped));
                 }
                 // Legacy values
                 "always-directly" => {
-                    internal.register(rustypipe.fallback_to(piped));
+                    internal.register(direct.fallback_to(piped));
                     let _ = settings.set_string("youtube-mode", "rustypipe-then-piped");
                 }
                 "always-piped" => {

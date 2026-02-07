@@ -1905,7 +1905,7 @@ checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
 [[package]]
 name = "piped-openapi-sdk"
 version = "1.0.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c7fadaf30a7678e48742f02d18da82cfe6910e75#c7fadaf30a7678e48742f02d18da82cfe6910e75"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
 dependencies = [
  "reqwest",
  "serde",
@@ -1918,7 +1918,7 @@ dependencies = [
 [[package]]
 name = "pipeline-api"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c7fadaf30a7678e48742f02d18da82cfe6910e75#c7fadaf30a7678e48742f02d18da82cfe6910e75"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
 dependencies = [
  "futures",
  "log",
@@ -1928,7 +1928,7 @@ dependencies = [
 [[package]]
 name = "pipeline-core"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c7fadaf30a7678e48742f02d18da82cfe6910e75#c7fadaf30a7678e48742f02d18da82cfe6910e75"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1940,7 +1940,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-peertube"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c7fadaf30a7678e48742f02d18da82cfe6910e75#c7fadaf30a7678e48742f02d18da82cfe6910e75"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1954,7 +1954,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-piped"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c7fadaf30a7678e48742f02d18da82cfe6910e75#c7fadaf30a7678e48742f02d18da82cfe6910e75"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1972,7 +1972,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-rustypipe"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c7fadaf30a7678e48742f02d18da82cfe6910e75#c7fadaf30a7678e48742f02d18da82cfe6910e75"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1988,9 +1988,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "pipeline-provider-youtube-rss"
+version = "0.1.0"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
+dependencies = [
+ "async-stream",
+ "bytes",
+ "chrono",
+ "futures",
+ "pipeline-core",
+ "reqwest",
+ "serde",
+ "serde-xml-rs",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "pipeline-provider-yt-dlp"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c7fadaf30a7678e48742f02d18da82cfe6910e75#c7fadaf30a7678e48742f02d18da82cfe6910e75"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=2b7a69d0012d7fbb182bce17f6622ec755047223#2b7a69d0012d7fbb182bce17f6622ec755047223"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2456,6 +2473,18 @@ checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
 dependencies = [
  "serde_core",
  "serde_derive",
+]
+
+[[package]]
+name = "serde-xml-rs"
+version = "0.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cc2215ce3e6a77550b80a1c37251b7d294febaf42e36e21b7b411e0bf54d540d"
+dependencies = [
+ "log",
+ "serde",
+ "thiserror",
+ "xml",
 ]
 
 [[package]]
@@ -3010,6 +3039,7 @@ dependencies = [
  "pipeline-provider-peertube",
  "pipeline-provider-piped",
  "pipeline-provider-rustypipe",
+ "pipeline-provider-youtube-rss",
  "pipeline-provider-yt-dlp",
  "rand",
  "regex",
@@ -3501,6 +3531,12 @@ name = "writeable"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9edde0db4769d2dc68579893f2306b26c6ecfbe0ef499b013d731b7b9247e0b9"
+
+[[package]]
+name = "xml"
+version = "1.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b8aa498d22c9bbaf482329839bc5620c46be275a19a812e9a22a2b07529a642a"
 
 [[package]]
 name = "yoke"
