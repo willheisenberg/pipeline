@@ -8,9 +8,10 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-02 20:04+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-02-12 19:09+0000\n"
+"Last-Translator: Flynn <cirilla@tuta.io>\n"
+"Language-Team: Cornish <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/kw/>\n"
 "Language: kw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,22 +23,23 @@ msgstr ""
 "1000000 == 100000) ? 2 : ((n % 100 == 3 || n % 100 == 23 || n % 100 == 43 || "
 "n % 100 == 63 || n % 100 == 83) ? 3 : ((n != 1 && (n % 100 == 1 || n % 100 "
 "== 21 || n % 100 == 41 || n % 100 == 61 || n % 100 == 81)) ? 4 : 5))));\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
 #: src/gui/video_page.rs:548 src/main.rs:151
 msgid "Pipeline"
-msgstr ""
+msgstr "Piblinen"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "Holya gwrioryon gwydhyow"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:11
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "youtube;peertube;gwydhyow;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
@@ -46,21 +48,24 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
+"Piblinen gasa ty mires orth hag iskarga gwydhyowyow dhyworth YouTube ha "
+"PeerTube, oll heb res navigacya dres gwiasvaow dyffrans. An desin desedhadow "
+"gasa ty enjoya dalgh war neb braster skrin."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:435
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "Piblinen gasa ty:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:441
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "Hwilas dha chanels drudh ha ragbrena orth y's."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:443
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "Kuntel war-barth an gwydhyowyow a oll ragbrenow y'n strem unnik."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
@@ -68,6 +73,8 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"Sidhla taklow anmynnys dhyworth an strem, kepar ha gwydhyowyow berr po "
+"gwydhyowyow dhyworth kevres."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:447
@@ -75,21 +82,23 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"Gwari an gwydhyowyow na po yn gwarier gwydhyow pervedhek po gans neb gwarier "
+"gwydhyow a dha dewis."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:449
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "Iskarga gwydhyowyow rag gwel dhywarlinen."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:451
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "Dyghtya gwydhyowyow ty mynnes mires orth diwettha."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:453
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
+msgstr "Ynperthi dha ragbrenow dhyworth NewPipe po YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:455
@@ -97,58 +106,60 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"Skoodhya YouTube, PeerTube gans an gallos rag ystyn dhe bynkyow aral war "
+"govyn."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:461
 msgid "Playing a Video"
-msgstr ""
+msgstr "Ow Gwari unn Gwydhyow"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "Ow Mires orth Gwydhyowyow a'n Chanel"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:469
 msgid "Managing your Subscriptions"
-msgstr ""
+msgstr "Ow Dyghtya dha Ragbrenow"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
 msgid "Listing Videos to Watch Later"
-msgstr ""
+msgstr "Ow Rolya Gwydhyowyow rag Mires orth Diwettha"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "Lester fenester"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "Ughelder fenester"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr ""
+msgstr "Studh kowlvoghhys fenester"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr ""
+msgstr "An gwarier rag devnydhya"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
-msgstr ""
+msgstr "An iskarger rag devnydhya"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "Let Pipeline fetch videos from YouTube"
-msgstr ""
+msgstr "Gasa Piblinen kerghes gwydhyowyow dhyworth YouTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The piped api url"
-msgstr ""
+msgstr "An url api piped"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Dyghtya yn awtomatek gweyth Piped."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api urls"
-msgstr ""
+msgstr "An gorgevrennow api piped"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
 msgid ""
@@ -156,67 +167,70 @@ msgid ""
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
+"Fatel yllir govyn data dhyworth YouTube; a yll bos \"rustyipe\", \"piped\", "
+"rustypipe-then-piped\", po \"piped-then-rustypipe\" (gans dalgh a dheu "
+"galladow rag y'n termyn a dheu)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "Gasa Piblinen kerghes gwydhyowyow dhyworth PeerTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:52
 msgid "The peertube api used for searches"
-msgstr ""
+msgstr "An api peertube devnydhys rag hwithransow"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:56
 msgid "Only show videos of yesterday."
-msgstr ""
+msgstr "Diskwedhes gwydhyowyow a de hepken."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "Remove short videos."
-msgstr ""
+msgstr "Remova gwydhyowyow berr."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "Remova gwydhyowyow res talas."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Remova gwydhyowyow mirys orth seulabrys."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Whether the filter is enabled."
-msgstr ""
+msgstr "Mars an sidhel yw byw."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "Mars an app gwitha an istori a gwydhyowyow mirys."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "The type of platform for which the last subscription was added."
-msgstr ""
+msgstr "An eghen a bynk rag py an ragbren diwettha o addys."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Whether to reload when starting the application."
-msgstr ""
+msgstr "Mar daskarga pan ow dalleth an app."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:88
 msgid "Whether to play with the external player by default."
-msgstr ""
+msgstr "Mar gwari gans an gwarier a-ves yn defowt."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:93
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "Mar diskwedhes an tekst dalleth gans ow daskarga an strem."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:97
 msgid "Whether the setup window was already shown."
-msgstr ""
+msgstr "Mars an fenester selyans o diskwedhys seulabrys."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether cairo should be used for rendering."
-msgstr ""
+msgstr "Mar cairo kodh bos devnydhys rag rendrans."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:107
 msgid "Stores last volume value to apply on startup"
-msgstr ""
+msgstr "Gwitha niver ughelder diwettha dhe gweytha dres dalleth"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:111
 msgid "Stores last speed value to apply on startup"
@@ -237,74 +251,76 @@ msgstr ""
 
 #: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
 msgid "Reload"
-msgstr ""
+msgstr "Daskarga"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
 #: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
 msgctxt "accessibility"
 msgid "Primary menu"
-msgstr ""
+msgstr "Rol kynsa"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
 #: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
 msgctxt "tooltip"
 msgid "Primary menu"
-msgstr ""
+msgstr "Rol kynsa"
 
 #: data/resources/ui/channel_page.blp:194
 msgid "Description"
-msgstr ""
+msgstr "Deskrifans"
 
 #: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
 msgid "Loading Videos"
-msgstr ""
+msgstr "Ow Karga Gwydhyowyow"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
 #: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
-msgstr ""
+msgstr "Ynperthi"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
 #: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
-msgstr ""
+msgstr "Esperthi"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
 #: data/resources/ui/window.blp:419
 msgid "Preferences"
-msgstr ""
+msgstr "Settyansow"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
 #: data/resources/ui/window.blp:424 src/gui/window.rs:1286
 msgid "Privacy Notice"
-msgstr ""
+msgstr "Argemmyn Privetter"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
 #: data/resources/ui/window.blp:429
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Kesunyansow Bysowek"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
 #: data/resources/ui/window.blp:434
 msgid "About Pipeline"
-msgstr ""
+msgstr "A-dro Publinen"
 
 #: data/resources/ui/error_dialog.blp:12
 msgid "Errors"
-msgstr ""
+msgstr "Errors"
 
 #: data/resources/ui/error_dialog.blp:20
 msgid "Clear Errors"
-msgstr ""
+msgstr "Hedhi Errors"
 
 #: data/resources/ui/export_dialog.blp:33
 msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance."
 msgstr ""
+"Esperthi oll an data Piblinen gwitha, rag backup an data po ynperthi yn "
+"gweyth Piblinen aral."
 
 #: data/resources/ui/export_dialog.blp:46
 msgid "Export to Pipeline"
