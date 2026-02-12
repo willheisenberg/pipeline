@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-02 20:04+0100\n"
-"PO-Revision-Date: 2025-12-12 03:00+0000\n"
+"PO-Revision-Date: 2026-02-12 19:09+0000\n"
 "Last-Translator: Loc Huynh <huynhloc.contact@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/vi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -156,19 +156,14 @@ msgid "The piped api urls"
 msgstr "Các url api piped"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
-#, fuzzy
-#| msgid ""
-#| "How to query data from YouTube; can be either \"always-directly\" or "
-#| "\"always-piped\" (with potential future values reserved for in the "
-#| "future)."
 msgid ""
 "How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
-"Cách truy vấn dữ liệu từ YouTube; có thể là \"luôn luôn trực tiếp\" hoặc "
-"\"luôn luôn theo piped\" (với các giá trị tiềm năng trong tương lai được "
-"dành riêng cho tương lai)."
+"Cách truy vấn dữ liệu từ YouTube; có thể là \"rustyipe\", \"piped\", "
+"\"rustypipe-then-piped\" hoặc \"piped-then-rustypipe\" (với các giá trị tiềm "
+"năng trong tương lai được dành riêng cho tương lai)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
@@ -540,60 +535,48 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Cho phép Pipeline tìm nạp video YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:87
-#, fuzzy
-#| msgid "Fetch Information Direcly from YouTube"
 msgid "Prefer Fetching Information Directly from YouTube"
-msgstr "Lấy thông tin trực tiếp từ YouTube"
+msgstr "Ưu tiên tìm nạp thông tin trực tiếp từ YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:88
 msgid "On errors, try to fetch information using Piped. Recommended."
-msgstr ""
+msgstr "Khi có lỗi, hãy thử tìm nạp thông tin bằng Piped. Khuyến khích."
 
 #: data/resources/ui/preferences_dialog.blp:96
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Prefer Fetching Information Using Piped"
-msgstr "Tìm nạp thông tin bằng cách sử dụng Piped"
+msgstr "Ưu tiên tìm nạp thông tin bằng cách sử dụng Piped"
 
 #: data/resources/ui/preferences_dialog.blp:97
-#, fuzzy
-#| msgid "Fetch Information Direcly from YouTube"
 msgid "On errors, try to fetch information from YouTube"
-msgstr "Lấy thông tin trực tiếp từ YouTube"
+msgstr "Khi gặp lỗi, hãy thử tìm nạp thông tin từ YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:105
-#, fuzzy
-#| msgid "Fetch Information Direcly from YouTube"
 msgid "Always Fetch Information Directly from YouTube"
-msgstr "Lấy thông tin trực tiếp từ YouTube"
+msgstr "Luôn lấy thông tin trực tiếp từ YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:113
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Always Fetch Information Using Piped"
-msgstr "Tìm nạp thông tin bằng cách sử dụng Piped"
+msgstr "Luôn tìm nạp thông tin bằng cách sử dụng Piped"
 
 #: data/resources/ui/preferences_dialog.blp:129
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "Tệp cookie YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:130
 msgid "No cookies file used"
-msgstr ""
+msgstr "Không có tập tin cookie nào được sử dụng"
 
 #: data/resources/ui/preferences_dialog.blp:135
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "Chọn một tập tin cookie"
 
 #: data/resources/ui/preferences_dialog.blp:141
-#, fuzzy
-#| msgid "Remove Filter"
 msgid "Remove cookies file"
-msgstr "Xóa bộ lọc"
+msgstr "Xóa tập tin cookie"
 
 #: data/resources/ui/preferences_dialog.blp:146
 msgid "Extractor Arguments for yt-dlp"
-msgstr ""
+msgstr "Đối số trình trích xuất cho yt-dlp"
 
 #: data/resources/ui/preferences_dialog.blp:158
 msgid ""
@@ -689,10 +672,8 @@ msgid "Open Menu"
 msgstr "Mở menu"
 
 #: data/resources/ui/shortcuts.blp:35
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Toggle Sidebar"
-msgstr "Ẩn thanh bên"
+msgstr "Bật/tắt thanh bên"
 
 #: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
@@ -1017,20 +998,27 @@ msgid ""
 "due to not using offical YouTube applications. The developers of Pipeline "
 "are not responsible for your account being deactivated."
 msgstr ""
+"Nếu xem quá nhiều video YouTube, YouTube có thể yêu cầu xác nhận bạn là "
+"người thật. Điều này được thực hiện bằng cách đăng nhập vào tài khoản của "
+"bạn bằng cookie được lưu trữ trong trình duyệt của bạn. Hãy tham khảo <a "
+"href=\"https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-"
+"dlp\">tài liệu yt-dlp</a> về cách lấy tệp như vậy. Lưu ý rằng điều này liên "
+"kết các video bạn xem với tài khoản của bạn. Hơn nữa, điều này có thể khiến "
+"tài khoản của bạn bị vô hiệu hóa do không sử dụng các ứng dụng YouTube chính "
+"thức. Các nhà phát triển của Pipeline không chịu trách nhiệm về việc tài "
+"khoản của bạn bị vô hiệu hóa."
 
 #: src/gui/preferences_dialog.rs:498
 msgid "Accept the Risk and Continue"
-msgstr ""
+msgstr "Chấp nhận rủi ro và tiếp tục"
 
 #: src/gui/preferences_dialog.rs:519
-#, fuzzy
-#| msgid "Save Filter"
 msgid "Select File"
-msgstr "Lưu bộ lọc"
+msgstr "Chọn tệp"
 
 #: src/gui/preferences_dialog.rs:520
 msgid "Select Cookies File"
-msgstr ""
+msgstr "Chọn tệp cookie"
 
 #: src/gui/utility.rs:63
 msgid "One Subscriber"
