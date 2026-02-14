@@ -1,6 +1,6 @@
 use chrono::Datelike;
 
-static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(|| {
+static SPLASHES: std::sync::LazyLock<[Splash; 43]> = std::sync::LazyLock::new(|| {
     [
         // Some random Pipeline facts.
         Splash::did_you_know(|| {
@@ -236,6 +236,12 @@ static SPLASHES: std::sync::LazyLock<[Splash; 42]> = std::sync::LazyLock::new(||
         Splash::unspecified(|| {
             // Translators: A reference to the "I use Arch btw" meme.
             gettextrs::pgettext("Displayed as a splash text", "I can be used on Arch btw.")
+        }),
+        Splash::unspecified(|| {
+            gettextrs::pgettext(
+                "Displayed as a splash text",
+                "Do you want to advertise here? You can't.",
+            )
         }),
     ]
 });
