@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.2.3" date="2026-02-15">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Pipeline can now use <code>yt-dlp</code> as a fallback to other providers.</li> <li>Pipeline can now use YouTube RSS feeds as a fallback to other providers.</li> </ul>
+      </description>
+    </release>
     <release version="3.2.2" date="2026-02-04">
       <description translate="no">
         <p>HOTFIX</p> <ul> <li>Fixed videos failing to fetch from YouTube.</li> </ul>

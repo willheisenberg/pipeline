@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.3] - 2026-02-15
+
 ### Added
 
 - Pipeline can now use `yt-dlp` as a fallback to other providers.
@@ -405,7 +407,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.2...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.3...master
+[3.2.3]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.2...3.2.3
 [3.2.2]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.1...3.2.2
 [3.2.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.2.0...3.2.1
 [3.2.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/3.1.1...3.2.0
