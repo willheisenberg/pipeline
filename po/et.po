@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-16 10:48+0100\n"
-"PO-Revision-Date: 2026-02-03 22:02+0000\n"
+"PO-Revision-Date: 2026-02-17 16:09+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 5.16.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -1180,7 +1180,7 @@ msgstr "Allalaadimine lõppes"
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: src/gui/window.rs:1073
 msgid "translator-credits"
-msgstr ""
+msgstr "Priit Jõerüüt 2024-2026"
 
 #: src/gui/window.rs:1264
 msgid "Failed to set up application"
@@ -1482,7 +1482,7 @@ msgstr "Muide, see rakendus leidub ka Archis."
 #: src/splashes.rs:243
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
-msgstr ""
+msgstr "Kas sa tahaksid siin oma reklaame näha? See pole võimalik."
 
 #: src/splashes.rs:295
 msgctxt "Displayed as a splash text"
