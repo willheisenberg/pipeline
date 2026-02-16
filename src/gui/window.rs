@@ -1069,6 +1069,8 @@ pub mod imp {
 
                     about_dialog.set_comments(env!("CARGO_PKG_DESCRIPTION"));
 
+                    // translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
+                    about_dialog.set_translator_credits(&gettextrs::gettext("translator-credits"));
                     about_dialog.set_developers(
                         &(env!("CARGO_PKG_AUTHORS").split(':').collect::<Vec<&str>>()),
                     );
