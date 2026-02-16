@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-02 20:04+0100\n"
+"POT-Creation-Date: 2026-02-16 10:48+0100\n"
 "PO-Revision-Date: 2025-11-27 08:00+0000\n"
 "Last-Translator: MM 喵了个 <mimiaominecraft@outlook.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;视频;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -46,69 +46,69 @@ msgstr ""
 "适应设计能够让您在任何尺寸的屏幕上欣赏视频内容。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:435
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
 msgid "Pipeline allows you to:"
 msgstr "Pipeline可以让您："
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:441
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "搜索并订阅您喜欢的频道。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:443
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:458
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "将来自所有订阅的视频汇总到单个信息流中。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr "从Feed中筛选掉短视频或系列视频等不想观看的内容。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:447
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:462
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr "使用内置播放器或您选择的其他播放器播放视频。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:449
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
 msgid "Download videos for offline viewing."
 msgstr "下载视频以供离线观看。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:451
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:466
 msgid "Manage videos you want to watch later."
 msgstr "管理您想稍后观看的视频。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:453
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "从NewPipe或YouTube导入订阅。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:455
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:470
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr "支持YouTube、PeerTube以及可能扩展到请求支持的其他平台。"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:461
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:476
 msgid "Playing a Video"
 msgstr "播放视频"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:480
 msgid "Viewing Videos of a Channel"
 msgstr "查看频道内的视频"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:469
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:484
 msgid "Managing your Subscriptions"
 msgstr "管理您的订阅"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:488
 #, fuzzy
 msgid "Listing Videos to Watch Later"
 msgstr "添加视频到稍后观看"
@@ -282,7 +282,7 @@ msgstr "首选项"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1288
 msgid "Privacy Notice"
 msgstr ""
 
@@ -1165,11 +1165,16 @@ msgstr "调用视频下载器失败"
 msgid "Finished Download"
 msgstr "下载已完成"
 
-#: src/gui/window.rs:1262
+#. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
+#: src/gui/window.rs:1073
+msgid "translator-credits"
+msgstr ""
+
+#: src/gui/window.rs:1264
 msgid "Failed to set up application"
 msgstr "应用设置失败"
 
-#: src/gui/window.rs:1287
+#: src/gui/window.rs:1289
 msgid "More Information"
 msgstr ""
 
@@ -1407,7 +1412,12 @@ msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:289
+#: src/splashes.rs:243
+msgctxt "Displayed as a splash text"
+msgid "Do you want to advertise here? You can't."
+msgstr ""
+
+#: src/splashes.rs:295
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
 msgstr ""

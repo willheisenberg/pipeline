@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-02 20:04+0100\n"
+"POT-Creation-Date: 2026-02-16 10:48+0100\n"
 "PO-Revision-Date: 2025-06-24 17:01+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -48,70 +48,70 @@ msgstr ""
 "näytöille."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:435
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
 msgid "Pipeline allows you to:"
 msgstr "Pipelinen avulla voit:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:441
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Etsiä suosikkikanaviasi ja tilata ne."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:443
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:458
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:447
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:462
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:449
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
 msgid "Download videos for offline viewing."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:451
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:466
 msgid "Manage videos you want to watch later."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:453
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr ""
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:455
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:470
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:461
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:476
 msgid "Playing a Video"
 msgstr "Videon toistaminen"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:480
 msgid "Viewing Videos of a Channel"
 msgstr "Kanavan videoiden listaus"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:469
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:484
 #, fuzzy
 msgid "Managing your Subscriptions"
 msgstr "Tuo YouTube-tilaukset"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:488
 #, fuzzy
 msgid "Listing Videos to Watch Later"
 msgstr "Lisää video \"Katso myöhemmin\"-listalle"
@@ -282,7 +282,7 @@ msgstr "Asetukset"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1288
 msgid "Privacy Notice"
 msgstr ""
 
@@ -1176,11 +1176,16 @@ msgstr ""
 msgid "Finished Download"
 msgstr "Lataus valmistui"
 
-#: src/gui/window.rs:1262
+#. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
+#: src/gui/window.rs:1073
+msgid "translator-credits"
+msgstr ""
+
+#: src/gui/window.rs:1264
 msgid "Failed to set up application"
 msgstr ""
 
-#: src/gui/window.rs:1287
+#: src/gui/window.rs:1289
 msgid "More Information"
 msgstr ""
 
@@ -1421,7 +1426,12 @@ msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:289
+#: src/splashes.rs:243
+msgctxt "Displayed as a splash text"
+msgid "Do you want to advertise here? You can't."
+msgstr ""
+
+#: src/splashes.rs:295
 #, fuzzy
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-02 20:04+0100\n"
+"POT-Creation-Date: 2026-02-16 10:48+0100\n"
 "PO-Revision-Date: 2025-07-11 00:01+0000\n"
 "Last-Translator: Dan Armenta <danarmenta32@gmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:430
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,22 +47,22 @@ msgstr ""
 "disfrutar de contenidos en pantallas de cualquier tamaño."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:435
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
 msgid "Pipeline allows you to:"
 msgstr "Pipeline te permite a:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:441
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Buscar tus canales favoritos y suscribirte a ellos."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:443
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:458
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Agregue videos de todas las suscripciones en un solo feed."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -71,7 +71,7 @@ msgstr ""
 "una serie."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:447
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:462
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -80,22 +80,22 @@ msgstr ""
 "cualquier otro reproductor de tu elección."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:449
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
 msgid "Download videos for offline viewing."
 msgstr "Descarga vídeos para verlos sin conexión."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:451
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:466
 msgid "Manage videos you want to watch later."
 msgstr "Administra los vídeos que deseas ver más tarde."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:453
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Importa tus suscripciones desde NewPipe o YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:455
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:470
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -103,20 +103,20 @@ msgstr ""
 "Soporta YouTube, PeerTube con la posibilidad de ampliar a otras plataformas "
 "bajo petición."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:461
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:476
 msgid "Playing a Video"
 msgstr "Reproduciendo un vídeo"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:480
 msgid "Viewing Videos of a Channel"
 msgstr "Vista previa de los vídeos de un canal"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:469
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:484
 #, fuzzy
 msgid "Managing your Subscriptions"
 msgstr "Gestionar las suscripciones…"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:488
 #, fuzzy
 msgid "Listing Videos to Watch Later"
 msgstr "Añadir el vídeo de Ver más tarde"
@@ -292,7 +292,7 @@ msgstr "Ajustes"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:424 src/gui/window.rs:1286
+#: data/resources/ui/window.blp:424 src/gui/window.rs:1288
 msgid "Privacy Notice"
 msgstr ""
 
@@ -1201,11 +1201,18 @@ msgstr "No se pudo iniciar el descargador de videos"
 msgid "Finished Download"
 msgstr "Descarga acabada"
 
-#: src/gui/window.rs:1262
+#. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
+#: src/gui/window.rs:1073
+msgid "translator-credits"
+msgstr ""
+"Izocha\n"
+"Sergio Varela <sergiovg01@outlook.com>"
+
+#: src/gui/window.rs:1264
 msgid "Failed to set up application"
 msgstr "No se pudo configurar la aplicación"
 
-#: src/gui/window.rs:1287
+#: src/gui/window.rs:1289
 #, fuzzy
 msgid "More Information"
 msgstr "Información del vídeo"
@@ -1444,7 +1451,12 @@ msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:289
+#: src/splashes.rs:243
+msgctxt "Displayed as a splash text"
+msgid "Do you want to advertise here? You can't."
+msgstr ""
+
+#: src/splashes.rs:295
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
 msgstr ""
@@ -1505,11 +1517,6 @@ msgstr ""
 
 #~ msgid "Filter List"
 #~ msgstr "Lista de filtros"
-
-#~ msgid "translator-credits"
-#~ msgstr ""
-#~ "Izocha\n"
-#~ "Sergio Varela <sergiovg01@outlook.com>"
 
 #~ msgid "Open in Browser"
 #~ msgstr "Abrir en el navegador"
