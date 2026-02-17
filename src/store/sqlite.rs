@@ -24,6 +24,7 @@ impl Store {
     fn from_connection(mut connection: Connection) -> Result<Self, Error> {
         Self::migrations().to_latest(&mut connection)?;
         connection.pragma_update(None, "foreign_keys", "ON")?;
+        connection.pragma_update(None, "journal_mode", "wal")?;
         Ok(Self { connection })
     }
 
