@@ -1,6 +1,8 @@
+use std::collections::HashMap;
+
 use chrono::Datelike;
 
-static SPLASHES: std::sync::LazyLock<[Splash; 43]> = std::sync::LazyLock::new(|| {
+static SPLASHES: std::sync::LazyLock<[Splash; 44]> = std::sync::LazyLock::new(|| {
     [
         // Some random Pipeline facts.
         Splash::did_you_know(|| {
@@ -211,6 +213,12 @@ static SPLASHES: std::sync::LazyLock<[Splash; 43]> = std::sync::LazyLock::new(||
                 "Searching for something? Pipeline can help you with that and search for channels and videos on YouTube and Peertube.",
             )
         }),
+        Splash::feature(|| {
+            gettextrs::pgettext(
+                "Displayed as a splash text",
+                "Pipeline has four different ways to fetch videos from YouTube. Just to be sure you don't miss any of your precious cat videos.",
+            )
+        }),
         // Other YouTube applications (and other video sharing platforms).
         Splash::also_try(|| "<a href=\"https://newpipe.net/\">NewPipe</a>".into()),
         Splash::also_try(|| "<a href=\"https://invidious.io/\">Invidious</a>".into()),
@@ -247,6 +255,25 @@ static SPLASHES: std::sync::LazyLock<[Splash; 43]> = std::sync::LazyLock::new(||
 });
 
 const FIRST_COMMIT: chrono::NaiveDate = chrono::NaiveDate::from_ymd_opt(2021, 3, 1).unwrap();
+
+// Uses the year 2000 for all dates.
+static DATE_SPLASHES: std::sync::LazyLock<HashMap<chrono::NaiveDate, Splash>> =
+    std::sync::LazyLock::new(|| {
+        HashMap::from([(
+            FIRST_COMMIT.with_year(2000).unwrap(),
+            Splash::unspecified(|| {
+                // Translators: Please keep the confetti emojis.
+                gettextrs::pgettext(
+                    "Displayed as a splash text",
+                    "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉",
+                )
+                .replace(
+                    "{}",
+                    &(chrono::Local::now().year() - FIRST_COMMIT.year()).to_string(),
+                )
+            }),
+        )])
+    });
 
 #[derive(Clone, Copy)]
 pub enum SplashKind {
@@ -302,7 +329,12 @@ impl Splash {
     pub fn random() -> &'static Splash {
         use rand::prelude::*;
 
-        // There always exists at least one splash, therefore it is save to unwrap.
-        SPLASHES.choose(&mut rand::rng()).unwrap()
+        let date = chrono::Local::now().date_naive().with_year(2000).unwrap();
+        if let Some(splash) = DATE_SPLASHES.get(&date) {
+            splash
+        } else {
+            // There always exists at least one splash, therefore it is save to unwrap.
+            SPLASHES.choose(&mut rand::rng()).unwrap()
+        }
     }
 }
