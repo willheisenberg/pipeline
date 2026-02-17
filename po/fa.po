@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-16 10:48+0100\n"
-"PO-Revision-Date: 2026-02-03 22:02+0000\n"
+"PO-Revision-Date: 2026-02-17 16:09+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fa/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 5.16.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -1386,7 +1386,7 @@ msgstr "می‌توانم روی آرچ btw هم اجرا شوم."
 #: src/splashes.rs:243
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
-msgstr ""
+msgstr "می‌خواهید این‌جا تبلیغ کنید؟ نمی‌توانید."
 
 #: src/splashes.rs:295
 msgctxt "Displayed as a splash text"
