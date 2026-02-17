@@ -136,7 +136,7 @@ static SPLASHES: std::sync::LazyLock<[Splash; 44]> = std::sync::LazyLock::new(||
         Splash::did_you_know(|| {
             gettextrs::pgettext(
                 "Displayed as a splash text",
-                "The more public Piped instances there are, the faster Pipeline will be able to fetch your subscriptions from Piped. So consider <a href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it available for everyone.",
+                "When using Piped to fetch data, Pipeline will be able to fetch your subscriptions faster with more public Piped instances. So consider <a href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it available for everyone.",
             )
         }),
         Splash::did_you_know(|| {
