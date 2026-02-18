@@ -911,6 +911,12 @@ pub mod imp {
             ));
         }
 
+        #[template_callback]
+        fn handle_spinner_pressed(&self) {
+            crate::pride::remove_seasonal_style(&self.progress_feed.get());
+            self.progress_feed.add_css_class("rgb");
+        }
+
         fn set_splash(&self) {
             use crate::splashes::*;
             let splash = Splash::random();

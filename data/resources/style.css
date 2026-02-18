@@ -195,3 +195,16 @@ progressbar.flag-pan progress {
       #ffd800,
       #21b1ff);
 }
+
+progressbar.rgb progress {
+  animation: rainbow 1s steps(36) infinite;
+}
+
+@keyframes rainbow {
+  from {
+    filter:hue-rotate(10deg);
+  }
+  to {
+    filter:hue-rotate(360deg);
+  }
+}

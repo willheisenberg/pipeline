@@ -114,6 +114,12 @@ Adw.NavigationPage main_page {
           child: Adw.Spinner {
             halign: center;
             valign: center;
+
+            GestureClick {
+              button: 1;
+              exclusive: true;
+              pressed => $handle_spinner_pressed() swapped;
+            }
           };
         }
       }
