@@ -92,6 +92,10 @@
         <!-- Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash. -->
       <summary>Whether to show the splash text when reloading the feed.</summary>
     </key>
+    <key name="seasonal-style" type="b">
+      <default>true</default>
+      <summary>Whether to apply seasonal styling to the application, based on annual celebrations (e.g. pride month).</summary>
+    </key>
     <key name="setup-window-shown" type="b">
       <default>false</default>
       <summary>Whether the setup window was already shown.</summary>
