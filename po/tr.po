@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: de.schmidhuberj.tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-16 10:48+0100\n"
+"POT-Creation-Date: 2026-02-19 18:32+0100\n"
 "PO-Revision-Date: 2026-02-16 09:49+0000\n"
 "Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -22,8 +22,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
-#: src/gui/video_page.rs:548 src/main.rs:151
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:388
+#: src/gui/video_page.rs:548 src/main.rs:152
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -219,23 +219,29 @@ msgstr ""
 "Ana sayfa yeniden yüklendiğinde açılış metninin gösterilip gösterilmeyeceği."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+msgid ""
+"Whether to apply seasonal styling to the application, based on annual "
+"celebrations (e.g. pride month)."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether the setup window was already shown."
 msgstr "Kurulum penceresinin gösterilme durumu."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid "Whether cairo should be used for rendering."
 msgstr ""
 "Kahire'nin render işlemleri için kullanılıp kullanılmaması gerektiği konusu."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:107
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:111
 msgid "Stores last volume value to apply on startup"
 msgstr "Başlangıçta uygulamak üzere ses ayarını depolar"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:111
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:115
 msgid "Stores last speed value to apply on startup"
 msgstr "Başlangıçta uygulamak üzere hız ayarını depolar"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:116
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:120
 #, fuzzy
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr "Başlangıçta uygulamak üzere hız ayarını depolar"
@@ -254,13 +260,13 @@ msgid "Reload"
 msgstr "Yeniden Yükle"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
+#: data/resources/ui/window.blp:132 data/resources/ui/window.blp:377
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Ana menü"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
+#: data/resources/ui/window.blp:136 data/resources/ui/window.blp:381
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Ana menü"
@@ -269,40 +275,40 @@ msgstr "Ana menü"
 msgid "Description"
 msgstr "Açıklama"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:209
 msgid "Loading Videos"
 msgstr "Videolar Yükleniyor"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
+#: data/resources/ui/window.blp:413 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "İçe Aktar"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:418 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
 msgstr "Dışa Aktar"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:419
+#: data/resources/ui/window.blp:425
 msgid "Preferences"
 msgstr "Tercihler"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:424 src/gui/window.rs:1288
+#: data/resources/ui/window.blp:430 src/gui/window.rs:1298
 msgid "Privacy Notice"
 msgstr "Gizlilik Bildirimi"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:429
+#: data/resources/ui/window.blp:435
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:434
+#: data/resources/ui/window.blp:440
 msgid "About Pipeline"
 msgstr "Pipeline Hakkında"
 
@@ -438,7 +444,7 @@ msgid "Channel"
 msgstr "Kanal"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:502
+#: src/gui/preferences_dialog.rs:512
 msgid "Cancel"
 msgstr "İptal"
 
@@ -487,95 +493,85 @@ msgstr "Genel"
 msgid "Reload on Startup"
 msgstr "Başlangıçta Yeniden Yükle"
 
-#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:18
-msgid "Show Splash Text"
-msgstr ""
-
-#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:20
-msgid "A random splash text is shown when reloading the feed."
-msgstr ""
-
-#: data/resources/ui/preferences_dialog.blp:24
+#: data/resources/ui/preferences_dialog.blp:17
 msgid "Keep Watch History"
 msgstr "İzleme Geçmişini Tut"
 
-#: data/resources/ui/preferences_dialog.blp:39
+#: data/resources/ui/preferences_dialog.blp:32
 msgid "External Programs"
 msgstr "Harici Programlar"
 
-#: data/resources/ui/preferences_dialog.blp:42
+#: data/resources/ui/preferences_dialog.blp:35
 msgid "Play with External Player by Default"
 msgstr "Varsayılan Olarak Harici Oynatıcıyı Kullan"
 
-#: data/resources/ui/preferences_dialog.blp:46
+#: data/resources/ui/preferences_dialog.blp:39
 msgid "External Video Player"
 msgstr "Harici Oynatıcı"
 
-#: data/resources/ui/preferences_dialog.blp:53
+#: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Downloader"
 msgstr "Harici Video İndirici"
 
-#: data/resources/ui/preferences_dialog.blp:61
+#: data/resources/ui/preferences_dialog.blp:54
 #, fuzzy
 msgid "YouTube Preferences"
 msgstr "Peertube Tercihleri"
 
-#: data/resources/ui/preferences_dialog.blp:71
+#: data/resources/ui/preferences_dialog.blp:64
 #, fuzzy
 msgid "Enable YouTube"
 msgstr "YouTube"
 
-#: data/resources/ui/preferences_dialog.blp:72
+#: data/resources/ui/preferences_dialog.blp:65
 msgid "Allow Pipeline to fetch YouTube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:87
+#: data/resources/ui/preferences_dialog.blp:80
 msgid "Prefer Fetching Information Directly from YouTube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:88
+#: data/resources/ui/preferences_dialog.blp:81
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:96
+#: data/resources/ui/preferences_dialog.blp:89
 msgid "Prefer Fetching Information Using Piped"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:97
+#: data/resources/ui/preferences_dialog.blp:90
 msgid "On errors, try to fetch information from YouTube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:105
+#: data/resources/ui/preferences_dialog.blp:98
 msgid "Always Fetch Information Directly from YouTube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:113
+#: data/resources/ui/preferences_dialog.blp:106
 msgid "Always Fetch Information Using Piped"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:129
+#: data/resources/ui/preferences_dialog.blp:122
 msgid "YouTube Cookies File"
 msgstr "YouTube Çerez Dosyası"
 
-#: data/resources/ui/preferences_dialog.blp:130
+#: data/resources/ui/preferences_dialog.blp:123
 msgid "No cookies file used"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:135
+#: data/resources/ui/preferences_dialog.blp:128
 msgid "Choose a cookies file"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:141
+#: data/resources/ui/preferences_dialog.blp:134
 msgid "Remove cookies file"
 msgstr "Çerezler dosyasını kaldır"
 
-#: data/resources/ui/preferences_dialog.blp:146
+#: data/resources/ui/preferences_dialog.blp:139
 msgid "Extractor Arguments for yt-dlp"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:158
+#: data/resources/ui/preferences_dialog.blp:151
 #, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
@@ -590,27 +586,52 @@ msgstr ""
 "listesine ulaşmak için <a href=\"https://github.com/TeamPiped/Piped/wiki/"
 "Instances\">Sunucu sayfasına</a> göz atın."
 
-#: data/resources/ui/preferences_dialog.blp:177
+#: data/resources/ui/preferences_dialog.blp:170
 msgid "Peertube Preferences"
 msgstr "Peertube Tercihleri"
 
-#: data/resources/ui/preferences_dialog.blp:181
+#: data/resources/ui/preferences_dialog.blp:174
 msgid "Enable Peertube"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:182
+#: data/resources/ui/preferences_dialog.blp:175
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:186
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Search Instance"
 msgstr "Arama Örnekleri"
 
+#. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
+#: data/resources/ui/preferences_dialog.blp:190
+msgid "Fun"
+msgstr ""
+
+#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
+#: data/resources/ui/preferences_dialog.blp:194
+msgid "Show Splash Text"
+msgstr ""
+
+#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:196
+msgid "A random splash text is shown when reloading the feed."
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:200
+msgid "Seasonal Styling"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:201
+msgid ""
+"The progress bar will be styled based on annual celebrations, for example "
+"pride month."
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:206
 msgid "Performance"
 msgstr "Başarım"
 
-#: data/resources/ui/preferences_dialog.blp:197
+#: data/resources/ui/preferences_dialog.blp:207
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -619,11 +640,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:200
+#: data/resources/ui/preferences_dialog.blp:210
 msgid "Software Rendering"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:201
+#: data/resources/ui/preferences_dialog.blp:211
 msgid "Using the Cairo renderer"
 msgstr ""
 
@@ -671,8 +692,8 @@ msgstr "Sayfalar"
 msgid "Switch to Feed Page"
 msgstr "Akış Sayfasına Geç"
 
-#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:234
-#: data/resources/ui/window.blp:282
+#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:240
+#: data/resources/ui/window.blp:288
 msgid "Search"
 msgstr "Ara"
 
@@ -779,68 +800,68 @@ msgstr "İndir"
 msgid "Copy Video Link"
 msgstr "Video Bağlantısını Kopyala"
 
-#: data/resources/ui/window.blp:139
+#: data/resources/ui/window.blp:145
 msgid "Filters"
 msgstr "Süzgeçler"
 
-#: data/resources/ui/window.blp:155
+#: data/resources/ui/window.blp:161
 msgid "Feed"
 msgstr "Akış"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#: data/resources/ui/window.blp:189 data/resources/ui/window.blp:329
 msgid "No Subscriptions Yet"
 msgstr "Henüz Abonelik Yok"
 
-#: data/resources/ui/window.blp:184 data/resources/ui/window.blp:324
+#: data/resources/ui/window.blp:190 data/resources/ui/window.blp:330
 #, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "İlk önce bir kanala abone olun"
 
-#: data/resources/ui/window.blp:193 data/resources/ui/window.blp:333
+#: data/resources/ui/window.blp:199 data/resources/ui/window.blp:339
 #, fuzzy
 msgid "Import Subscriptions"
 msgstr "Abonelikleri İçe Aktar"
 
-#: data/resources/ui/window.blp:224 data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:313
 msgid "No Videos"
 msgstr "Video Bulunamadı"
 
-#: data/resources/ui/window.blp:225
+#: data/resources/ui/window.blp:231
 msgid "Try Reloading"
 msgstr "Yeniden Yüklemeyi Deneyin"
 
-#: data/resources/ui/window.blp:248
+#: data/resources/ui/window.blp:254
 #, fuzzy
 msgid "Explore videos and creators"
 msgstr "Video oluşturucuları takip edin"
 
-#: data/resources/ui/window.blp:271
+#: data/resources/ui/window.blp:277
 msgid "Searching"
 msgstr "Aranıyor"
 
-#: data/resources/ui/window.blp:290 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:296 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "Sonra İzle"
 
-#: data/resources/ui/window.blp:308
+#: data/resources/ui/window.blp:314
 msgid "Add videos to your watch later list to display them here"
 msgstr "Videoları burada göstermek için daha sonra izle listesine ekleyin"
 
-#: data/resources/ui/window.blp:316
+#: data/resources/ui/window.blp:322
 msgid "Subscriptions"
 msgstr "Abonelikler"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:352
+#: data/resources/ui/window.blp:358
 msgid "Sidebar"
 msgstr "Yan panel"
 
-#: data/resources/ui/window.blp:361
+#: data/resources/ui/window.blp:367
 #, fuzzy
 msgid "Hide Sidebar"
 msgstr "Yan panel"
 
-#: data/resources/ui/window.blp:399
+#: data/resources/ui/window.blp:405
 msgid "Show"
 msgstr "Göster"
 
@@ -990,19 +1011,19 @@ msgstr "Abonelikleri İçe Aktar"
 msgid "Error importing NewPipe subscriptions"
 msgstr "Abonelikler içe aktarılamadı"
 
-#: src/gui/preferences_dialog.rs:420
+#: src/gui/preferences_dialog.rs:430
 msgid "Automatically Manage Piped Instances"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:421
+#: src/gui/preferences_dialog.rs:431
 msgid "Recommended"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:442
+#: src/gui/preferences_dialog.rs:452
 msgid "New Piped API"
 msgstr "Yeni Piped API'si"
 
-#: src/gui/preferences_dialog.rs:492
+#: src/gui/preferences_dialog.rs:502
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -1014,16 +1035,16 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:498
+#: src/gui/preferences_dialog.rs:508
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:519
+#: src/gui/preferences_dialog.rs:529
 #, fuzzy
 msgid "Select File"
 msgstr "Filtreleri Yönet"
 
-#: src/gui/preferences_dialog.rs:520
+#: src/gui/preferences_dialog.rs:530
 msgid "Select Cookies File"
 msgstr ""
 
@@ -1147,132 +1168,132 @@ msgid_plural "{} Errors"
 msgstr[0] "Bir Hata"
 msgstr[1] "{} Hata"
 
-#: src/gui/window.rs:475
+#: src/gui/window.rs:479
 #, fuzzy
 msgid "Switched to video page {}"
 msgstr "Akış Sayfasına Geç"
 
-#: src/gui/window.rs:584
+#: src/gui/window.rs:588
 #, fuzzy
 msgid "Switched to channel page {}"
 msgstr "Daha Sonra İzle Sayfasına Geç"
 
-#: src/gui/window.rs:676
+#: src/gui/window.rs:680
 #, fuzzy
 msgid "Unsubscribed from {channel}"
 msgstr "Kanallara abone ol"
 
-#: src/gui/window.rs:681
+#: src/gui/window.rs:685
 msgid "Undo"
 msgstr ""
 
-#: src/gui/window.rs:776 src/gui/window.rs:812
+#: src/gui/window.rs:780 src/gui/window.rs:816
 #, fuzzy
 msgid "Switched to page {}"
 msgstr "Akış Sayfasına Geç"
 
-#: src/gui/window.rs:824
+#: src/gui/window.rs:828
 msgid "Copied URL"
 msgstr "Kopyalanan Bağlantı"
 
-#: src/gui/window.rs:844
+#: src/gui/window.rs:848
 msgid "Started Download"
 msgstr "İndirme Başladı"
 
-#: src/gui/window.rs:856
+#: src/gui/window.rs:860
 msgid "Failed to spawn video downloader"
 msgstr "Video indiricisi başlatılamadı"
 
-#: src/gui/window.rs:861
+#: src/gui/window.rs:865
 msgid "Finished Download"
 msgstr "İndirme Tamamlandı"
 
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: src/gui/window.rs:1073
+#: src/gui/window.rs:1083
 msgid "translator-credits"
 msgstr "Sabri Ünal <yakushabb@gmail.com>"
 
-#: src/gui/window.rs:1264
+#: src/gui/window.rs:1274
 msgid "Failed to set up application"
 msgstr "Uygulama kurulamadı"
 
-#: src/gui/window.rs:1289
+#: src/gui/window.rs:1299
 #, fuzzy
 msgid "More Information"
 msgstr "Video Bilgileri"
 
-#: src/splashes.rs:9
+#: src/splashes.rs:11
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
 msgstr ""
 
-#: src/splashes.rs:13
+#: src/splashes.rs:15
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
 
-#: src/splashes.rs:18
+#: src/splashes.rs:20
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
 msgstr ""
 
-#: src/splashes.rs:30
+#: src/splashes.rs:32
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
 msgstr ""
 
-#: src/splashes.rs:37
+#: src/splashes.rs:39
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
 msgstr ""
 
-#: src/splashes.rs:44
+#: src/splashes.rs:46
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
 msgstr ""
 
-#: src/splashes.rs:51
+#: src/splashes.rs:53
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
 msgstr ""
 
-#: src/splashes.rs:59
+#: src/splashes.rs:61
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
 msgstr ""
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: src/splashes.rs:69
+#: src/splashes.rs:71
 msgctxt "Displayed as a splash text"
 msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
 
-#: src/splashes.rs:75
+#: src/splashes.rs:77
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
 
-#: src/splashes.rs:89
+#: src/splashes.rs:91
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 msgstr ""
 
-#: src/splashes.rs:95
+#: src/splashes.rs:97
 msgctxt "Displayed as a splash text"
 msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
 
-#: src/splashes.rs:101
+#: src/splashes.rs:103
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1280,35 +1301,35 @@ msgid ""
 "room</a> where you can come and talk with us."
 msgstr ""
 
-#: src/splashes.rs:107
+#: src/splashes.rs:109
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
 "a>."
 msgstr ""
 
-#: src/splashes.rs:113
+#: src/splashes.rs:115
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/"
 "de.schmidhuberj.tubefeeder\">Flathub</a>."
 msgstr ""
 
-#: src/splashes.rs:119
+#: src/splashes.rs:121
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
 "video player."
 msgstr ""
 
-#: src/splashes.rs:125
+#: src/splashes.rs:127
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
 
-#: src/splashes.rs:131
+#: src/splashes.rs:133
 msgctxt "Displayed as a splash text"
 msgid ""
 "The creator of Pipeline has also built other applications, like <a "
@@ -1316,23 +1337,23 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
 
-#: src/splashes.rs:137
+#: src/splashes.rs:139
 msgctxt "Displayed as a splash text"
 msgid ""
-"The more public Piped instances there are, the faster Pipeline will be able "
-"to fetch your subscriptions from Piped. So consider <a href=\"https://"
-"docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it "
-"available for everyone."
+"When using Piped to fetch data, Pipeline will be able to fetch your "
+"subscriptions faster with more public Piped instances. So consider <a "
+"href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and "
+"making it available for everyone."
 msgstr ""
 
-#: src/splashes.rs:143
+#: src/splashes.rs:145
 msgctxt "Displayed as a splash text"
 msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
 
-#: src/splashes.rs:148
+#: src/splashes.rs:150
 #, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1340,34 +1361,34 @@ msgid ""
 "directly when watching videos."
 msgstr "Videoları burada göstermek için daha sonra izle listesine ekleyin"
 
-#: src/splashes.rs:151
+#: src/splashes.rs:153
 msgctxt "Displayed as a splash text"
 msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
 
-#: src/splashes.rs:156
+#: src/splashes.rs:158
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
 
-#: src/splashes.rs:162
+#: src/splashes.rs:164
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
 
-#: src/splashes.rs:168
+#: src/splashes.rs:170
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
 
-#: src/splashes.rs:174
+#: src/splashes.rs:176
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to bring your own video player instead of the one built-in? You can "
@@ -1375,48 +1396,55 @@ msgid ""
 "by default."
 msgstr ""
 
-#: src/splashes.rs:180
+#: src/splashes.rs:182
 msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
 
-#: src/splashes.rs:186
+#: src/splashes.rs:188
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
 
-#: src/splashes.rs:192
+#: src/splashes.rs:194
 msgctxt "Displayed as a splash text"
 msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
 
-#: src/splashes.rs:199
+#: src/splashes.rs:201
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr ""
 
-#: src/splashes.rs:205
+#: src/splashes.rs:207
 msgctxt "Displayed as a splash text"
 msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
 
-#: src/splashes.rs:211
+#: src/splashes.rs:213
 msgctxt "Displayed as a splash text"
 msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
 
-#: src/splashes.rs:226
+#: src/splashes.rs:219
+msgctxt "Displayed as a splash text"
+msgid ""
+"Pipeline has four different ways to fetch videos from YouTube. Just to be "
+"sure you don't miss any of your precious cat videos."
+msgstr ""
+
+#: src/splashes.rs:234
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1424,23 +1452,28 @@ msgid ""
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
 
-#: src/splashes.rs:232
+#: src/splashes.rs:240
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
 msgstr ""
 
 #. Translators: A reference to the "I use Arch btw" meme.
-#: src/splashes.rs:238
+#: src/splashes.rs:246
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr ""
 
-#: src/splashes.rs:243
+#: src/splashes.rs:251
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
 msgstr ""
 
-#: src/splashes.rs:295
+#: src/splashes.rs:268
+msgctxt "Displayed as a splash text"
+msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
+msgstr ""
+
+#: src/splashes.rs:322
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
 msgstr ""

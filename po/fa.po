@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-16 10:48+0100\n"
+"POT-Creation-Date: 2026-02-19 18:32+0100\n"
 "PO-Revision-Date: 2026-02-17 16:09+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -21,8 +21,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:382
-#: src/gui/video_page.rs:548 src/main.rs:151
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:388
+#: src/gui/video_page.rs:548 src/main.rs:152
 msgid "Pipeline"
 msgstr "خط لوله"
 
@@ -211,22 +211,28 @@ msgid "Whether to show the splash text when reloading the feed."
 msgstr "این که هنگام بار کردن دوبارهٔ خوراک متن آموزشی نشان داده شود یا نه."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+msgid ""
+"Whether to apply seasonal styling to the application, based on annual "
+"celebrations (e.g. pride month)."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether the setup window was already shown."
 msgstr "این که پنجرهٔ برپایی پیش‌تر نشان داده شده یا نه."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid "Whether cairo should be used for rendering."
 msgstr "این که برای پرداخت باید از کایرو استفاده شود یا نه."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:107
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:111
 msgid "Stores last volume value to apply on startup"
 msgstr "ذخیرهٔ آخرین مقدار حجم صدا برای اعمال در آغاز"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:111
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:115
 msgid "Stores last speed value to apply on startup"
 msgstr "ذخیرهٔ آخرین مقدار سرعت برای اعمال در آغاز"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:116
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:120
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr "ذخیرهٔ نرخ بیت ابتدایی جریان سازوار برای اعمال در آغاز"
 
@@ -244,13 +250,13 @@ msgid "Reload"
 msgstr "بازخوانی"
 
 #: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:126 data/resources/ui/window.blp:371
+#: data/resources/ui/window.blp:132 data/resources/ui/window.blp:377
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "فهرست اصلی"
 
 #: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:130 data/resources/ui/window.blp:375
+#: data/resources/ui/window.blp:136 data/resources/ui/window.blp:381
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "فهرست اصلی"
@@ -259,40 +265,40 @@ msgstr "فهرست اصلی"
 msgid "Description"
 msgstr "شرح"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:203
+#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:209
 msgid "Loading Videos"
 msgstr "بار کردن ویدیوها"
 
 #: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:407 src/gui/import_dialog.rs:58
+#: data/resources/ui/window.blp:413 src/gui/import_dialog.rs:58
 #: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
 msgid "Import"
 msgstr "درون‌ریزی"
 
 #: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:412 src/gui/export_dialog.rs:58
+#: data/resources/ui/window.blp:418 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
 msgstr "برون‌ریزی"
 
 #: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:419
+#: data/resources/ui/window.blp:425
 msgid "Preferences"
 msgstr "ترجیحات"
 
 #: data/resources/ui/channel_page.blp:313
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:424 src/gui/window.rs:1288
+#: data/resources/ui/window.blp:430 src/gui/window.rs:1298
 msgid "Privacy Notice"
 msgstr "یادداشت محرمانگی"
 
 #: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:429
+#: data/resources/ui/window.blp:435
 msgid "Keyboard Shortcuts"
 msgstr "میان‌برهای صفحه‌کلید"
 
 #: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:434
+#: data/resources/ui/window.blp:440
 msgid "About Pipeline"
 msgstr "دربارهٔ خط لوله"
 
@@ -419,7 +425,7 @@ msgid "Channel"
 msgstr "کانال"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:502
+#: src/gui/preferences_dialog.rs:512
 msgid "Cancel"
 msgstr "لغو"
 
@@ -473,93 +479,83 @@ msgstr "عمومی"
 msgid "Reload on Startup"
 msgstr "بازخوانی هنگام آغاز"
 
-#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:18
-msgid "Show Splash Text"
-msgstr "نمایش متن آموزشی"
-
-#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:20
-msgid "A random splash text is shown when reloading the feed."
-msgstr "هنگام بازخوانی خوراک متن آموزشی کاتوره‌ای نشان داده می‌شود."
-
-#: data/resources/ui/preferences_dialog.blp:24
+#: data/resources/ui/preferences_dialog.blp:17
 msgid "Keep Watch History"
 msgstr "نگه داشتن تاریخجهٔ تماشا"
 
-#: data/resources/ui/preferences_dialog.blp:39
+#: data/resources/ui/preferences_dialog.blp:32
 msgid "External Programs"
 msgstr "برنامه‌های خارجی"
 
-#: data/resources/ui/preferences_dialog.blp:42
+#: data/resources/ui/preferences_dialog.blp:35
 msgid "Play with External Player by Default"
 msgstr "پخش پیش‌گزیده با پخش کنندهٔ حارجی"
 
-#: data/resources/ui/preferences_dialog.blp:46
+#: data/resources/ui/preferences_dialog.blp:39
 msgid "External Video Player"
 msgstr "پخش کنندهٔ ویدیوی خارجی"
 
-#: data/resources/ui/preferences_dialog.blp:53
+#: data/resources/ui/preferences_dialog.blp:46
 msgid "External Video Downloader"
 msgstr "بارگیری ویدیوی خارجی"
 
-#: data/resources/ui/preferences_dialog.blp:61
+#: data/resources/ui/preferences_dialog.blp:54
 msgid "YouTube Preferences"
 msgstr "ترجیحات یوتوب"
 
-#: data/resources/ui/preferences_dialog.blp:71
+#: data/resources/ui/preferences_dialog.blp:64
 msgid "Enable YouTube"
 msgstr "به کار انداختن یوتوب"
 
-#: data/resources/ui/preferences_dialog.blp:72
+#: data/resources/ui/preferences_dialog.blp:65
 msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "اجازه به خط لوله برای واکشی ویدیوهای یوتوب"
 
-#: data/resources/ui/preferences_dialog.blp:87
+#: data/resources/ui/preferences_dialog.blp:80
 msgid "Prefer Fetching Information Directly from YouTube"
 msgstr "ترجیح واکشی کردن مستقیم اطّلاعات از یوتوب"
 
-#: data/resources/ui/preferences_dialog.blp:88
+#: data/resources/ui/preferences_dialog.blp:81
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:96
+#: data/resources/ui/preferences_dialog.blp:89
 msgid "Prefer Fetching Information Using Piped"
 msgstr "ترجیح واکشی کردن اطّلاعات با استفاده از پایپد"
 
-#: data/resources/ui/preferences_dialog.blp:97
+#: data/resources/ui/preferences_dialog.blp:90
 msgid "On errors, try to fetch information from YouTube"
 msgstr "واکشی اطّلاعات از یوتوب هنگام خطا"
 
-#: data/resources/ui/preferences_dialog.blp:105
+#: data/resources/ui/preferences_dialog.blp:98
 msgid "Always Fetch Information Directly from YouTube"
 msgstr "واکشی همیشگی مستقیم اطّلاعات از یوتوب"
 
-#: data/resources/ui/preferences_dialog.blp:113
+#: data/resources/ui/preferences_dialog.blp:106
 msgid "Always Fetch Information Using Piped"
 msgstr "واکشی همیشگی اطّلاعات با استفاده از پایپد"
 
-#: data/resources/ui/preferences_dialog.blp:129
+#: data/resources/ui/preferences_dialog.blp:122
 msgid "YouTube Cookies File"
 msgstr "پروندهٔ کلوچک‌های یوتوب"
 
-#: data/resources/ui/preferences_dialog.blp:130
+#: data/resources/ui/preferences_dialog.blp:123
 msgid "No cookies file used"
 msgstr "بدون استفاده از پروندهٔ کلوچک"
 
-#: data/resources/ui/preferences_dialog.blp:135
+#: data/resources/ui/preferences_dialog.blp:128
 msgid "Choose a cookies file"
 msgstr "گزینش پروندهٔ کلوچک"
 
-#: data/resources/ui/preferences_dialog.blp:141
+#: data/resources/ui/preferences_dialog.blp:134
 msgid "Remove cookies file"
 msgstr "برداشتن پروندهٔ کلوچک‌ها"
 
-#: data/resources/ui/preferences_dialog.blp:146
+#: data/resources/ui/preferences_dialog.blp:139
 msgid "Extractor Arguments for yt-dlp"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:158
+#: data/resources/ui/preferences_dialog.blp:151
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -569,27 +565,52 @@ msgid ""
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:177
+#: data/resources/ui/preferences_dialog.blp:170
 msgid "Peertube Preferences"
 msgstr "ترجیحات پیرتیوب"
 
-#: data/resources/ui/preferences_dialog.blp:181
+#: data/resources/ui/preferences_dialog.blp:174
 msgid "Enable Peertube"
 msgstr "به کار انداختن پیرتیوب"
 
-#: data/resources/ui/preferences_dialog.blp:182
+#: data/resources/ui/preferences_dialog.blp:175
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr "اجازه به خط لوله برای واکشی ویدیوهای پیرتیوب"
 
-#: data/resources/ui/preferences_dialog.blp:186
+#: data/resources/ui/preferences_dialog.blp:179
 msgid "Search Instance"
 msgstr "جست‌وجوی نمونه"
 
+#. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
+#: data/resources/ui/preferences_dialog.blp:190
+msgid "Fun"
+msgstr ""
+
+#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
+#: data/resources/ui/preferences_dialog.blp:194
+msgid "Show Splash Text"
+msgstr "نمایش متن آموزشی"
+
+#. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:196
+msgid "A random splash text is shown when reloading the feed."
+msgstr "هنگام بازخوانی خوراک متن آموزشی کاتوره‌ای نشان داده می‌شود."
+
+#: data/resources/ui/preferences_dialog.blp:200
+msgid "Seasonal Styling"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:201
+msgid ""
+"The progress bar will be styled based on annual celebrations, for example "
+"pride month."
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:206
 msgid "Performance"
 msgstr "کارایی"
 
-#: data/resources/ui/preferences_dialog.blp:197
+#: data/resources/ui/preferences_dialog.blp:207
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -598,11 +619,11 @@ msgid ""
 "of Pipeline."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:200
+#: data/resources/ui/preferences_dialog.blp:210
 msgid "Software Rendering"
 msgstr "پرداخت نرم‌افزاری"
 
-#: data/resources/ui/preferences_dialog.blp:201
+#: data/resources/ui/preferences_dialog.blp:211
 msgid "Using the Cairo renderer"
 msgstr "استفاده کردن از پرداختگر کایرو"
 
@@ -649,8 +670,8 @@ msgstr "صفحه"
 msgid "Switch to Feed Page"
 msgstr "تعویض به صفحهٔ خوراک"
 
-#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:234
-#: data/resources/ui/window.blp:282
+#: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:240
+#: data/resources/ui/window.blp:288
 msgid "Search"
 msgstr "جست‌وجو"
 
@@ -753,64 +774,64 @@ msgstr "بارگیری"
 msgid "Copy Video Link"
 msgstr "رونوشت از پیوند ویدیو"
 
-#: data/resources/ui/window.blp:139
+#: data/resources/ui/window.blp:145
 msgid "Filters"
 msgstr "پالایه‌ها"
 
-#: data/resources/ui/window.blp:155
+#: data/resources/ui/window.blp:161
 msgid "Feed"
 msgstr "خوراک"
 
-#: data/resources/ui/window.blp:183 data/resources/ui/window.blp:323
+#: data/resources/ui/window.blp:189 data/resources/ui/window.blp:329
 msgid "No Subscriptions Yet"
 msgstr "هنوز بدون اشتراک"
 
-#: data/resources/ui/window.blp:184 data/resources/ui/window.blp:324
+#: data/resources/ui/window.blp:190 data/resources/ui/window.blp:330
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "اشتراک کانال‌ها یا درون‌ریزی اشتراک‌هایتان"
 
-#: data/resources/ui/window.blp:193 data/resources/ui/window.blp:333
+#: data/resources/ui/window.blp:199 data/resources/ui/window.blp:339
 msgid "Import Subscriptions"
 msgstr "درون‌ریزی اشتراک‌ها"
 
-#: data/resources/ui/window.blp:224 data/resources/ui/window.blp:307
+#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:313
 msgid "No Videos"
 msgstr "بدون ویدیو"
 
-#: data/resources/ui/window.blp:225
+#: data/resources/ui/window.blp:231
 msgid "Try Reloading"
 msgstr "تلاش برای بازخوانی"
 
-#: data/resources/ui/window.blp:248
+#: data/resources/ui/window.blp:254
 msgid "Explore videos and creators"
 msgstr "کشف ویدیوها و سازندگان"
 
-#: data/resources/ui/window.blp:271
+#: data/resources/ui/window.blp:277
 msgid "Searching"
 msgstr "جست‌وجو کردن"
 
-#: data/resources/ui/window.blp:290 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:296 src/gui/video_item.rs:250
 msgid "Watch Later"
 msgstr "بعداً"
 
-#: data/resources/ui/window.blp:308
+#: data/resources/ui/window.blp:314
 msgid "Add videos to your watch later list to display them here"
 msgstr "افزودن ویدیو به سیاههٔ تماشا برای نمایش در این‌جا"
 
-#: data/resources/ui/window.blp:316
+#: data/resources/ui/window.blp:322
 msgid "Subscriptions"
 msgstr "اشتراک‌ها"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:352
+#: data/resources/ui/window.blp:358
 msgid "Sidebar"
 msgstr "نوار کناری"
 
-#: data/resources/ui/window.blp:361
+#: data/resources/ui/window.blp:367
 msgid "Hide Sidebar"
 msgstr "نهفتن نوار کناری"
 
-#: data/resources/ui/window.blp:399
+#: data/resources/ui/window.blp:405
 msgid "Show"
 msgstr "نمایش"
 
@@ -942,19 +963,19 @@ msgstr "درون‌ریزی اشتراک‌های نیوپایپ"
 msgid "Error importing NewPipe subscriptions"
 msgstr "خطای درون ریزی اشتراک‌های نیوپایپ"
 
-#: src/gui/preferences_dialog.rs:420
+#: src/gui/preferences_dialog.rs:430
 msgid "Automatically Manage Piped Instances"
 msgstr "مدیریت خودکار نمونه‌های پایپد"
 
-#: src/gui/preferences_dialog.rs:421
+#: src/gui/preferences_dialog.rs:431
 msgid "Recommended"
 msgstr "توصیه شده"
 
-#: src/gui/preferences_dialog.rs:442
+#: src/gui/preferences_dialog.rs:452
 msgid "New Piped API"
 msgstr "میانای برنامه‌نویسی جدید پایپد"
 
-#: src/gui/preferences_dialog.rs:492
+#: src/gui/preferences_dialog.rs:502
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -966,15 +987,15 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:498
+#: src/gui/preferences_dialog.rs:508
 msgid "Accept the Risk and Continue"
 msgstr "پذیرش ریسک و ادامه"
 
-#: src/gui/preferences_dialog.rs:519
+#: src/gui/preferences_dialog.rs:529
 msgid "Select File"
 msgstr "گزینش پرونده"
 
-#: src/gui/preferences_dialog.rs:520
+#: src/gui/preferences_dialog.rs:530
 msgid "Select Cookies File"
 msgstr "گزینش پروندهٔ کلوچک‌ها"
 
@@ -1093,113 +1114,113 @@ msgid_plural "{} Errors"
 msgstr[0] "یک خطا"
 msgstr[1] "{} خطا"
 
-#: src/gui/window.rs:475
+#: src/gui/window.rs:479
 msgid "Switched to video page {}"
 msgstr "تعویض به صفحهٔ ویدیوی {}"
 
-#: src/gui/window.rs:584
+#: src/gui/window.rs:588
 msgid "Switched to channel page {}"
 msgstr "تعویض به صفحهٔ کانال {}"
 
-#: src/gui/window.rs:676
+#: src/gui/window.rs:680
 msgid "Unsubscribed from {channel}"
 msgstr "لغو اشتراک {channel}"
 
-#: src/gui/window.rs:681
+#: src/gui/window.rs:685
 msgid "Undo"
 msgstr "بازگردان"
 
-#: src/gui/window.rs:776 src/gui/window.rs:812
+#: src/gui/window.rs:780 src/gui/window.rs:816
 msgid "Switched to page {}"
 msgstr "تعویض به صفحهٔ {}"
 
-#: src/gui/window.rs:824
+#: src/gui/window.rs:828
 msgid "Copied URL"
 msgstr "نشانی رونوشت شده"
 
-#: src/gui/window.rs:844
+#: src/gui/window.rs:848
 msgid "Started Download"
 msgstr "بارگیری آغاز شد"
 
-#: src/gui/window.rs:856
+#: src/gui/window.rs:860
 msgid "Failed to spawn video downloader"
 msgstr "شکست در اجرای بارگیر ویدیو"
 
-#: src/gui/window.rs:861
+#: src/gui/window.rs:865
 msgid "Finished Download"
 msgstr "بارگیری پایان یافت"
 
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: src/gui/window.rs:1073
+#: src/gui/window.rs:1083
 msgid "translator-credits"
 msgstr "دانیال بهزادی <dani.behzi@ubuntu.com>"
 
-#: src/gui/window.rs:1264
+#: src/gui/window.rs:1274
 msgid "Failed to set up application"
 msgstr "شکست در برپایی برنامه"
 
-#: src/gui/window.rs:1289
+#: src/gui/window.rs:1299
 msgid "More Information"
 msgstr "اطّلاعات بیش‌تر"
 
-#: src/splashes.rs:9
+#: src/splashes.rs:11
 msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
 msgstr "خط لوله زمانی Tubefeeder نامیده می‌شد."
 
-#: src/splashes.rs:13
+#: src/splashes.rs:15
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
 "works on desktops is just a happy side effect."
 msgstr ""
 
-#: src/splashes.rs:18
+#: src/splashes.rs:20
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
 msgstr ""
 
-#: src/splashes.rs:30
+#: src/splashes.rs:32
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
 msgstr "دارید شمارهٔ ثبت {} خط لوله را اجرا می‌کنید."
 
-#: src/splashes.rs:37
+#: src/splashes.rs:39
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
 msgstr "دارید شمارهٔ ارائه {} خط لوله را اجرا می‌کنید."
 
-#: src/splashes.rs:44
+#: src/splashes.rs:46
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
 msgstr ""
 
-#: src/splashes.rs:51
+#: src/splashes.rs:53
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
 msgstr ""
 
-#: src/splashes.rs:59
+#: src/splashes.rs:61
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
 msgstr ""
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: src/splashes.rs:69
+#: src/splashes.rs:71
 msgctxt "Displayed as a splash text"
 msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
 "texts at least once."
 msgstr ""
 
-#: src/splashes.rs:75
+#: src/splashes.rs:77
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
 "translators"
 msgstr ""
 
-#: src/splashes.rs:89
+#: src/splashes.rs:91
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
@@ -1208,14 +1229,14 @@ msgstr ""
 "می‌توانید با استفاده از <a href=\"https://hosted.weblate.org/engage/schmiddi-"
 "on-mobile/\">وب‌لیت</a> به ترجمهٔ خط لوله کمک کنید."
 
-#: src/splashes.rs:95
+#: src/splashes.rs:97
 msgctxt "Displayed as a splash text"
 msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 msgstr ""
 
-#: src/splashes.rs:101
+#: src/splashes.rs:103
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1223,7 +1244,7 @@ msgid ""
 "room</a> where you can come and talk with us."
 msgstr ""
 
-#: src/splashes.rs:107
+#: src/splashes.rs:109
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
@@ -1232,7 +1253,7 @@ msgstr ""
 "خط لوله <a href=\"https://mobile.schmidhuberj.de/pipeline\">پایگاه وب</a> "
 "دارد."
 
-#: src/splashes.rs:113
+#: src/splashes.rs:115
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/"
@@ -1241,7 +1262,7 @@ msgstr ""
 "می‌توانید خط لوله را از <a href=\"https://flathub.org/fa/apps/"
 "de.schmidhuberj.tubefeeder\">فلت‌هاب</a> بگیرید."
 
-#: src/splashes.rs:119
+#: src/splashes.rs:121
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
@@ -1250,14 +1271,14 @@ msgstr ""
 "برای پخش ویدیو از <a href=\"https://github.com/Rafostar/clapper\">تخته‌نشان</"
 "a> استفاده می‌کنیم."
 
-#: src/splashes.rs:125
+#: src/splashes.rs:127
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
 
-#: src/splashes.rs:131
+#: src/splashes.rs:133
 msgctxt "Displayed as a splash text"
 msgid ""
 "The creator of Pipeline has also built other applications, like <a "
@@ -1265,57 +1286,57 @@ msgid ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 msgstr ""
 
-#: src/splashes.rs:137
+#: src/splashes.rs:139
 msgctxt "Displayed as a splash text"
 msgid ""
-"The more public Piped instances there are, the faster Pipeline will be able "
-"to fetch your subscriptions from Piped. So consider <a href=\"https://"
-"docs.piped.video/docs/self-hosting/\">hosting Piped</a> and making it "
-"available for everyone."
+"When using Piped to fetch data, Pipeline will be able to fetch your "
+"subscriptions faster with more public Piped instances. So consider <a "
+"href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and "
+"making it available for everyone."
 msgstr ""
 
-#: src/splashes.rs:143
+#: src/splashes.rs:145
 msgctxt "Displayed as a splash text"
 msgid ""
 "No animals were harmed while making this application. But two cats were "
 "petted."
 msgstr ""
 
-#: src/splashes.rs:148
+#: src/splashes.rs:150
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
 msgstr ""
 
-#: src/splashes.rs:151
+#: src/splashes.rs:153
 msgctxt "Displayed as a splash text"
 msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
 "the title and uploader of the video."
 msgstr ""
 
-#: src/splashes.rs:156
+#: src/splashes.rs:158
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
 
-#: src/splashes.rs:162
+#: src/splashes.rs:164
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
 
-#: src/splashes.rs:168
+#: src/splashes.rs:170
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
 
-#: src/splashes.rs:174
+#: src/splashes.rs:176
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to bring your own video player instead of the one built-in? You can "
@@ -1323,48 +1344,55 @@ msgid ""
 "by default."
 msgstr ""
 
-#: src/splashes.rs:180
+#: src/splashes.rs:182
 msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr ""
 
-#: src/splashes.rs:186
+#: src/splashes.rs:188
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
 "the video page."
 msgstr ""
 
-#: src/splashes.rs:192
+#: src/splashes.rs:194
 msgctxt "Displayed as a splash text"
 msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
 "the settings."
 msgstr ""
 
-#: src/splashes.rs:199
+#: src/splashes.rs:201
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr ""
 
-#: src/splashes.rs:205
+#: src/splashes.rs:207
 msgctxt "Displayed as a splash text"
 msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 msgstr ""
 
-#: src/splashes.rs:211
+#: src/splashes.rs:213
 msgctxt "Displayed as a splash text"
 msgid ""
 "Searching for something? Pipeline can help you with that and search for "
 "channels and videos on YouTube and Peertube."
 msgstr ""
 
-#: src/splashes.rs:226
+#: src/splashes.rs:219
+msgctxt "Displayed as a splash text"
+msgid ""
+"Pipeline has four different ways to fetch videos from YouTube. Just to be "
+"sure you don't miss any of your precious cat videos."
+msgstr ""
+
+#: src/splashes.rs:234
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1372,23 +1400,28 @@ msgid ""
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
 
-#: src/splashes.rs:232
+#: src/splashes.rs:240
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
 msgstr "سال {year} قطعاً سال گنو/لینوکس میزکار است."
 
 #. Translators: A reference to the "I use Arch btw" meme.
-#: src/splashes.rs:238
+#: src/splashes.rs:246
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr "می‌توانم روی آرچ btw هم اجرا شوم."
 
-#: src/splashes.rs:243
+#: src/splashes.rs:251
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
 msgstr "می‌خواهید این‌جا تبلیغ کنید؟ نمی‌توانید."
 
-#: src/splashes.rs:295
+#: src/splashes.rs:268
+msgctxt "Displayed as a splash text"
+msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
+msgstr ""
+
+#: src/splashes.rs:322
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
 msgstr "همچنین {} را بیازمایید!"
