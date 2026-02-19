@@ -114,6 +114,12 @@ Adw.NavigationPage main_page {
           child: Adw.Spinner {
             halign: center;
             valign: center;
+
+            GestureClick {
+              button: 1;
+              exclusive: true;
+              pressed => $handle_spinner_pressed() swapped;
+            }
           };
         }
       }
@@ -157,7 +163,7 @@ Adw.ViewStack main_stack {
 
     child: Gtk.Overlay {
       [overlay]
-      Gtk.ProgressBar {
+      Gtk.ProgressBar progress_feed {
         styles [
           "osd",
         ]

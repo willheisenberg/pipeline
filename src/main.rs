@@ -14,6 +14,7 @@ use self::config::{APP_ID, GETTEXT_PACKAGE, LOCALEDIR, RESOURCES_BYTES, RESOURCE
 
 mod backend;
 mod gui;
+mod pride;
 mod splashes;
 mod store;
 

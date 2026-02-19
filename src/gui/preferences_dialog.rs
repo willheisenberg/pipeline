@@ -94,6 +94,8 @@ pub mod imp {
         #[template_child]
         switch_show_splash: TemplateChild<SwitchRow>,
         #[template_child]
+        switch_seasonal_style: TemplateChild<SwitchRow>,
+        #[template_child]
         entry_external_player: TemplateChild<EntryRow>,
         #[template_child]
         entry_external_downloader: TemplateChild<EntryRow>,
@@ -155,6 +157,14 @@ pub mod imp {
                 .build();
             self.settings
                 .bind("show-splash", &self.switch_show_splash.get(), "active")
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+            self.settings
+                .bind(
+                    "seasonal-style",
+                    &self.switch_seasonal_style.get(),
+                    "active",
+                )
                 .flags(SettingsBindFlags::DEFAULT)
                 .build();
             self.settings
@@ -729,6 +739,7 @@ pub mod imp {
             Self {
                 switch_external_default: Default::default(),
                 switch_show_splash: Default::default(),
+                switch_seasonal_style: Default::default(),
                 entry_external_player: Default::default(),
                 entry_external_downloader: Default::default(),
                 switch_reload_on_startup: Default::default(),

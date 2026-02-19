@@ -227,7 +227,7 @@ pub mod imp {
     use gtk::subclass::prelude::*;
     use gtk::{
         glib, AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
-        SearchEntry,
+        ProgressBar, SearchEntry,
     };
     use gtk::{prelude::*, Image, Orientation};
 
@@ -284,6 +284,9 @@ pub mod imp {
         #[template_child]
         pub(super) toast_error: TemplateChild<Toast>,
 
+        #[template_child]
+        progress_feed: TemplateChild<ProgressBar>,
+
         pub(super) errors: RefCell<Vec<(String, Box<dyn std::error::Error>)>>,
 
         #[property(get)]
@@ -322,6 +325,7 @@ pub mod imp {
                 toast_error: Default::default(),
                 bottom_bar: Default::default(),
                 menubar: Default::default(),
+                progress_feed: Default::default(),
 
                 errors: Default::default(),
 
@@ -907,6 +911,12 @@ pub mod imp {
             ));
         }
 
+        #[template_callback]
+        fn handle_spinner_pressed(&self) {
+            crate::pride::remove_seasonal_style(&self.progress_feed.get());
+            self.progress_feed.add_css_class("rgb");
+        }
+
         fn set_splash(&self) {
             use crate::splashes::*;
             let splash = Splash::random();
@@ -1350,6 +1360,14 @@ pub mod imp {
                 proxy.set_target_creation_allowed(true);
             }
         }
+
+        fn apply_seasonal_style(&self) {
+            if self.settings.boolean("seasonal-style") {
+                crate::pride::apply_seasonal_style(&self.progress_feed.get());
+            } else {
+                crate::pride::remove_seasonal_style(&self.progress_feed.get());
+            }
+        }
     }
 
     #[glib::object_subclass]
@@ -1401,6 +1419,18 @@ pub mod imp {
                 obj.add_css_class("devel");
             }
             obj.load_window_size();
+
+            self.apply_seasonal_style();
+            self.settings.connect_changed(
+                Some("seasonal-style"),
+                clone!(
+                    #[strong]
+                    obj,
+                    move |_, _| {
+                        obj.imp().apply_seasonal_style();
+                    }
+                ),
+            );
 
             if !self.settings.boolean("setup-window-shown") {
                 self.show_privacy_toast();
