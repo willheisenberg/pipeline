@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-19 18:32+0100\n"
-"PO-Revision-Date: 2026-02-02 11:01+0000\n"
+"PO-Revision-Date: 2026-02-21 15:09+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/de/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 5.16.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -616,7 +616,7 @@ msgstr "Suchinstanz"
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
 #: data/resources/ui/preferences_dialog.blp:190
 msgid "Fun"
-msgstr ""
+msgstr "Spaß"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:194
