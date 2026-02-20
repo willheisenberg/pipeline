@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-19 18:32+0100\n"
-"PO-Revision-Date: 2026-02-17 16:09+0000\n"
+"PO-Revision-Date: 2026-02-21 15:09+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -220,6 +220,7 @@ msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
+"Kas peaks rakenduses kasutama hooajalist tähtpäevadega seotud kujundust."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether the setup window was already shown."
@@ -615,7 +616,7 @@ msgstr "Otsi serverit"
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
 #: data/resources/ui/preferences_dialog.blp:190
 msgid "Fun"
-msgstr ""
+msgstr "Nalja kah"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:194
@@ -629,13 +630,13 @@ msgstr "Meediavoo laadimise ajal kuvame lehe juhusliku vaheteatega."
 
 #: data/resources/ui/preferences_dialog.blp:200
 msgid "Seasonal Styling"
-msgstr ""
+msgstr "Hooajaline kujundus"
 
 #: data/resources/ui/preferences_dialog.blp:201
 msgid ""
 "The progress bar will be styled based on annual celebrations, for example "
 "pride month."
-msgstr ""
+msgstr "Edenemisriba kujundatakse vastavalt hooajalistele pidustustele."
 
 #: data/resources/ui/preferences_dialog.blp:206
 msgid "Performance"
@@ -1353,13 +1354,6 @@ msgstr ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:139
-#, fuzzy
-#| msgctxt "Displayed as a splash text"
-#| msgid ""
-#| "The more public Piped instances there are, the faster Pipeline will be "
-#| "able to fetch your subscriptions from Piped. So consider <a "
-#| "href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> "
-#| "and making it available for everyone."
 msgctxt "Displayed as a splash text"
 msgid ""
 "When using Piped to fetch data, Pipeline will be able to fetch your "
@@ -1367,10 +1361,11 @@ msgid ""
 "href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and "
 "making it available for everyone."
 msgstr ""
-"Mida rohkem on Pipedi avalikke servereid, seda kiiremini suudab Pipeline "
-"sinu tellimusi sealt laadida. Seega kaalu oma <a href=\"https://"
-"docs.piped.video/docs/self-hosting/\">Pipedi serveri</a> paigaldamist ja "
-"selle avamist kõigile huvilistele."
+"Kui andmete laadimiseks on kasutusel Piped, siis mida rohkem on Pipedi "
+"avalikke servereid, seda kiiremini suudab Pipeline sinu tellimusi sealt "
+"laadida. Seega kaalu oma <a href=\"https://docs.piped.video/docs/self-"
+"hosting/\">Pipedi serveri</a> paigaldamist ja selle avamist kõigile "
+"huvilistele."
 
 #: src/splashes.rs:145
 msgctxt "Displayed as a splash text"
@@ -1490,6 +1485,9 @@ msgid ""
 "Pipeline has four different ways to fetch videos from YouTube. Just to be "
 "sure you don't miss any of your precious cat videos."
 msgstr ""
+"Pipeline'il on neli erinevat viisi videote laadimiseks YouTube'ist. Seda "
+"lihtsalt kindluse mõttes... et sa ikka kõik vajaliku kassivideod kätte "
+"saaksid."
 
 #: src/splashes.rs:234
 #, c-format
@@ -1522,7 +1520,7 @@ msgstr "Kas sa tahaksid siin oma reklaame näha? See pole võimalik."
 #: src/splashes.rs:268
 msgctxt "Displayed as a splash text"
 msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
-msgstr ""
+msgstr "🎉 Pipeline sai täna {} aastaseks. Palju õnne sünnipäevaks! 🎉"
 
 #: src/splashes.rs:322
 msgctxt "Displayed as a splash text"
