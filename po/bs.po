@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-19 18:32+0100\n"
-"PO-Revision-Date: 2026-01-29 14:22+0000\n"
+"PO-Revision-Date: 2026-02-24 23:12+0000\n"
 "Last-Translator: pacavarn <nahadster@gmail.com>\n"
 "Language-Team: Bosnian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/bs/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 5.16.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -157,19 +157,14 @@ msgid "The piped api urls"
 msgstr "Pipeline api URL-ovi"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:43
-#, fuzzy
-#| msgid ""
-#| "How to query data from YouTube; can be either \"always-directly\" or "
-#| "\"always-piped\" (with potential future values reserved for in the "
-#| "future)."
 msgid ""
 "How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
-"Kako pretraživati podatke s YouTubea; može biti \"uvijek direktno\" ili "
-"\"uvijek kanalizirano\" (s potencijalnim budućim vrijednostima rezerviranim "
-"za budućnost)."
+"Kako pretraživati podatke sa YouTubea; može biti \"rustyipe\", \"piped\", "
+"\"rustypipe-then-piped\" ili \"piped-then-rustypipe\" (s potencijalnim "
+"budućim vrijednostima rezerviranim za budućnost)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:48
 msgid "Let Pipeline fetch videos from PeerTube"
@@ -226,6 +221,8 @@ msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
+"Da li primijeniti sezonski stil na aplikaciju, na osnovu godišnjih proslava "
+"(npr. )."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether the setup window was already shown."
@@ -543,38 +540,30 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Dozvoli Pipeline-u da preuzima YouTube videozapise"
 
 #: data/resources/ui/preferences_dialog.blp:80
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "Prefer Fetching Information Directly from YouTube"
-msgstr "Preuzimanje informacija direktno sa YouTube-a"
+msgstr "Preferiram preuzimanje informacija direktno s YouTubea"
 
 #: data/resources/ui/preferences_dialog.blp:81
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
+"U slučaju grešaka, pokušajte preuzeti informacije koristeći Piped. "
+"Preporučeno."
 
 #: data/resources/ui/preferences_dialog.blp:89
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Prefer Fetching Information Using Piped"
-msgstr "Dohvati informacije korištenjem Piped-a"
+msgstr "Preferiram dohvaćanje informacija putem Pipeda"
 
 #: data/resources/ui/preferences_dialog.blp:90
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "On errors, try to fetch information from YouTube"
-msgstr "Preuzimanje informacija direktno sa YouTube-a"
+msgstr "U slučaju grešaka, pokušajte preuzeti informacije s YouTubea"
 
 #: data/resources/ui/preferences_dialog.blp:98
-#, fuzzy
-#| msgid "Fetch Information Directly from YouTube"
 msgid "Always Fetch Information Directly from YouTube"
-msgstr "Preuzimanje informacija direktno sa YouTube-a"
+msgstr "Uvijek preuzmi informacije direktno s YouTubea"
 
 #: data/resources/ui/preferences_dialog.blp:106
-#, fuzzy
-#| msgid "Fetch Information Using Piped"
 msgid "Always Fetch Information Using Piped"
-msgstr "Dohvati informacije korištenjem Piped-a"
+msgstr "Uvijek dohvati informacije koristeći Piped"
 
 #: data/resources/ui/preferences_dialog.blp:122
 msgid "YouTube Cookies File"
@@ -594,7 +583,7 @@ msgstr "Uklonite datoteku kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:139
 msgid "Extractor Arguments for yt-dlp"
-msgstr ""
+msgstr "Argumenti za izdvajanje za yt-dlp"
 
 #: data/resources/ui/preferences_dialog.blp:151
 msgid ""
@@ -632,7 +621,7 @@ msgstr "Pretrage primjerka"
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
 #: data/resources/ui/preferences_dialog.blp:190
 msgid "Fun"
-msgstr ""
+msgstr "Zabava"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:194
@@ -647,13 +636,13 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:200
 msgid "Seasonal Styling"
-msgstr ""
+msgstr "Sezonski stil"
 
 #: data/resources/ui/preferences_dialog.blp:201
 msgid ""
 "The progress bar will be styled based on annual celebrations, for example "
 "pride month."
-msgstr ""
+msgstr "Traka napretka bit će stilizirana na osnovu godišnjih proslava, npr."
 
 #: data/resources/ui/preferences_dialog.blp:206
 msgid "Performance"
@@ -717,10 +706,8 @@ msgid "Open Menu"
 msgstr "Otvori meni"
 
 #: data/resources/ui/shortcuts.blp:35
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Toggle Sidebar"
-msgstr "Sakrij bočnu traku"
+msgstr "Uključi/isključi bočnu traku"
 
 #: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
@@ -1227,7 +1214,7 @@ msgstr "Preuzimanje završeno"
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: src/gui/window.rs:1083
 msgid "translator-credits"
-msgstr ""
+msgstr "zasluge za prevodioca"
 
 #: src/gui/window.rs:1274
 msgid "Failed to set up application"
@@ -1377,13 +1364,6 @@ msgstr ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:139
-#, fuzzy
-#| msgctxt "Displayed as a splash text"
-#| msgid ""
-#| "The more public Piped instances there are, the faster Pipeline will be "
-#| "able to fetch your subscriptions from Piped. So consider <a "
-#| "href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> "
-#| "and making it available for everyone."
 msgctxt "Displayed as a splash text"
 msgid ""
 "When using Piped to fetch data, Pipeline will be able to fetch your "
@@ -1391,10 +1371,10 @@ msgid ""
 "href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and "
 "making it available for everyone."
 msgstr ""
-"Što više javnih Piped primjeraka postoji, Pipeline će brže moći preuzeti "
-"vaše pretplate s Piped-a. Stoga razmislite o <a href=\"https://"
-"docs.piped.video/docs/self-hosting/\">hostovanju Piped-a</a> i njegovom "
-"omogućavanju svima."
+"Kada koristite Piped za preuzimanje podataka, Pipeline će moći brže preuzeti "
+"vaše pretplate s više javnih Piped instanci. Stoga razmislite o <a "
+"href=\"https://docs.piped.video/docs/self-hosting/\">hostovanju Pipeda</a> i "
+"njegovom omogućavanju svima."
 
 #: src/splashes.rs:145
 msgctxt "Displayed as a splash text"
@@ -1517,6 +1497,9 @@ msgid ""
 "Pipeline has four different ways to fetch videos from YouTube. Just to be "
 "sure you don't miss any of your precious cat videos."
 msgstr ""
+"Pipeline ima četiri različita načina za preuzimanje videa s YouTubea. Samo "
+"da biste bili sigurni da ne propustite nijedan od svojih dragocjenih videa o "
+"mačkama."
 
 #: src/splashes.rs:234
 #, c-format
@@ -1542,12 +1525,12 @@ msgstr "Usput, mogu se koristiti na Archu."
 #: src/splashes.rs:251
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
-msgstr ""
+msgstr "Želite li se ovdje oglašavati? Ne možete."
 
 #: src/splashes.rs:268
 msgctxt "Displayed as a splash text"
 msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
-msgstr ""
+msgstr "🎉 Pipeline je danas napunio {} godina. Sretan rođendan! 🎉"
 
 #: src/splashes.rs:322
 msgctxt "Displayed as a splash text"
