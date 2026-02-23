@@ -563,6 +563,9 @@ pub mod imp {
             // Set up player settings
             settings.bind("player-volume", &player, "volume").build();
             settings.bind("player-speed", &player, "speed").build();
+            settings
+                .bind("player-subtitles-enabled", &player, "subtitles-enabled")
+                .build();
 
             // Display billboard upon volume or speed change
             player.connect_volume_notify(clone!(

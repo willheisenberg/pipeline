@@ -114,6 +114,10 @@
       <default>1.0</default>
       <summary>Stores last speed value to apply on startup</summary>
     </key>
+    <key name="player-subtitles-enabled" type="b">
+      <default>true</default>
+      <summary>Stores whether subtitles are enabled value to apply on startup</summary>
+    </key>
     <!-- Changed type to "u" as the type of the property is unsigned -->
     <key name="player-adaptive-start-bitrate" type="u">
       <default>1600000</default>
