@@ -104,7 +104,7 @@ impl Window {
 
         let youtube_mode = settings.string("youtube-mode");
         lines.push(format!("    - YouTube Method: {}", youtube_mode));
-        if youtube_mode == "always-piped" {
+        if youtube_mode.contains("piped") {
             lines.push(format!(
                 "    - Piped instances managed automatically: {}",
                 settings.boolean("piped-automatically-manage-instances")
