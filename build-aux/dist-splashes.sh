@@ -8,6 +8,8 @@ export SOURCE_ROOT="$2"
 
 cd "$SOURCE_ROOT"
 
+shopt -s globstar
+
 number_of_commits=$(git log --oneline | wc -l)
 number_of_tags=$(git tag | wc -l)
 lines_of_rust=$(cat src/**/*.rs | wc -l)

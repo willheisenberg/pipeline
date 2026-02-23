@@ -12,11 +12,11 @@ global_conf.set('FLATPAK', flatpak)
 
 # For splashes
 # Note that this only works for local builds, for release builds from the dist source, build-aux/dist-splashes.sh is required.
-global_conf.set('NUMBER_OF_COMMITS', run_command('sh', '-c', 'git log --oneline | wc -l', check: true).stdout().strip())
-global_conf.set('NUMBER_OF_TAGS', run_command('sh', '-c', 'git tag | wc -l', check: true).stdout().strip())
-global_conf.set('LINES_OF_RUST', run_command('sh', '-c', 'cat @0@/src/**/*.rs | wc -l'.format(meson.project_source_root()), check: true).stdout().strip())
-global_conf.set('LINES_OF_BLUEPRINT', run_command('sh', '-c', 'cat @0@/data/resources/ui/*.blp | wc -l'.format(meson.project_source_root()), check: true).stdout().strip())
-global_conf.set('NUMBER_OF_TRANSLATED_LANGUAGES', run_command('sh', '-c', 'cat @0@/po/LINGUAS | wc -l'.format(meson.project_source_root()), check: true).stdout().strip())
+global_conf.set('NUMBER_OF_COMMITS', run_command('bash', '-c', 'git log --oneline | wc -l', check: true).stdout().strip())
+global_conf.set('NUMBER_OF_TAGS', run_command('bash', '-c', 'git tag | wc -l', check: true).stdout().strip())
+global_conf.set('LINES_OF_RUST', run_command('bash', '-c', 'shopt -s globstar && cat @0@/src/**/*.rs | wc -l'.format(meson.project_source_root()), check: true).stdout().strip())
+global_conf.set('LINES_OF_BLUEPRINT', run_command('bash', '-c', 'cat @0@/data/resources/ui/*.blp | wc -l'.format(meson.project_source_root()), check: true).stdout().strip())
+global_conf.set('NUMBER_OF_TRANSLATED_LANGUAGES', run_command('bash', '-c', 'cat @0@/po/LINGUAS | wc -l'.format(meson.project_source_root()), check: true).stdout().strip())
 global_conf.set('NUMBER_OF_TRANSLATORS', run_command('sh', '-c', 'git log --format="%ae" @0@/po | sort | uniq | wc -l'.format(meson.project_source_root()), check: true).stdout().strip())
 
 config = configure_file(
