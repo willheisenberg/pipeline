@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.2.4" date="2026-02-24">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Colored progress bars.</li> <li>Added a small Easter egg.</li> </ul> <p>Fixed</p> <ul> <li>Subtitle settings not persisting.</li> </ul> <p>Changed</p> <ul> <li>Updated splash texts.</li> </ul>
+      </description>
+    </release>
     <release version="3.2.3" date="2026-02-15">
       <description translate="no">
         <p>Added</p> <ul> <li>Pipeline can now use <code>yt-dlp</code> as a fallback to other providers.</li> <li>Pipeline can now use YouTube RSS feeds as a fallback to other providers.</li> </ul>
