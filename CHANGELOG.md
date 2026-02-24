@@ -6,16 +6,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Colored progress bars.
+- Added a small Easter egg.
+
+### Fixed
+
+- Subtitle settings not persisting.
+
+### Changed
+
+- Updated splash texts.
+
 ## [3.2.3] - 2026-02-15
 
 ### Added
 
 - Pipeline can now use `yt-dlp` as a fallback to other providers.
 - Pipeline can now use YouTube RSS feeds as a fallback to other providers.
-
-### Fixed
-
-- Subtitle settings not persisting.
 
 ## [3.2.2] - 2026-02-04
 
