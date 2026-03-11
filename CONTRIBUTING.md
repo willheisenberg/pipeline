@@ -6,6 +6,42 @@ There are a couple of ways you can contribute to Pipeline. You can report bugs, 
 
 If you experience a bug, or you want to suggest some changes or additions within an app, you can open an issue in the [issue tracker](https://gitlab.com/schmiddi-on-mobile/pipeline/-/issues). However, we heavily encourage to check if there is an existing issue first. If there is an existing issue, please leave a thumbs up (👍).
 
+## Building from source
+
+### Prerequisites
+
+Install the required system dependencies:
+
+**Arch Linux:**
+```bash
+sudo pacman -S --needed meson gcc pkgconf gtk4 libclapper clapper rust cargo sqlite glib2 gobject-introspection libadwaita blueprint-compiler
+```
+
+**Fedora/RHEL:**
+```bash
+sudo dnf install meson gcc pkgconf-pcre gtk4 clapper-devel rust cargo sqlite glib2 gobject-introspection libadwaita blueprint-compiler
+```
+
+**Debian/Ubuntu:**
+```bash
+sudo apt install meson gcc pkg-config libgtk-4-dev libclapper-0.0-dev rustc cargo libsqlite3-dev libglib2.0-dev libgirepository1.0-dev libadwaita blueprint-compiler
+```
+
+### Building
+
+The project uses Meson as its build system:
+
+```bash
+meson setup build
+meson compile -C build
+```
+
+To run the application:
+
+```bash
+GSETTINGS_SCHEMA_DIR=build/data ./build/target/release/tubefeeder
+```
+
 ## Submitting code
 
 You can submit code by forking this project, editing the desired code and finally submitting a pull request.
