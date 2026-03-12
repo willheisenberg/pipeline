@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.3.0" date="2026-03-12">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Subscription import from Invidious.</li> </ul> <p>Fixed</p> <ul> <li>Video title updating when switching clicking on a video.</li> </ul>
+      </description>
+    </release>
     <release version="3.2.4" date="2026-02-24">
       <description translate="no">
         <p>Added</p> <ul> <li>Colored progress bars.</li> <li>Added a small Easter egg.</li> </ul> <p>Fixed</p> <ul> <li>Subtitle settings not persisting.</li> </ul> <p>Changed</p> <ul> <li>Updated splash texts.</li> </ul>
