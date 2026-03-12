@@ -49,6 +49,13 @@ pub mod imp {
 
     #[template_callbacks]
     impl ImportDialog {
+        fn make_json_file_filter() -> FileFilter {
+            let json_filter = FileFilter::new();
+            json_filter.add_mime_type("application/json");
+            json_filter.add_mime_type("application/vnd.document+json");
+            json_filter
+        }
+
         #[template_callback]
         fn import_pipeline(&self) {
             let obj = self.obj();
@@ -131,9 +138,7 @@ pub mod imp {
             let obj = self.obj();
             let window = obj.window();
 
-            let json_filter = FileFilter::new();
-            json_filter.add_mime_type("application/json");
-            json_filter.add_mime_type("application/vnd.document+json");
+            let json_filter = Self::make_json_file_filter();
             let file_dialog = FileDialog::builder()
                 .accept_label(gettextrs::gettext("Import"))
                 .default_filter(&json_filter)
@@ -152,6 +157,45 @@ pub mod imp {
                             if let Err(e) = obj.client().import_newpipe(file) {
                                 window.display_error(
                                     gettextrs::gettext("Error importing NewPipe subscriptions"),
+                                    e,
+                                );
+                            } else {
+                                window.show_toast(Toast::new(&gettextrs::gettext(
+                                    "Successfully imported subscriptions",
+                                )));
+                            }
+                        }
+
+                        obj.close();
+                    }
+                ),
+            )
+        }
+
+        #[template_callback]
+        fn import_invidious(&self) {
+            let obj = self.obj();
+            let window = obj.window();
+
+            let json_filter = Self::make_json_file_filter();
+            let file_dialog = FileDialog::builder()
+                .accept_label(gettextrs::gettext("Import"))
+                .default_filter(&json_filter)
+                .title(gettextrs::gettext("Import Invidious Subscriptions"))
+                .build();
+            file_dialog.open(
+                Some(&window),
+                None::<&Cancellable>,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[weak]
+                    window,
+                    move |res| {
+                        if let Ok(file) = res {
+                            if let Err(e) = obj.client().import_invidious(file) {
+                                window.display_error(
+                                    gettextrs::gettext("Error importing Invidious subscriptions"),
                                     e,
                                 );
                             } else {

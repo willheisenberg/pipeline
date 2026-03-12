@@ -40,6 +40,7 @@
     <file preprocess="xml-stripblanks" alias="scalable/actions/peertube-symbolic.svg">../icons/third-party/peertube-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/youtube-symbolic.svg">../icons/third-party/youtube-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="scalable/actions/newpipe-symbolic.svg">../icons/third-party/newpipe-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="scalable/actions/invidious-symbolic.svg">../icons/third-party/invidious-symbolic.svg</file>
   </gresource>
   <gresource prefix="/de/schmidhuberj/tubefeeder/">
     <file compressed="true">style.css</file>
