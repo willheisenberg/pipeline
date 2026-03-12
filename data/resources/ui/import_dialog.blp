@@ -120,6 +120,40 @@ template $TFImportDialog: Adw.Dialog {
             }
           };
         }
+
+        Adw.ViewStackPage {
+          name: "invidious";
+          icon-name: "invidious-symbolic";
+          title: "Invidious";
+
+          child: Gtk.Box {
+            orientation: vertical;
+            margin-top: 6;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+
+            Gtk.Label {
+              label: _("To import subscriptions from Invidious, you need to export your subscriptions to a JSON file. Afterwards, select the downloaded file to import it into Pipeline.");
+              wrap: true;
+              justify: center;
+              vexpand: true;
+            }
+
+            Gtk.Button {
+              styles [
+                "pill",
+                "suggested-action",
+              ]
+
+              label: _("Import from Invidious");
+              valign: end;
+              vexpand: true;
+              halign: center;
+              clicked => $import_invidious() swapped;
+            }
+          };
+        }
       }
     }
   };

@@ -699,6 +699,13 @@ impl Client {
         Ok(())
     }
 
+    pub fn import_invidious(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
+        let channels = import::from_invidious_json(file)?;
+        self.import_channels(channels);
+
+        Ok(())
+    }
+
     pub fn import_newpipe(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
         let channels = import::from_newpipe_json(file)?;
         self.import_channels(channels);
