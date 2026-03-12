@@ -55,6 +55,7 @@ impl VideoList {
 
     pub fn reload(&self) {
         let client = self.client();
+        client.clear_title_cache();
         let subscriptions = client
             .subscriptions()
             .into_iter()
