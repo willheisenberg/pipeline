@@ -157,6 +157,8 @@ impl Client {
 
         cache.purge_old();
 
+        self.clear_title_cache();
+
         Ok(())
     }
 
@@ -450,11 +452,23 @@ impl Client {
         }
     }
 
-    pub(super) fn construct_video(&self, video: pcore::Video) -> Video {
+    pub(super) fn construct_video(&self, mut video: pcore::Video) -> Video {
         let mut cache = self.imp().video_cache.borrow_mut();
         if let Some(cached) = cache.get(&video.id).and_then(|r| r.upgrade()) {
             if cached.video() != video {
                 let requires_thumbnail_update = cached.thumbnail_url() != video.thumbnail;
+
+                // Preserve the originally cached title when video metadata is refreshed.
+                // External sources may provide incomplete or placeholder titles during metadata
+                // updates. Keeping the cached title ensures UI consistency and guards against
+                // regressions from external metadata changes.
+                let title_cache = self.imp().title_cache.borrow();
+                let cached_title = title_cache.get(&video.id).cloned();
+                drop(title_cache);
+
+                if let Some(title) = cached_title {
+                    video.title = title;
+                }
 
                 cached.update(video);
 
@@ -483,11 +497,19 @@ impl Client {
         } else {
             let id = video.id.clone();
             let uploader = video.uploader.clone();
+            let title = video.title.clone();
             let object = Video::new(video, &self.construct_channel(uploader));
             if self.imp().watched_store.borrow().contains(&id) {
                 object.set_watched(true);
             }
             cache.insert(id.clone(), object.downgrade());
+
+            // Prune title_cache entries whose video_cache weak reference can no longer
+            // be upgraded, ensuring titles are dropped when the Video is reclaimed.
+            cache.retain(|_, v| v.upgrade().is_some());
+            let mut title_cache = self.imp().title_cache.borrow_mut();
+            title_cache.retain(|k, _| cache.contains_key(k));
+            title_cache.insert(id.clone(), title);
 
             gspawn!(
                 clone!(
@@ -515,6 +537,12 @@ impl Client {
 
             object
         }
+    }
+
+    /// Clears the title cache. This is automatically called by [`Self::cleanup()`]
+    /// to reclaim memory from stale title entries.
+    pub fn clear_title_cache(&self) {
+        self.imp().title_cache.borrow_mut().clear();
     }
 
     pub(super) fn construct_search_item(&self, item: pcore::SearchItem) -> SearchItem {
@@ -777,6 +805,7 @@ mod imp {
 
         pub(super) channel_cache: RefCell<HashMap<pcore::ChannelId, WeakRef<Channel>>>,
         pub(super) video_cache: RefCell<HashMap<pcore::VideoId, WeakRef<Video>>>,
+        pub(super) title_cache: RefCell<HashMap<pcore::VideoId, String>>,
 
         #[property(get, set)]
         pub(super) subscriptions_store: RefCell<SubscriptionsStore>,
@@ -800,6 +829,7 @@ mod imp {
                 reqwest_client: Default::default(),
                 channel_cache: Default::default(),
                 video_cache: Default::default(),
+                title_cache: Default::default(),
                 subscriptions_store: Default::default(),
                 watch_later_store: Default::default(),
                 filter_store: Default::default(),
