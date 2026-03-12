@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Subscription import from Invidious.
 
+### Fixed
+
+- Video title updating when switching clicking on a video.
+
 ## [3.2.4] - 2026-02-24
 
 ### Added
