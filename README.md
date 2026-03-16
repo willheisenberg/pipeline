@@ -55,3 +55,7 @@ Pipeline can easily be translated for other languages, as it uses gettext. Pleas
 ## Wiki
 
 Please also take a look at the [wiki](https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/home) for more information on how to use the app.
+
+## Code of Conduct
+
+This project follows [GNOME's Code of Conduct](https://conduct.gnome.org/).
