@@ -96,6 +96,7 @@ impl Video {
 mod imp {
     use chrono::{TimeZone, Utc};
     use gdk::gdk_pixbuf::Pixbuf;
+    use glib::subclass::types::ObjectSubclassExt;
     use glib::Properties;
     use gtk::glib;
     use std::cell::{Cell, RefCell};
@@ -133,9 +134,23 @@ mod imp {
         watch_later: Cell<bool>,
         #[property(get, set)]
         watched: Cell<bool>,
+        #[property(get, set)]
+        download_progress: Cell<f64>,
+        #[property(get, set)]
+        downloading: Cell<bool>,
+        #[property(get, set = Self::set_downloaded_path, nullable)]
+        #[property(name = "downloaded", type = bool, get = |d: &Self| d.downloaded_path.borrow().is_some())]
+        downloaded_path: RefCell<Option<String>>,
 
         #[property(get, set, construct_only)]
         uploader: RefCell<Channel>,
+    }
+
+    impl Video {
+        fn set_downloaded_path(&self, p: Option<String>) {
+            *self.downloaded_path.borrow_mut() = p;
+            self.obj().notify("downloaded");
+        }
     }
 
     // Does not matter anyways, will get overwritten by the constructor.
@@ -173,6 +188,9 @@ mod imp {
                 thumbnail: Default::default(),
                 watch_later: Default::default(),
                 watched: Default::default(),
+                download_progress: Default::default(),
+                downloading: Default::default(),
+                downloaded_path: Default::default(),
                 uploader: RefCell::new(Channel::new(pcore::Channel {
                     id: pcore::ChannelId {
                         id: Default::default(),

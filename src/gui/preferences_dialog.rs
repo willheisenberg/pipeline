@@ -1,3 +1,5 @@
+use std::borrow::Cow;
+
 use gdk::glib::Object;
 use glib::{object::Cast, subclass::types::ObjectSubclassIsExt};
 use gtk::prelude::WidgetExt;
@@ -9,6 +11,27 @@ gtk::glib::wrapper! {
         @extends adw::PreferencesDialog, adw::Dialog, gtk::Widget,
         @implements gtk::gio::ActionGroup, gtk::gio::ActionMap, gtk::Accessible, gtk::Buildable,
             gtk::ConstraintTarget, gtk::Native, gtk::Root, gtk::ShortcutManager;
+}
+
+pub fn download_formats() -> [(Cow<'static, str>, &'static str); 5] {
+    [
+        (
+            Cow::Borrowed("480p"),
+            "bv*[height<=480]+ba/b[height<=480] / wv*+ba/w",
+        ),
+        (
+            Cow::Borrowed("720p"),
+            "bv*[height<=720]+ba/b[height<=720] / wv*+ba/w",
+        ),
+        (
+            Cow::Borrowed("1080p"),
+            "bv*[height<=1080]+ba/b[height<=1080] / wv*+ba/w",
+        ),
+        // Translators: For selecting the best video format when downloading.
+        (Cow::Owned(gettextrs::gettext("Best")), "bv*+ba/b"),
+        // Translators: For selecting a custom video format when downloading.
+        (Cow::Owned(gettextrs::gettext("Custom")), ""),
+    ]
 }
 
 impl PreferencesDialog {
@@ -32,6 +55,7 @@ pub mod imp {
     use adw::prelude::ActionRowExt;
     use adw::prelude::AlertDialogExt;
     use adw::prelude::AlertDialogExtManual;
+    use adw::prelude::ComboRowExt;
     use adw::prelude::EntryRowExt;
     use adw::prelude::PreferencesRowExt;
     use adw::subclass::prelude::AdwDialogImpl;
@@ -39,6 +63,7 @@ pub mod imp {
     use adw::ActionRow;
     use adw::AlertDialog;
     use adw::ButtonRow;
+    use adw::ComboRow;
     use adw::EntryRow;
     use adw::SwitchRow;
     use gdk::gio::prelude::FileExt;
@@ -97,8 +122,13 @@ pub mod imp {
         switch_seasonal_style: TemplateChild<SwitchRow>,
         #[template_child]
         entry_external_player: TemplateChild<EntryRow>,
+
         #[template_child]
-        entry_external_downloader: TemplateChild<EntryRow>,
+        combo_download_format: TemplateChild<ComboRow>,
+        #[template_child]
+        entry_custom_download_format: TemplateChild<EntryRow>,
+        #[template_child]
+        entry_custom_yt_dlp_arguments: TemplateChild<EntryRow>,
 
         #[template_child]
         switch_reload_on_startup: TemplateChild<SwitchRow>,
@@ -197,8 +227,6 @@ pub mod imp {
                 .set_text(&self.settings.string("peertube-search-api"));
             self.entry_external_player
                 .set_text(&self.settings.string("player"));
-            self.entry_external_downloader
-                .set_text(&self.settings.string("downloader"));
             self.settings
                 .bind(
                     "enable-source-youtube",
@@ -710,22 +738,75 @@ pub mod imp {
         }
 
         #[template_callback]
-        fn apply_external_downloader(&self) {
-            let text = self.entry_external_downloader.text();
-
-            if !text.is_empty() {
-                self.entry_external_downloader.remove_css_class("error");
-
-                let _ = self.settings.set_string("downloader", &text);
-            } else {
-                self.entry_external_downloader.add_css_class("error");
-            }
-        }
-
-        #[template_callback]
         fn clear_watch_history(&self) {
             self.client.borrow().delete_watch_history();
             self.btn_clear_watch_history.set_sensitive(false);
+        }
+
+        fn init_download(&self) {
+            let obj = self.obj();
+
+            // Custom yt-dlp arguemts.
+            self.settings
+                .bind(
+                    "download-yt-dlp-arguments",
+                    &self.entry_custom_yt_dlp_arguments.get(),
+                    "text",
+                )
+                .build();
+
+            // Download format.
+            let download_formats = super::download_formats();
+            // Assumtion: "Custom" is the last download format.
+            let custom_format_index = download_formats.len() - 1;
+            let format_model = gtk::StringList::new(
+                &download_formats
+                    .iter()
+                    .map(|f| &f.0)
+                    .map(std::borrow::Borrow::borrow)
+                    .collect::<Vec<_>>(),
+            );
+
+            let current_format = self.settings.string("download-format");
+            let current_format_index = download_formats
+                .iter()
+                .position(|f| f.1 == current_format)
+                .unwrap_or(custom_format_index);
+
+            self.combo_download_format.set_model(Some(&format_model));
+            self.combo_download_format.connect_selected_notify(clone!(
+                #[weak]
+                obj,
+                move |r| {
+                    let i = r.selected() as usize;
+                    let format = download_formats[i].1;
+
+                    if !format.is_empty() {
+                        obj.imp()
+                            .settings
+                            .set("download-format", format)
+                            .expect("Failed to set download-format setting");
+                    }
+
+                    obj.imp()
+                        .entry_custom_download_format
+                        .set_visible(format.is_empty());
+                }
+            ));
+
+            self.settings
+                .bind(
+                    "download-format",
+                    &self.entry_custom_download_format.get(),
+                    "text",
+                )
+                .build();
+
+            self.combo_download_format
+                .set_selected(current_format_index as u32);
+            obj.imp()
+                .entry_custom_download_format
+                .set_visible(current_format_index == custom_format_index);
         }
     }
 
@@ -741,7 +822,9 @@ pub mod imp {
                 switch_show_splash: Default::default(),
                 switch_seasonal_style: Default::default(),
                 entry_external_player: Default::default(),
-                entry_external_downloader: Default::default(),
+                entry_custom_yt_dlp_arguments: Default::default(),
+                combo_download_format: Default::default(),
+                entry_custom_download_format: Default::default(),
                 switch_reload_on_startup: Default::default(),
                 switch_watch_history_enabled: Default::default(),
                 switch_cairo: Default::default(),
@@ -784,6 +867,7 @@ pub mod imp {
             self.init_settings();
             self.init_piped_preferences_urls();
             self.init_youtube_cookies();
+            self.init_download();
         }
     }
     impl WidgetImpl for PreferencesDialog {}

@@ -181,6 +181,7 @@ Adw.ViewStack main_stack {
           play-video => $play_video() swapped;
           copy-video-url => $copy_video_url() swapped;
           download => $download() swapped;
+          remove-downloaded => $remove_downloaded() swapped;
         }
 
         Adw.StatusPage {
@@ -267,6 +268,7 @@ Adw.ViewStack main_stack {
         play-video => $play_video() swapped;
         copy-video-url => $copy_video_url() swapped;
         download => $download() swapped;
+        remove-downloaded => $remove_downloaded() swapped;
         display-channel => $display_channel() swapped;
       }
 
@@ -297,22 +299,50 @@ Adw.ViewStack main_stack {
     icon-name: "bookmark-toggled-symbolic";
 
     child: Box {
-      $TFWatchLaterList watch_later_list {
-        visible: bind $not(template.client as <$TFClient>.watch-later-store as <$TFWatchLaterStore>.is-empty) as <bool>;
+      $TFFiniteVideoList watch_later_list {
+        visible: bind $not(template.client as <$TFClient>.watch-later-store as <$TFFiniteVideoStore>.is-empty) as <bool>;
         client: bind template.client;
         model: bind template.client as <$TFClient>.watch-later-store;
         compact: bind template.breakpoint_collapsed;
         play-video => $play_video() swapped;
         copy-video-url => $copy_video_url() swapped;
         download => $download() swapped;
+        remove-downloaded => $remove_downloaded() swapped;
       }
 
       Adw.StatusPage {
-        visible: bind template.client as <$TFClient>.watch-later-store as <$TFWatchLaterStore>.is-empty;
+        visible: bind template.client as <$TFClient>.watch-later-store as <$TFFiniteVideoStore>.is-empty;
         hexpand: true;
         title: _("No Videos");
         description: _("Add videos to your watch later list to display them here");
         icon-name: "bookmark-toggled-symbolic";
+      }
+    };
+  }
+
+  Adw.ViewStackPage {
+    name: "downloaded";
+    title: _("Downloads");
+    icon-name: "folder-download-symbolic";
+
+    child: Box {
+      $TFFiniteVideoList downloaded_list {
+        visible: bind $not(template.client as <$TFClient>.downloaded-store as <$TFFiniteVideoStore>.is-empty) as <bool>;
+        client: bind template.client;
+        model: bind template.client as <$TFClient>.downloaded-store;
+        compact: bind template.breakpoint_collapsed;
+        play-video => $play_video() swapped;
+        copy-video-url => $copy_video_url() swapped;
+        download => $download() swapped;
+        remove-downloaded => $remove_downloaded() swapped;
+      }
+
+      Adw.StatusPage {
+        visible: bind template.client as <$TFClient>.downloaded-store as <$TFFiniteVideoStore>.is-empty;
+        hexpand: true;
+        title: _("No Videos");
+        description: _("Download videos to display them here");
+        icon-name: "folder-download-symbolic";
       }
     };
   }

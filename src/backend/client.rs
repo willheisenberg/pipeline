@@ -1,4 +1,5 @@
 use std::collections::HashSet;
+use std::path::PathBuf;
 
 use gdk::gdk_pixbuf::Pixbuf;
 use gdk::gio::prelude::FileExt;
@@ -12,7 +13,7 @@ use pcore::{ChannelId, Provider, ProviderExt, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
-use crate::backend::{FilterStore, SubscriptionsStore, WatchLaterStore};
+use crate::backend::{FilterStore, FiniteVideoStore, SubscriptionsStore};
 use crate::store::{export, import, Cache, Store};
 use crate::{gspawn, tspawn};
 
@@ -180,7 +181,8 @@ impl Client {
             .expect("Store to be set up")
             .restore(file.path().expect("File to have a path"))?;
         self.set_subscriptions_store(SubscriptionsStore::default());
-        self.set_watch_later_store(WatchLaterStore::default());
+        self.set_watch_later_store(FiniteVideoStore::default());
+        self.set_downloaded_store(FiniteVideoStore::default());
         self.set_filter_store(FilterStore::default());
         self.imp().watched_store.replace(HashSet::new());
         self.load_data()?;
@@ -193,6 +195,7 @@ impl Client {
 
         let subscriptions = store.subscriptions()?;
         let watch_later = store.watch_later_list()?;
+        let downloaded = store.downloaded_list()?;
         let filters = store.filters()?;
         let watched = store.watch_history()?;
 
@@ -206,6 +209,9 @@ impl Client {
         }
         for vid in watch_later {
             self.toggle_watch_later_internal(self.construct_video(vid), false);
+        }
+        for (vid, path) in downloaded {
+            self.downloaded_internal(self.construct_video(vid), path, false);
         }
         for sub in subscriptions {
             self.toggle_subscription_internal(self.construct_channel(sub), false);
@@ -720,6 +726,34 @@ impl Client {
         !self.imp().watched_store.borrow().is_empty()
     }
 
+    pub fn downloaded(&self, video: Video, to: PathBuf) {
+        self.downloaded_internal(video, to, true);
+    }
+
+    pub fn downloaded_internal(&self, video: Video, to: PathBuf, interact_with_store: bool) {
+        // TODO: Make some "add".
+        self.downloaded_store().toggle(video.clone());
+        video.set_downloaded_path(Some(to.to_string_lossy()));
+
+        if interact_with_store {
+            let mut binding = self.imp().store.borrow_mut();
+            let store = binding.as_mut().expect("Store to be set up");
+            // TODO: Error handling?
+            let _ = store.downloaded(&video.id(), &to);
+        }
+    }
+
+    pub fn remove_downloaded(&self, video: &Video) {
+        // TODO: Make some "remove".
+        self.downloaded_store().toggle(video.clone());
+        video.set_downloaded_path(None::<String>);
+
+        let mut binding = self.imp().store.borrow_mut();
+        let store = binding.as_mut().expect("Store to be set up");
+        // TODO: Error handling?
+        let _ = store.remove_downloaded(&video.id());
+    }
+
     pub fn import_youtube(&self, file: File) -> Result<(), Box<dyn std::error::Error>> {
         let channels = import::from_youtube_csv(file)?;
         self.import_channels(channels);
@@ -791,7 +825,7 @@ mod imp {
     use std::{cell::RefCell, collections::HashMap, sync::Arc};
     use tokio::sync::Mutex;
 
-    use crate::backend::{Channel, FilterStore, SubscriptionsStore, Video, WatchLaterStore};
+    use crate::backend::{Channel, FilterStore, FiniteVideoStore, SubscriptionsStore, Video};
     use crate::store::{Cache, Store};
 
     #[derive(Properties)]
@@ -810,7 +844,9 @@ mod imp {
         #[property(get, set)]
         pub(super) subscriptions_store: RefCell<SubscriptionsStore>,
         #[property(get, set)]
-        pub(super) watch_later_store: RefCell<WatchLaterStore>,
+        pub(super) watch_later_store: RefCell<FiniteVideoStore>,
+        #[property(get, set)]
+        pub(super) downloaded_store: RefCell<FiniteVideoStore>,
         #[property(get, set)]
         pub(super) filter_store: RefCell<FilterStore>,
         pub(super) watched_store: RefCell<HashSet<pcore::VideoId>>,
@@ -832,6 +868,7 @@ mod imp {
                 title_cache: Default::default(),
                 subscriptions_store: Default::default(),
                 watch_later_store: Default::default(),
+                downloaded_store: Default::default(),
                 filter_store: Default::default(),
                 watched_store: Default::default(),
                 setup_finished_watch_channel: tokio::sync::watch::channel(false).0,

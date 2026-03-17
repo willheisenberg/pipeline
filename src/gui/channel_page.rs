@@ -236,6 +236,17 @@ pub mod imp {
                             }
                         ),
                     );
+                    video_item.connect_closure(
+                        "remove-downloaded",
+                        false,
+                        closure_local!(
+                            #[weak]
+                            obj,
+                            move |_: VideoItem, video: Video| {
+                                obj.emit_by_name::<()>("remove-downloaded", &[&video]);
+                            }
+                        ),
+                    );
                 }
             ));
             // Downcasting the ListItem causes a segfault
@@ -375,6 +386,9 @@ pub mod imp {
                         .param_types([Video::static_type()])
                         .build(),
                     Signal::builder("download")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("remove-downloaded")
                         .param_types([Video::static_type()])
                         .build(),
                 ]

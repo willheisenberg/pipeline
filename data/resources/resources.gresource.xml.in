@@ -5,7 +5,7 @@
     <file preprocess="xml-stripblanks">ui/video_item.ui</file>
     <file preprocess="xml-stripblanks">ui/window.ui</file>
     <file preprocess="xml-stripblanks">ui/video_page.ui</file>
-    <file preprocess="xml-stripblanks">ui/watch_later_list.ui</file>
+    <file preprocess="xml-stripblanks">ui/finite_video_list.ui</file>
     <file preprocess="xml-stripblanks">ui/subscriptions_list.ui</file>
     <file preprocess="xml-stripblanks">ui/channel_item.ui</file>
     <file preprocess="xml-stripblanks">ui/channel_page.ui</file>

@@ -1,5 +1,6 @@
-use std::borrow::Borrow;
+use std::{borrow::Borrow, path::Path};
 
+use adw::Toast;
 use clapper::MediaItem;
 use clapper_gtk::prelude::AvExt;
 use gdk::prelude::SettingsExt;
@@ -40,9 +41,9 @@ impl VideoPage {
                 .expect("Clapper does not have a player");
             let queue = player.queue().expect("Clapper does not have a queue");
             queue.clear();
-            queue.add_item(&MediaItem::new(&Self::convert_to_clapper_playable_url(
-                &video,
-            )));
+            queue.add_item(&MediaItem::new(
+                &self.convert_to_clapper_playable_url(&video),
+            ));
             player.play();
         } else {
             self.pause();
@@ -107,10 +108,9 @@ impl VideoPage {
                 .split_whitespace()
                 .any(|w| w == "clapper" || w == "com.github.rafostar.Clapper");
             let url = if player_is_clapper {
-                url::Url::parse(&Self::convert_to_clapper_playable_url(&video))
-                    .expect("Clapper playable URL to be a valid URL")
+                self.convert_to_clapper_playable_url(&video)
             } else {
-                video.playable_url()
+                self.downloaded_path_or_url(&video)
             };
             let remove_gsk_renderer_env_variable = imp.settings.boolean("cairo-software-renderer");
 
@@ -166,7 +166,40 @@ impl VideoPage {
         self.root().unwrap().dynamic_cast().unwrap()
     }
 
-    fn convert_to_clapper_playable_url(video: &Video) -> String {
+    fn try_get_downloaded(&self, video: &Video) -> Option<String> {
+        if let Some(path) = video.downloaded_path() {
+            if Path::new(&path).exists() {
+                Some(path.clone())
+            } else {
+                self.client().remove_downloaded(video);
+                video.set_downloaded_path(None::<String>);
+                self.window().show_toast(
+                    Toast::builder()
+                        .title(gettextrs::gettext(
+                            "Downloaded video not available locally anymore",
+                        ))
+                        .build(),
+                );
+                None
+            }
+        } else {
+            None
+        }
+    }
+
+    fn downloaded_path_or_url(&self, video: &Video) -> String {
+        if let Some(downloaded) = self.try_get_downloaded(video) {
+            downloaded
+        } else {
+            video.playable_url().to_string()
+        }
+    }
+
+    fn convert_to_clapper_playable_url(&self, video: &Video) -> String {
+        if let Some(downloaded) = self.try_get_downloaded(video) {
+            return format!("file://{}", downloaded);
+        }
+
         let url = video.playable_url().to_string();
         match video.id().platform.borrow() {
             "peertube" => {
@@ -371,6 +404,14 @@ pub mod imp {
             let obj = self.obj();
             if let Some(video) = obj.video() {
                 obj.emit_by_name::<()>("download-video", &[&video]);
+            }
+        }
+
+        #[template_callback]
+        fn remove_downloaded(&self) {
+            let obj = self.obj();
+            if let Some(video) = obj.video() {
+                obj.emit_by_name::<()>("remove-downloaded-video", &[&video]);
             }
         }
 
@@ -664,6 +705,9 @@ pub mod imp {
                         .param_types([Channel::static_type()])
                         .build(),
                     Signal::builder("download-video")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("remove-downloaded-video")
                         .param_types([Video::static_type()])
                         .build(),
                     Signal::builder("copy-video-url-to-clipboard")
