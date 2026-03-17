@@ -16,6 +16,10 @@ pub mod imp {
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
     use gtk::ListBox;
+    use gtk::ListView;
+    use gtk::SelectionModel;
+    use gtk::SignalListItemFactory;
+    use gtk::Stack;
     use gtk::Widget;
     use std::cell::Cell;
     use std::cell::RefCell;
@@ -28,12 +32,18 @@ pub mod imp {
     use crate::backend::SubscriptionsStore;
     use crate::gui::subscription_item::SubscriptionItem;
 
+    static BULK_CUTOFF: u32 = 250;
+
     #[derive(CompositeTemplate, Properties, Default)]
     #[template(resource = "/ui/subscriptions_list.ui")]
     #[properties(wrapper_type = super::SubscriptionsList)]
     pub struct SubscriptionsList {
         #[template_child]
         list: TemplateChild<ListBox>,
+        #[template_child]
+        grid: TemplateChild<ListView>,
+        #[template_child]
+        stack: TemplateChild<Stack>,
 
         #[property(get, set = Self::set_model)]
         model: RefCell<Option<SubscriptionsStore>>,
@@ -47,22 +57,75 @@ pub mod imp {
     }
 
     impl SubscriptionsList {
-        fn set_model(&self, model: SubscriptionsStore) {
+        fn reset_model(&self) {
             let obj = self.obj();
-            obj.property_expression("selected")
-                .bind(&model, "selected", Widget::NONE);
+            let model = self
+                .model
+                .borrow()
+                .clone()
+                .expect("Subscription model to be set");
+            // For many subscriptions, the ListBox is very inefficient, fall back to a Grid.
+            if model.n_items() < BULK_CUTOFF {
+                self.stack.set_visible_child_name("normal");
+                self.grid.set_model(None::<&SelectionModel>);
+                self.list.bind_model(
+                    Some(&model),
+                    clone!(
+                        #[strong]
+                        obj,
+                        move |channel| {
+                            let channel = channel
+                                .dynamic_cast_ref::<Channel>()
+                                .expect("SubscriptionsStore to only contain channels");
+                            let subscription_item = SubscriptionItem::new();
+                            subscription_item.set_channel(channel);
+                            subscription_item.connect_closure(
+                                "show-unsubscribe-toast",
+                                false,
+                                closure_local!(
+                                    #[weak]
+                                    obj,
+                                    move |_: SubscriptionItem, channel: Channel| {
+                                        obj.emit_by_name::<()>(
+                                            "show-unsubscribe-toast",
+                                            &[&channel],
+                                        );
+                                    }
+                                ),
+                            );
+                            obj.property_expression("client").bind(
+                                &subscription_item,
+                                "client",
+                                Widget::NONE,
+                            );
+                            obj.property_expression("compact").bind(
+                                &subscription_item,
+                                "compact",
+                                Widget::NONE,
+                            );
+                            subscription_item.into()
+                        }
+                    ),
+                );
+            } else {
+                self.stack.set_visible_child_name("many-subscriptions");
+                self.grid.set_model(Some(&model));
+                self.list.unbind_model();
 
-            self.list.bind_model(
-                Some(&model),
-                clone!(
-                    #[strong]
+                let factory = SignalListItemFactory::new();
+                factory.connect_setup(clone!(
+                    #[weak]
                     obj,
-                    move |channel| {
-                        let channel = channel
-                            .dynamic_cast_ref::<Channel>()
-                            .expect("SubscriptionsStore to only contain channels");
+                    move |_, list_item| {
+                        let list_item = list_item.downcast_ref::<gtk::ListItem>().unwrap();
                         let subscription_item = SubscriptionItem::new();
-                        subscription_item.set_channel(channel);
+                        list_item.set_child(Some(&subscription_item));
+
+                        list_item.property_expression("item").bind(
+                            &subscription_item,
+                            "channel",
+                            Widget::NONE,
+                        );
                         subscription_item.connect_closure(
                             "show-unsubscribe-toast",
                             false,
@@ -84,10 +147,32 @@ pub mod imp {
                             "compact",
                             Widget::NONE,
                         );
-                        subscription_item.into()
                     }
-                ),
-            );
+                ));
+                self.grid.set_factory(Some(&factory));
+            }
+        }
+
+        fn set_model(&self, model: SubscriptionsStore) {
+            let obj = self.obj();
+            obj.property_expression("selected")
+                .bind(&model, "selected", Widget::NONE);
+            self.model.replace(Some(model.clone()));
+
+            model.connect_items_changed(clone!(
+                #[weak]
+                obj,
+                move |model, _idx, removed, added| {
+                    let n_items = model.n_items();
+                    if (n_items >= BULK_CUTOFF && n_items - added < BULK_CUTOFF)
+                        || (n_items < BULK_CUTOFF && n_items + removed >= BULK_CUTOFF)
+                    {
+                        obj.imp().reset_model();
+                    }
+                }
+            ));
+
+            self.reset_model();
         }
 
         pub(super) fn setup(&self) {
@@ -101,6 +186,18 @@ pub mod imp {
                         .dynamic_cast_ref::<SubscriptionItem>()
                         .expect("Row of subscription list to be a subscription item");
                     let channel = subscription_item.channel();
+                    obj.emit_by_name::<()>("display-channel", &[&channel]);
+                }
+            ));
+
+            self.grid.connect_activate(clone!(
+                #[strong]
+                obj,
+                move |_list_view, row| {
+                    let channel = obj
+                        .model()
+                        .expect("Subscription list to have a model")
+                        .get(row as usize);
                     obj.emit_by_name::<()>("display-channel", &[&channel]);
                 }
             ));

@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Bad performance with lots of subscriptions.
+
 ## [3.3.0] - 2026-03-12
 
 ### Added

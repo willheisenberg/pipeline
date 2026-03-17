@@ -82,6 +82,10 @@ impl SubscriptionsStore {
         self.imp().channels.borrow().clone()
     }
 
+    pub fn get(&self, idx: usize) -> Option<Channel> {
+        self.imp().channels.borrow().get(idx).cloned()
+    }
+
     fn items_changed(&self, position: u32, removed: u32, added: u32) {
         self.upcast_ref::<gio::ListModel>()
             .items_changed(position, removed, added);
