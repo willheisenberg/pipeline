@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Bad performance with lots of subscriptions.
+- Loading bar jumping around with many subscriptions.
 
 ## [3.3.0] - 2026-03-12
 
