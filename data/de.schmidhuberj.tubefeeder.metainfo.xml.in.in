@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="3.3.1" date="2026-03-18">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Bad performance with lots of subscriptions.</li> <li>Loading bar jumping around with many subscriptions.</li> </ul>
+      </description>
+    </release>
     <release version="3.3.0" date="2026-03-12">
       <description translate="no">
         <p>Added</p> <ul> <li>Subscription import from Invidious.</li> </ul> <p>Fixed</p> <ul> <li>Video title updating when switching clicking on a video.</li> </ul>
