@@ -128,6 +128,35 @@ template $TFVideoItem: Box {
         ]
 
         valign: end;
+        halign: start;
+        margin-bottom: 5;
+        margin-start: 5;
+        spacing: 3;
+        visible: bind $or(template.video as <$TFVideo>.downloading, template.video as <$TFVideo>.downloaded) as <bool>;
+
+        Image {
+          icon-name: "folder-download-symbolic";
+        }
+
+        Label {
+          accessibility {
+            description: "Download progress";
+          }
+
+          label: bind $format_percent(template.video as <$TFVideo>.download-progress) as <string>;
+          visible: bind template.video as <$TFVideo>.downloading;
+        }
+      }
+
+      [overlay]
+      Box {
+        styles [
+          "osd",
+          "duration-osd",
+          "numeric",
+        ]
+
+        valign: end;
         halign: end;
         margin-bottom: 5;
         margin-end: 5;

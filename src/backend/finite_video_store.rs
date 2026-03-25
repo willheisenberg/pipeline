@@ -8,17 +8,17 @@ use super::Video;
 
 // TODO: Section model?
 gtk::glib::wrapper! {
-    pub struct WatchLaterStore(ObjectSubclass<imp::WatchLaterStore>)
+    pub struct FiniteVideoStore(ObjectSubclass<imp::FiniteVideoStore>)
         @implements gio::ListModel, gtk::SelectionModel;
 }
 
-impl Default for WatchLaterStore {
+impl Default for FiniteVideoStore {
     fn default() -> Self {
         Object::builder().build()
     }
 }
 
-impl WatchLaterStore {
+impl FiniteVideoStore {
     /// Toggle a video in the list.
     ///
     /// Returns `true` if the video was added to the list, and `false` if it was removed.
@@ -120,8 +120,8 @@ mod imp {
     use crate::backend::Video;
 
     #[derive(Default, Properties)]
-    #[properties(wrapper_type = super::WatchLaterStore)]
-    pub struct WatchLaterStore {
+    #[properties(wrapper_type = super::FiniteVideoStore)]
+    pub struct FiniteVideoStore {
         #[property(name = "is-empty", type = bool, get = |s: &Self| s.videos.borrow().is_empty())]
         pub(super) videos: RefCell<Vec<Video>>,
 
@@ -131,7 +131,7 @@ mod imp {
         selected: RefCell<Option<Video>>,
     }
 
-    impl WatchLaterStore {
+    impl FiniteVideoStore {
         fn set_selected(&self, selected: Option<Video>) {
             self.selected.replace(selected);
             // Don't know where exactly it changed; emit that it changed everywhere.
@@ -143,16 +143,16 @@ mod imp {
     }
 
     #[glib::object_subclass]
-    impl ObjectSubclass for WatchLaterStore {
-        const NAME: &'static str = "TFWatchLaterStore";
-        type Type = super::WatchLaterStore;
+    impl ObjectSubclass for FiniteVideoStore {
+        const NAME: &'static str = "TFFiniteVideoStore";
+        type Type = super::FiniteVideoStore;
         type Interfaces = (gio::ListModel, gtk::SelectionModel);
     }
 
     #[glib::derived_properties]
-    impl ObjectImpl for WatchLaterStore {}
+    impl ObjectImpl for FiniteVideoStore {}
 
-    impl ListModelImpl for WatchLaterStore {
+    impl ListModelImpl for FiniteVideoStore {
         fn item_type(&self) -> glib::Type {
             Video::static_type()
         }
@@ -169,7 +169,7 @@ mod imp {
         }
     }
 
-    impl SelectionModelImpl for WatchLaterStore {
+    impl SelectionModelImpl for FiniteVideoStore {
         fn is_selected(&self, position: u32) -> bool {
             let list = self.videos.borrow();
             let selection = self.selected.borrow();

@@ -202,6 +202,14 @@ pub mod imp {
                     obj.emit_by_name::<()>("download", &[&obj.video()]);
                 }
             ));
+            let action_remove_downloaded = SimpleAction::new("remove-downloaded", None);
+            action_remove_downloaded.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    obj.emit_by_name::<()>("remove-downloaded", &[&obj.video()]);
+                }
+            ));
 
             let action_filter_out_similar = SimpleAction::new("filter-out-similar", None);
             action_filter_out_similar.connect_activate(clone!(
@@ -224,6 +232,7 @@ pub mod imp {
             actions.add_action(&action_play_external);
             actions.add_action(&action_copy_video_url);
             actions.add_action(&action_download);
+            actions.add_action(&action_remove_downloaded);
             actions.add_action(&action_filter_out_similar);
         }
 
@@ -269,10 +278,17 @@ pub mod imp {
                 Some("video-item.copy-video-url"),
             );
 
-            menu.append(
-                Some(&gettextrs::gettext("Download")),
-                Some("video-item.download"),
-            );
+            if self.obj().video().is_some_and(|d| d.downloaded()) {
+                menu.append(
+                    Some(&gettextrs::gettext("Remove Local Copy")),
+                    Some("video-item.remove-downloaded"),
+                );
+            } else {
+                menu.append(
+                    Some(&gettextrs::gettext("Download")),
+                    Some("video-item.download"),
+                );
+            }
 
             if self.obj().filter_out_similar_enabled() {
                 menu.append(
@@ -303,10 +319,17 @@ pub mod imp {
                 Some("video-item.copy-video-url"),
             );
 
-            menu.append(
-                Some(&gettextrs::gettext("Download")),
-                Some("video-item.download"),
-            );
+            if self.obj().video().is_some_and(|d| d.downloaded()) {
+                menu.append(
+                    Some(&gettextrs::gettext("Remove Local Copy")),
+                    Some("video-item.remove-downloaded"),
+                );
+            } else {
+                menu.append(
+                    Some(&gettextrs::gettext("Download")),
+                    Some("video-item.download"),
+                );
+            }
 
             if self.obj().filter_out_similar_enabled() {
                 menu.append(
@@ -354,6 +377,9 @@ pub mod imp {
                         .param_types([Video::static_type()])
                         .build(),
                     Signal::builder("download")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("remove-downloaded")
                         .param_types([Video::static_type()])
                         .build(),
                 ]

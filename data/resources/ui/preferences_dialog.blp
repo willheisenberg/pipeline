@@ -29,6 +29,27 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
     }
 
     Adw.PreferencesGroup {
+      title: _("Video Downloads");
+
+      Adw.ComboRow combo_download_format {
+        // Translators: The format a video will be downloaded in.
+        title: _("Format");
+      }
+
+      Adw.EntryRow entry_custom_download_format {
+        title: _("Custom Download Format");
+        show-apply-button: true;
+        input-hints: no_spellcheck | no_emoji;
+      }
+
+      Adw.EntryRow entry_custom_yt_dlp_arguments {
+        title: _("Custom yt-dlp Arguments");
+        show-apply-button: true;
+        input-hints: no_spellcheck | no_emoji;
+      }
+    }
+
+    Adw.PreferencesGroup {
       title: _("External Programs");
 
       Adw.SwitchRow switch_external_default {
@@ -40,13 +61,6 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         show-apply-button: true;
         input-hints: no_spellcheck | no_emoji;
         apply => $apply_external_player() swapped;
-      }
-
-      Adw.EntryRow entry_external_downloader {
-        title: _("External Video Downloader");
-        show-apply-button: true;
-        input-hints: no_spellcheck | no_emoji;
-        apply => $apply_external_downloader() swapped;
       }
     }
 

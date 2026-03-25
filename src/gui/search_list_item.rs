@@ -67,6 +67,11 @@ pub mod imp {
         fn download(&self, video: Video) {
             self.obj().emit_by_name::<()>("download", &[&video]);
         }
+        #[template_callback]
+        fn remove_downloaded(&self, video: Video) {
+            self.obj()
+                .emit_by_name::<()>("remove-downloaded", &[&video]);
+        }
     }
 
     #[glib::object_subclass]
@@ -98,6 +103,9 @@ pub mod imp {
                         .param_types([Video::static_type()])
                         .build(),
                     Signal::builder("download")
+                        .param_types([Video::static_type()])
+                        .build(),
+                    Signal::builder("remove-downloaded")
                         .param_types([Video::static_type()])
                         .build(),
                 ]

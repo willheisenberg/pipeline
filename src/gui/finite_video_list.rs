@@ -1,5 +1,5 @@
 gtk::glib::wrapper! {
-    pub struct WatchLaterList(ObjectSubclass<imp::WatchLaterList>)
+    pub struct FiniteVideoList(ObjectSubclass<imp::FiniteVideoList>)
         @extends adw::BreakpointBin, gtk::Widget,
         @implements gtk::gio::ActionGroup, gtk::gio::ActionMap, gtk::Accessible, gtk::Buildable,
             gtk::ConstraintTarget;
@@ -27,21 +27,21 @@ pub mod imp {
     use gtk::CompositeTemplate;
 
     use crate::backend::Client;
+    use crate::backend::FiniteVideoStore;
     use crate::backend::PlayType;
     use crate::backend::Video;
-    use crate::backend::WatchLaterStore;
     use crate::gui::utility::Utility;
     use crate::gui::video_item::VideoItem;
 
     #[derive(CompositeTemplate, Properties, Default)]
-    #[template(resource = "/ui/watch_later_list.ui")]
-    #[properties(wrapper_type = super::WatchLaterList)]
-    pub struct WatchLaterList {
+    #[template(resource = "/ui/finite_video_list.ui")]
+    #[properties(wrapper_type = super::FiniteVideoList)]
+    pub struct FiniteVideoList {
         #[template_child]
         list: TemplateChild<GridView>,
 
         #[property(get, set = Self::set_model)]
-        model: RefCell<Option<WatchLaterStore>>,
+        model: RefCell<Option<FiniteVideoStore>>,
         #[property(get, set, nullable)]
         selected: RefCell<Option<Video>>,
         #[property(get, set = Self::set_compact)]
@@ -51,7 +51,7 @@ pub mod imp {
         client: RefCell<Client>,
     }
 
-    impl WatchLaterList {
+    impl FiniteVideoList {
         fn set_compact(&self, compact: bool) {
             self.compact.set(compact);
 
@@ -62,7 +62,7 @@ pub mod imp {
             }
         }
 
-        fn set_model(&self, model: WatchLaterStore) {
+        fn set_model(&self, model: FiniteVideoStore) {
             self.obj()
                 .property_expression("selected")
                 .bind(&model, "selected", Widget::NONE);
@@ -129,6 +129,17 @@ pub mod imp {
                             }
                         ),
                     );
+                    video_item.connect_closure(
+                        "remove-downloaded",
+                        false,
+                        closure_local!(
+                            #[weak]
+                            obj,
+                            move |_: VideoItem, video: Video| {
+                                obj.emit_by_name::<()>("remove-downloaded", &[&video]);
+                            }
+                        ),
+                    );
                 }
             ));
             // Downcasting the ListItem causes a segfault
@@ -173,9 +184,9 @@ pub mod imp {
     }
 
     #[glib::object_subclass]
-    impl ObjectSubclass for WatchLaterList {
-        const NAME: &'static str = "TFWatchLaterList";
-        type Type = super::WatchLaterList;
+    impl ObjectSubclass for FiniteVideoList {
+        const NAME: &'static str = "TFFiniteVideoList";
+        type Type = super::FiniteVideoList;
         type ParentType = adw::BreakpointBin;
 
         fn class_init(klass: &mut Self::Class) {
@@ -188,7 +199,7 @@ pub mod imp {
     }
 
     #[glib::derived_properties]
-    impl ObjectImpl for WatchLaterList {
+    impl ObjectImpl for FiniteVideoList {
         fn constructed(&self) {
             self.parent_constructed();
             self.setup();
@@ -206,12 +217,15 @@ pub mod imp {
                     Signal::builder("download")
                         .param_types([Video::static_type()])
                         .build(),
+                    Signal::builder("remove-downloaded")
+                        .param_types([Video::static_type()])
+                        .build(),
                 ]
             });
             SIGNALS.as_ref()
         }
     }
 
-    impl WidgetImpl for WatchLaterList {}
-    impl BreakpointBinImpl for WatchLaterList {}
+    impl WidgetImpl for FiniteVideoList {}
+    impl BreakpointBinImpl for FiniteVideoList {}
 }

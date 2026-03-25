@@ -323,9 +323,43 @@ template $TFVideoPage: Adw.Bin {
                     "pill",
                   ]
 
-                  icon-name: "folder-download-symbolic";
                   tooltip-text: _("Download");
                   clicked => $download() swapped;
+
+                  Gtk.Box {
+                    spacing: 3;
+
+                    Gtk.Image {
+                      icon-name: "folder-download-symbolic";
+                    }
+
+                    Gtk.Label {
+                      accessibility {
+                        description: "Download progress";
+                      }
+
+                      styles [
+                        "numeric",
+                      ]
+
+                      label: bind $format_percent(template.video as <$TFVideo>.download-progress) as <string>;
+                      visible: bind template.video as <$TFVideo>.downloading;
+                    }
+                  }
+
+                  visible: bind $not(template.video as <$TFVideo>.downloaded) as <bool>;
+                  sensitive: bind $not(template.video as <$TFVideo>.downloading) as <bool>;
+                }
+
+                Gtk.Button {
+                  styles [
+                    "pill",
+                  ]
+
+                  icon-name: "edit-delete-symbolic";
+                  tooltip-text: _("Remove Local Copy");
+                  clicked => $remove_downloaded() swapped;
+                  visible: bind template.video as <$TFVideo>.downloaded;
                 }
 
                 Gtk.Button {

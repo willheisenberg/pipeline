@@ -1,9 +1,8 @@
-use std::process::Stdio;
+use std::{ffi::OsStr, process::Stdio};
 
 use chrono::{Datelike, Days, Local, TimeDelta, Utc};
 use glib::Object;
 use tokio::process::Command;
-use url::Url;
 
 use crate::{
     backend::{Channel, SearchItem, Video},
@@ -214,9 +213,18 @@ impl Utility {
         })
     }
 
-    pub async fn run_command_on_url<S: AsRef<str>>(
-        command: S,
-        url: Url,
+    #[template_callback(function)]
+    fn format_percent(percentage: f64) -> String {
+        // Translators: Formatting for percentage labels (e.g. "50%").
+        gettextrs::gettext("{}%").replace("{}", &format!("{:.0}", percentage * 100.0))
+    }
+
+    pub async fn run_command_on_url<
+        S1: AsRef<str>,
+        S2: AsRef<OsStr> + std::marker::Send + 'static,
+    >(
+        command: S1,
+        url: S2,
         remove_gsk_renderer_env_variable: bool,
     ) -> Result<(), Box<dyn std::error::Error + Sync + Send>> {
         let mut command = command.as_ref().to_string();
@@ -244,7 +252,7 @@ impl Utility {
             let mut command = Command::new(program);
             command
                 .args(args)
-                .arg(url.to_string())
+                .arg(url)
                 .stdout(stdout)
                 .stderr(stderr)
                 .stdin(Stdio::null());

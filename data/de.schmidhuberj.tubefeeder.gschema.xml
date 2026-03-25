@@ -21,6 +21,14 @@
       <default>"youtube-dl"</default>
       <summary>The downloader to use</summary>
     </key>
+    <key name="download-format" type="s">
+      <default>"bv*+ba/b"</default>
+      <summary>The default format for downloading videos.</summary>
+    </key>
+    <key name="download-yt-dlp-arguments" type="s">
+      <default>""</default>
+      <summary>Additional yt-dlp arguments.</summary>
+    </key>
     <key name="enable-source-youtube" type="b">
       <default>true</default>
       <summary>Let Pipeline fetch videos from YouTube</summary>

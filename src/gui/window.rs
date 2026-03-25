@@ -136,10 +136,6 @@ impl Window {
             settings.string("player")
         ));
         lines.push(format!(
-            "    - External downloader: {}",
-            settings.string("downloader")
-        ));
-        lines.push(format!(
             "    - Cairo rendering: {}",
             settings.boolean("cairo-software-renderer")
         ));
@@ -191,18 +187,19 @@ impl Window {
 
 pub mod imp {
     use std::cell::{Cell, RefCell};
+    use std::path::{Path, PathBuf};
 
     use crate::backend::{
         Channel, Client, PlayType, SearchStream, SubscriptionsStore, Video, VideoFetcherStream,
     };
     use crate::config::{self, BASE_ID, PROFILE};
-    use crate::gspawn;
     use crate::gui::bottom_bar::BottomBar;
     use crate::gui::channel_item::ChannelItem;
     use crate::gui::channel_page::ChannelPage;
     use crate::gui::error_dialog::ErrorDialog;
     use crate::gui::export_dialog::ExportDialog;
     use crate::gui::filter_dialog::FilterDialog;
+    use crate::gui::finite_video_list::FiniteVideoList;
     use crate::gui::import_dialog::ImportDialog;
     use crate::gui::preferences_dialog::PreferencesDialog;
     use crate::gui::privacy_notice::PrivacyNotice;
@@ -212,13 +209,14 @@ pub mod imp {
     use crate::gui::video_item::VideoItem;
     use crate::gui::video_list::VideoList;
     use crate::gui::video_page::VideoPage;
-    use crate::gui::watch_later_list::WatchLaterList;
+    use crate::{gspawn, tspawn};
 
     use adw::prelude::{AdwApplicationWindowExt, AdwDialogExt, NavigationPageExt};
     use adw::{
         NavigationPage, NavigationView, OverlaySplitView, Toast, ToastOverlay, ViewStack,
         ViewStackPage, ViewSwitcherBar, WindowTitle,
     };
+    use futures::StreamExt;
     use gdk::gio::{MenuModel, SettingsBindFlags, SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
     use glib::{clone, Properties, Variant};
@@ -529,6 +527,23 @@ pub mod imp {
             );
 
             video_page.connect_local(
+                "remove-downloaded-video",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let video: Video = args[1]
+                            .get()
+                            .expect("remove-downloaded-video argument to be of type Video");
+                        obj.imp().remove_downloaded(video);
+                        None
+                    }
+                ),
+            );
+
+            video_page.connect_local(
                 "copy-video-url-to-clipboard",
                 false,
                 clone!(
@@ -639,6 +654,23 @@ pub mod imp {
                             .get()
                             .expect("download-video argument to be of type Video");
                         obj.imp().download(video);
+                        None
+                    }
+                ),
+            );
+
+            channel_page.connect_local(
+                "remove-downloaded-video",
+                false,
+                clone!(
+                    #[weak]
+                    obj,
+                    #[upgrade_or_default]
+                    move |args| {
+                        let video: Video = args[1]
+                            .get()
+                            .expect("remove-downloaded-video argument to be of type Video");
+                        obj.imp().remove_downloaded(video);
                         None
                     }
                 ),
@@ -831,41 +863,135 @@ pub mod imp {
         }
 
         #[template_callback]
-        fn download(&self, video: Video) {
-            // TODO: Possibly have some UI for that, instead of just displaying toasts.
+        fn remove_downloaded(&self, video: Video) {
             let obj = self.obj();
-            let url = video.playable_url();
-            let downloader = self.settings.string("downloader");
-            let remove_gsk_renderer_env_variable = self.settings.boolean("cairo-software-renderer");
+            let client = obj.client();
 
+            if let Some(path) = video.downloaded_path() {
+                client.remove_downloaded(&video);
+
+                let path = Path::new(&path);
+
+                if path.exists() {
+                    if let Err(e) = std::fs::remove_file(path) {
+                        obj.display_error(
+                            gettextrs::gettext("Failed to remove downloaded file"),
+                            Box::new(e),
+                        );
+                    }
+                } else {
+                    obj.show_toast(
+                        Toast::builder()
+                            .title(gettextrs::gettext(
+                                "Downloaded video not available locally anymore",
+                            ))
+                            .build(),
+                    );
+                }
+            }
+        }
+
+        // TODO: Potentially add a gsetting for that. Would not play too nicely with the Flatpak though.
+        fn download_dir() -> Result<PathBuf, std::io::Error> {
+            let mut videos = glib::user_special_dir(glib::enums::UserDirectory::Videos)
+                .unwrap_or_else(|| {
+                    let mut dir = glib::home_dir();
+                    dir.push("Videos");
+                    dir
+                });
+            videos.push("Pipline");
+            std::fs::create_dir_all(&videos)?;
+            Ok(videos)
+        }
+
+        #[template_callback]
+        fn download(&self, video: Video) {
+            let obj = self.obj();
             gspawn!(clone!(
                 #[weak]
                 obj,
                 async move {
-                    let s = obj.imp();
-
                     let toast = Toast::builder()
                         .title(gettextrs::gettext("Started Download"))
                         .build();
-                    s.toast_overlay.add_toast(toast);
+                    obj.show_toast(toast);
 
-                    let res = Utility::run_command_on_url(
-                        downloader,
-                        url,
-                        remove_gsk_renderer_env_variable,
-                    )
-                    .await;
-                    if let Err(e) = res {
+                    let download_dir = Self::download_dir();
+
+                    if let Err(e) = download_dir {
                         obj.display_error(
-                            gettextrs::gettext("Failed to spawn video downloader"),
-                            e,
+                            gettextrs::gettext(
+                                "Error creating the directory where the video will be downloaded",
+                            ),
+                            Box::new(e) as Box<dyn std::error::Error + 'static>,
                         );
-                    } else {
-                        let toast = Toast::builder()
-                            .title(gettextrs::gettext("Finished Download"))
-                            .build();
-                        s.toast_overlay.add_toast(toast);
+                        return;
                     }
+
+                    let download_dir = download_dir.unwrap().into_os_string();
+                    let download_format = obj.imp().settings.string("download-format");
+                    let download_arguments = obj.imp().settings.string("download-yt-dlp-arguments");
+
+                    let all_arguments = {
+                        let mut v = vec!["-P".into()];
+                        v.push(download_dir);
+                        v.push("-f".into());
+                        v.push(download_format.into());
+                        v.extend(download_arguments.split(' ').map(|s| {
+                            s.strip_prefix('"')
+                                .unwrap_or(s)
+                                .strip_suffix('"')
+                                .unwrap_or(s)
+                                .into()
+                        }));
+                        v
+                    };
+
+                    video.set_downloading(true);
+
+                    let url = video.playable_url();
+                    log::debug!("Downloading video {url} with arguments {all_arguments:?}");
+                    let stream = tspawn!(async move { pytdlp::download(&url, all_arguments,) })
+                        .await
+                        .expect("Failed to spawn tokio");
+
+                    if let Err(e) = stream {
+                        obj.display_error(
+                            gettextrs::gettext("Error downloading a video"),
+                            Box::new(e) as Box<dyn std::error::Error + 'static>,
+                        );
+                        return;
+                    }
+
+                    let mut stream = stream.unwrap();
+
+                    while let Some(result) = stream.next().await {
+                        match result {
+                            pytdlp::DownloadOutput::Log(l) => log::trace!("Download log: {}", l),
+                            pytdlp::DownloadOutput::Progress(p) => {
+                                video.set_download_progress(p.percent / 100.0);
+                                if p.status == pytdlp::DownloadStatus::Finished {
+                                    video.set_downloading(false);
+                                    obj.client().downloaded(video.clone(), p.filename);
+
+                                    let toast = Toast::builder()
+                                        .title(gettextrs::gettext("Finished Download"))
+                                        .build();
+                                    obj.show_toast(toast);
+                                }
+                            }
+                            pytdlp::DownloadOutput::Error(e) => {
+                                video.set_downloading(false);
+                                obj.display_error(
+                                    gettextrs::gettext("Error downloading a video"),
+                                    Box::new(e) as Box<dyn std::error::Error + 'static>,
+                                );
+                                return;
+                            }
+                        }
+                    }
+
+                    video.set_downloading(false);
                 }
             ));
         }
@@ -1381,7 +1507,7 @@ pub mod imp {
             VideoPage::ensure_type();
             ChannelItem::ensure_type();
             VideoList::ensure_type();
-            WatchLaterList::ensure_type();
+            FiniteVideoList::ensure_type();
             SubscriptionsList::ensure_type();
             VideoFetcherStream::ensure_type();
             SubscriptionsStore::ensure_type();

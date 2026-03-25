@@ -5,7 +5,7 @@ use rusqlite_migration::{Migrations, M};
 
 use crate::{backend::Filter, store::Error};
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 pub struct Store {
     connection: Connection,
@@ -164,6 +164,17 @@ impl Store {
             )
             .down("DROP TABLE watch_history;")
             .comment("Watch History; without foreigh key constraint."),
+            M::up(
+                "CREATE TABLE downloaded (
+                    platform TEXT NOT NULL,
+                    video_id TEXT NOT NULL,
+                    path TEXT NOT NULL,
+                    FOREIGN KEY (platform, video_id) REFERENCES videos (platform, id)
+                );
+                CREATE UNIQUE INDEX idx_downloaded ON downloaded (platform, video_id);",
+            )
+            .down("DROP TABLE downloaded; DROP INDEX idx_downloaded;")
+            .comment("Downloaded list"),
         ])
     }
 
@@ -305,6 +316,61 @@ impl Store {
         Ok(videos.collect::<Result<_, _>>()?)
     }
 
+    pub fn downloaded(&mut self, video: &VideoId, path: impl AsRef<Path>) -> Result<(), Error> {
+        self.connection.execute(
+            "INSERT OR REPLACE INTO downloaded (platform, video_id, path) VALUES (?1, ?2, ?3);",
+            (&video.platform, &video.id, path.as_ref().to_string_lossy()),
+        )?;
+        Ok(())
+    }
+
+    pub fn remove_downloaded(&mut self, video: &VideoId) -> Result<(), Error> {
+        self.connection.execute(
+            "DELETE FROM downloaded WHERE platform = ?1 AND video_id = ?2;",
+            (&video.platform, &video.id),
+        )?;
+        Ok(())
+    }
+
+    pub fn downloaded_list(&self) -> Result<Vec<(Video, PathBuf)>, Error> {
+        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, requires_payment, channels.id, channels.name, avatar, banner, channels.description, subscribers, path FROM videos JOIN downloaded ON videos.platform = downloaded.platform AND videos.id = downloaded.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id;")?;
+        let videos = statement.query_map([], |row| {
+            Ok((
+                Video {
+                    id: VideoId {
+                        id: row.get(1)?,
+                        platform: std::borrow::Cow::Owned(row.get(0)?),
+                    },
+                    playable_url: row.get(2)?,
+                    uploader: Channel {
+                        id: ChannelId {
+                            id: row.get(13)?,
+                            platform: std::borrow::Cow::Owned(row.get(0)?),
+                        },
+                        name: row.get(14)?,
+                        avatar: row.get(15)?,
+                        banner: row.get(16)?,
+                        description: row.get(17)?,
+                        subscribers: row.get(18)?,
+                    },
+                    title: row.get(3)?,
+                    uploaded: row.get(4)?,
+                    duration: row.get::<usize, Option<i64>>(5)?.map(TimeDelta::seconds),
+                    thumbnail: row.get(6)?,
+                    description: row.get(7)?,
+                    views: row.get(8)?,
+                    likes: row.get(9)?,
+                    dislikes: row.get(10)?,
+                    is_live: row.get(11)?,
+                    requires_payment: row.get(12)?,
+                },
+                PathBuf::from(row.get::<usize, String>(19)?),
+            ))
+        })?;
+
+        Ok(videos.collect::<Result<_, _>>()?)
+    }
+
     pub fn add_filter(&mut self, filter: &Filter) -> Result<(), Error> {
         self.connection.execute(
             "INSERT OR REPLACE INTO filters (platform, title, channel) VALUES (?1, ?2, ?3);",
@@ -339,7 +405,7 @@ impl Store {
     pub fn trim_unused(&mut self) -> Result<(), Error> {
         let transaction = self.connection.transaction()?;
         transaction.execute(
-            "DELETE FROM videos WHERE (platform, id) NOT IN (SELECT platform, video_id AS id FROM watch_later);",
+            "DELETE FROM videos WHERE (platform, id) NOT IN ((SELECT platform, video_id AS id FROM watch_later UNION SELECT platform, video_id AS id FROM downloaded);",
             [],
         )?;
         transaction.execute("DELETE FROM channels WHERE (platform, id) NOT IN (SELECT platform, channel_id AS id FROM subscriptions UNION SELECT platform, uploader_id AS id FROM videos);", [])?;
