@@ -8,30 +8,32 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-19 18:32+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-03-26 16:09+0000\n"
+"Last-Translator: Hyper Demon <developer.accounts.copper758@aleeas.com>\n"
+"Language-Team: Telugu <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/pipeline/te/>\n"
 "Language: te\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:388
 #: src/gui/video_page.rs:548 src/main.rs:152
 msgid "Pipeline"
-msgstr ""
+msgstr "నాళం"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr ""
+msgstr "దృశ్యకర్తలను అనుసరించండి"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:11
 msgid "youtube;peertube;video;"
-msgstr ""
+msgstr "యూట్యూబ్;పీర్టూబ్;వీడియో;"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
@@ -40,21 +42,24 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
+"యూట్యూబ్, పీర్ట్యూబ్ దృశ్యాలను వీక్షించడానికి మరియు దిగుమతి చేసుకోవడానికి 'నాళం' తోడ్పడుతుంది; అది కూడా "
+"వివిధ అంతర్జాల వేదికలను దర్శించాల్సిన అవసరం లేకుండానే. దీని అనుకూల రూపకల్పన వలన ఏ పరిమాణపు "
+"తెరపైనైనా దృశ్యాలను ఆస్వాదించవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
 msgid "Pipeline allows you to:"
-msgstr ""
+msgstr "నాళం ద్వారా మీరు:"
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
 msgid "Search for you favorite channels and subscribe to them."
-msgstr ""
+msgstr "మీకు ఇష్టమైన వాహినులను అన్వేషించి, చందాదారులవ్వచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:458
 msgid "Aggregate the videos of all subscriptions into a single feed."
-msgstr ""
+msgstr "మీ చందాలన్నింటినీ ఒకే ప్రవాహంగా సమీకరించుకోవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
@@ -62,6 +67,7 @@ msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr ""
+"ప్రవాహం నుండి అనవసరమైన అంశాలను, అనగా లఘుదృశ్యాలను లేదా ధారావాహికలను, తొలగించవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:462
@@ -69,11 +75,12 @@ msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr ""
+"దృశ్యాలను ఉన్న అంతర్గత వీక్షణిలో లేదా మీకు నచ్చిన ఇతర వీక్షణిలో చూడవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
 msgid "Download videos for offline viewing."
-msgstr ""
+msgstr "దృశ్యాలను దించుకొని, అంతర్జాలం లేకుండా చూడవచ్చును."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:466
