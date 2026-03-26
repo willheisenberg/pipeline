@@ -938,7 +938,12 @@ pub mod imp {
                     let download_arguments = obj.imp().settings.string("download-yt-dlp-arguments");
 
                     let all_arguments = {
-                        let mut v = vec!["-P".into()];
+                        let mut v = vec![];
+                        if config::FLATPAK {
+                            v.push("--js-runtimes".into());
+                            v.push("deno:/app/extensions/clapper/enhancers/bin/deno".into());
+                        }
+                        v.push("-P".into());
                         v.push(download_dir);
                         v.push("-f".into());
                         v.push(download_format.into());
