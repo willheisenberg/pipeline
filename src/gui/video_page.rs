@@ -411,7 +411,7 @@ pub mod imp {
         fn remove_downloaded(&self) {
             let obj = self.obj();
             if let Some(video) = obj.video() {
-                obj.emit_by_name::<()>("remove-downloaded-video", &[&video]);
+                obj.emit_by_name::<()>("remove-downloaded", &[&video]);
             }
         }
 
@@ -707,7 +707,7 @@ pub mod imp {
                     Signal::builder("download-video")
                         .param_types([Video::static_type()])
                         .build(),
-                    Signal::builder("remove-downloaded-video")
+                    Signal::builder("remove-downloaded")
                         .param_types([Video::static_type()])
                         .build(),
                     Signal::builder("copy-video-url-to-clipboard")

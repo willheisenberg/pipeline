@@ -527,7 +527,7 @@ pub mod imp {
             );
 
             video_page.connect_local(
-                "remove-downloaded-video",
+                "remove-downloaded",
                 false,
                 clone!(
                     #[weak]
@@ -536,7 +536,7 @@ pub mod imp {
                     move |args| {
                         let video: Video = args[1]
                             .get()
-                            .expect("remove-downloaded-video argument to be of type Video");
+                            .expect("remove-downloaded argument to be of type Video");
                         obj.imp().remove_downloaded(video);
                         None
                     }
@@ -660,7 +660,7 @@ pub mod imp {
             );
 
             channel_page.connect_local(
-                "remove-downloaded-video",
+                "remove-downloaded",
                 false,
                 clone!(
                     #[weak]
@@ -669,7 +669,7 @@ pub mod imp {
                     move |args| {
                         let video: Video = args[1]
                             .get()
-                            .expect("remove-downloaded-video argument to be of type Video");
+                            .expect("remove-downloaded argument to be of type Video");
                         obj.imp().remove_downloaded(video);
                         None
                     }
@@ -878,6 +878,11 @@ pub mod imp {
                             gettextrs::gettext("Failed to remove downloaded file"),
                             Box::new(e),
                         );
+                    } else {
+                        let toast = Toast::builder()
+                            .title(gettextrs::gettext("Removed downloaded copy of the video"))
+                            .build();
+                        self.toast_overlay.add_toast(toast);
                     }
                 } else {
                     obj.show_toast(
@@ -969,24 +974,22 @@ pub mod imp {
                         match result {
                             pytdlp::DownloadOutput::Log(l) => log::trace!("Download log: {}", l),
                             pytdlp::DownloadOutput::Progress(p) => {
+                                log::trace!("Download progressed to {} percent", p.percent);
                                 video.set_download_progress(p.percent / 100.0);
-                                if p.status == pytdlp::DownloadStatus::Finished {
-                                    video.set_downloading(false);
-                                    obj.client().downloaded(video.clone(), p.filename);
+                            }
+                            pytdlp::DownloadOutput::Finished(c) => {
+                                obj.client().downloaded(video.clone(), c.filename);
 
-                                    let toast = Toast::builder()
-                                        .title(gettextrs::gettext("Finished Download"))
-                                        .build();
-                                    obj.show_toast(toast);
-                                }
+                                let toast = Toast::builder()
+                                    .title(gettextrs::gettext("Finished Download"))
+                                    .build();
+                                obj.show_toast(toast);
                             }
                             pytdlp::DownloadOutput::Error(e) => {
-                                video.set_downloading(false);
                                 obj.display_error(
                                     gettextrs::gettext("Error downloading a video"),
                                     Box::new(e) as Box<dyn std::error::Error + 'static>,
                                 );
-                                return;
                             }
                         }
                     }
