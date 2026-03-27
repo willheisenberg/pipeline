@@ -904,7 +904,7 @@ pub mod imp {
                     dir.push("Videos");
                     dir
                 });
-            videos.push("Pipline");
+            videos.push("Pipeline");
             std::fs::create_dir_all(&videos)?;
             Ok(videos)
         }
