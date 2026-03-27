@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-19 18:32+0100\n"
-"PO-Revision-Date: 2026-03-24 09:09+0000\n"
+"PO-Revision-Date: 2026-03-28 20:09+0000\n"
 "Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/cs/>\n"
@@ -345,9 +345,8 @@ msgid "Manage Filters"
 msgstr "Spravovat filtry"
 
 #: data/resources/ui/filter_dialog.blp:19
-#, fuzzy
 msgid "Use Filters"
-msgstr "Filtry"
+msgstr "Použít filtry"
 
 #: data/resources/ui/filter_dialog.blp:20
 msgid "Hide videos from the feed"
@@ -362,36 +361,32 @@ msgid "Hide Watched Videos"
 msgstr "Skrýt zhlédnutá videa"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Skrýt zhlédnutá videa."
+msgstr "Skrýt z kanálu ta videa, která už jste shlédli"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Skrýt krátká videa"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Skrýt videa kratší než jedna minuta."
+msgstr "Skrýt z kanálu videa kratší než jedna minuta"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "Skrýt placená videa"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Skrýt videa vyžadující platbu."
+msgstr "Skrýt z kanálu videa vyžadující platbu"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Skrýt videa z dnešního dne"
 
 #: data/resources/ui/filter_dialog.blp:46
-#, fuzzy
 msgid "Hide videos that came out today from the feed"
-msgstr "Skrýt videa zveřejněná dnes"
+msgstr "Skrýt z kanálu videa zveřejněná dnes"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
@@ -496,18 +491,16 @@ msgid "External Video Downloader"
 msgstr "Externí nástroj pro stahování videí"
 
 #: data/resources/ui/preferences_dialog.blp:54
-#, fuzzy
 msgid "YouTube Preferences"
-msgstr "Předvolby PeerTube"
+msgstr "Předvolby pro YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:64
 msgid "Enable YouTube"
 msgstr "Povolit YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:65
-#, fuzzy
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr "Umožněte Pipeline načíst videa z YouTube"
+msgstr "Umožnit Pipeline načíst videa z YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:80
 msgid "Prefer Fetching Information Directly from YouTube"
@@ -734,9 +727,8 @@ msgid "Toggle Mute"
 msgstr "Přepnout ztlumení"
 
 #: data/resources/ui/shortcuts.blp:116
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Přepnout filtry"
+msgstr "Vyp/zapnout režim celé obrazovky"
 
 #: data/resources/ui/shortcuts.blp:121
 msgid "Application"
@@ -757,9 +749,8 @@ msgid "Unsubscribe"
 msgstr "Zrušit odběr"
 
 #: data/resources/ui/video_item.blp:174
-#, fuzzy
 msgid "More Actions"
-msgstr "Více informací"
+msgstr "Další akce"
 
 #: data/resources/ui/video_page.blp:185
 msgid "Video is Playing Externally"
@@ -787,14 +778,12 @@ msgid "No Subscriptions Yet"
 msgstr "Zatím žádné odběry"
 
 #: data/resources/ui/window.blp:190 data/resources/ui/window.blp:330
-#, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
-msgstr "Nejprve začněte odebírat kanály"
+msgstr "Přihlaste se k odběru kanálů nebo naimportujte své odběry"
 
 #: data/resources/ui/window.blp:199 data/resources/ui/window.blp:339
-#, fuzzy
 msgid "Import Subscriptions"
-msgstr "Importovat odběry YouTube"
+msgstr "Naimportovat odběry"
 
 #: data/resources/ui/window.blp:230 data/resources/ui/window.blp:313
 msgid "No Videos"
@@ -882,9 +871,8 @@ msgid "Failed to load channel data"
 msgstr "Nepodařilo se načíst data kanálu"
 
 #: src/gui/export_dialog.rs:59
-#, fuzzy
 msgid "Export Pipeline"
-msgstr "O aplikaci Pipeline"
+msgstr "Exportovat Pipeline"
 
 #: src/gui/export_dialog.rs:74
 msgid "Error exporting pipeline subscriptions"
