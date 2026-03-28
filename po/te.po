@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-19 18:32+0100\n"
-"PO-Revision-Date: 2026-03-26 16:09+0000\n"
+"PO-Revision-Date: 2026-03-28 20:09+0000\n"
 "Last-Translator: Hyper Demon <developer.accounts.copper758@aleeas.com>\n"
 "Language-Team: Telugu <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/te/>\n"
@@ -80,17 +80,17 @@ msgstr ""
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
 msgid "Download videos for offline viewing."
-msgstr "దృశ్యాలను దించుకొని, అంతర్జాలం లేకుండా చూడవచ్చును."
+msgstr "దృశ్యాలను దించుకొని, అంతర్జాలం లేకుండా చూడవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:466
 msgid "Manage videos you want to watch later."
-msgstr ""
+msgstr "తరువాత వీక్షించాలనుకునే దృశ్యాలను నిర్వహించుకోవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
 msgid "Import your subscriptions from NewPipe or YouTube."
-msgstr ""
+msgstr "న్యూపైప్ లేదా యూట్యూబ్ నుండి మీ చందాలను దిగుమతి చేసుకోవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:470
@@ -98,42 +98,43 @@ msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
+"యూట్యూబ్, పీర్ట్యూబ్‌లను ఇది సమర్థిస్తుంది; భవిష్యత్తులో మరిన్ని వేదికలు రావచ్చు."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:476
 msgid "Playing a Video"
-msgstr ""
+msgstr "దృశ్య వీక్షణ"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:480
 msgid "Viewing Videos of a Channel"
-msgstr ""
+msgstr "వాహిని దృశ్యాలు"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:484
 msgid "Managing your Subscriptions"
-msgstr ""
+msgstr "చందాల జాబితా"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:488
 msgid "Listing Videos to Watch Later"
-msgstr ""
+msgstr "తరువాత వీక్షణ జాబితా"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "చట్రం వెడల్పు"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "చట్రం ఎత్తు"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:14
 msgid "Window maximized state"
-msgstr ""
+msgstr "చట్రం గరిష్ఠ స్థితి"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "The player to use"
-msgstr ""
+msgstr "వాడే వీక్షణి"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The downloader to use"
-msgstr ""
+msgstr "వాడే దింపణి"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "Let Pipeline fetch videos from YouTube"
