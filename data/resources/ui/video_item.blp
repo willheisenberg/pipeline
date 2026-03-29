@@ -138,12 +138,11 @@ template $TFVideoItem: Box {
           icon-name: "folder-download-symbolic";
         }
 
-        Label {
+        Adw.Spinner {
           accessibility {
-            description: "Download progress";
+            description: _("Video is downloading");
           }
 
-          label: bind $format_percent(template.video as <$TFVideo>.download-progress) as <string>;
           visible: bind template.video as <$TFVideo>.downloading;
         }
       }
