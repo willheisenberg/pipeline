@@ -6,6 +6,7 @@ use clapper_gtk::prelude::AvExt;
 use gdk::prelude::SettingsExt;
 use glib::{clone, object::Cast, subclass::types::ObjectSubclassIsExt, Object};
 use gtk::prelude::WidgetExt;
+use url::Url;
 
 use crate::{
     backend::{Client, Video},
@@ -196,8 +197,11 @@ impl VideoPage {
     }
 
     fn convert_to_clapper_playable_url(&self, video: &Video) -> String {
-        if let Some(downloaded) = self.try_get_downloaded(video) {
-            return format!("file://{}", downloaded);
+        if let Some(downloaded) = self
+            .try_get_downloaded(video)
+            .and_then(|d| Url::from_file_path(d).ok())
+        {
+            return downloaded.to_string();
         }
 
         let url = video.playable_url().to_string();
