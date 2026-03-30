@@ -234,6 +234,8 @@ pub mod imp {
     use adw::ShortcutsDialog;
     use gtk::CompositeTemplate;
 
+    const MOBILE_BOTTOM_BAR_ITEMS: u32 = 3;
+
     #[derive(CompositeTemplate, Properties)]
     #[properties(wrapper_type = super::Window)]
     #[template(resource = "/ui/window.ui")]
@@ -813,6 +815,10 @@ pub mod imp {
                     AccessibleAnnouncementPriority::Medium,
                 );
             }
+
+            if obj.breakpoint_collapsed() {
+                self.split_view.set_show_sidebar(false);
+            }
         }
 
         #[template_callback]
@@ -1137,6 +1143,14 @@ pub mod imp {
                         }
                     }
                 ));
+
+                if i < MOBILE_BOTTOM_BAR_ITEMS {
+                    self.obj()
+                        .bind_property("breakpoint_collapsed", &row, "visible")
+                        .sync_create()
+                        .invert_boolean()
+                        .build();
+                }
             }
 
             list.connect_row_activated(move |_, row| {
@@ -1172,6 +1186,30 @@ pub mod imp {
             toggle_group
                 .expect("There is at least one elemnt in the sidebar")
                 .set_active(true);
+        }
+
+        fn setup_bottom_bar(&self) {
+            // Hide the view switcher entries of the bottom bar that are displayed in the sidebar.
+            // Very ugly code.
+            let view_switcher = self
+                .view_switcher
+                .first_child() // Action bar
+                .and_then(|c| c.first_child()) // Revealer
+                .and_then(|c| c.first_child()) // Center box
+                .and_then(|c| c.first_child()) // Box
+                .and_then(|c| c.next_sibling()); // View Switcher
+
+            let mut child = view_switcher.and_then(|c| c.first_child());
+
+            let mut i = 0;
+            while let Some(widget) = child {
+                if i >= MOBILE_BOTTOM_BAR_ITEMS {
+                    widget.set_visible(false);
+                }
+
+                i += 1;
+                child = widget.next_sibling();
+            }
         }
 
         fn setup_main_navigation(&self) {
@@ -1539,6 +1577,7 @@ pub mod imp {
             self.setup_actions(&self.obj());
             self.setup_splashes();
             self.setup_sidebar();
+            self.setup_bottom_bar();
             self.setup_main_navigation();
             self.setup_compute_properties();
             self.setup_filter_icon();

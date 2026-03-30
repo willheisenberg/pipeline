@@ -71,6 +71,7 @@ template $TFWindow: Adw.ApplicationWindow {
 
     sidebar: sidebar_page;
     show-sidebar: true;
+    collapsed: bind template.breakpoint_collapsed;
   };
 }
 
@@ -85,7 +86,7 @@ Adw.NavigationPage main_page {
 
       [start]
       Gtk.ToggleButton main_toggle_sidebar {
-        visible: bind template.main-show-sidebar-visible;
+        visible: bind $or(template.main-show-sidebar-visible, template.breakpoint_collapsed) as <bool>;
         focus-on-click: false;
         tooltip-text: _("Show Sidebar");
         action-name: "win.toggle-sidebar";
@@ -126,8 +127,6 @@ Adw.NavigationPage main_page {
 
       [end]
       MenuButton main_primary_menu {
-        visible: bind split_view.show-sidebar inverted;
-
         accessibility {
           label: C_("accessibility", "Primary menu");
         }
@@ -397,20 +396,6 @@ Adw.NavigationPage sidebar_page {
         tooltip-text: _("Hide Sidebar");
         action-name: "win.toggle-sidebar";
         icon-name: "sidebar-show-symbolic";
-      }
-
-      [end]
-      MenuButton sidebar_primary_menu {
-        visible: bind split_view.show-sidebar;
-
-        accessibility {
-          label: C_("accessibility", "Primary menu");
-        }
-
-        primary: true;
-        tooltip-text: C_("tooltip", "Primary menu");
-        menu-model: menubar;
-        icon-name: 'open-menu-symbolic';
       }
 
       title-widget: Gtk.Box {
