@@ -96,8 +96,8 @@ impl Video {
 mod imp {
     use chrono::{TimeZone, Utc};
     use gdk::gdk_pixbuf::Pixbuf;
-    use glib::subclass::types::ObjectSubclassExt;
     use glib::Properties;
+    use glib::subclass::types::ObjectSubclassExt;
     use gtk::glib;
     use std::cell::{Cell, RefCell};
     use url::Url;

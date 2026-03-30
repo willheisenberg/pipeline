@@ -26,16 +26,16 @@ impl ExportDialog {
 pub mod imp {
     use std::cell::RefCell;
 
+    use adw::Toast;
     use adw::prelude::AdwDialogExt;
     use adw::subclass::prelude::AdwDialogImpl;
-    use adw::Toast;
     use gdk::gio::Cancellable;
     use glib::subclass::InitializingObject;
-    use glib::{clone, Properties};
+    use glib::{Properties, clone};
     use gtk::prelude::ObjectExt;
     use gtk::subclass::prelude::*;
-    use gtk::{glib, template_callbacks};
     use gtk::{CompositeTemplate, FileDialog, FileFilter};
+    use gtk::{glib, template_callbacks};
 
     use crate::backend::Client;
 

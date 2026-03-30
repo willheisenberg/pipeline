@@ -24,24 +24,24 @@ pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
 
-    use adw::prelude::AdwDialogExt;
     use adw::MultiLayoutView;
+    use adw::prelude::AdwDialogExt;
+    use gdk::Rectangle;
     use gdk::gio;
     use gdk::gio::Settings;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
-    use gdk::Rectangle;
+    use glib::Properties;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::Label;
     use gtk::PopoverMenu;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
     use std::sync::LazyLock;
 
     use crate::backend::Client;

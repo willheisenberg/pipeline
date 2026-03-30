@@ -28,14 +28,14 @@ pub mod imp {
     use adw::subclass::preferences_row::PreferencesRowImpl;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
+    use glib::Properties;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Properties;
+    use gtk::CompositeTemplate;
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
-    use gtk::CompositeTemplate;
 
     use crate::backend::Channel;
     use crate::backend::Client;
@@ -116,9 +116,11 @@ pub mod imp {
 
         fn signals() -> &'static [Signal] {
             static SIGNALS: LazyLock<Vec<Signal>> = LazyLock::new(|| {
-                vec![Signal::builder("show-unsubscribe-toast")
-                    .param_types([Channel::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("show-unsubscribe-toast")
+                        .param_types([Channel::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }

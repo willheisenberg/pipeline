@@ -1,7 +1,7 @@
 use chrono::TimeDelta;
 use pcore::{Channel, ChannelId, Video, VideoId};
 use rusqlite::Connection;
-use rusqlite_migration::{Migrations, M};
+use rusqlite_migration::{M, Migrations};
 
 use crate::{backend::Filter, store::Error};
 

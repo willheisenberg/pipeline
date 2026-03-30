@@ -9,8 +9,8 @@ use gdk::{
 };
 use glib::object::Cast;
 use gtk::{
-    prelude::{AdjustmentExt, WidgetExt},
     Adjustment,
+    prelude::{AdjustmentExt, WidgetExt},
 };
 
 use super::window::Window;
@@ -78,20 +78,20 @@ impl SearchList {
 
 pub mod imp {
     use adw::subclass::breakpoint_bin::BreakpointBinImpl;
+    use glib::BoxedAnyObject;
+    use glib::Object;
+    use glib::Properties;
     use glib::clone;
     use glib::closure;
     use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::BoxedAnyObject;
-    use glib::Object;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::PositionType;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
     use std::cell::Cell;
     use std::cell::RefCell;
     use std::sync::LazyLock;
@@ -265,11 +265,17 @@ pub mod imp {
                         .sync_create()
                         .build();
 
-                    gspawn!(clone!(#[weak] obj, #[weak] list_item, async move {
-                        if let Some(video) = &list_item.property::<SearchItem>("item").video() {
-                            obj.client().populate_thumbnail(&video).await;
+                    gspawn!(clone!(
+                        #[weak]
+                        obj,
+                        #[weak]
+                        list_item,
+                        async move {
+                            if let Some(video) = &list_item.property::<SearchItem>("item").video() {
+                                obj.client().populate_thumbnail(video).await;
+                            }
                         }
-                    }));
+                    ));
                 }
             ));
             self.list.set_factory(Some(&factory));

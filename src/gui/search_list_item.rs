@@ -24,13 +24,13 @@ pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
 
+    use glib::Properties;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Properties;
+    use gtk::CompositeTemplate;
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
-    use gtk::CompositeTemplate;
     use std::sync::LazyLock;
 
     use crate::backend::Client;

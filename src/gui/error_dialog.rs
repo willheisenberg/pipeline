@@ -1,9 +1,9 @@
-use adw::{prelude::ExpanderRowExt, ExpanderRow};
+use adw::{ExpanderRow, prelude::ExpanderRowExt};
 use gdk::{glib::Object, prelude::DisplayExt};
 use glib::{clone, subclass::types::ObjectSubclassIsExt};
 use gtk::{
-    prelude::{ButtonExt, WidgetExt},
     Align, Button, Label,
+    prelude::{ButtonExt, WidgetExt},
 };
 
 gtk::glib::wrapper! {
@@ -64,12 +64,12 @@ pub mod imp {
     use adw::prelude::AdwDialogExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use glib::subclass::InitializingObject;
+    use gtk::CompositeTemplate;
+    use gtk::ListBox;
     use gtk::glib;
     use gtk::prelude::WidgetExt;
     use gtk::subclass::prelude::*;
     use gtk::template_callbacks;
-    use gtk::CompositeTemplate;
-    use gtk::ListBox;
 
     #[derive(CompositeTemplate)]
     #[template(resource = "/ui/error_dialog.ui")]

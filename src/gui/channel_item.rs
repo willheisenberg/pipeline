@@ -26,19 +26,19 @@ pub mod imp {
 
     use adw::Avatar;
     use adw::MultiLayoutView;
+    use gdk::Rectangle;
     use gdk::gio;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
-    use gdk::Rectangle;
+    use glib::Properties;
     use glib::clone;
     use glib::subclass::InitializingObject;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::CompositeTemplate;
     use gtk::Label;
     use gtk::PopoverMenu;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
 
     use crate::backend::Channel;
     use crate::backend::Client;

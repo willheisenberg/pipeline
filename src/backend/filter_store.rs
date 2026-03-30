@@ -2,8 +2,8 @@ use gdk::gio;
 use gdk::prelude::{Cast, ListModelExt};
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use glib::Object;
-use gtk::prelude::FilterExt;
 use gtk::FilterChange;
+use gtk::prelude::FilterExt;
 
 use super::Filter;
 
@@ -60,13 +60,13 @@ impl FilterStore {
 mod imp {
     use chrono::{Local, TimeDelta};
     use gdk::gio;
+    use glib::Properties;
     use glib::object::Cast;
     use glib::subclass::types::ObjectSubclassExt;
     use glib::types::StaticType;
-    use glib::Properties;
     use gtk::prelude::{FilterExt, ObjectExt};
     use gtk::subclass::filter::{FilterImpl, FilterImplExt};
-    use gtk::{glib, FilterChange};
+    use gtk::{FilterChange, glib};
     use std::cell::{Cell, RefCell};
 
     use gdk::subclass::prelude::ListModelImpl;

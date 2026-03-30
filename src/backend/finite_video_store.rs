@@ -2,7 +2,7 @@ use gdk::gio;
 use gdk::prelude::{Cast, ListModelExt};
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use glib::object::ObjectExt;
-use glib::{clone, Object};
+use glib::{Object, clone};
 
 use super::Video;
 
@@ -38,7 +38,9 @@ impl FiniteVideoStore {
                 if let Some(handler) = self.imp().signal_handlers.borrow_mut().remove(&video.id()) {
                     video.disconnect(handler);
                 } else {
-                    log::warn!("Removing a video from the watch later list, which does not have a handler installed. This should not happen.");
+                    log::warn!(
+                        "Removing a video from the watch later list, which does not have a handler installed. This should not happen."
+                    );
                 }
 
                 videos.remove(index);
@@ -85,7 +87,9 @@ impl FiniteVideoStore {
             if let Some(handler) = self.imp().signal_handlers.borrow_mut().remove(&video.id()) {
                 video.disconnect(handler);
             } else {
-                log::warn!("Removing a video from the watch later list, which does not have a handler installed. This should not happen.");
+                log::warn!(
+                    "Removing a video from the watch later list, which does not have a handler installed. This should not happen."
+                );
             }
             self.notify_is_empty();
         }
@@ -100,9 +104,9 @@ impl FiniteVideoStore {
 mod imp {
     use gdk::gio;
     use gdk::prelude::Cast;
+    use glib::SignalHandlerId;
     use glib::subclass::types::ObjectSubclassExt;
     use glib::types::StaticType;
-    use glib::SignalHandlerId;
     use gtk::glib;
     use gtk::prelude::SelectionModelExt;
     use gtk::subclass::selection_model::SelectionModelImpl;
@@ -193,10 +197,11 @@ mod imp {
                 .position(|v| v.id() == selection.id())
                 .and_then(|v| v.try_into().ok());
 
-            if let Some(index) = index {
-                if position <= index && index < position + n_items {
-                    result.add(position);
-                }
+            if let Some(index) = index
+                && position <= index
+                && index < position + n_items
+            {
+                result.add(position);
             }
             result
         }

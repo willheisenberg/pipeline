@@ -1,4 +1,4 @@
-use glib::{clone, object::Cast, Object};
+use glib::{Object, clone, object::Cast};
 use gtk::prelude::WidgetExt;
 
 use crate::{
@@ -64,21 +64,18 @@ pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
 
-    use adw::subclass::bin::BinImpl;
     use adw::MultiLayoutView;
+    use adw::subclass::bin::BinImpl;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
+    use glib::BoxedAnyObject;
+    use glib::Object;
+    use glib::Properties;
     use glib::clone;
     use glib::closure;
     use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::BoxedAnyObject;
-    use glib::Object;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::GridView;
@@ -86,6 +83,9 @@ pub mod imp {
     use gtk::PositionType;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
     use std::sync::LazyLock;
 
     use crate::backend::Channel;
@@ -270,9 +270,17 @@ pub mod imp {
                         .sync_create()
                         .build();
 
-                    gspawn!(clone!(#[weak] obj, #[weak] list_item, async move {
-                        obj.client().populate_thumbnail(&list_item.property::<Video>("item")).await;
-                    }));
+                    gspawn!(clone!(
+                        #[weak]
+                        obj,
+                        #[weak]
+                        list_item,
+                        async move {
+                            obj.client()
+                                .populate_thumbnail(&list_item.property::<Video>("item"))
+                                .await;
+                        }
+                    ));
                 }
             ));
             self.video_list.set_factory(Some(&factory));
@@ -326,11 +334,7 @@ pub mod imp {
     impl ChannelPage {
         #[template_callback(function)]
         fn refresh_button_visible_child_name(loading: bool) -> &'static str {
-            if loading {
-                "spinner"
-            } else {
-                "button"
-            }
+            if loading { "spinner" } else { "button" }
         }
 
         #[template_callback]

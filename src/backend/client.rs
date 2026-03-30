@@ -470,14 +470,14 @@ impl Client {
                         s.populate_avatar(&object).await;
                         // If the channel was cached, it could be that the avatar URL is not valid anymore after loading from the store.
                         // Retry setting that information later.
-                        if object.avatar().is_none() {
-                            if let Err(e) = s.populate_channel_information(&id).await {
-                                log::warn!(
-                                    "Failed to populate channel information for channel '{}': {}",
-                                    object.name(),
-                                    e
-                                );
-                            };
+                        if object.avatar().is_none()
+                            && let Err(e) = s.populate_channel_information(&id).await
+                        {
+                            log::warn!(
+                                "Failed to populate channel information for channel '{}': {}",
+                                object.name(),
+                                e
+                            );
                         }
                     }
                 ),

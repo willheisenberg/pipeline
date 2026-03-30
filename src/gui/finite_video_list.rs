@@ -7,19 +7,19 @@ gtk::glib::wrapper! {
 
 pub mod imp {
     use adw::subclass::breakpoint_bin::BreakpointBinImpl;
+    use glib::Object;
+    use glib::Properties;
     use glib::clone;
     use glib::closure;
     use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Object;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::GridView;
     use gtk::SignalListItemFactory;
     use gtk::Widget;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
     use std::cell::Cell;
     use std::cell::RefCell;
     use std::sync::LazyLock;
@@ -163,9 +163,17 @@ pub mod imp {
                         .sync_create()
                         .build();
 
-                    gspawn!(clone!(#[weak] obj, #[weak] list_item, async move {
-                        obj.client().populate_thumbnail(&list_item.property::<Video>("item")).await;
-                    }));
+                    gspawn!(clone!(
+                        #[weak]
+                        obj,
+                        #[weak]
+                        list_item,
+                        async move {
+                            obj.client()
+                                .populate_thumbnail(&list_item.property::<Video>("item"))
+                                .await;
+                        }
+                    ));
                 }
             ));
             self.list.set_factory(Some(&factory));

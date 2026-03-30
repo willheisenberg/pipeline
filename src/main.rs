@@ -1,10 +1,10 @@
 use gdk::{
+    Display,
     gio::prelude::SettingsExt,
     prelude::{ApplicationExt, ApplicationExtManual},
-    Display,
 };
 use glib::object::IsA;
-use gtk::{prelude::GtkWindowExt, prelude::RootExt, CssProvider};
+use gtk::{CssProvider, prelude::GtkWindowExt, prelude::RootExt};
 use std::sync::LazyLock;
 
 mod config;
@@ -102,26 +102,34 @@ fn main() {
     // Since 4.18, the old renderer was removed, and we will have to use the default.
     // See their annoucement of removal https://blog.gtk.org/2025/02/01/whats-new-in-gtk-winter-2025-edition/
     if gtk::major_version() == 4 && gtk::minor_version() < 18 {
-        log::info!("Running with an older version of GTK. Using the older renderers for better performance");
+        log::info!(
+            "Running with an older version of GTK. Using the older renderers for better performance"
+        );
         // Copied from https://gitlab.gnome.org/GNOME/loupe/-/commit/0757bf5a5cbb034a44b9ce03c3784a2eb1169cb2#
         // Don't use ngl renderer by default due to performance reasons
         // <https://gitlab.gnome.org/GNOME/gtk/-/issues/6411>
         // <https://github.com/GeopJr/Tuba/pull/847>
         if std::env::var("GSK_RENDERER").map_or(true, |x| x.is_empty()) {
             // Safety: At this point the application is still single-threaded.
-            unsafe { std::env::set_var("GSK_RENDERER", "gl"); }
+            unsafe {
+                std::env::set_var("GSK_RENDERER", "gl");
+            }
         }
         // Don't use gl renderer does not properly support fractional scaling
         // <https://gitlab.gnome.org/GNOME/loupe/-/issues/346>
         if std::env::var("GDK_DEBUG").is_err() {
             // Safety: At this point the application is still single-threaded.
-            unsafe { std::env::set_var("GDK_DEBUG", "gl-no-fractional"); }
+            unsafe {
+                std::env::set_var("GDK_DEBUG", "gl-no-fractional");
+            }
         }
     }
 
     if gtk::gio::Settings::new(BASE_ID).boolean("cairo-software-renderer") {
         // Safety: At this point the application is still single-threaded.
-        unsafe { std::env::set_var("GSK_RENDERER", "cairo"); }
+        unsafe {
+            std::env::set_var("GSK_RENDERER", "cairo");
+        }
     }
 
     init_internationalization().expect("Failed to initialize internationalization");

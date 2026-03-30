@@ -13,16 +13,16 @@ pub mod imp {
     use chrono::TimeDelta;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
+    use glib::Properties;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::CompositeTemplate;
     use gtk::Label;
     use gtk::Picture;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
     use std::sync::LazyLock;
 
     use crate::gui::utility::Utility;

@@ -1,8 +1,8 @@
 use std::borrow::Cow;
 
 use gdk::gio::{
-    prelude::{FileExt, IOStreamExt, OutputStreamExt, SeekableExt},
     File, FileCreateFlags,
+    prelude::{FileExt, IOStreamExt, OutputStreamExt, SeekableExt},
 };
 use pcore::Channel;
 use url::Url;

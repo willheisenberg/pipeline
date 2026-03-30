@@ -1,5 +1,5 @@
-use adw::prelude::GtkApplicationExt;
 use adw::Toast;
+use adw::prelude::GtkApplicationExt;
 use gdk::gio::prelude::SettingsExtManual;
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use gtk::glib::Object;
@@ -219,19 +219,19 @@ pub mod imp {
     use futures::StreamExt;
     use gdk::gio::{MenuModel, SettingsBindFlags, SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
-    use glib::{clone, Properties, Variant};
+    use glib::{Properties, Variant, clone};
     use gtk::accessible::Relation;
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
     use gtk::{
-        glib, AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
-        ProgressBar, SearchEntry,
+        AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
+        ProgressBar, SearchEntry, glib,
     };
-    use gtk::{prelude::*, Image, Orientation};
+    use gtk::{Image, Orientation, prelude::*};
 
+    use adw::ShortcutsDialog;
     use adw::subclass::prelude::AdwApplicationWindowImpl;
     use adw::subclass::prelude::AdwWindowImpl;
-    use adw::ShortcutsDialog;
     use gtk::CompositeTemplate;
 
     const MOBILE_BOTTOM_BAR_ITEMS: u32 = 3;
@@ -360,11 +360,7 @@ pub mod imp {
 
         #[template_callback(function)]
         fn refresh_button_visible_child_name(loading: bool) -> &'static str {
-            if loading {
-                "spinner"
-            } else {
-                "button"
-            }
+            if loading { "spinner" } else { "button" }
         }
 
         #[template_callback(function)]
