@@ -104,7 +104,6 @@ pub mod imp {
     use crate::backend::SearchItem;
     use crate::backend::SearchStream;
     use crate::backend::Video;
-    use crate::gspawn;
     use crate::gui::search_list_item::SearchListItem;
     use crate::gui::utility::Utility;
 
@@ -264,18 +263,6 @@ pub mod imp {
                         })
                         .sync_create()
                         .build();
-
-                    gspawn!(clone!(
-                        #[weak]
-                        obj,
-                        #[weak]
-                        list_item,
-                        async move {
-                            if let Some(video) = &list_item.property::<SearchItem>("item").video() {
-                                obj.client().populate_thumbnail(video).await;
-                            }
-                        }
-                    ));
                 }
             ));
             self.list.set_factory(Some(&factory));

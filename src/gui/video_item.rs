@@ -340,6 +340,13 @@ pub mod imp {
 
             menu
         }
+
+        async fn on_long_mapped(&self) {
+            let obj = self.obj();
+            if let Some(video) = obj.video() && video.thumbnail().is_none() {
+                obj.client().populate_thumbnail(&video).await;
+            }
+        }
     }
 
     #[glib::object_subclass]
@@ -388,6 +395,18 @@ pub mod imp {
         }
     }
 
-    impl WidgetImpl for VideoItem {}
+    impl WidgetImpl for VideoItem {
+        fn map(&self) {
+            self.parent_map();
+            let obj = self.obj();
+            // Load thumbnail of video if mapped for a bit (grid views mapps everything for a very short time initially).
+            crate::gspawn!(clone!(#[weak] obj, async move {
+                glib::timeout_future(std::time::Duration::from_millis(50)).await;
+                if obj.is_mapped() {
+                    obj.imp().on_long_mapped().await;
+                }
+            }));
+        }
+    }
     impl BoxImpl for VideoItem {}
 }

@@ -30,7 +30,6 @@ pub mod imp {
     use crate::backend::FiniteVideoStore;
     use crate::backend::PlayType;
     use crate::backend::Video;
-    use crate::gspawn;
     use crate::gui::utility::Utility;
     use crate::gui::video_item::VideoItem;
 
@@ -162,18 +161,6 @@ pub mod imp {
                         })
                         .sync_create()
                         .build();
-
-                    gspawn!(clone!(
-                        #[weak]
-                        obj,
-                        #[weak]
-                        list_item,
-                        async move {
-                            obj.client()
-                                .populate_thumbnail(&list_item.property::<Video>("item"))
-                                .await;
-                        }
-                    ));
                 }
             ));
             self.list.set_factory(Some(&factory));
