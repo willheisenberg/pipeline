@@ -108,17 +108,20 @@ fn main() {
         // <https://gitlab.gnome.org/GNOME/gtk/-/issues/6411>
         // <https://github.com/GeopJr/Tuba/pull/847>
         if std::env::var("GSK_RENDERER").map_or(true, |x| x.is_empty()) {
-            std::env::set_var("GSK_RENDERER", "gl");
+            // Safety: At this point the application is still single-threaded.
+            unsafe { std::env::set_var("GSK_RENDERER", "gl"); }
         }
         // Don't use gl renderer does not properly support fractional scaling
         // <https://gitlab.gnome.org/GNOME/loupe/-/issues/346>
         if std::env::var("GDK_DEBUG").is_err() {
-            std::env::set_var("GDK_DEBUG", "gl-no-fractional");
+            // Safety: At this point the application is still single-threaded.
+            unsafe { std::env::set_var("GDK_DEBUG", "gl-no-fractional"); }
         }
     }
 
     if gtk::gio::Settings::new(BASE_ID).boolean("cairo-software-renderer") {
-        std::env::set_var("GSK_RENDERER", "cairo");
+        // Safety: At this point the application is still single-threaded.
+        unsafe { std::env::set_var("GSK_RENDERER", "cairo"); }
     }
 
     init_internationalization().expect("Failed to initialize internationalization");
