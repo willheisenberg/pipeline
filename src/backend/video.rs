@@ -127,7 +127,7 @@ mod imp {
         #[property(name = "platform", type = String, get = |d: &Self| d.video.borrow().id.platform.to_string())]
         pub(super) video: RefCell<pcore::Video>,
 
-        #[property(get, set)]
+        #[property(get, set, nullable)]
         thumbnail: RefCell<Option<Pixbuf>>,
 
         #[property(get, set)]

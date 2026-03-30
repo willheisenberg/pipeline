@@ -6,15 +6,15 @@ use gdk::gio::prelude::FileExt;
 use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
 use gdk::prelude::{SettingsExt, SettingsExtManual};
 use glib::object::ObjectExt;
-use glib::{clone, Bytes};
-use glib::{subclass::types::ObjectSubclassIsExt, Object};
+use glib::{Bytes, clone};
+use glib::{Object, subclass::types::ObjectSubclassIsExt};
 use gtk::prelude::FilterExt;
 use pcore::{ChannelId, Provider, ProviderExt, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
 use crate::backend::{FilterStore, FiniteVideoStore, SubscriptionsStore};
-use crate::store::{export, import, Cache, Store};
+use crate::store::{Cache, Store, export, import};
 use crate::{gspawn, tspawn};
 
 use super::{Channel, Filter, SearchItem, SearchStream, Video, VideoFetcherStream};
@@ -248,7 +248,9 @@ impl Client {
             log::info!("Updating the Piped instance list to: {instances_string:?}.",);
             let _ = settings.set("piped-api-urls", instances_string);
         } else {
-            log::warn!("Failed to fetch Piped the instance list. Using the previously saved instance list.");
+            log::warn!(
+                "Failed to fetch Piped the instance list. Using the previously saved instance list."
+            );
         }
     }
 
@@ -381,8 +383,10 @@ impl Client {
         }
     }
 
-    async fn populate_thumbnail(&self, video: &Video) {
-        if let Some(url) = video.thumbnail_url() {
+    pub async fn populate_thumbnail(&self, video: &Video) {
+        if let Some(url) = video.thumbnail_url()
+            && video.thumbnail().is_none()
+        {
             let cache = self.imp().cache.borrow().clone();
             if let Some(pixbuf) = cache
                 .as_ref()
@@ -390,7 +394,33 @@ impl Client {
                 .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
                 .await
             {
-                video.set_thumbnail(pixbuf);
+                video.set_thumbnail(Some(pixbuf));
+            }
+        }
+
+        // If the video was cached, it could be that the thumbnail URL is not valid anymore after loading from the store.
+        // Retry after populating video information.
+        if video.thumbnail().is_none() {
+            if let Err(e) = self.populate_video_information(&video.id()).await {
+                log::warn!(
+                    "Failed to populate video information for video '{}': {}",
+                    video.title(),
+                    e
+                );
+            } else {
+                if let Some(url) = video.thumbnail_url()
+                    && video.thumbnail().is_none()
+                {
+                    let cache = self.imp().cache.borrow().clone();
+                    if let Some(pixbuf) = cache
+                        .as_ref()
+                        .expect("Cache to be set up")
+                        .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
+                        .await
+                    {
+                        video.set_thumbnail(Some(pixbuf));
+                    }
+                }
             }
         }
     }
@@ -484,18 +514,7 @@ impl Client {
                 let _ = store.update_video_if_exists(&cached.video());
 
                 if requires_thumbnail_update {
-                    gspawn!(
-                        clone!(
-                            #[weak(rename_to = s)]
-                            self,
-                            #[weak]
-                            cached,
-                            async move {
-                                s.populate_thumbnail(&cached).await;
-                            }
-                        ),
-                        glib::Priority::LOW
-                    );
+                    cached.set_thumbnail(None::<&Pixbuf>);
                 }
             }
 
@@ -516,30 +535,6 @@ impl Client {
             let mut title_cache = self.imp().title_cache.borrow_mut();
             title_cache.retain(|k, _| cache.contains_key(k));
             title_cache.insert(id.clone(), title);
-
-            gspawn!(
-                clone!(
-                    #[weak(rename_to = s)]
-                    self,
-                    #[weak]
-                    object,
-                    async move {
-                        s.populate_thumbnail(&object).await;
-                        // If the video was cached, it could be that the thumbnail URL is not valid anymore after loading from the store.
-                        // Retry setting that information later.
-                        if object.thumbnail().is_none() {
-                            if let Err(e) = s.populate_video_information(&id).await {
-                                log::warn!(
-                                    "Failed to populate video information for video '{}': {}",
-                                    object.title(),
-                                    e
-                                );
-                            };
-                        }
-                    }
-                ),
-                glib::Priority::LOW
-            );
 
             object
         }
