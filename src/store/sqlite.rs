@@ -1,4 +1,4 @@
-use chrono::TimeDelta;
+use chrono::{DateTime, TimeDelta, Utc};
 use pcore::{Channel, ChannelId, Video, VideoId};
 use rusqlite::Connection;
 use rusqlite_migration::{M, Migrations};
@@ -186,6 +186,9 @@ impl Store {
             )
             .down("DROP TABLE watch_history; DROP INDEX idx_watch_history;")
             .comment("Watch History"),
+            M::up("ALTER TABLE watch_history ADD COLUMN watched_at TEXT;")
+                .down("ALTER TABLE watch_history DROP COLUMN watched_at;")
+                .comment("Watch History watched_at"),
         ])
     }
 
@@ -298,14 +301,14 @@ impl Store {
         Ok(videos.collect::<Result<_, _>>()?)
     }
 
-    pub fn watched(&mut self, video: &Video) -> Result<(), Error> {
+    pub fn watched(&mut self, video: &Video, watched_at: &DateTime<Utc>) -> Result<(), Error> {
         let transaction = self.connection.transaction()?;
         let channel = &video.uploader;
         transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
         transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live, requires_payment) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live, video.requires_payment))?;
         transaction.execute(
-            "INSERT OR IGNORE INTO watch_history (platform, video_id) VALUES (?1, ?2)",
-            (&video.id.platform, &video.id.id),
+            "INSERT OR IGNORE INTO watch_history (platform, video_id, watched_at) VALUES (?1, ?2, ?3)",
+            (&video.id.platform, &video.id.id, watched_at),
         )?;
         transaction.commit()?;
         Ok(())
@@ -316,37 +319,41 @@ impl Store {
         Ok(())
     }
 
-    pub fn watch_history(&self) -> Result<Vec<Video>, Error> {
-        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, requires_payment, channels.id, channels.name, avatar, banner, channels.description, subscribers FROM videos JOIN watch_history ON videos.platform = watch_history.platform AND videos.id = watch_history.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id ORDER BY uploaded DESC;")?;
+    pub fn watch_history(&self) -> Result<Vec<(Video, DateTime<Utc>)>, Error> {
+        let mut statement = self.connection.prepare("SELECT videos.platform, videos.id, playable_url, title, uploaded, duration, thumbnail, videos.description, views, likes, dislikes, is_live, requires_payment, channels.id, channels.name, avatar, banner, channels.description, subscribers, watched_at FROM videos JOIN watch_history ON videos.platform = watch_history.platform AND videos.id = watch_history.video_id JOIN channels on channels.platform = videos.platform AND channels.id = videos.uploader_id ORDER BY uploaded DESC;")?;
         let videos = statement.query_map([], |row| {
-            Ok(Video {
-                id: VideoId {
-                    id: row.get(1)?,
-                    platform: std::borrow::Cow::Owned(row.get(0)?),
-                },
-                playable_url: row.get(2)?,
-                uploader: Channel {
-                    id: ChannelId {
-                        id: row.get(13)?,
+            Ok((
+                Video {
+                    id: VideoId {
+                        id: row.get(1)?,
                         platform: std::borrow::Cow::Owned(row.get(0)?),
                     },
-                    name: row.get(14)?,
-                    avatar: row.get(15)?,
-                    banner: row.get(16)?,
-                    description: row.get(17)?,
-                    subscribers: row.get(18)?,
+                    playable_url: row.get(2)?,
+                    uploader: Channel {
+                        id: ChannelId {
+                            id: row.get(13)?,
+                            platform: std::borrow::Cow::Owned(row.get(0)?),
+                        },
+                        name: row.get(14)?,
+                        avatar: row.get(15)?,
+                        banner: row.get(16)?,
+                        description: row.get(17)?,
+                        subscribers: row.get(18)?,
+                    },
+                    title: row.get(3)?,
+                    uploaded: row.get(4)?,
+                    duration: row.get::<usize, Option<i64>>(5)?.map(TimeDelta::seconds),
+                    thumbnail: row.get(6)?,
+                    description: row.get(7)?,
+                    views: row.get(8)?,
+                    likes: row.get(9)?,
+                    dislikes: row.get(10)?,
+                    is_live: row.get(11)?,
+                    requires_payment: row.get(12)?,
                 },
-                title: row.get(3)?,
-                uploaded: row.get(4)?,
-                duration: row.get::<usize, Option<i64>>(5)?.map(TimeDelta::seconds),
-                thumbnail: row.get(6)?,
-                description: row.get(7)?,
-                views: row.get(8)?,
-                likes: row.get(9)?,
-                dislikes: row.get(10)?,
-                is_live: row.get(11)?,
-                requires_payment: row.get(12)?,
-            })
+                row.get::<usize, Option<DateTime<Utc>>>(19)?
+                    .unwrap_or_default(), // Before migrations, it was allowed to have no timestamp for watched videos; assign a default timestamp to such videos.
+            ))
         })?;
 
         Ok(videos.collect::<Result<_, _>>()?)

@@ -216,6 +216,7 @@ pub mod imp {
         NavigationPage, NavigationView, OverlaySplitView, Toast, ToastOverlay, ViewStack,
         ViewStackPage, ViewSwitcherBar, WindowTitle,
     };
+    use chrono::Utc;
     use futures::StreamExt;
     use gdk::gio::{MenuModel, SettingsBindFlags, SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
@@ -749,7 +750,7 @@ pub mod imp {
 
             if let Some(video_page) = self.visible_video_page() {
                 if let Some(video) = video_page.video() {
-                    self.obj().client().watched(video);
+                    self.obj().client().watched(video, Utc::now());
                 }
 
                 if !video_page.finished() {
@@ -827,7 +828,7 @@ pub mod imp {
 
             if let Some(video_page) = page.child().and_dynamic_cast_ref::<VideoPage>() {
                 if let Some(video) = video_page.video() {
-                    self.obj().client().watched(video);
+                    self.obj().client().watched(video, Utc::now());
                 }
 
                 if video_page.fullscreened() {

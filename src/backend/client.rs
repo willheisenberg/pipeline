@@ -1,5 +1,6 @@
 use std::path::PathBuf;
 
+use chrono::{DateTime, Utc};
 use gdk::gdk_pixbuf::Pixbuf;
 use gdk::gio::prelude::{FileExt, ListModelExtManual};
 use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
@@ -203,8 +204,8 @@ impl Client {
         // All the data is already loaded from sqlite.
         // Therefore, the `_internal` functions can be used without interacting with the sqlite store.
         // This also speeds up startup a lot.
-        for vid in watched {
-            self.watched_internal(self.construct_video(vid), false);
+        for (vid, timestamp) in watched {
+            self.watched_internal(self.construct_video(vid), timestamp, false);
         }
         for vid in watch_later {
             self.toggle_watch_later_internal(self.construct_video(vid), false);
@@ -670,25 +671,24 @@ impl Client {
         self.subscriptions_store().channels()
     }
 
-    pub fn watched(&self, video: Video) {
+    pub fn watched(&self, video: Video, timestamp: DateTime<Utc>) {
         if self.imp().settings.boolean("watch-history-enabled") {
-            self.watched_internal(video, true);
+            self.watched_internal(video, timestamp, true);
         }
     }
 
-    fn watched_internal(&self, video: Video, interact_with_store: bool) {
+    fn watched_internal(&self, video: Video, timestamp: DateTime<Utc>, interact_with_store: bool) {
         // TODO: Make some "add".
         self.watched_store().toggle(video.clone());
-        // TODO: When the video was watched
 
-        video.set_watched(true);
+        video.set_watched_at(Some(timestamp));
         self.filter_store().changed(gtk::FilterChange::MoreStrict);
 
         if interact_with_store {
             let mut binding = self.imp().store.borrow_mut();
             let store = binding.as_mut().expect("Store to be set up");
             // TODO: Error handling?
-            let _ = store.watched(&video.video());
+            let _ = store.watched(&video.video(), &timestamp);
         }
     }
 
@@ -703,7 +703,7 @@ impl Client {
 
         // Set watched to false for all videos in the in-memory cache.
         for video in self.imp().watched_store.borrow().iter::<Video>().flatten() {
-            video.set_watched(false);
+            video.set_watched_at(None);
         }
 
         // Clear the in-memory watched cache.

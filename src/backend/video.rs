@@ -84,6 +84,15 @@ impl Video {
         self.imp().video.borrow().uploaded
     }
 
+    pub fn watched_at(&self) -> Option<DateTime<Utc>> {
+        *self.imp().watched_at.borrow()
+    }
+
+    pub fn set_watched_at(&self, value: Option<DateTime<Utc>>) {
+        *self.imp().watched_at.borrow_mut() = value;
+        self.notify_watched();
+    }
+
     pub fn duration(&self) -> Option<TimeDelta> {
         self.imp().video.borrow().duration
     }
@@ -94,12 +103,13 @@ impl Video {
 }
 
 mod imp {
-    use chrono::{TimeZone, Utc};
+    use chrono::{DateTime, TimeZone, Utc};
     use gdk::gdk_pixbuf::Pixbuf;
     use glib::Properties;
     use glib::subclass::types::ObjectSubclassExt;
     use gtk::glib;
     use std::cell::{Cell, RefCell};
+    use std::marker::PhantomData;
     use url::Url;
 
     use gdk::prelude::ObjectExt;
@@ -133,8 +143,6 @@ mod imp {
         #[property(get, set)]
         watch_later: Cell<bool>,
         #[property(get, set)]
-        watched: Cell<bool>,
-        #[property(get, set)]
         download_progress: Cell<f64>,
         #[property(get, set)]
         downloading: Cell<bool>,
@@ -144,6 +152,10 @@ mod imp {
 
         #[property(get, set, construct_only)]
         uploader: RefCell<Channel>,
+
+        pub(super) watched_at: RefCell<Option<DateTime<Utc>>>,
+        #[property(get = |d: &Self| d.watched_at.borrow().is_some())]
+        watched: PhantomData<bool>,
     }
 
     impl Video {
@@ -202,6 +214,7 @@ mod imp {
                     description: Default::default(),
                     subscribers: Default::default(),
                 })),
+                watched_at: Default::default(),
             }
         }
     }
