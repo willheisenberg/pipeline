@@ -337,6 +337,9 @@ pub mod imp {
                                 );
                             }
 
+                            // The video thumbnail could have changed after updating the information; reload the thumbnail.
+                            client.populate_thumbnail(&video).await;
+
                             let result = client
                                 .populate_channel_information(&video.uploader().id())
                                 .await;
