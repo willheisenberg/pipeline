@@ -678,8 +678,7 @@ impl Client {
     }
 
     fn watched_internal(&self, video: Video, timestamp: DateTime<Utc>, interact_with_store: bool) {
-        // TODO: Make some "add".
-        self.watched_store().toggle(video.clone());
+        self.watched_store().add(video.clone());
 
         video.set_watched_at(Some(timestamp));
         self.filter_store().changed(gtk::FilterChange::MoreStrict);
