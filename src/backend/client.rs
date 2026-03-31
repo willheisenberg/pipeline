@@ -1,8 +1,7 @@
-use std::collections::HashSet;
 use std::path::PathBuf;
 
 use gdk::gdk_pixbuf::Pixbuf;
-use gdk::gio::prelude::FileExt;
+use gdk::gio::prelude::{FileExt, ListModelExtManual};
 use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
 use gdk::prelude::{SettingsExt, SettingsExtManual};
 use glib::object::ObjectExt;
@@ -183,8 +182,8 @@ impl Client {
         self.set_subscriptions_store(SubscriptionsStore::default());
         self.set_watch_later_store(FiniteVideoStore::default());
         self.set_downloaded_store(FiniteVideoStore::default());
+        self.set_watched_store(FiniteVideoStore::default());
         self.set_filter_store(FilterStore::default());
-        self.imp().watched_store.replace(HashSet::new());
         self.load_data()?;
         Ok(())
     }
@@ -204,8 +203,8 @@ impl Client {
         // All the data is already loaded from sqlite.
         // Therefore, the `_internal` functions can be used without interacting with the sqlite store.
         // This also speeds up startup a lot.
-        for wat in watched {
-            self.watched_internal(wat, false);
+        for vid in watched {
+            self.watched_internal(self.construct_video(vid), false);
         }
         for vid in watch_later {
             self.toggle_watch_later_internal(self.construct_video(vid), false);
@@ -219,8 +218,6 @@ impl Client {
         for fil in filters {
             self.toggle_filter_internal(fil, false);
         }
-
-        self.imp().watched_store.borrow();
 
         Ok(())
     }
@@ -524,9 +521,6 @@ impl Client {
             let uploader = video.uploader.clone();
             let title = video.title.clone();
             let object = Video::new(video, &self.construct_channel(uploader));
-            if self.imp().watched_store.borrow().contains(&id) {
-                object.set_watched(true);
-            }
             cache.insert(id.clone(), object.downgrade());
 
             // Prune title_cache entries whose video_cache weak reference can no longer
@@ -678,20 +672,23 @@ impl Client {
 
     pub fn watched(&self, video: Video) {
         if self.imp().settings.boolean("watch-history-enabled") {
-            video.set_watched(true);
-            self.watched_internal(video.id(), true);
-            self.filter_store().changed(gtk::FilterChange::MoreStrict);
+            self.watched_internal(video, true);
         }
     }
 
-    fn watched_internal(&self, video: VideoId, interact_with_store: bool) {
-        self.imp().watched_store.borrow_mut().insert(video.clone());
+    fn watched_internal(&self, video: Video, interact_with_store: bool) {
+        // TODO: Make some "add".
+        self.watched_store().toggle(video.clone());
+        // TODO: When the video was watched
+
+        video.set_watched(true);
+        self.filter_store().changed(gtk::FilterChange::MoreStrict);
 
         if interact_with_store {
             let mut binding = self.imp().store.borrow_mut();
             let store = binding.as_mut().expect("Store to be set up");
             // TODO: Error handling?
-            let _ = store.watched(&video);
+            let _ = store.watched(&video.video());
         }
     }
 
@@ -702,16 +699,15 @@ impl Client {
         // TODO: Error handling?
         let _ = store.delete_watch_history();
 
+        let watched_store = self.watched_store();
+
         // Set watched to false for all videos in the in-memory cache.
-        let video_cache = self.imp().video_cache.borrow();
-        for video_id in self.imp().watched_store.borrow().iter() {
-            if let Some(cached) = video_cache.get(video_id).and_then(|r| r.upgrade()) {
-                cached.set_watched(false);
-            }
+        for video in self.imp().watched_store.borrow().iter::<Video>().flatten() {
+            video.set_watched(false);
         }
 
         // Clear the in-memory watched cache.
-        self.imp().watched_store.replace(HashSet::new());
+        watched_store.clear();
 
         // Notify the filter that it changed.
         self.filter_store().changed(gtk::FilterChange::LessStrict);
@@ -816,7 +812,6 @@ mod imp {
     use gdk::subclass::prelude::{DerivedObjectProperties, ObjectImpl, ObjectSubclass};
     use glib::{Properties, WeakRef};
     use gtk::glib;
-    use std::collections::HashSet;
     use std::{cell::RefCell, collections::HashMap, sync::Arc};
     use tokio::sync::Mutex;
 
@@ -843,8 +838,9 @@ mod imp {
         #[property(get, set)]
         pub(super) downloaded_store: RefCell<FiniteVideoStore>,
         #[property(get, set)]
+        pub(super) watched_store: RefCell<FiniteVideoStore>,
+        #[property(get, set)]
         pub(super) filter_store: RefCell<FilterStore>,
-        pub(super) watched_store: RefCell<HashSet<pcore::VideoId>>,
 
         pub(super) setup_finished_watch_channel: tokio::sync::watch::Sender<bool>,
 

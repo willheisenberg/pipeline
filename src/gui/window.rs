@@ -301,6 +301,9 @@ pub mod imp {
         #[property(get, set)]
         main_show_sidebar_visible: Cell<bool>,
 
+        #[property(get, set)]
+        watch_history_enabled: Cell<bool>,
+
         pub settings: gtk::gio::Settings,
     }
 
@@ -333,6 +336,7 @@ pub mod imp {
 
                 breakpoint_collapsed: Default::default(),
                 main_show_sidebar_visible: Default::default(),
+                watch_history_enabled: Default::default(),
 
                 video_page_for_bottom_bar: Default::default(),
 
@@ -1600,6 +1604,10 @@ pub mod imp {
                     }
                 ),
             );
+
+            self.settings
+                .bind("watch-history-enabled", &*obj, "watch-history-enabled")
+                .build();
 
             if !self.settings.boolean("setup-window-shown") {
                 self.show_privacy_toast();

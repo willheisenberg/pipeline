@@ -163,7 +163,6 @@ pub mod imp {
         }
     }
 
-    impl WidgetImpl for ChannelItem {
-    }
+    impl WidgetImpl for ChannelItem {}
     impl BoxImpl for ChannelItem {}
 }

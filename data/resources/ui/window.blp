@@ -320,7 +320,7 @@ Adw.ViewStack main_stack {
   }
 
   Adw.ViewStackPage {
-    name: "downloaded";
+    name: "downloades";
     title: _("Downloads");
     icon-name: "folder-download-symbolic";
 
@@ -342,6 +342,41 @@ Adw.ViewStack main_stack {
         title: _("No Videos");
         description: _("Download videos to display them here");
         icon-name: "folder-download-symbolic";
+      }
+    };
+  }
+
+  Adw.ViewStackPage {
+    name: "history";
+    title: _("History");
+    icon-name: "emoji-recent-symbolic";
+
+    child: Box {
+      $TFFiniteVideoList history_list {
+        visible: bind $not(template.client as <$TFClient>.watched-store as <$TFFiniteVideoStore>.is-empty) as <bool>;
+        client: bind template.client;
+        model: bind template.client as <$TFClient>.watched-store;
+        compact: bind template.breakpoint_collapsed;
+        play-video => $play_video() swapped;
+        copy-video-url => $copy_video_url() swapped;
+        download => $download() swapped;
+        remove-downloaded => $remove_downloaded() swapped;
+      }
+
+      Adw.StatusPage {
+        visible: bind $and(template.client as <$TFClient>.watched-store as <$TFFiniteVideoStore>.is-empty, template.watch-history-enabled) as <bool>;
+        hexpand: true;
+        title: _("No History");
+        description: _("Watched videos will be displayed here");
+        icon-name: "emoji-recent-symbolic";
+      }
+
+      Adw.StatusPage {
+        visible: bind $not(template.watch-history-enabled) as <bool>;
+        hexpand: true;
+        title: _("No History");
+        description: _("You turned off your watch history in the preferences");
+        icon-name: "emoji-recent-symbolic";
       }
     };
   }

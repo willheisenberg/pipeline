@@ -24,7 +24,6 @@ impl FiniteVideoStore {
     /// Returns `true` if the video was added to the list, and `false` if it was removed.
     pub fn toggle(&self, video: Video) -> bool {
         let mut videos = self.imp().videos.borrow_mut();
-
         let index = videos.binary_search_by(|v| {
             v.uploaded()
                 .cmp(&video.uploaded())
@@ -32,6 +31,7 @@ impl FiniteVideoStore {
                 .then_with(|| v.platform().cmp(&video.platform()))
                 .reverse()
         });
+
         match index {
             Ok(index) => {
                 // Remove any installed signal handler.
@@ -93,6 +93,14 @@ impl FiniteVideoStore {
             }
             self.notify_is_empty();
         }
+    }
+
+    pub fn clear(&self) {
+        let mut videos = self.imp().videos.borrow_mut();
+        let removed = videos.len();
+        videos.clear();
+        drop(videos);
+        self.items_changed(0, removed as u32, 0);
     }
 
     fn items_changed(&self, position: u32, removed: u32, added: u32) {
