@@ -18,7 +18,37 @@ impl Default for FiniteVideoStore {
     }
 }
 
+#[derive(Debug, Default, Clone, Copy)]
+pub enum VideoSort {
+    #[default]
+    UploadedAscending,
+    UploadedDescending,
+    WatchedAscending,
+    WatchedDescending,
+}
+
+impl VideoSort {
+    fn compare(&self, a: &Video, b: &Video) -> std::cmp::Ordering {
+        let primary_comparison = match self {
+            VideoSort::UploadedAscending => a.uploaded().cmp(&b.uploaded()),
+            VideoSort::UploadedDescending => a.uploaded().cmp(&b.uploaded()).reverse(),
+            VideoSort::WatchedAscending => a.watched_at().cmp(&b.watched_at()),
+            VideoSort::WatchedDescending => a.watched_at().cmp(&b.watched_at()).reverse(),
+        };
+
+        primary_comparison
+            .then_with(|| a.id().id.cmp(&b.id().id))
+            .then_with(|| a.platform().cmp(&b.platform()))
+    }
+}
+
 impl FiniteVideoStore {
+    pub fn with_sort(sort: VideoSort) -> Self {
+        let s = Self::default();
+        s.set_sort(sort);
+        s
+    }
+
     /// Adds a video to the list it it is not yet contained in it.
     pub fn add(&self, video: Video) {
         if !self.toggle(video.clone()) {
@@ -31,13 +61,8 @@ impl FiniteVideoStore {
     /// Returns `true` if the video was added to the list, and `false` if it was removed.
     pub fn toggle(&self, video: Video) -> bool {
         let mut videos = self.imp().videos.borrow_mut();
-        let index = videos.binary_search_by(|v| {
-            v.uploaded()
-                .cmp(&video.uploaded())
-                .then_with(|| v.id().id.cmp(&video.id().id))
-                .then_with(|| v.platform().cmp(&video.platform()))
-                .reverse()
-        });
+        let sort = self.imp().sort.get();
+        let index = videos.binary_search_by(|v| sort.compare(&video, v));
 
         match index {
             Ok(index) => {
@@ -102,6 +127,19 @@ impl FiniteVideoStore {
         }
     }
 
+    pub fn set_sort(&self, sort: VideoSort) {
+        self.imp().sort.set(sort);
+
+        // Re-sort the videos using the same comparator as binary search
+        let mut videos = self.imp().videos.borrow_mut();
+        videos.sort_by(|a, b| sort.compare(a, b));
+        drop(videos);
+
+        // Notify that all items changed
+        let n = self.imp().videos.borrow().len() as u32;
+        self.items_changed(0, n, n);
+    }
+
     pub fn clear(&self) {
         let mut videos = self.imp().videos.borrow_mut();
         let removed = videos.len();
@@ -126,7 +164,7 @@ mod imp {
     use gtk::prelude::SelectionModelExt;
     use gtk::subclass::selection_model::SelectionModelImpl;
     use pcore::VideoId;
-    use std::cell::RefCell;
+    use std::cell::{Cell, RefCell};
     use std::collections::HashMap;
 
     use gdk::subclass::prelude::{DerivedObjectProperties, ListModelImpl};
@@ -148,6 +186,8 @@ mod imp {
 
         #[property(get, set = Self::set_selected, nullable)]
         selected: RefCell<Option<Video>>,
+
+        pub(super) sort: Cell<super::VideoSort>,
     }
 
     impl FiniteVideoStore {

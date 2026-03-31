@@ -183,7 +183,9 @@ impl Client {
         self.set_subscriptions_store(SubscriptionsStore::default());
         self.set_watch_later_store(FiniteVideoStore::default());
         self.set_downloaded_store(FiniteVideoStore::default());
-        self.set_watched_store(FiniteVideoStore::default());
+        self.set_watched_store(FiniteVideoStore::with_sort(
+            crate::backend::finite_video_store::VideoSort::WatchedDescending,
+        ));
         self.set_filter_store(FilterStore::default());
         self.load_data()?;
         Ok(())
@@ -860,7 +862,9 @@ mod imp {
                 watch_later_store: Default::default(),
                 downloaded_store: Default::default(),
                 filter_store: Default::default(),
-                watched_store: Default::default(),
+                watched_store: RefCell::new(FiniteVideoStore::with_sort(
+                    crate::backend::finite_video_store::VideoSort::WatchedDescending,
+                )),
                 setup_finished_watch_channel: tokio::sync::watch::channel(false).0,
                 settings: Settings::new(crate::config::BASE_ID),
             }
