@@ -10,7 +10,7 @@ template $TFVideoList: Adw.BreakpointBin {
     condition ("max-width: 1861sp")
 
     setters {
-      clamp.maximum-size: 1556;
+      template.clamped-to: 1556;
     }
   }
 
@@ -18,7 +18,7 @@ template $TFVideoList: Adw.BreakpointBin {
     condition ("max-width: 1555sp")
 
     setters {
-      clamp.maximum-size: 1248;
+      template.clamped-to: 1248;
     }
   }
 
@@ -26,7 +26,7 @@ template $TFVideoList: Adw.BreakpointBin {
     condition ("max-width: 1247sp")
 
     setters {
-      clamp.maximum-size: 942;
+      template.clamped-to: 942;
     }
   }
 
@@ -34,7 +34,7 @@ template $TFVideoList: Adw.BreakpointBin {
     condition ("max-width: 941sp")
 
     setters {
-      clamp.maximum-size: 636;
+      template.clamped-to: 636;
     }
   }
 
@@ -45,7 +45,7 @@ template $TFVideoList: Adw.BreakpointBin {
     edge-reached => $edge_reached() swapped;
 
     Adw.ClampScrollable clamp {
-      maximum-size: 1862;
+      maximum-size: bind template.clamped-to;
       tightening-threshold: 1862;
 
       GridView feed_list {
