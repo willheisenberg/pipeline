@@ -57,12 +57,14 @@ pub mod imp {
     use adw::ButtonRow;
     use adw::ComboRow;
     use adw::EntryRow;
+    use adw::PreferencesGroup;
     use adw::SwitchRow;
     use adw::prelude::ActionRowExt;
     use adw::prelude::AlertDialogExt;
     use adw::prelude::AlertDialogExtManual;
     use adw::prelude::ComboRowExt;
     use adw::prelude::EntryRowExt;
+    use adw::prelude::PreferencesGroupExt;
     use adw::prelude::PreferencesRowExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
@@ -114,6 +116,9 @@ pub mod imp {
     #[properties(wrapper_type = super::PreferencesDialog)]
     #[template(resource = "/ui/preferences_dialog.ui")]
     pub struct PreferencesDialog {
+        #[template_child]
+        group_external: TemplateChild<PreferencesGroup>,
+
         #[template_child]
         switch_external_default: TemplateChild<SwitchRow>,
         #[template_child]
@@ -728,13 +733,7 @@ pub mod imp {
         fn apply_external_player(&self) {
             let text = self.entry_external_player.text();
 
-            if !text.is_empty() {
-                self.entry_external_player.remove_css_class("error");
-
-                let _ = self.settings.set_string("player", &text);
-            } else {
-                self.entry_external_player.add_css_class("error");
-            }
+            let _ = self.settings.set_string("player", &text);
         }
 
         #[template_callback]
@@ -808,6 +807,10 @@ pub mod imp {
                 .entry_custom_download_format
                 .set_visible(current_format_index == custom_format_index);
         }
+
+        fn init_flatpak(&self) {
+            self.group_external.set_description(Some(&gettextrs::gettext("To use external players with Pipeline, you will need to grant Pipeline additional permissions. See <a href=\"https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/External-Player-for-Flatpak\">this page</a> for details.")));
+        }
     }
 
     #[glib::object_subclass]
@@ -818,6 +821,7 @@ pub mod imp {
 
         fn new() -> Self {
             Self {
+                group_external: Default::default(),
                 switch_external_default: Default::default(),
                 switch_show_splash: Default::default(),
                 switch_seasonal_style: Default::default(),
@@ -868,6 +872,9 @@ pub mod imp {
             self.init_piped_preferences_urls();
             self.init_youtube_cookies();
             self.init_download();
+            if crate::config::FLATPAK {
+                self.init_flatpak();
+            }
         }
     }
     impl WidgetImpl for PreferencesDialog {}
