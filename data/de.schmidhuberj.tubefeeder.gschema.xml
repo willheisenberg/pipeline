@@ -14,7 +14,7 @@
       <summary>Window maximized state</summary>
     </key>
     <key name="player" type="s">
-      <default>"mpv"</default>
+      <default>""</default>
       <summary>The player to use</summary>
     </key>
     <key name="downloader" type="s">

@@ -103,6 +103,18 @@ impl VideoPage {
             let imp = self.imp();
 
             let player = imp.settings.string("player");
+
+            if player.is_empty() {
+                self.window().show_toast(
+                    Toast::builder()
+                        .title(gettextrs::gettext(
+                            "Configure your external player in the preferences first",
+                        ))
+                        .build(),
+                );
+                return;
+            }
+
             let player_is_clapper = player
                 .split_whitespace()
                 .any(|w| w == "clapper" || w == "com.github.rafostar.Clapper");
