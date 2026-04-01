@@ -16,9 +16,9 @@ impl Filter {
 }
 
 mod imp {
+    use glib::Properties;
     use glib::object::Cast;
     use glib::subclass::types::ObjectSubclassExt;
-    use glib::Properties;
     use gtk::glib;
     use gtk::subclass::filter::{FilterImpl, FilterImplExt};
     use std::cell::RefCell;

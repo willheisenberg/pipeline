@@ -24,24 +24,24 @@ pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
 
-    use adw::prelude::AdwDialogExt;
     use adw::MultiLayoutView;
+    use adw::prelude::AdwDialogExt;
+    use gdk::Rectangle;
     use gdk::gio;
     use gdk::gio::Settings;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
-    use gdk::Rectangle;
+    use glib::Properties;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::Button;
     use gtk::CompositeTemplate;
     use gtk::Label;
     use gtk::PopoverMenu;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
     use std::sync::LazyLock;
 
     use crate::backend::Client;
@@ -340,6 +340,15 @@ pub mod imp {
 
             menu
         }
+
+        async fn on_long_mapped(&self) {
+            let obj = self.obj();
+            if let Some(video) = obj.video()
+                && video.thumbnail().is_none()
+            {
+                obj.client().populate_thumbnail(&video).await;
+            }
+        }
     }
 
     #[glib::object_subclass]
@@ -388,6 +397,22 @@ pub mod imp {
         }
     }
 
-    impl WidgetImpl for VideoItem {}
+    impl WidgetImpl for VideoItem {
+        fn map(&self) {
+            self.parent_map();
+            let obj = self.obj();
+            // Load thumbnail of video if mapped for a bit (grid views mapps everything for a very short time initially).
+            crate::gspawn!(clone!(
+                #[weak]
+                obj,
+                async move {
+                    glib::timeout_future(std::time::Duration::from_millis(50)).await;
+                    if obj.is_mapped() {
+                        obj.imp().on_long_mapped().await;
+                    }
+                }
+            ));
+        }
+    }
     impl BoxImpl for VideoItem {}
 }

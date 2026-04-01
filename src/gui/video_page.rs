@@ -4,7 +4,7 @@ use adw::Toast;
 use clapper::MediaItem;
 use clapper_gtk::prelude::AvExt;
 use gdk::prelude::SettingsExt;
-use glib::{clone, object::Cast, subclass::types::ObjectSubclassIsExt, Object};
+use glib::{Object, clone, object::Cast, subclass::types::ObjectSubclassIsExt};
 use gtk::prelude::WidgetExt;
 use url::Url;
 
@@ -66,34 +66,32 @@ impl VideoPage {
 
     fn seek_by(&self, dt: f64) {
         let player = self.imp().clapper.player();
-        if let Some(player) = player {
-            if let Some(duration) = player
+        if let Some(player) = player
+            && let Some(duration) = player
                 .queue()
                 .and_then(|q| q.current_item())
                 .map(|i| i.duration())
-            {
-                let mut pending_position = player.position() + dt;
-                if pending_position < 0.0 {
-                    pending_position = 0.0;
-                } else if pending_position > duration {
-                    pending_position = duration;
-                }
-                player.seek(pending_position);
+        {
+            let mut pending_position = player.position() + dt;
+            if pending_position < 0.0 {
+                pending_position = 0.0;
+            } else if pending_position > duration {
+                pending_position = duration;
             }
+            player.seek(pending_position);
         }
     }
 
     fn seek_to_percent(&self, percent: f64) {
         let player = self.imp().clapper.player();
-        if let Some(player) = player {
-            if let Some(duration) = player
+        if let Some(player) = player
+            && let Some(duration) = player
                 .queue()
                 .and_then(|q| q.current_item())
                 .map(|i| i.duration())
-            {
-                let pending_position = percent * duration;
-                player.seek(pending_position);
-            }
+        {
+            let pending_position = percent * duration;
+            player.seek(pending_position);
         }
     }
 
@@ -231,19 +229,19 @@ pub mod imp {
     use clapper_gtk::prelude::AvExt;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
+    use glib::Propagation;
+    use glib::Properties;
     use glib::clone;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Propagation;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::CallbackAction;
     use gtk::CompositeTemplate;
     use gtk::Shortcut;
     use gtk::ShortcutController;
     use gtk::ShortcutTrigger;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
 
     use crate::backend::Channel;
     use crate::backend::Client;
@@ -338,6 +336,9 @@ pub mod imp {
                                     Box::new(e),
                                 );
                             }
+
+                            // The video thumbnail could have changed after updating the information; reload the thumbnail.
+                            client.populate_thumbnail(&video).await;
 
                             let result = client
                                 .populate_channel_information(&video.uploader().id())

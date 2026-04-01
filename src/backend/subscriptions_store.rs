@@ -4,7 +4,7 @@ use gdk::gio;
 use gdk::prelude::{Cast, ListModelExt};
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use glib::object::ObjectExt;
-use glib::{clone, Object};
+use glib::{Object, clone};
 
 use super::Channel;
 
@@ -95,9 +95,9 @@ impl SubscriptionsStore {
 mod imp {
     use gdk::gio;
     use gdk::prelude::Cast;
+    use glib::SignalHandlerId;
     use glib::subclass::types::ObjectSubclassExt;
     use glib::types::StaticType;
-    use glib::SignalHandlerId;
     use gtk::glib;
     use gtk::prelude::SelectionModelExt;
     use gtk::subclass::selection_model::SelectionModelImpl;
@@ -188,10 +188,11 @@ mod imp {
                 .position(|v| v.id() == selection.id())
                 .and_then(|v| v.try_into().ok());
 
-            if let Some(index) = index {
-                if position <= index && index < position + n_items {
-                    result.add(position);
-                }
+            if let Some(index) = index
+                && position <= index
+                && index < position + n_items
+            {
+                result.add(position);
             }
             result
         }

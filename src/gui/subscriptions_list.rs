@@ -7,20 +7,20 @@ gtk::glib::wrapper! {
 
 pub mod imp {
     use adw::subclass::bin::BinImpl;
+    use glib::Properties;
     use glib::clone;
     use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::*;
-    use gtk::subclass::prelude::*;
     use gtk::ListBox;
     use gtk::ListView;
     use gtk::SelectionModel;
     use gtk::SignalListItemFactory;
     use gtk::Stack;
     use gtk::Widget;
+    use gtk::glib;
+    use gtk::prelude::*;
+    use gtk::subclass::prelude::*;
     use std::cell::Cell;
     use std::cell::RefCell;
     use std::sync::LazyLock;

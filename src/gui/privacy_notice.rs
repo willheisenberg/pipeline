@@ -22,12 +22,12 @@ impl PrivacyNotice {
 pub mod imp {
     use adw::prelude::AdwDialogExt;
     use adw::subclass::dialog::AdwDialogImpl;
+    use glib::subclass::InitializingObject;
     use glib::subclass::object::ObjectImpl;
     use glib::subclass::types::ObjectSubclass;
-    use glib::subclass::InitializingObject;
+    use gtk::CompositeTemplate;
     use gtk::subclass::prelude::*;
     use gtk::subclass::widget::WidgetImpl;
-    use gtk::CompositeTemplate;
 
     #[derive(CompositeTemplate, Default)]
     #[template(resource = "/ui/privacy_notice.ui")]

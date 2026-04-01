@@ -1,20 +1,20 @@
-use std::collections::HashSet;
 use std::path::PathBuf;
 
+use chrono::{DateTime, Utc};
 use gdk::gdk_pixbuf::Pixbuf;
-use gdk::gio::prelude::FileExt;
+use gdk::gio::prelude::{FileExt, ListModelExtManual};
 use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
 use gdk::prelude::{SettingsExt, SettingsExtManual};
 use glib::object::ObjectExt;
-use glib::{clone, Bytes};
-use glib::{subclass::types::ObjectSubclassIsExt, Object};
+use glib::{Bytes, clone};
+use glib::{Object, subclass::types::ObjectSubclassIsExt};
 use gtk::prelude::FilterExt;
 use pcore::{ChannelId, Provider, ProviderExt, VideoId};
 use tokio::sync::MutexGuard;
 use url::Url;
 
 use crate::backend::{FilterStore, FiniteVideoStore, SubscriptionsStore};
-use crate::store::{export, import, Cache, Store};
+use crate::store::{Cache, Store, export, import};
 use crate::{gspawn, tspawn};
 
 use super::{Channel, Filter, SearchItem, SearchStream, Video, VideoFetcherStream};
@@ -183,8 +183,10 @@ impl Client {
         self.set_subscriptions_store(SubscriptionsStore::default());
         self.set_watch_later_store(FiniteVideoStore::default());
         self.set_downloaded_store(FiniteVideoStore::default());
+        self.set_watched_store(FiniteVideoStore::with_sort(
+            crate::backend::finite_video_store::VideoSort::WatchedDescending,
+        ));
         self.set_filter_store(FilterStore::default());
-        self.imp().watched_store.replace(HashSet::new());
         self.load_data()?;
         Ok(())
     }
@@ -204,8 +206,8 @@ impl Client {
         // All the data is already loaded from sqlite.
         // Therefore, the `_internal` functions can be used without interacting with the sqlite store.
         // This also speeds up startup a lot.
-        for wat in watched {
-            self.watched_internal(wat, false);
+        for (vid, timestamp) in watched {
+            self.watched_internal(self.construct_video(vid), timestamp, false);
         }
         for vid in watch_later {
             self.toggle_watch_later_internal(self.construct_video(vid), false);
@@ -219,8 +221,6 @@ impl Client {
         for fil in filters {
             self.toggle_filter_internal(fil, false);
         }
-
-        self.imp().watched_store.borrow();
 
         Ok(())
     }
@@ -248,7 +248,9 @@ impl Client {
             log::info!("Updating the Piped instance list to: {instances_string:?}.",);
             let _ = settings.set("piped-api-urls", instances_string);
         } else {
-            log::warn!("Failed to fetch Piped the instance list. Using the previously saved instance list.");
+            log::warn!(
+                "Failed to fetch Piped the instance list. Using the previously saved instance list."
+            );
         }
     }
 
@@ -381,8 +383,10 @@ impl Client {
         }
     }
 
-    async fn populate_thumbnail(&self, video: &Video) {
-        if let Some(url) = video.thumbnail_url() {
+    pub async fn populate_thumbnail(&self, video: &Video) {
+        if let Some(url) = video.thumbnail_url()
+            && video.thumbnail().is_none()
+        {
             let cache = self.imp().cache.borrow().clone();
             if let Some(pixbuf) = cache
                 .as_ref()
@@ -390,7 +394,33 @@ impl Client {
                 .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
                 .await
             {
-                video.set_thumbnail(pixbuf);
+                video.set_thumbnail(Some(pixbuf));
+            }
+        }
+
+        // If the video was cached, it could be that the thumbnail URL is not valid anymore after loading from the store.
+        // Retry after populating video information.
+        if video.thumbnail().is_none() {
+            if let Err(e) = self.populate_video_information(&video.id()).await {
+                log::warn!(
+                    "Failed to populate video information for video '{}': {}",
+                    video.title(),
+                    e
+                );
+            } else {
+                if let Some(url) = video.thumbnail_url()
+                    && video.thumbnail().is_none()
+                {
+                    let cache = self.imp().cache.borrow().clone();
+                    if let Some(pixbuf) = cache
+                        .as_ref()
+                        .expect("Cache to be set up")
+                        .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
+                        .await
+                    {
+                        video.set_thumbnail(Some(pixbuf));
+                    }
+                }
             }
         }
     }
@@ -440,14 +470,14 @@ impl Client {
                         s.populate_avatar(&object).await;
                         // If the channel was cached, it could be that the avatar URL is not valid anymore after loading from the store.
                         // Retry setting that information later.
-                        if object.avatar().is_none() {
-                            if let Err(e) = s.populate_channel_information(&id).await {
-                                log::warn!(
-                                    "Failed to populate channel information for channel '{}': {}",
-                                    object.name(),
-                                    e
-                                );
-                            };
+                        if object.avatar().is_none()
+                            && let Err(e) = s.populate_channel_information(&id).await
+                        {
+                            log::warn!(
+                                "Failed to populate channel information for channel '{}': {}",
+                                object.name(),
+                                e
+                            );
                         }
                     }
                 ),
@@ -484,18 +514,7 @@ impl Client {
                 let _ = store.update_video_if_exists(&cached.video());
 
                 if requires_thumbnail_update {
-                    gspawn!(
-                        clone!(
-                            #[weak(rename_to = s)]
-                            self,
-                            #[weak]
-                            cached,
-                            async move {
-                                s.populate_thumbnail(&cached).await;
-                            }
-                        ),
-                        glib::Priority::LOW
-                    );
+                    cached.set_thumbnail(None::<&Pixbuf>);
                 }
             }
 
@@ -505,9 +524,6 @@ impl Client {
             let uploader = video.uploader.clone();
             let title = video.title.clone();
             let object = Video::new(video, &self.construct_channel(uploader));
-            if self.imp().watched_store.borrow().contains(&id) {
-                object.set_watched(true);
-            }
             cache.insert(id.clone(), object.downgrade());
 
             // Prune title_cache entries whose video_cache weak reference can no longer
@@ -516,30 +532,6 @@ impl Client {
             let mut title_cache = self.imp().title_cache.borrow_mut();
             title_cache.retain(|k, _| cache.contains_key(k));
             title_cache.insert(id.clone(), title);
-
-            gspawn!(
-                clone!(
-                    #[weak(rename_to = s)]
-                    self,
-                    #[weak]
-                    object,
-                    async move {
-                        s.populate_thumbnail(&object).await;
-                        // If the video was cached, it could be that the thumbnail URL is not valid anymore after loading from the store.
-                        // Retry setting that information later.
-                        if object.thumbnail().is_none() {
-                            if let Err(e) = s.populate_video_information(&id).await {
-                                log::warn!(
-                                    "Failed to populate video information for video '{}': {}",
-                                    object.title(),
-                                    e
-                                );
-                            };
-                        }
-                    }
-                ),
-                glib::Priority::LOW
-            );
 
             object
         }
@@ -681,22 +673,23 @@ impl Client {
         self.subscriptions_store().channels()
     }
 
-    pub fn watched(&self, video: Video) {
+    pub fn watched(&self, video: Video, timestamp: DateTime<Utc>) {
         if self.imp().settings.boolean("watch-history-enabled") {
-            video.set_watched(true);
-            self.watched_internal(video.id(), true);
-            self.filter_store().changed(gtk::FilterChange::MoreStrict);
+            self.watched_internal(video, timestamp, true);
         }
     }
 
-    fn watched_internal(&self, video: VideoId, interact_with_store: bool) {
-        self.imp().watched_store.borrow_mut().insert(video.clone());
+    fn watched_internal(&self, video: Video, timestamp: DateTime<Utc>, interact_with_store: bool) {
+        self.watched_store().add(video.clone());
+
+        video.set_watched_at(Some(timestamp));
+        self.filter_store().changed(gtk::FilterChange::MoreStrict);
 
         if interact_with_store {
             let mut binding = self.imp().store.borrow_mut();
             let store = binding.as_mut().expect("Store to be set up");
             // TODO: Error handling?
-            let _ = store.watched(&video);
+            let _ = store.watched(&video.video(), &timestamp);
         }
     }
 
@@ -707,16 +700,15 @@ impl Client {
         // TODO: Error handling?
         let _ = store.delete_watch_history();
 
+        let watched_store = self.watched_store();
+
         // Set watched to false for all videos in the in-memory cache.
-        let video_cache = self.imp().video_cache.borrow();
-        for video_id in self.imp().watched_store.borrow().iter() {
-            if let Some(cached) = video_cache.get(video_id).and_then(|r| r.upgrade()) {
-                cached.set_watched(false);
-            }
+        for video in self.imp().watched_store.borrow().iter::<Video>().flatten() {
+            video.set_watched_at(None);
         }
 
         // Clear the in-memory watched cache.
-        self.imp().watched_store.replace(HashSet::new());
+        watched_store.clear();
 
         // Notify the filter that it changed.
         self.filter_store().changed(gtk::FilterChange::LessStrict);
@@ -821,7 +813,6 @@ mod imp {
     use gdk::subclass::prelude::{DerivedObjectProperties, ObjectImpl, ObjectSubclass};
     use glib::{Properties, WeakRef};
     use gtk::glib;
-    use std::collections::HashSet;
     use std::{cell::RefCell, collections::HashMap, sync::Arc};
     use tokio::sync::Mutex;
 
@@ -848,8 +839,9 @@ mod imp {
         #[property(get, set)]
         pub(super) downloaded_store: RefCell<FiniteVideoStore>,
         #[property(get, set)]
+        pub(super) watched_store: RefCell<FiniteVideoStore>,
+        #[property(get, set)]
         pub(super) filter_store: RefCell<FilterStore>,
-        pub(super) watched_store: RefCell<HashSet<pcore::VideoId>>,
 
         pub(super) setup_finished_watch_channel: tokio::sync::watch::Sender<bool>,
 
@@ -870,7 +862,9 @@ mod imp {
                 watch_later_store: Default::default(),
                 downloaded_store: Default::default(),
                 filter_store: Default::default(),
-                watched_store: Default::default(),
+                watched_store: RefCell::new(FiniteVideoStore::with_sort(
+                    crate::backend::finite_video_store::VideoSort::WatchedDescending,
+                )),
                 setup_finished_watch_channel: tokio::sync::watch::channel(false).0,
                 settings: Settings::new(crate::config::BASE_ID),
             }

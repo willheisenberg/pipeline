@@ -1,5 +1,5 @@
-use adw::prelude::GtkApplicationExt;
 use adw::Toast;
+use adw::prelude::GtkApplicationExt;
 use gdk::gio::prelude::SettingsExtManual;
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use gtk::glib::Object;
@@ -216,22 +216,23 @@ pub mod imp {
         NavigationPage, NavigationView, OverlaySplitView, Toast, ToastOverlay, ViewStack,
         ViewStackPage, ViewSwitcherBar, WindowTitle,
     };
+    use chrono::Utc;
     use futures::StreamExt;
     use gdk::gio::{MenuModel, SettingsBindFlags, SimpleAction, SimpleActionGroup};
     use glib::subclass::InitializingObject;
-    use glib::{clone, Properties, Variant};
+    use glib::{Properties, Variant, clone};
     use gtk::accessible::Relation;
     use gtk::glib::Propagation;
     use gtk::subclass::prelude::*;
     use gtk::{
-        glib, AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
-        ProgressBar, SearchEntry,
+        AccessibleAnnouncementPriority, Builder, Button, Label, ListBox, ListBoxRow, Overlay,
+        ProgressBar, SearchEntry, glib,
     };
-    use gtk::{prelude::*, Image, Orientation};
+    use gtk::{Image, Orientation, prelude::*};
 
+    use adw::ShortcutsDialog;
     use adw::subclass::prelude::AdwApplicationWindowImpl;
     use adw::subclass::prelude::AdwWindowImpl;
-    use adw::ShortcutsDialog;
     use gtk::CompositeTemplate;
 
     const MOBILE_BOTTOM_BAR_ITEMS: u32 = 3;
@@ -301,6 +302,9 @@ pub mod imp {
         #[property(get, set)]
         main_show_sidebar_visible: Cell<bool>,
 
+        #[property(get, set)]
+        watch_history_enabled: Cell<bool>,
+
         pub settings: gtk::gio::Settings,
     }
 
@@ -333,6 +337,7 @@ pub mod imp {
 
                 breakpoint_collapsed: Default::default(),
                 main_show_sidebar_visible: Default::default(),
+                watch_history_enabled: Default::default(),
 
                 video_page_for_bottom_bar: Default::default(),
 
@@ -360,11 +365,7 @@ pub mod imp {
 
         #[template_callback(function)]
         fn refresh_button_visible_child_name(loading: bool) -> &'static str {
-            if loading {
-                "spinner"
-            } else {
-                "button"
-            }
+            if loading { "spinner" } else { "button" }
         }
 
         #[template_callback(function)]
@@ -749,7 +750,7 @@ pub mod imp {
 
             if let Some(video_page) = self.visible_video_page() {
                 if let Some(video) = video_page.video() {
-                    self.obj().client().watched(video);
+                    self.obj().client().watched(video, Utc::now());
                 }
 
                 if !video_page.finished() {
@@ -827,7 +828,7 @@ pub mod imp {
 
             if let Some(video_page) = page.child().and_dynamic_cast_ref::<VideoPage>() {
                 if let Some(video) = video_page.video() {
-                    self.obj().client().watched(video);
+                    self.obj().client().watched(video, Utc::now());
                 }
 
                 if video_page.fullscreened() {
@@ -1604,6 +1605,10 @@ pub mod imp {
                     }
                 ),
             );
+
+            self.settings
+                .bind("watch-history-enabled", &*obj, "watch-history-enabled")
+                .build();
 
             if !self.settings.boolean("setup-window-shown") {
                 self.show_privacy_toast();

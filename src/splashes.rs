@@ -12,7 +12,10 @@ static SPLASHES: std::sync::LazyLock<[Splash; 44]> = std::sync::LazyLock::new(||
             )
         }),
         Splash::did_you_know(|| {
-            gettextrs::pgettext("Displayed as a splash text", "Pipeline was built for mobile linux devices like the PinePhone. That it works on desktops is just a happy side effect.")
+            gettextrs::pgettext(
+                "Displayed as a splash text",
+                "Pipeline was built for mobile linux devices like the PinePhone. That it works on desktops is just a happy side effect.",
+            )
         }),
         Splash::did_you_know(|| {
             gettextrs::pgettext(
@@ -147,10 +150,16 @@ static SPLASHES: std::sync::LazyLock<[Splash; 44]> = std::sync::LazyLock::new(||
         }),
         // Some features of Pipeline
         Splash::feature(|| {
-            gettextrs::pgettext("Displayed as a splash text", "Add videos to your watch-later list by bringing up their context menu, or directly when watching videos.")
+            gettextrs::pgettext(
+                "Displayed as a splash text",
+                "Add videos to your watch-later list by bringing up their context menu, or directly when watching videos.",
+            )
         }),
         Splash::feature(|| {
-            gettextrs::pgettext("Displayed as a splash text", "Seeing something you don't like? You can hide videos from your feed based on the title and uploader of the video.")
+            gettextrs::pgettext(
+                "Displayed as a splash text",
+                "Seeing something you don't like? You can hide videos from your feed based on the title and uploader of the video.",
+            )
         }),
         Splash::feature(|| {
             gettextrs::pgettext(

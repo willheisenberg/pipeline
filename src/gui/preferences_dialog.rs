@@ -52,6 +52,12 @@ pub mod imp {
     use std::cell::RefCell;
     use std::rc::Rc;
 
+    use adw::ActionRow;
+    use adw::AlertDialog;
+    use adw::ButtonRow;
+    use adw::ComboRow;
+    use adw::EntryRow;
+    use adw::SwitchRow;
     use adw::prelude::ActionRowExt;
     use adw::prelude::AlertDialogExt;
     use adw::prelude::AlertDialogExtManual;
@@ -60,20 +66,15 @@ pub mod imp {
     use adw::prelude::PreferencesRowExt;
     use adw::subclass::prelude::AdwDialogImpl;
     use adw::subclass::prelude::PreferencesDialogImpl;
-    use adw::ActionRow;
-    use adw::AlertDialog;
-    use adw::ButtonRow;
-    use adw::ComboRow;
-    use adw::EntryRow;
-    use adw::SwitchRow;
-    use gdk::gio::prelude::FileExt;
+    use gdk::ContentProvider;
+    use gdk::DragAction;
     use gdk::gio::Settings;
     use gdk::gio::SettingsBindFlags;
+    use gdk::gio::prelude::FileExt;
     use gdk::prelude::DragExt;
     use gdk::prelude::SettingsExt;
     use gdk::prelude::SettingsExtManual;
-    use gdk::ContentProvider;
-    use gdk::DragAction;
+    use glib::Properties;
     use glib::clone;
     use glib::object::Cast;
     use glib::object::CastNone;
@@ -81,14 +82,6 @@ pub mod imp {
     use glib::subclass::InitializingObject;
     use glib::types::StaticType;
     use glib::value::ToValue;
-    use glib::Properties;
-    use gtk::glib;
-    use gtk::prelude::ButtonExt;
-    use gtk::prelude::CheckButtonExt;
-    use gtk::prelude::EditableExt;
-    use gtk::prelude::ListBoxRowExt;
-    use gtk::prelude::WidgetExt;
-    use gtk::subclass::prelude::*;
     use gtk::Align;
     use gtk::Button;
     use gtk::CheckButton;
@@ -104,6 +97,13 @@ pub mod imp {
     use gtk::ListBox;
     use gtk::ListBoxRow;
     use gtk::StateFlags;
+    use gtk::glib;
+    use gtk::prelude::ButtonExt;
+    use gtk::prelude::CheckButtonExt;
+    use gtk::prelude::EditableExt;
+    use gtk::prelude::ListBoxRowExt;
+    use gtk::prelude::WidgetExt;
+    use gtk::subclass::prelude::*;
     use url::Url;
 
     use crate::backend::Client;

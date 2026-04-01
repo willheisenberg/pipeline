@@ -6,7 +6,7 @@ use gdk::prelude::{Cast, ListModelExt};
 use gdk::subclass::prelude::ObjectSubclassIsExt;
 use gdk::{gio, glib::Object};
 use glib::object::ObjectExt;
-use glib::{clone, BoxedAnyObject};
+use glib::{BoxedAnyObject, clone};
 
 use crate::{gspawn, tspawn};
 
@@ -139,8 +139,8 @@ mod imp {
     use gdk::gio;
     use gdk::prelude::Cast;
     use glib::object::CastNone;
-    use glib::subclass::types::ObjectSubclassExt;
     use glib::subclass::Signal;
+    use glib::subclass::types::ObjectSubclassExt;
     use glib::types::StaticType;
     use glib::{BoxedAnyObject, Object};
     use gtk::glib;
@@ -236,9 +236,11 @@ mod imp {
     impl ObjectImpl for SearchStream {
         fn signals() -> &'static [Signal] {
             static SIGNALS: LazyLock<Vec<Signal>> = LazyLock::new(|| {
-                vec![Signal::builder("error")
-                    .param_types([BoxedAnyObject::static_type()])
-                    .build()]
+                vec![
+                    Signal::builder("error")
+                        .param_types([BoxedAnyObject::static_type()])
+                        .build(),
+                ]
             });
             SIGNALS.as_ref()
         }
@@ -285,10 +287,11 @@ mod imp {
                 .position(|v| v.id() == selection.id())
                 .and_then(|v| v.try_into().ok());
 
-            if let Some(index) = index {
-                if position <= index && index < position + n_items {
-                    result.add(position);
-                }
+            if let Some(index) = index
+                && position <= index
+                && index < position + n_items
+            {
+                result.add(position);
             }
             result
         }

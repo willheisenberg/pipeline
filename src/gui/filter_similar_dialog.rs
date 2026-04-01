@@ -45,15 +45,15 @@ impl FilterSimilarDialog {
 pub mod imp {
     use std::cell::RefCell;
 
+    use adw::EntryRow;
     use adw::subclass::prelude::AdwAlertDialogImpl;
     use adw::subclass::prelude::AdwDialogImpl;
-    use adw::EntryRow;
-    use glib::subclass::InitializingObject;
     use glib::Properties;
+    use glib::subclass::InitializingObject;
+    use gtk::CompositeTemplate;
     use gtk::glib;
     use gtk::prelude::ObjectExt;
     use gtk::subclass::prelude::*;
-    use gtk::CompositeTemplate;
 
     use crate::backend::Client;
     use crate::backend::Filter;
