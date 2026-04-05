@@ -49,9 +49,16 @@ impl FiniteVideoStore {
         s
     }
 
-    /// Adds a video to the list it it is not yet contained in it.
+    /// Adds a video to the list if it is not yet contained in it.
     pub fn add(&self, video: Video) {
         if !self.toggle(video.clone()) {
+            self.toggle(video);
+        }
+    }
+
+    /// Removes a video to the list if it contained in it.
+    pub fn remove(&self, video: Video) {
+        if self.toggle(video.clone()) {
             self.toggle(video);
         }
     }

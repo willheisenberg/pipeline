@@ -680,6 +680,7 @@ impl Client {
     }
 
     fn watched_internal(&self, video: Video, timestamp: DateTime<Utc>, interact_with_store: bool) {
+        self.watched_store().remove(video.clone());
         video.set_watched_at(Some(timestamp));
         self.watched_store().add(video.clone());
 
