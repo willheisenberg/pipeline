@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-19 18:32+0100\n"
+"POT-Creation-Date: 2026-04-05 13:02+0200\n"
 "PO-Revision-Date: 2025-08-13 07:02+0000\n"
 "Last-Translator: maboroshin <maboroshin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -21,8 +21,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:388
-#: src/gui/video_page.rs:548 src/main.rs:152
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:438
+#: src/gui/video_page.rs:606 src/main.rs:163
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;動画;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,29 +47,29 @@ msgstr ""
 "めます。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
 msgid "Pipeline allows you to:"
 msgstr "Pipelineの機能:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:471
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "好きなチャンネルを探し、チャンネル登録。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:458
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "すべてのチャンネルの動画をひとつの新着動画フィードに集約。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:475
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr "ショート動画やシリーズの動画など、新着動画に不要な項目を条件で除外。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:462
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:477
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -77,41 +77,41 @@ msgstr ""
 "動画は、内蔵の動画プレーヤーや好きな外部の動画プレーヤーで再生できます。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:479
 msgid "Download videos for offline viewing."
 msgstr "オフラインで視聴するために動画をダウンロード。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:466
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:481
 msgid "Manage videos you want to watch later."
 msgstr "「後で見る」で動画を管理。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:483
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "NewPipeや YouTube から登録チャンネルをインポート。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:470
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:485
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
 "YouTube、PeerTube に対応し、要望により他のプラットフォームにも拡張できます。"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:476
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:491
 msgid "Playing a Video"
 msgstr "動画を再生中"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:480
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
 msgid "Viewing Videos of a Channel"
 msgstr "チャンネルの動画を表示中"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:484
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
 msgid "Managing your Subscriptions"
 msgstr "登録チャンネルの管理"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:488
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
 msgid "Listing Videos to Watch Later"
 msgstr "後で見るに動画を追加"
 
@@ -136,100 +136,114 @@ msgid "The downloader to use"
 msgstr "使用するダウンローダー"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
+msgid "The default format for downloading videos."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+msgid "Additional yt-dlp arguments."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Let Pipeline fetch videos from YouTube"
 msgstr "PipelineでYouTubeから動画を取得"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api url"
 msgstr "Piped API の URL"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Automatically manage Piped instances."
 msgstr "Pipedのインスタンスを自動管理。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The piped api urls"
 msgstr "Piped API の URL"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:43
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:51
 msgid ""
 "How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:48
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:56
 msgid "Let Pipeline fetch videos from PeerTube"
 msgstr "PipelineでPeerTubeから動画を取得"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:52
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "The peertube api used for searches"
 msgstr "検索に使う PeerTube API"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:56
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Only show videos of yesterday."
 msgstr "昨日の動画のみ表示します。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:60
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Remove short videos."
 msgstr "ショート動画を非表示にします。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:64
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Remove videos which require payment."
 msgstr "支払いが必要な動画を除去する。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:68
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Remove videos which have already been watched."
 msgstr "視聴済みの動画を除去する。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Whether the filter is enabled."
 msgstr "検索除外が有効かどうか。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Whether the application keeps the history of watched videos."
 msgstr "動画の視聴履歴を残すかどうか。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:88
 msgid "The type of platform for which the last subscription was added."
 msgstr "最後にチャンネル登録をしたときのチャンネルのプラットフォーム。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:92
 msgid "Whether to reload when starting the application."
 msgstr "アプリの起動時に再読込するかどうか。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:88
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:96
 msgid "Whether to play with the external player by default."
 msgstr "最初からで外部プレーヤーで再生するか。"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether to show the splash text when reloading the feed."
 msgstr "動画一覧の再読み込み時にヒントを表示するかどうか。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:109
 msgid "Whether the setup window was already shown."
 msgstr "セットアップウィンドウが表示されているかどうか。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:113
 msgid "Whether cairo should be used for rendering."
 msgstr "Cairoを描画に使うかどうか。"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:111
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:119
 msgid "Stores last volume value to apply on startup"
 msgstr "起動時に適用するため、最後の音量を保存"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:115
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:123
 msgid "Stores last speed value to apply on startup"
 msgstr "起動時に適用するため、最後の速度の値を保存"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:120
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:127
+#, fuzzy
+#| msgid "Stores last speed value to apply on startup"
+msgid "Stores whether subtitles are enabled value to apply on startup"
+msgstr "起動時に適用するため、最後の速度の値を保存"
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:132
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr "起動時に適用するため、動画の適応的なビットレートの初期値を保存"
 
@@ -238,65 +252,66 @@ msgid "Dismiss bottom bar"
 msgstr "下部のバーを非表示"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
-#: data/resources/ui/window.blp:90
+#: data/resources/ui/window.blp:91
 msgid "Show Sidebar"
 msgstr "サイドバーを表示"
 
-#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:108
 msgid "Reload"
 msgstr "再読み込み"
 
-#: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:132 data/resources/ui/window.blp:377
+#: data/resources/ui/channel_page.blp:48 data/resources/ui/video_page.blp:129
+#: data/resources/ui/window.blp:131
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "メインメニュー"
 
-#: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:136 data/resources/ui/window.blp:381
+#: data/resources/ui/channel_page.blp:53 data/resources/ui/video_page.blp:134
+#: data/resources/ui/window.blp:135
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "メインメニュー"
 
-#: data/resources/ui/channel_page.blp:194
+#: data/resources/ui/channel_page.blp:192
 msgid "Description"
 msgstr "説明"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:209
+#: data/resources/ui/channel_page.blp:217 data/resources/ui/window.blp:209
 msgid "Loading Videos"
 msgstr "動画の一覧を読込中"
 
-#: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:413 src/gui/import_dialog.rs:58
-#: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
+#: data/resources/ui/channel_page.blp:294 data/resources/ui/video_page.blp:507
+#: data/resources/ui/window.blp:463 src/gui/import_dialog.rs:65
+#: src/gui/import_dialog.rs:104 src/gui/import_dialog.rs:143
+#: src/gui/import_dialog.rs:182
 msgid "Import"
 msgstr "インポート"
 
-#: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:418 src/gui/export_dialog.rs:58
+#: data/resources/ui/channel_page.blp:299 data/resources/ui/video_page.blp:512
+#: data/resources/ui/window.blp:468 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
 msgstr "エクスポート"
 
-#: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:425
+#: data/resources/ui/channel_page.blp:306 data/resources/ui/video_page.blp:519
+#: data/resources/ui/window.blp:475
 msgid "Preferences"
 msgstr "設定"
 
-#: data/resources/ui/channel_page.blp:313
-#: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:430 src/gui/window.rs:1298
+#: data/resources/ui/channel_page.blp:311
+#: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:524
+#: data/resources/ui/window.blp:480 src/gui/window.rs:1471
 #, fuzzy
 msgid "Privacy Notice"
 msgstr "個人情報保護方針"
 
-#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:435
+#: data/resources/ui/channel_page.blp:316 data/resources/ui/video_page.blp:529
+#: data/resources/ui/window.blp:485
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
-#: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:440
+#: data/resources/ui/channel_page.blp:321 data/resources/ui/video_page.blp:534
+#: data/resources/ui/window.blp:490
 msgid "About Pipeline"
 msgstr "Pipeline について"
 
@@ -434,7 +449,7 @@ msgid "Channel"
 msgstr "チャンネル"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:512
+#: src/gui/preferences_dialog.rs:545
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -482,6 +497,27 @@ msgstr ""
 msgid "Import from NewPipe"
 msgstr "NewPipeからインポート"
 
+#: data/resources/ui/import_dialog.blp:137
+#, fuzzy
+#| msgid ""
+#| "To import subscriptions from NewPipe, you need to export your "
+#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
+#| "import it into Pipeline."
+msgid ""
+"To import subscriptions from Invidious, you need to export your "
+"subscriptions to a JSON file. Afterwards, select the downloaded file to "
+"import it into Pipeline."
+msgstr ""
+"NewPipeから登録チャンネルをインポートするには、登録チャンネルをJSONファイルに"
+"エクスポートしてください。ダウンロードしたファイルを選択しPipelineにインポー"
+"トします。"
+
+#: data/resources/ui/import_dialog.blp:149
+#, fuzzy
+#| msgid "Import from YouTube"
+msgid "Import from Invidious"
+msgstr "YouTubeからインポート"
+
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:6
@@ -497,88 +533,103 @@ msgid "Keep Watch History"
 msgstr "視聴履歴を保存"
 
 #: data/resources/ui/preferences_dialog.blp:32
+#, fuzzy
+#| msgid "External Video Downloader"
+msgid "Video Downloads"
+msgstr "外部の動画ダウンローダー"
+
+#. Translators: The format a video will be downloaded in.
+#: data/resources/ui/preferences_dialog.blp:36
+msgid "Format"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:40
+msgid "Custom Download Format"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:46
+msgid "Custom yt-dlp Arguments"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
 msgstr "外部のプログラム"
 
-#: data/resources/ui/preferences_dialog.blp:35
+#: data/resources/ui/preferences_dialog.blp:56
 msgid "Play with External Player by Default"
 msgstr "標準的に外部プレイヤーで再生"
 
-#: data/resources/ui/preferences_dialog.blp:39
+#: data/resources/ui/preferences_dialog.blp:60
 msgid "External Video Player"
 msgstr "外部の動画プレイヤー"
 
-#: data/resources/ui/preferences_dialog.blp:46
-msgid "External Video Downloader"
-msgstr "外部の動画ダウンローダー"
-
-#: data/resources/ui/preferences_dialog.blp:54
+#: data/resources/ui/preferences_dialog.blp:68
 msgid "YouTube Preferences"
 msgstr "YouTube の設定"
 
-#: data/resources/ui/preferences_dialog.blp:64
+#: data/resources/ui/preferences_dialog.blp:78
 #, fuzzy
 msgid "Enable YouTube"
 msgstr "YouTubeを使用"
 
-#: data/resources/ui/preferences_dialog.blp:65
+#: data/resources/ui/preferences_dialog.blp:79
 #, fuzzy
 msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "PipelineでYouTubeから動画を取得"
 
-#: data/resources/ui/preferences_dialog.blp:80
+#: data/resources/ui/preferences_dialog.blp:94
 #, fuzzy
 #| msgid "Import from YouTube"
 msgid "Prefer Fetching Information Directly from YouTube"
 msgstr "YouTubeからインポート"
 
-#: data/resources/ui/preferences_dialog.blp:81
+#: data/resources/ui/preferences_dialog.blp:95
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:89
+#: data/resources/ui/preferences_dialog.blp:103
 msgid "Prefer Fetching Information Using Piped"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:90
+#: data/resources/ui/preferences_dialog.blp:104
 #, fuzzy
 #| msgid "Import from YouTube"
 msgid "On errors, try to fetch information from YouTube"
 msgstr "YouTubeからインポート"
 
-#: data/resources/ui/preferences_dialog.blp:98
+#: data/resources/ui/preferences_dialog.blp:112
 #, fuzzy
 #| msgid "Import from YouTube"
 msgid "Always Fetch Information Directly from YouTube"
 msgstr "YouTubeからインポート"
 
-#: data/resources/ui/preferences_dialog.blp:106
+#: data/resources/ui/preferences_dialog.blp:120
 msgid "Always Fetch Information Using Piped"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:122
+#: data/resources/ui/preferences_dialog.blp:136
 msgid "YouTube Cookies File"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:123
+#: data/resources/ui/preferences_dialog.blp:137
 msgid "No cookies file used"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:128
+#: data/resources/ui/preferences_dialog.blp:142
 msgid "Choose a cookies file"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:134
+#: data/resources/ui/preferences_dialog.blp:148
 #, fuzzy
 #| msgid "Remove Filter"
 msgid "Remove cookies file"
 msgstr "除外条件を削除"
 
-#: data/resources/ui/preferences_dialog.blp:139
+#: data/resources/ui/preferences_dialog.blp:153
 msgid "Extractor Arguments for yt-dlp"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:151
+#: data/resources/ui/preferences_dialog.blp:165
 #, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
@@ -595,54 +646,54 @@ msgstr ""
 "href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/"
 "public-instances/index.md\">インスタンスのページ</a>をご覧ください。"
 
-#: data/resources/ui/preferences_dialog.blp:170
+#: data/resources/ui/preferences_dialog.blp:184
 msgid "Peertube Preferences"
 msgstr "PeerTube の設定"
 
-#: data/resources/ui/preferences_dialog.blp:174
+#: data/resources/ui/preferences_dialog.blp:188
 #, fuzzy
 msgid "Enable Peertube"
 msgstr "PeerTubeを使用"
 
-#: data/resources/ui/preferences_dialog.blp:175
+#: data/resources/ui/preferences_dialog.blp:189
 #, fuzzy
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr "PipelineでPeerTubeから動画を取得"
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:193
 msgid "Search Instance"
 msgstr "インスタンスを検索"
 
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
-#: data/resources/ui/preferences_dialog.blp:190
+#: data/resources/ui/preferences_dialog.blp:204
 msgid "Fun"
 msgstr ""
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:194
+#: data/resources/ui/preferences_dialog.blp:208
 msgid "Show Splash Text"
 msgstr "ヒントを表示"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:196
+#: data/resources/ui/preferences_dialog.blp:210
 msgid "A random splash text is shown when reloading the feed."
 msgstr "動画一覧の再読み込み時に、ヒントがランダムに表示されます。"
 
-#: data/resources/ui/preferences_dialog.blp:200
+#: data/resources/ui/preferences_dialog.blp:214
 msgid "Seasonal Styling"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:201
+#: data/resources/ui/preferences_dialog.blp:215
 msgid ""
 "The progress bar will be styled based on annual celebrations, for example "
 "pride month."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:206
+#: data/resources/ui/preferences_dialog.blp:220
 msgid "Performance"
 msgstr "動作性能"
 
-#: data/resources/ui/preferences_dialog.blp:207
+#: data/resources/ui/preferences_dialog.blp:221
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -655,11 +706,11 @@ msgstr ""
 "PinePhone）では、ソフトウェアでの描画に切り替えてみてください。これらの設定を"
 "変更には、Pipelineの再起動が必要です。"
 
-#: data/resources/ui/preferences_dialog.blp:210
+#: data/resources/ui/preferences_dialog.blp:224
 msgid "Software Rendering"
 msgstr "ソフトウェアによる描画"
 
-#: data/resources/ui/preferences_dialog.blp:211
+#: data/resources/ui/preferences_dialog.blp:225
 msgid "Using the Cairo renderer"
 msgstr "Cairo 描画機能を使用"
 
@@ -709,7 +760,7 @@ msgid "Switch to Feed Page"
 msgstr "新着ページに切替"
 
 #: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:240
-#: data/resources/ui/window.blp:288
+#: data/resources/ui/window.blp:289
 msgid "Search"
 msgstr "検索"
 
@@ -791,49 +842,61 @@ msgstr "動画新着やチャンネルページを再読込"
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:127
-#: src/gui/channel_page.rs:324
+#: src/gui/channel_page.rs:331
 msgid "Unsubscribe"
 msgstr "解除"
 
-#: data/resources/ui/video_item.blp:174
+#: data/resources/ui/video_item.blp:143
+#, fuzzy
+#| msgid "Video is Buffering"
+msgid "Video is downloading"
+msgstr "動画をバッファ中"
+
+#: data/resources/ui/video_item.blp:202
 msgid "More Actions"
 msgstr "ほかの操作"
 
-#: data/resources/ui/video_page.blp:185
+#: data/resources/ui/video_page.blp:183
 msgid "Video is Playing Externally"
 msgstr "動画は外部で再生中"
 
-#: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:273
-#: src/gui/video_item.rs:307
+#: data/resources/ui/video_page.blp:324 src/gui/video_item.rs:288
+#: src/gui/video_item.rs:329
 msgid "Download"
 msgstr "ダウンロード"
 
-#: data/resources/ui/video_page.blp:347
+#: data/resources/ui/video_page.blp:358 src/gui/video_item.rs:283
+#: src/gui/video_item.rs:324
+msgid "Remove Local Copy"
+msgstr ""
+
+#: data/resources/ui/video_page.blp:379
 msgid "Copy Video Link"
 msgstr "動画のリンクをコピー"
 
-#: data/resources/ui/window.blp:145
+#: data/resources/ui/window.blp:144
 msgid "Filters"
 msgstr "除外"
 
-#: data/resources/ui/window.blp:161
+#: data/resources/ui/window.blp:160
 msgid "Feed"
 msgstr "新着"
 
-#: data/resources/ui/window.blp:189 data/resources/ui/window.blp:329
+#: data/resources/ui/window.blp:189 data/resources/ui/window.blp:393
 msgid "No Subscriptions Yet"
 msgstr "まだ登録チャンネルなし"
 
-#: data/resources/ui/window.blp:190 data/resources/ui/window.blp:330
+#: data/resources/ui/window.blp:190 data/resources/ui/window.blp:394
 #, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "最初にチャンネル登録しよう"
 
-#: data/resources/ui/window.blp:199 data/resources/ui/window.blp:339
+#: data/resources/ui/window.blp:199 data/resources/ui/window.blp:403
 msgid "Import Subscriptions"
 msgstr "登録チャンネルをインポート"
 
-#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:313
+#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:342
 msgid "No Videos"
 msgstr "新着動画なし"
 
@@ -845,32 +908,62 @@ msgstr "再読み込みもお試しください"
 msgid "Explore videos and creators"
 msgstr "動画と作成者を探索"
 
-#: data/resources/ui/window.blp:277
+#: data/resources/ui/window.blp:278
 msgid "Searching"
 msgstr "検索中"
 
-#: data/resources/ui/window.blp:296 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:297 src/gui/video_item.rs:259
 msgid "Watch Later"
 msgstr "後で見る"
 
-#: data/resources/ui/window.blp:314
+#: data/resources/ui/window.blp:316
 msgid "Add videos to your watch later list to display them here"
 msgstr "ここに表示するには、動画を後で見るに追加します"
 
-#: data/resources/ui/window.blp:322
+#: data/resources/ui/window.blp:324
+#, fuzzy
+#| msgid "Download"
+msgid "Downloads"
+msgstr "ダウンロード"
+
+#: data/resources/ui/window.blp:343
+#, fuzzy
+#| msgid "Add videos to your watch later list to display them here"
+msgid "Download videos to display them here"
+msgstr "ここに表示するには、動画を後で見るに追加します"
+
+#: data/resources/ui/window.blp:351
+msgid "History"
+msgstr ""
+
+#: data/resources/ui/window.blp:369 data/resources/ui/window.blp:377
+msgid "No History"
+msgstr ""
+
+#: data/resources/ui/window.blp:370
+msgid "Watched videos will be displayed here"
+msgstr ""
+
+#: data/resources/ui/window.blp:378
+#, fuzzy
+#| msgid "Please check your player in the preferences."
+msgid "You turned off your watch history in the preferences"
+msgstr "設定でプレイヤーを確認してください。"
+
+#: data/resources/ui/window.blp:386
 msgid "Subscriptions"
 msgstr "登録チャンネル"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:358
+#: data/resources/ui/window.blp:422
 msgid "Sidebar"
 msgstr "サイドバー"
 
-#: data/resources/ui/window.blp:367
+#: data/resources/ui/window.blp:431
 msgid "Hide Sidebar"
 msgstr "サイドバーを非表示"
 
-#: data/resources/ui/window.blp:405
+#: data/resources/ui/window.blp:455
 msgid "Show"
 msgstr "表示"
 
@@ -908,7 +1001,7 @@ msgstr "動画を停止しました"
 msgid "Expand Video \"{title}\""
 msgstr "動画を展開 {title}"
 
-#: src/gui/channel_item.rs:132 src/gui/channel_page.rs:327
+#: src/gui/channel_item.rs:132 src/gui/channel_page.rs:334
 msgid "Subscribe"
 msgstr "チャンネル登録"
 
@@ -968,53 +1061,78 @@ msgstr "除外条件を削除"
 msgid "Save Filter"
 msgstr "除外条件を保存"
 
-#: src/gui/import_dialog.rs:59
+#: src/gui/import_dialog.rs:66
 msgid "Import Pipeline Data"
 msgstr "Pipeline のデータをインポート"
 
-#: src/gui/import_dialog.rs:73
+#: src/gui/import_dialog.rs:80
 msgid "Error importing Pipeline Data"
 msgstr "Pipeline のデータのインポートに失敗"
 
-#: src/gui/import_dialog.rs:78
+#: src/gui/import_dialog.rs:85
 msgid ""
 "Successfully imported data. A restart of the application is recommended."
 msgstr "データをインポートしました。アプリを再起動してください。"
 
-#: src/gui/import_dialog.rs:99
+#: src/gui/import_dialog.rs:106
 msgid "Import YouTube Subscriptions"
 msgstr "YouTube の登録チャンネルをインポート"
 
-#: src/gui/import_dialog.rs:113
+#: src/gui/import_dialog.rs:120
 msgid "Error importing YouTube subscriptions"
 msgstr "YouTubeの登録チャンネルのインポートに失敗"
 
-#: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
+#: src/gui/import_dialog.rs:125 src/gui/import_dialog.rs:164
+#: src/gui/import_dialog.rs:203
 msgid "Successfully imported subscriptions"
 msgstr "登録チャンネルをインポートしました"
 
-#: src/gui/import_dialog.rs:140
+#: src/gui/import_dialog.rs:145
 msgid "Import NewPipe Subscriptions"
 msgstr "NewPipe の登録チャンネルをインポート"
 
-#: src/gui/import_dialog.rs:154
+#: src/gui/import_dialog.rs:159
 msgid "Error importing NewPipe subscriptions"
 msgstr "NewPipe の登録チャンネルのインポートに失敗"
 
-#: src/gui/preferences_dialog.rs:430
+#: src/gui/import_dialog.rs:184
+#, fuzzy
+#| msgid "Import Subscriptions"
+msgid "Import Invidious Subscriptions"
+msgstr "登録チャンネルをインポート"
+
+#: src/gui/import_dialog.rs:198
+#, fuzzy
+#| msgid "Error importing YouTube subscriptions"
+msgid "Error importing Invidious subscriptions"
+msgstr "YouTubeの登録チャンネルのインポートに失敗"
+
+#. Translators: For selecting the best video format when downloading.
+#: src/gui/preferences_dialog.rs:31
+msgid "Best"
+msgstr ""
+
+#. Translators: For selecting a custom video format when downloading.
+#: src/gui/preferences_dialog.rs:33
+#, fuzzy
+#| msgid "Custom Filters"
+msgid "Custom"
+msgstr "除外条件の指定"
+
+#: src/gui/preferences_dialog.rs:463
 #, fuzzy
 msgid "Automatically Manage Piped Instances"
 msgstr "Pipedのインスタンスを自動管理。"
 
-#: src/gui/preferences_dialog.rs:431
+#: src/gui/preferences_dialog.rs:464
 msgid "Recommended"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:452
+#: src/gui/preferences_dialog.rs:485
 msgid "New Piped API"
 msgstr "新しい Piped の API"
 
-#: src/gui/preferences_dialog.rs:502
+#: src/gui/preferences_dialog.rs:535
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -1026,179 +1144,221 @@ msgid ""
 "are not responsible for your account being deactivated."
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:508
+#: src/gui/preferences_dialog.rs:541
 msgid "Accept the Risk and Continue"
 msgstr ""
 
-#: src/gui/preferences_dialog.rs:529
+#: src/gui/preferences_dialog.rs:562
 #, fuzzy
 #| msgid "Save Filter"
 msgid "Select File"
 msgstr "除外条件を保存"
 
-#: src/gui/preferences_dialog.rs:530
+#: src/gui/preferences_dialog.rs:563
 msgid "Select Cookies File"
 msgstr ""
 
-#: src/gui/utility.rs:63
+#: src/gui/preferences_dialog.rs:812
+msgid ""
+"To use external players with Pipeline, you will need to grant Pipeline "
+"additional permissions. See <a href=\"https://gitlab.com/schmiddi-on-mobile/"
+"pipeline/-/wikis/External-Player-for-Flatpak\">this page</a> for details."
+msgstr ""
+
+#: src/gui/utility.rs:62
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
 msgstr[0] "{} 人の登録者"
 
-#: src/gui/utility.rs:69
+#: src/gui/utility.rs:68
 msgid "No Subscribers"
 msgstr "登録者なし"
 
-#: src/gui/utility.rs:85
+#: src/gui/utility.rs:84
 msgid "Remove video from Watch Later"
 msgstr "後で見るから動画を削除"
 
-#: src/gui/utility.rs:87
+#: src/gui/utility.rs:86
 msgid "Add video to Watch Later"
 msgstr "後で見るに動画を追加"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:103
+#: src/gui/utility.rs:102
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{}B"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:107
+#: src/gui/utility.rs:106
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{}M"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:111
+#: src/gui/utility.rs:110
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{}K"
 
-#: src/gui/utility.rs:129
+#: src/gui/utility.rs:128
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{title} /作成者: {channel} /投稿日: {date}"
 
 #. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
-#: src/gui/utility.rs:137
+#: src/gui/utility.rs:136
 msgid "{name} with {subscribers} subscribers"
 msgstr "{name}・{subscribers} 人の登録者"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:159
+#: src/gui/utility.rs:158
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/gui/utility.rs:161
+#: src/gui/utility.rs:160
 msgid "Tomorrow"
 msgstr "明日"
 
-#: src/gui/utility.rs:163
+#: src/gui/utility.rs:162
 msgid "Yesterday"
 msgstr "昨日"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:166
+#: src/gui/utility.rs:165
 msgid "%a, %d. %B"
 msgstr "%m-%d %a"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:169
+#: src/gui/utility.rs:168
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
-#: src/gui/video_item.rs:245
+#. Translators: Formatting for percentage labels (e.g. "50%").
+#: src/gui/utility.rs:219
+#, fuzzy
+#| msgctxt "number-formatting"
+#| msgid "{}B"
+msgid "{}%"
+msgstr "{}B"
+
+#: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
 msgstr "後で見るから削除"
 
-#: src/gui/video_item.rs:257 src/gui/video_item.rs:291
+#: src/gui/video_item.rs:266 src/gui/video_item.rs:307
 msgid "Play with Internal Player"
 msgstr "内蔵プレイヤーで再生"
 
-#: src/gui/video_item.rs:262 src/gui/video_item.rs:296
+#: src/gui/video_item.rs:271 src/gui/video_item.rs:312
 msgid "Play with External Player"
 msgstr "外部プレイヤーで再生"
 
-#: src/gui/video_item.rs:268 src/gui/video_item.rs:302
+#: src/gui/video_item.rs:277 src/gui/video_item.rs:318
 msgid "Copy Video URL"
 msgstr "動画のURLをコピー"
 
-#: src/gui/video_item.rs:279 src/gui/video_item.rs:313
+#: src/gui/video_item.rs:295 src/gui/video_item.rs:336
 msgid "Filter out Similar Videos"
 msgstr "類似の動画を非表示"
 
-#: src/gui/video_page.rs:126
+#: src/gui/video_page.rs:111
+#, fuzzy
+#| msgid "Please check your player in the preferences."
+msgid "Configure your external player in the preferences first"
+msgstr "設定でプレイヤーを確認してください。"
+
+#: src/gui/video_page.rs:137
 msgid "Failed to spawn video player"
 msgstr "動画プレイヤーの起動に失敗"
 
-#: src/gui/video_page.rs:300
+#: src/gui/video_page.rs:190 src/gui/window.rs:898
+msgid "Downloaded video not available locally anymore"
+msgstr ""
+
+#: src/gui/video_page.rs:347
 msgid "Failed to populate video information"
 msgstr "動画情報の投入に失敗"
 
-#: src/gui/video_page.rs:311
+#: src/gui/video_page.rs:361
 msgid "Failed to fetch channel information"
 msgstr "チャンネル情報の取得に失敗"
 
-#: src/gui/video_page.rs:352
+#: src/gui/video_page.rs:402
 msgid "Uploaded {}"
 msgstr "公開日 {}"
 
-#: src/gui/video_page.rs:411 src/gui/video_page.rs:424
-#: src/gui/video_page.rs:448 src/gui/video_page.rs:453
+#: src/gui/video_page.rs:469 src/gui/video_page.rs:482
+#: src/gui/video_page.rs:506 src/gui/video_page.rs:511
 msgid "10 Seconds"
 msgstr "10秒"
 
-#: src/gui/window.rs:178
+#: src/gui/window.rs:174
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "{} 個のエラー"
 
-#: src/gui/window.rs:479
+#: src/gui/window.rs:480
 msgid "Switched to video page {}"
 msgstr "動画ページに切替 {}"
 
-#: src/gui/window.rs:588
+#: src/gui/window.rs:606
 msgid "Switched to channel page {}"
 msgstr "チャンネルのページに切替 {}"
 
-#: src/gui/window.rs:680
+#: src/gui/window.rs:715
 msgid "Unsubscribed from {channel}"
 msgstr "登録解除 {channel}"
 
-#: src/gui/window.rs:685
+#: src/gui/window.rs:720
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/gui/window.rs:780 src/gui/window.rs:816
+#: src/gui/window.rs:815 src/gui/window.rs:855
 msgid "Switched to page {}"
 msgstr "ページに切替 {}"
 
-#: src/gui/window.rs:828
+#: src/gui/window.rs:867
 msgid "Copied URL"
 msgstr "URLをコピーしました"
 
-#: src/gui/window.rs:848
+#: src/gui/window.rs:885
+#, fuzzy
+#| msgid "Failed to spawn video downloader"
+msgid "Failed to remove downloaded file"
+msgstr "ダウンローダーの起動に失敗"
+
+#: src/gui/window.rs:890
+msgid "Removed downloaded copy of the video"
+msgstr ""
+
+#: src/gui/window.rs:927
 msgid "Started Download"
 msgstr "ダウンロードを開始しました"
 
-#: src/gui/window.rs:860
-msgid "Failed to spawn video downloader"
-msgstr "ダウンローダーの起動に失敗"
+#: src/gui/window.rs:936
+msgid "Error creating the directory where the video will be downloaded"
+msgstr ""
 
-#: src/gui/window.rs:865
+#: src/gui/window.rs:977 src/gui/window.rs:1002
+#, fuzzy
+#| msgid "Error loading one channel"
+#| msgid_plural "Error loading {} channels"
+msgid "Error downloading a video"
+msgstr "{} 個の登録チャンネルで読み込みエラー"
+
+#: src/gui/window.rs:996
 msgid "Finished Download"
 msgstr "ダウンロード完了"
 
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: src/gui/window.rs:1083
+#: src/gui/window.rs:1256
 msgid "translator-credits"
 msgstr "Niek Nooijens, maboroshin, gnuey56"
 
-#: src/gui/window.rs:1274
+#: src/gui/window.rs:1447
 msgid "Failed to set up application"
 msgstr "アプリのセットアップに失敗"
 
-#: src/gui/window.rs:1299
+#: src/gui/window.rs:1472
 #, fuzzy
 msgid "More Information"
 msgstr "動画の情報"
@@ -1208,7 +1368,7 @@ msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
 msgstr "Pipelineの前の名前はTubefeederでした。"
 
-#: src/splashes.rs:15
+#: src/splashes.rs:17
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
@@ -1217,38 +1377,38 @@ msgstr ""
 "PipelineはPinePhoneのようなモバイルLinux端末用に作られた。デスクトップで動く"
 "のは嬉しい副作用です。"
 
-#: src/splashes.rs:20
+#: src/splashes.rs:23
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
 msgstr "Pipelineの最初のコミットは{}日前でした。"
 
-#: src/splashes.rs:32
+#: src/splashes.rs:35
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
 msgstr "Pipelineのコミット番号{}を実行中です。"
 
-#: src/splashes.rs:39
+#: src/splashes.rs:42
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
 msgstr "Pipelineのリリース番号{}を実行中です。"
 
-#: src/splashes.rs:46
+#: src/splashes.rs:49
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
 msgstr "Pipelineは{}行のRustコードから構築されてます。"
 
-#: src/splashes.rs:53
+#: src/splashes.rs:56
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
 msgstr "Pipelineは {} 行のブループリント UI マークアップから構築されてます。"
 
-#: src/splashes.rs:61
+#: src/splashes.rs:64
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
 msgstr "ここに表示されるヒントは{}種類です。"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: src/splashes.rs:71
+#: src/splashes.rs:74
 msgctxt "Displayed as a splash text"
 msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
@@ -1257,7 +1417,7 @@ msgstr ""
 "すべてのヒントを最低でも一回は見るには、少なくとも{}回再読み込みしないといけ"
 "ない。"
 
-#: src/splashes.rs:77
+#: src/splashes.rs:80
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
@@ -1266,7 +1426,7 @@ msgstr ""
 "Pipeline は {languages} の様々な言語に {translators} 人の翻訳者により翻訳され"
 "てる"
 
-#: src/splashes.rs:91
+#: src/splashes.rs:94
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
@@ -1275,7 +1435,7 @@ msgstr ""
 "Pipeline の翻訳には <a href=\"https://hosted.weblate.org/engage/schmiddi-on-"
 "mobile/\">Weblate</a>を使ってるよ。"
 
-#: src/splashes.rs:97
+#: src/splashes.rs:100
 msgctxt "Displayed as a splash text"
 msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
@@ -1284,7 +1444,7 @@ msgstr ""
 "Pipeline のソースコードは、<a href=\"https://gitlab.com/schmiddi-on-mobile/"
 "pipeline\">GitLab</a>でホストされてるよ。"
 
-#: src/splashes.rs:103
+#: src/splashes.rs:106
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1294,7 +1454,7 @@ msgstr ""
 "Pipelineの<a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrixの"
 "ルーム</a>でみんなとお話できます。"
 
-#: src/splashes.rs:109
+#: src/splashes.rs:112
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
@@ -1303,7 +1463,7 @@ msgstr ""
 "Pipelineの<a href=\"https://mobile.schmidhuberj.de/pipeline\">サイト</a>があ"
 "るよ。"
 
-#: src/splashes.rs:115
+#: src/splashes.rs:118
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/"
@@ -1312,7 +1472,7 @@ msgstr ""
 "<a href=\"https://flathub.org/apps/de.schmidhuberj.tubefeeder\">Flathub</a>か"
 "らPipelineを入手できるよ。"
 
-#: src/splashes.rs:121
+#: src/splashes.rs:124
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
@@ -1321,7 +1481,7 @@ msgstr ""
 "動画プレーヤーに<a href=\"https://github.com/Rafostar/clapper\">Clapper</a> "
 "を使ってます。"
 
-#: src/splashes.rs:127
+#: src/splashes.rs:130
 #, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1331,7 +1491,7 @@ msgstr ""
 "YouTubeからのデータ取得に <a href=\"https://piped.video/\">Piped</a>を使って"
 "ます。"
 
-#: src/splashes.rs:133
+#: src/splashes.rs:136
 msgctxt "Displayed as a splash text"
 msgid ""
 "The creator of Pipeline has also built other applications, like <a "
@@ -1342,7 +1502,7 @@ msgstr ""
 "de.schmidhuberj.DieBahn\">Railway</a>や<a href=\"https://flathub.org/apps/"
 "de.schmidhuberj.Flare\">Flare</a>のような他のアプリも開発してる。"
 
-#: src/splashes.rs:139
+#: src/splashes.rs:142
 #, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1355,7 +1515,7 @@ msgstr ""
 "得できます。そのため、<a href=\"https://docs.piped.video/docs/self-hosting/"
 "\">Pipedをホスティングし</a>、みんなが利用できるよう検討してください。"
 
-#: src/splashes.rs:145
+#: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
 msgid ""
 "No animals were harmed while making this application. But two cats were "
@@ -1363,7 +1523,7 @@ msgid ""
 msgstr ""
 "アプリの開発中に苦痛を与えられた動物はいません。でも2匹の猫が可愛がられたよ。"
 
-#: src/splashes.rs:150
+#: src/splashes.rs:155
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
@@ -1372,7 +1532,7 @@ msgstr ""
 "動画のコンテキストメニューを表示するか、動画を視聴中に直接、動画を「後で見"
 "る」リストに追加できます。"
 
-#: src/splashes.rs:153
+#: src/splashes.rs:161
 msgctxt "Displayed as a splash text"
 msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
@@ -1381,7 +1541,7 @@ msgstr ""
 "お気に召さない動画があった？動画の題名やアップロード者を、動画一覧から非表示"
 "にできます。"
 
-#: src/splashes.rs:158
+#: src/splashes.rs:167
 #, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1391,7 +1551,7 @@ msgstr ""
 "視聴済みの動画を非表示にできます。メインメニューで絞込みを管理することで有効"
 "になります。"
 
-#: src/splashes.rs:164
+#: src/splashes.rs:173
 #, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1399,7 +1559,7 @@ msgid ""
 msgstr ""
 "メインメニューから、動画一覧の絞り込みのオンフを素早く切り替えできます。"
 
-#: src/splashes.rs:170
+#: src/splashes.rs:179
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
@@ -1408,7 +1568,7 @@ msgstr ""
 "YouTubeやNewPipeの登録チャンネルを維持したいですか？Pipelineにインポートでき"
 "ます。"
 
-#: src/splashes.rs:176
+#: src/splashes.rs:185
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to bring your own video player instead of the one built-in? You can "
@@ -1418,14 +1578,14 @@ msgstr ""
 "内蔵の動画プレーヤーではなく、好きなプレーヤーを使いたいですか？外部のプレー"
 "ヤーをPipelineから使用する設定ができます。"
 
-#: src/splashes.rs:182
+#: src/splashes.rs:191
 msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
 "video page."
 msgstr "視聴した動画を保存したい？動画のページから直接ダウンロードできます。"
 
-#: src/splashes.rs:188
+#: src/splashes.rs:197
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
@@ -1433,7 +1593,7 @@ msgid ""
 msgstr ""
 "動画を共有したい？動画のページから直接クリップボードにURLをコピーできます。"
 
-#: src/splashes.rs:194
+#: src/splashes.rs:203
 msgctxt "Displayed as a splash text"
 msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
@@ -1441,13 +1601,13 @@ msgid ""
 msgstr ""
 "独自のPipedインスタンスをホストしていれば、Pipelineで使うように設定できます。"
 
-#: src/splashes.rs:201
+#: src/splashes.rs:210
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
 msgstr "このヒントに興味がない？設定で無効にできます。"
 
-#: src/splashes.rs:207
+#: src/splashes.rs:216
 msgctxt "Displayed as a splash text"
 msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
@@ -1456,7 +1616,7 @@ msgstr ""
 "YouTubeはもうイヤだ？Pipelineは<a href=\"https://"
 "joinpeertube.org\">PeerTube</a>も探せるよ。"
 
-#: src/splashes.rs:213
+#: src/splashes.rs:222
 msgctxt "Displayed as a splash text"
 msgid ""
 "Searching for something? Pipeline can help you with that and search for "
@@ -1464,14 +1624,14 @@ msgid ""
 msgstr ""
 "何か探してる？Pipelineで、YouTubeやPeertubeの動画やチャンネルを探せるよ。"
 
-#: src/splashes.rs:219
+#: src/splashes.rs:228
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline has four different ways to fetch videos from YouTube. Just to be "
 "sure you don't miss any of your precious cat videos."
 msgstr ""
 
-#: src/splashes.rs:234
+#: src/splashes.rs:243
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1481,28 +1641,28 @@ msgstr ""
 "表示されるヒントのアイデアがありますか？<a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>から教えてください。"
 
-#: src/splashes.rs:240
+#: src/splashes.rs:249
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
 msgstr "{year}年がLinuxデスクトップの年になるのは間違いない。"
 
 #. Translators: A reference to the "I use Arch btw" meme.
-#: src/splashes.rs:246
+#: src/splashes.rs:255
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr "ちなみにArchでも使えるよ。"
 
-#: src/splashes.rs:251
+#: src/splashes.rs:260
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
 msgstr ""
 
-#: src/splashes.rs:268
+#: src/splashes.rs:277
 msgctxt "Displayed as a splash text"
 msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
 msgstr ""
 
-#: src/splashes.rs:322
+#: src/splashes.rs:331
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
 msgstr "{} もお試しください！"
@@ -1608,9 +1768,6 @@ msgstr "{} もお試しください！"
 
 #~ msgid "Close"
 #~ msgstr "閉じる"
-
-#~ msgid "Please check your player in the preferences."
-#~ msgstr "設定でプレイヤーを確認してください。"
 
 #~ msgctxt "tooltip"
 #~ msgid "Reload"

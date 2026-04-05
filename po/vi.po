@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-19 18:32+0100\n"
+"POT-Creation-Date: 2026-04-05 13:02+0200\n"
 "PO-Revision-Date: 2026-02-12 19:09+0000\n"
 "Last-Translator: Loc Huynh <huynhloc.contact@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -21,8 +21,8 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
-#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:388
-#: src/gui/video_page.rs:548 src/main.rs:152
+#: data/resources/ui/window.blp:8 data/resources/ui/window.blp:438
+#: src/gui/video_page.rs:606 src/main.rs:163
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:445
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,22 +47,22 @@ msgstr ""
 "cho phép bạn thưởng thức nội dung trên mọi kích thước màn hình."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:450
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
 msgid "Pipeline allows you to:"
 msgstr "Pipeline cho phép bạn:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:456
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:471
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Tìm kiếm những kênh bạn yêu thích và đăng ký chúng."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:458
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Tổng hợp các video của tất cả đăng ký vào một feed duy nhất."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:475
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -71,7 +71,7 @@ msgstr ""
 "video."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:462
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:477
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -80,22 +80,22 @@ msgstr ""
 "phát video nào khác mà bạn chọn."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:464
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:479
 msgid "Download videos for offline viewing."
 msgstr "Tải xuống video để xem ngoại tuyến."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:466
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:481
 msgid "Manage videos you want to watch later."
 msgstr "Quản lý các video mà bạn muốn xem sau."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:468
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:483
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Nhập dữ liệu từ NewPipe hoặc Youtube."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:470
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:485
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -103,19 +103,19 @@ msgstr ""
 "Hỗ trợ YouTube, PeerTube với khả năng mở rộng sang các nền tảng khác theo "
 "yêu cầu."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:476
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:491
 msgid "Playing a Video"
 msgstr "Phát một video"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:480
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
 msgid "Viewing Videos of a Channel"
 msgstr "Xem video của một kênh"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:484
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
 msgid "Managing your Subscriptions"
 msgstr "Quản lý đăng ký của bạn"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:488
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
 msgid "Listing Videos to Watch Later"
 msgstr "Liệt kê các video để xem sau"
 
@@ -140,22 +140,30 @@ msgid "The downloader to use"
 msgstr "Trình tải xuống để sử dụng"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
+msgid "The default format for downloading videos."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+msgid "Additional yt-dlp arguments."
+msgstr ""
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Let Pipeline fetch videos from YouTube"
 msgstr "Hãy để Pipeline tìm nạp video từ YouTube"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:30
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api url"
 msgstr "Url api theo piped"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:34
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Automatically manage Piped instances."
 msgstr "Tự động quản lý các phiên bản Piped."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:38
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The piped api urls"
 msgstr "Các url api piped"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:43
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:51
 msgid ""
 "How to query data from YouTube; can be either \"rustyipe\", \"piped\", "
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
@@ -165,78 +173,84 @@ msgstr ""
 "\"rustypipe-then-piped\" hoặc \"piped-then-rustypipe\" (với các giá trị tiềm "
 "năng trong tương lai được dành riêng cho tương lai)."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:48
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:56
 msgid "Let Pipeline fetch videos from PeerTube"
 msgstr "Để Pipeline tìm nạp video từ PeerTube"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:52
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "The peertube api used for searches"
 msgstr "API peertube được sử dụng để tìm kiếm"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:56
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Only show videos of yesterday."
 msgstr "Chỉ hiển thị video của ngày hôm qua."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:60
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Remove short videos."
 msgstr "Loại bỏ video ngắn."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:64
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Remove videos which require payment."
 msgstr "Xóa video yêu cầu thanh toán."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:68
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Remove videos which have already been watched."
 msgstr "Xóa các video đã được xem."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:72
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Whether the filter is enabled."
 msgstr "Liệu bộ lọc có được bật hay không."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:76
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Whether the application keeps the history of watched videos."
 msgstr "Ứng dụng có lưu giữ lịch sử các video đã xem hay không."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:80
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:88
 msgid "The type of platform for which the last subscription was added."
 msgstr "Loại nền tảng mà đăng ký cuối cùng đã được thêm vào."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:84
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:92
 msgid "Whether to reload when starting the application."
 msgstr "Có tải lại khi khởi động ứng dụng hay không."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:88
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:96
 msgid "Whether to play with the external player by default."
 msgstr "Theo mặc định có chơi với trình phát bên ngoài hay không."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:93
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether to show the splash text when reloading the feed."
 msgstr "Có hiển thị splash text khi tải lại feed hay không."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:97
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:101
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:109
 msgid "Whether the setup window was already shown."
 msgstr "Cửa sổ thiết lập đã được hiển thị hay chưa."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:105
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:113
 msgid "Whether cairo should be used for rendering."
 msgstr "Có nên sử dụng cairo để xuất hay không."
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:111
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:119
 msgid "Stores last volume value to apply on startup"
 msgstr "Lưu trữ giá trị âm lượng cuối cùng để áp dụng khi khởi động"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:115
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:123
 msgid "Stores last speed value to apply on startup"
 msgstr "Lưu trữ giá trị tốc độ cuối cùng để áp dụng khi khởi động"
 
-#: data/de.schmidhuberj.tubefeeder.gschema.xml:120
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:127
+#, fuzzy
+#| msgid "Stores last speed value to apply on startup"
+msgid "Stores whether subtitles are enabled value to apply on startup"
+msgstr "Lưu trữ giá trị tốc độ cuối cùng để áp dụng khi khởi động"
+
+#: data/de.schmidhuberj.tubefeeder.gschema.xml:132
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
 msgstr ""
 "Lưu trữ tốc độ bit truyền phát thích ứng ban đầu để áp dụng khi khởi động"
@@ -246,64 +260,65 @@ msgid "Dismiss bottom bar"
 msgstr "Loại bỏ thanh dưới cùng"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
-#: data/resources/ui/window.blp:90
+#: data/resources/ui/window.blp:91
 msgid "Show Sidebar"
 msgstr "Hiển thị thanh bên"
 
-#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:107
+#: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:108
 msgid "Reload"
 msgstr "Tải lại"
 
-#: data/resources/ui/channel_page.blp:50 data/resources/ui/video_page.blp:131
-#: data/resources/ui/window.blp:132 data/resources/ui/window.blp:377
+#: data/resources/ui/channel_page.blp:48 data/resources/ui/video_page.blp:129
+#: data/resources/ui/window.blp:131
 msgctxt "accessibility"
 msgid "Primary menu"
 msgstr "Menu chính"
 
-#: data/resources/ui/channel_page.blp:55 data/resources/ui/video_page.blp:136
-#: data/resources/ui/window.blp:136 data/resources/ui/window.blp:381
+#: data/resources/ui/channel_page.blp:53 data/resources/ui/video_page.blp:134
+#: data/resources/ui/window.blp:135
 msgctxt "tooltip"
 msgid "Primary menu"
 msgstr "Menu chính"
 
-#: data/resources/ui/channel_page.blp:194
+#: data/resources/ui/channel_page.blp:192
 msgid "Description"
 msgstr "Mô tả"
 
-#: data/resources/ui/channel_page.blp:219 data/resources/ui/window.blp:209
+#: data/resources/ui/channel_page.blp:217 data/resources/ui/window.blp:209
 msgid "Loading Videos"
 msgstr "Đang tải video"
 
-#: data/resources/ui/channel_page.blp:296 data/resources/ui/video_page.blp:475
-#: data/resources/ui/window.blp:413 src/gui/import_dialog.rs:58
-#: src/gui/import_dialog.rs:97 src/gui/import_dialog.rs:138
+#: data/resources/ui/channel_page.blp:294 data/resources/ui/video_page.blp:507
+#: data/resources/ui/window.blp:463 src/gui/import_dialog.rs:65
+#: src/gui/import_dialog.rs:104 src/gui/import_dialog.rs:143
+#: src/gui/import_dialog.rs:182
 msgid "Import"
 msgstr "Nhập"
 
-#: data/resources/ui/channel_page.blp:301 data/resources/ui/video_page.blp:480
-#: data/resources/ui/window.blp:418 src/gui/export_dialog.rs:58
+#: data/resources/ui/channel_page.blp:299 data/resources/ui/video_page.blp:512
+#: data/resources/ui/window.blp:468 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
 msgid "Export"
 msgstr "Xuất"
 
-#: data/resources/ui/channel_page.blp:308 data/resources/ui/video_page.blp:487
-#: data/resources/ui/window.blp:425
+#: data/resources/ui/channel_page.blp:306 data/resources/ui/video_page.blp:519
+#: data/resources/ui/window.blp:475
 msgid "Preferences"
 msgstr "Tuỳ chọn"
 
-#: data/resources/ui/channel_page.blp:313
-#: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:492
-#: data/resources/ui/window.blp:430 src/gui/window.rs:1298
+#: data/resources/ui/channel_page.blp:311
+#: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:524
+#: data/resources/ui/window.blp:480 src/gui/window.rs:1471
 msgid "Privacy Notice"
 msgstr "Thông báo về quyền riêng tư"
 
-#: data/resources/ui/channel_page.blp:318 data/resources/ui/video_page.blp:497
-#: data/resources/ui/window.blp:435
+#: data/resources/ui/channel_page.blp:316 data/resources/ui/video_page.blp:529
+#: data/resources/ui/window.blp:485
 msgid "Keyboard Shortcuts"
 msgstr "Phím tắt"
 
-#: data/resources/ui/channel_page.blp:323 data/resources/ui/video_page.blp:502
-#: data/resources/ui/window.blp:440
+#: data/resources/ui/channel_page.blp:321 data/resources/ui/video_page.blp:534
+#: data/resources/ui/window.blp:490
 msgid "About Pipeline"
 msgstr "Giới thiệu về Pipeline"
 
@@ -441,7 +456,7 @@ msgid "Channel"
 msgstr "Kênh"
 
 #: data/resources/ui/filter_similar_dialog.blp:27
-#: src/gui/preferences_dialog.rs:512
+#: src/gui/preferences_dialog.rs:545
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -488,6 +503,26 @@ msgstr ""
 msgid "Import from NewPipe"
 msgstr "Nhập từ NewPipe"
 
+#: data/resources/ui/import_dialog.blp:137
+#, fuzzy
+#| msgid ""
+#| "To import subscriptions from NewPipe, you need to export your "
+#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
+#| "import it into Pipeline."
+msgid ""
+"To import subscriptions from Invidious, you need to export your "
+"subscriptions to a JSON file. Afterwards, select the downloaded file to "
+"import it into Pipeline."
+msgstr ""
+"Để nhập đăng ký từ NewPipe, bạn cần xuất đăng ký của mình sang tệp JSON. Sau "
+"đó, chọn tệp đã tải xuống để nhập tệp vào Pipeline."
+
+#: data/resources/ui/import_dialog.blp:149
+#, fuzzy
+#| msgid "Import from YouTube"
+msgid "Import from Invidious"
+msgstr "Nhập từ YouTube"
+
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
 #: data/resources/ui/shortcuts.blp:6
@@ -503,78 +538,93 @@ msgid "Keep Watch History"
 msgstr "Giữ lịch sử xem"
 
 #: data/resources/ui/preferences_dialog.blp:32
+#, fuzzy
+#| msgid "External Video Downloader"
+msgid "Video Downloads"
+msgstr "Trình tải xuống video bên ngoài"
+
+#. Translators: The format a video will be downloaded in.
+#: data/resources/ui/preferences_dialog.blp:36
+msgid "Format"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:40
+msgid "Custom Download Format"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:46
+msgid "Custom yt-dlp Arguments"
+msgstr ""
+
+#: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
 msgstr "Chương trình bên ngoài"
 
-#: data/resources/ui/preferences_dialog.blp:35
+#: data/resources/ui/preferences_dialog.blp:56
 msgid "Play with External Player by Default"
 msgstr "Phát với trình phát bên ngoài theo mặc định"
 
-#: data/resources/ui/preferences_dialog.blp:39
+#: data/resources/ui/preferences_dialog.blp:60
 msgid "External Video Player"
 msgstr "Trình phát video bên ngoài"
 
-#: data/resources/ui/preferences_dialog.blp:46
-msgid "External Video Downloader"
-msgstr "Trình tải xuống video bên ngoài"
-
-#: data/resources/ui/preferences_dialog.blp:54
+#: data/resources/ui/preferences_dialog.blp:68
 msgid "YouTube Preferences"
 msgstr "Tùy chọn Youtube"
 
-#: data/resources/ui/preferences_dialog.blp:64
+#: data/resources/ui/preferences_dialog.blp:78
 msgid "Enable YouTube"
 msgstr "Bật YouTube"
 
-#: data/resources/ui/preferences_dialog.blp:65
+#: data/resources/ui/preferences_dialog.blp:79
 msgid "Allow Pipeline to fetch YouTube videos"
 msgstr "Cho phép Pipeline tìm nạp video YouTube"
 
-#: data/resources/ui/preferences_dialog.blp:80
+#: data/resources/ui/preferences_dialog.blp:94
 msgid "Prefer Fetching Information Directly from YouTube"
 msgstr "Ưu tiên tìm nạp thông tin trực tiếp từ YouTube"
 
-#: data/resources/ui/preferences_dialog.blp:81
+#: data/resources/ui/preferences_dialog.blp:95
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr "Khi có lỗi, hãy thử tìm nạp thông tin bằng Piped. Khuyến khích."
 
-#: data/resources/ui/preferences_dialog.blp:89
+#: data/resources/ui/preferences_dialog.blp:103
 msgid "Prefer Fetching Information Using Piped"
 msgstr "Ưu tiên tìm nạp thông tin bằng cách sử dụng Piped"
 
-#: data/resources/ui/preferences_dialog.blp:90
+#: data/resources/ui/preferences_dialog.blp:104
 msgid "On errors, try to fetch information from YouTube"
 msgstr "Khi gặp lỗi, hãy thử tìm nạp thông tin từ YouTube"
 
-#: data/resources/ui/preferences_dialog.blp:98
+#: data/resources/ui/preferences_dialog.blp:112
 msgid "Always Fetch Information Directly from YouTube"
 msgstr "Luôn lấy thông tin trực tiếp từ YouTube"
 
-#: data/resources/ui/preferences_dialog.blp:106
+#: data/resources/ui/preferences_dialog.blp:120
 msgid "Always Fetch Information Using Piped"
 msgstr "Luôn tìm nạp thông tin bằng cách sử dụng Piped"
 
-#: data/resources/ui/preferences_dialog.blp:122
+#: data/resources/ui/preferences_dialog.blp:136
 msgid "YouTube Cookies File"
 msgstr "Tệp cookie YouTube"
 
-#: data/resources/ui/preferences_dialog.blp:123
+#: data/resources/ui/preferences_dialog.blp:137
 msgid "No cookies file used"
 msgstr "Không có tập tin cookie nào được sử dụng"
 
-#: data/resources/ui/preferences_dialog.blp:128
+#: data/resources/ui/preferences_dialog.blp:142
 msgid "Choose a cookies file"
 msgstr "Chọn một tập tin cookie"
 
-#: data/resources/ui/preferences_dialog.blp:134
+#: data/resources/ui/preferences_dialog.blp:148
 msgid "Remove cookies file"
 msgstr "Xóa tập tin cookie"
 
-#: data/resources/ui/preferences_dialog.blp:139
+#: data/resources/ui/preferences_dialog.blp:153
 msgid "Extractor Arguments for yt-dlp"
 msgstr "Đối số trình trích xuất cho yt-dlp"
 
-#: data/resources/ui/preferences_dialog.blp:151
+#: data/resources/ui/preferences_dialog.blp:165
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -591,52 +641,52 @@ msgstr ""
 "href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/"
 "public-instances/index.md\">trang Phiên bản</a>."
 
-#: data/resources/ui/preferences_dialog.blp:170
+#: data/resources/ui/preferences_dialog.blp:184
 msgid "Peertube Preferences"
 msgstr "Tùy chọn Peertube"
 
-#: data/resources/ui/preferences_dialog.blp:174
+#: data/resources/ui/preferences_dialog.blp:188
 msgid "Enable Peertube"
 msgstr "Bật Peertube"
 
-#: data/resources/ui/preferences_dialog.blp:175
+#: data/resources/ui/preferences_dialog.blp:189
 msgid "Allow Pipeline to fetch Peertube videos"
 msgstr "Cho phép Pipeline tìm nạp video Peertube"
 
-#: data/resources/ui/preferences_dialog.blp:179
+#: data/resources/ui/preferences_dialog.blp:193
 msgid "Search Instance"
 msgstr "Tìm kiếm ví dụ"
 
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
-#: data/resources/ui/preferences_dialog.blp:190
+#: data/resources/ui/preferences_dialog.blp:204
 msgid "Fun"
 msgstr ""
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:194
+#: data/resources/ui/preferences_dialog.blp:208
 msgid "Show Splash Text"
 msgstr "Hiển thị splash text"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: data/resources/ui/preferences_dialog.blp:196
+#: data/resources/ui/preferences_dialog.blp:210
 msgid "A random splash text is shown when reloading the feed."
 msgstr "Một splash text ngẫu nhiên được hiển thị khi tải lại feed."
 
-#: data/resources/ui/preferences_dialog.blp:200
+#: data/resources/ui/preferences_dialog.blp:214
 msgid "Seasonal Styling"
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:201
+#: data/resources/ui/preferences_dialog.blp:215
 msgid ""
 "The progress bar will be styled based on annual celebrations, for example "
 "pride month."
 msgstr ""
 
-#: data/resources/ui/preferences_dialog.blp:206
+#: data/resources/ui/preferences_dialog.blp:220
 msgid "Performance"
 msgstr "Hiệu suất"
 
-#: data/resources/ui/preferences_dialog.blp:207
+#: data/resources/ui/preferences_dialog.blp:221
 msgid ""
 "If Pipeline performs badly on your device, you may want to change some of "
 "those settings. In general, keeping the default settings is recommended. For "
@@ -650,11 +700,11 @@ msgstr ""
 "kết xuất phần mềm. Việc thay đổi các cài đặt này yêu cầu khởi động lại "
 "Pipeline."
 
-#: data/resources/ui/preferences_dialog.blp:210
+#: data/resources/ui/preferences_dialog.blp:224
 msgid "Software Rendering"
 msgstr "Kết xuất phần mềm"
 
-#: data/resources/ui/preferences_dialog.blp:211
+#: data/resources/ui/preferences_dialog.blp:225
 msgid "Using the Cairo renderer"
 msgstr "Sử dụng trình kết xuất Cairo"
 
@@ -705,7 +755,7 @@ msgid "Switch to Feed Page"
 msgstr "Chuyển sang Trang feed"
 
 #: data/resources/ui/shortcuts.blp:49 data/resources/ui/window.blp:240
-#: data/resources/ui/window.blp:288
+#: data/resources/ui/window.blp:289
 msgid "Search"
 msgstr "Tìm"
 
@@ -787,48 +837,60 @@ msgstr "Tải lại nguồn cấp dữ liệu video hoặc trang kênh"
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:127
-#: src/gui/channel_page.rs:324
+#: src/gui/channel_page.rs:331
 msgid "Unsubscribe"
 msgstr "Huỷ đăng ký"
 
-#: data/resources/ui/video_item.blp:174
+#: data/resources/ui/video_item.blp:143
+#, fuzzy
+#| msgid "Video is Buffering"
+msgid "Video is downloading"
+msgstr "Video đang được lưu vào bộ đệm"
+
+#: data/resources/ui/video_item.blp:202
 msgid "More Actions"
 msgstr "Thêm hành độn"
 
-#: data/resources/ui/video_page.blp:185
+#: data/resources/ui/video_page.blp:183
 msgid "Video is Playing Externally"
 msgstr "Video đang phát bên ngoài"
 
-#: data/resources/ui/video_page.blp:327 src/gui/video_item.rs:273
-#: src/gui/video_item.rs:307
+#: data/resources/ui/video_page.blp:324 src/gui/video_item.rs:288
+#: src/gui/video_item.rs:329
 msgid "Download"
 msgstr "Tải xuống"
 
-#: data/resources/ui/video_page.blp:347
+#: data/resources/ui/video_page.blp:358 src/gui/video_item.rs:283
+#: src/gui/video_item.rs:324
+msgid "Remove Local Copy"
+msgstr ""
+
+#: data/resources/ui/video_page.blp:379
 msgid "Copy Video Link"
 msgstr "Sao chép liên kết video"
 
-#: data/resources/ui/window.blp:145
+#: data/resources/ui/window.blp:144
 msgid "Filters"
 msgstr "Bộ lọc"
 
-#: data/resources/ui/window.blp:161
+#: data/resources/ui/window.blp:160
 msgid "Feed"
 msgstr "Feed"
 
-#: data/resources/ui/window.blp:189 data/resources/ui/window.blp:329
+#: data/resources/ui/window.blp:189 data/resources/ui/window.blp:393
 msgid "No Subscriptions Yet"
 msgstr "Chưa có đăng ký nào"
 
-#: data/resources/ui/window.blp:190 data/resources/ui/window.blp:330
+#: data/resources/ui/window.blp:190 data/resources/ui/window.blp:394
 msgid "Subscribe to channels or import your subscriptions"
 msgstr "Đăng ký kênh hoặc nhập đăng ký của bạn"
 
-#: data/resources/ui/window.blp:199 data/resources/ui/window.blp:339
+#: data/resources/ui/window.blp:199 data/resources/ui/window.blp:403
 msgid "Import Subscriptions"
 msgstr "Nhập đăng ký"
 
-#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:313
+#: data/resources/ui/window.blp:230 data/resources/ui/window.blp:315
+#: data/resources/ui/window.blp:342
 msgid "No Videos"
 msgstr "Không có video"
 
@@ -840,32 +902,60 @@ msgstr "Thử tải lại"
 msgid "Explore videos and creators"
 msgstr "Khám phá video và người sáng tạo"
 
-#: data/resources/ui/window.blp:277
+#: data/resources/ui/window.blp:278
 msgid "Searching"
 msgstr "Tìm kiếm"
 
-#: data/resources/ui/window.blp:296 src/gui/video_item.rs:250
+#: data/resources/ui/window.blp:297 src/gui/video_item.rs:259
 msgid "Watch Later"
 msgstr "Xem sau"
 
-#: data/resources/ui/window.blp:314
+#: data/resources/ui/window.blp:316
 msgid "Add videos to your watch later list to display them here"
 msgstr "Thêm video vào danh sách xem sau của bạn để hiển thị chúng ở đây"
 
-#: data/resources/ui/window.blp:322
+#: data/resources/ui/window.blp:324
+#, fuzzy
+#| msgid "Download"
+msgid "Downloads"
+msgstr "Tải xuống"
+
+#: data/resources/ui/window.blp:343
+#, fuzzy
+#| msgid "Add videos to your watch later list to display them here"
+msgid "Download videos to display them here"
+msgstr "Thêm video vào danh sách xem sau của bạn để hiển thị chúng ở đây"
+
+#: data/resources/ui/window.blp:351
+msgid "History"
+msgstr ""
+
+#: data/resources/ui/window.blp:369 data/resources/ui/window.blp:377
+msgid "No History"
+msgstr ""
+
+#: data/resources/ui/window.blp:370
+msgid "Watched videos will be displayed here"
+msgstr ""
+
+#: data/resources/ui/window.blp:378
+msgid "You turned off your watch history in the preferences"
+msgstr ""
+
+#: data/resources/ui/window.blp:386
 msgid "Subscriptions"
 msgstr "Đăng ký"
 
 #. I don't think this will ever be shown.
-#: data/resources/ui/window.blp:358
+#: data/resources/ui/window.blp:422
 msgid "Sidebar"
 msgstr "Thanh bên"
 
-#: data/resources/ui/window.blp:367
+#: data/resources/ui/window.blp:431
 msgid "Hide Sidebar"
 msgstr "Ẩn thanh bên"
 
-#: data/resources/ui/window.blp:405
+#: data/resources/ui/window.blp:455
 msgid "Show"
 msgstr "Hiện"
 
@@ -903,7 +993,7 @@ msgstr "Video đã bị dừng"
 msgid "Expand Video \"{title}\""
 msgstr "Mở rộng video \"{title}\""
 
-#: src/gui/channel_item.rs:132 src/gui/channel_page.rs:327
+#: src/gui/channel_item.rs:132 src/gui/channel_page.rs:334
 msgid "Subscribe"
 msgstr "Đăng ký"
 
@@ -963,52 +1053,77 @@ msgstr "Xóa bộ lọc"
 msgid "Save Filter"
 msgstr "Lưu bộ lọc"
 
-#: src/gui/import_dialog.rs:59
+#: src/gui/import_dialog.rs:66
 msgid "Import Pipeline Data"
 msgstr "Nhập dữ liệu Pipeline"
 
-#: src/gui/import_dialog.rs:73
+#: src/gui/import_dialog.rs:80
 msgid "Error importing Pipeline Data"
 msgstr "Lỗi khi nhập dữ liệu Pipeline"
 
-#: src/gui/import_dialog.rs:78
+#: src/gui/import_dialog.rs:85
 msgid ""
 "Successfully imported data. A restart of the application is recommended."
 msgstr "Đã nhập dữ liệu thành công. Nên khởi động lại ứng dụng."
 
-#: src/gui/import_dialog.rs:99
+#: src/gui/import_dialog.rs:106
 msgid "Import YouTube Subscriptions"
 msgstr "Nhập đăng ký YouTube"
 
-#: src/gui/import_dialog.rs:113
+#: src/gui/import_dialog.rs:120
 msgid "Error importing YouTube subscriptions"
 msgstr "Lỗi khi nhập đăng ký YouTube"
 
-#: src/gui/import_dialog.rs:118 src/gui/import_dialog.rs:159
+#: src/gui/import_dialog.rs:125 src/gui/import_dialog.rs:164
+#: src/gui/import_dialog.rs:203
 msgid "Successfully imported subscriptions"
 msgstr "Đã nhập đăng ký thành công"
 
-#: src/gui/import_dialog.rs:140
+#: src/gui/import_dialog.rs:145
 msgid "Import NewPipe Subscriptions"
 msgstr "Nhập đăng ký NewPipe"
 
-#: src/gui/import_dialog.rs:154
+#: src/gui/import_dialog.rs:159
 msgid "Error importing NewPipe subscriptions"
 msgstr "Lỗi khi nhập đăng ký NewPipe"
 
-#: src/gui/preferences_dialog.rs:430
+#: src/gui/import_dialog.rs:184
+#, fuzzy
+#| msgid "Import Subscriptions"
+msgid "Import Invidious Subscriptions"
+msgstr "Nhập đăng ký"
+
+#: src/gui/import_dialog.rs:198
+#, fuzzy
+#| msgid "Error importing YouTube subscriptions"
+msgid "Error importing Invidious subscriptions"
+msgstr "Lỗi khi nhập đăng ký YouTube"
+
+#. Translators: For selecting the best video format when downloading.
+#: src/gui/preferences_dialog.rs:31
+msgid "Best"
+msgstr ""
+
+#. Translators: For selecting a custom video format when downloading.
+#: src/gui/preferences_dialog.rs:33
+#, fuzzy
+#| msgid "Custom Filters"
+msgid "Custom"
+msgstr "Bộ lọc tùy chỉnh"
+
+#: src/gui/preferences_dialog.rs:463
 msgid "Automatically Manage Piped Instances"
 msgstr "Tự động quản lý các phiên bản Piped"
 
-#: src/gui/preferences_dialog.rs:431
+#: src/gui/preferences_dialog.rs:464
 msgid "Recommended"
 msgstr "Khuyến khích"
 
-#: src/gui/preferences_dialog.rs:452
+#: src/gui/preferences_dialog.rs:485
 msgid "New Piped API"
 msgstr "API Piped mới"
 
-#: src/gui/preferences_dialog.rs:502
+#: src/gui/preferences_dialog.rs:535
 msgid ""
 "If watching too many YouTube videos, YouTube can require confirmation that "
 "you are a real person. This is done by logging into your account using "
@@ -1029,177 +1144,217 @@ msgstr ""
 "thức. Các nhà phát triển của Pipeline không chịu trách nhiệm về việc tài "
 "khoản của bạn bị vô hiệu hóa."
 
-#: src/gui/preferences_dialog.rs:508
+#: src/gui/preferences_dialog.rs:541
 msgid "Accept the Risk and Continue"
 msgstr "Chấp nhận rủi ro và tiếp tục"
 
-#: src/gui/preferences_dialog.rs:529
+#: src/gui/preferences_dialog.rs:562
 msgid "Select File"
 msgstr "Chọn tệp"
 
-#: src/gui/preferences_dialog.rs:530
+#: src/gui/preferences_dialog.rs:563
 msgid "Select Cookies File"
 msgstr "Chọn tệp cookie"
 
-#: src/gui/utility.rs:63
+#: src/gui/preferences_dialog.rs:812
+msgid ""
+"To use external players with Pipeline, you will need to grant Pipeline "
+"additional permissions. See <a href=\"https://gitlab.com/schmiddi-on-mobile/"
+"pipeline/-/wikis/External-Player-for-Flatpak\">this page</a> for details."
+msgstr ""
+
+#: src/gui/utility.rs:62
 msgid "One Subscriber"
 msgid_plural "{} Subscribers"
 msgstr[0] "{} Người đăng ký"
 
-#: src/gui/utility.rs:69
+#: src/gui/utility.rs:68
 msgid "No Subscribers"
 msgstr "Không có người đăng ký"
 
-#: src/gui/utility.rs:85
+#: src/gui/utility.rs:84
 msgid "Remove video from Watch Later"
 msgstr "Xóa video khỏi Xem sau"
 
-#: src/gui/utility.rs:87
+#: src/gui/utility.rs:86
 msgid "Add video to Watch Later"
 msgstr "Thêm video vào Xem sau"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
-#: src/gui/utility.rs:103
+#: src/gui/utility.rs:102
 msgctxt "number-formatting"
 msgid "{}B"
 msgstr "{}B"
 
 #. Note to translators: Format numbers compactly. For numbers at least one million.
-#: src/gui/utility.rs:107
+#: src/gui/utility.rs:106
 msgctxt "number-formatting"
 msgid "{}M"
 msgstr "{}M"
 
 #. Note to translators: Format numbers compactly. For numbers at least one thousand.
-#: src/gui/utility.rs:111
+#: src/gui/utility.rs:110
 msgctxt "number-formatting"
 msgid "{}K"
 msgstr "{}K"
 
-#: src/gui/utility.rs:129
+#: src/gui/utility.rs:128
 msgid "{title} uploaded by {channel} on {date}"
 msgstr "{title} được {channel} tải lên vào {date}"
 
 #. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
-#: src/gui/utility.rs:137
+#: src/gui/utility.rs:136
 msgid "{name} with {subscribers} subscribers"
 msgstr "{name} với {subscribers} người đăng ký"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:159
+#: src/gui/utility.rs:158
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/gui/utility.rs:161
+#: src/gui/utility.rs:160
 msgid "Tomorrow"
 msgstr "Ngày mai"
 
-#: src/gui/utility.rs:163
+#: src/gui/utility.rs:162
 msgid "Yesterday"
 msgstr "Hôm qua"
 
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:166
+#: src/gui/utility.rs:165
 msgid "%a, %d. %B"
 msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-#: src/gui/utility.rs:169
+#: src/gui/utility.rs:168
 msgid "%Y-%m-%d"
 msgstr "%Y-%m-%d"
 
-#: src/gui/video_item.rs:245
+#. Translators: Formatting for percentage labels (e.g. "50%").
+#: src/gui/utility.rs:219
+#, fuzzy
+#| msgctxt "number-formatting"
+#| msgid "{}B"
+msgid "{}%"
+msgstr "{}B"
+
+#: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
 msgstr "Xóa khỏi Xem sau"
 
-#: src/gui/video_item.rs:257 src/gui/video_item.rs:291
+#: src/gui/video_item.rs:266 src/gui/video_item.rs:307
 msgid "Play with Internal Player"
 msgstr "Phát với Trình phát cục bộ"
 
-#: src/gui/video_item.rs:262 src/gui/video_item.rs:296
+#: src/gui/video_item.rs:271 src/gui/video_item.rs:312
 msgid "Play with External Player"
 msgstr "Phát với trình phát bên ngoài"
 
-#: src/gui/video_item.rs:268 src/gui/video_item.rs:302
+#: src/gui/video_item.rs:277 src/gui/video_item.rs:318
 msgid "Copy Video URL"
 msgstr "Sao chép URL video"
 
-#: src/gui/video_item.rs:279 src/gui/video_item.rs:313
+#: src/gui/video_item.rs:295 src/gui/video_item.rs:336
 msgid "Filter out Similar Videos"
 msgstr "Lọc ra các video tương tự"
 
-#: src/gui/video_page.rs:126
+#: src/gui/video_page.rs:111
+msgid "Configure your external player in the preferences first"
+msgstr ""
+
+#: src/gui/video_page.rs:137
 msgid "Failed to spawn video player"
 msgstr "Không thể hiển thị trình phát video"
 
-#: src/gui/video_page.rs:300
+#: src/gui/video_page.rs:190 src/gui/window.rs:898
+msgid "Downloaded video not available locally anymore"
+msgstr ""
+
+#: src/gui/video_page.rs:347
 msgid "Failed to populate video information"
 msgstr "Không thể điền thông tin video"
 
-#: src/gui/video_page.rs:311
+#: src/gui/video_page.rs:361
 msgid "Failed to fetch channel information"
 msgstr "Không tìm nạp được thông tin kênh"
 
-#: src/gui/video_page.rs:352
+#: src/gui/video_page.rs:402
 msgid "Uploaded {}"
 msgstr "Đã tải lên {}"
 
-#: src/gui/video_page.rs:411 src/gui/video_page.rs:424
-#: src/gui/video_page.rs:448 src/gui/video_page.rs:453
+#: src/gui/video_page.rs:469 src/gui/video_page.rs:482
+#: src/gui/video_page.rs:506 src/gui/video_page.rs:511
 msgid "10 Seconds"
 msgstr "10 giây"
 
-#: src/gui/window.rs:178
+#: src/gui/window.rs:174
 msgid "One Error"
 msgid_plural "{} Errors"
 msgstr[0] "{} Lỗi"
 
-#: src/gui/window.rs:479
+#: src/gui/window.rs:480
 msgid "Switched to video page {}"
 msgstr "Đã chuyển sang trang video {}"
 
-#: src/gui/window.rs:588
+#: src/gui/window.rs:606
 msgid "Switched to channel page {}"
 msgstr "Đã chuyển sang trang kênh {}"
 
-#: src/gui/window.rs:680
+#: src/gui/window.rs:715
 msgid "Unsubscribed from {channel}"
 msgstr "Đã hủy đăng ký khỏi {channel}"
 
-#: src/gui/window.rs:685
+#: src/gui/window.rs:720
 msgid "Undo"
 msgstr "Hoàn tác"
 
-#: src/gui/window.rs:780 src/gui/window.rs:816
+#: src/gui/window.rs:815 src/gui/window.rs:855
 msgid "Switched to page {}"
 msgstr "Đã chuyển sang trang {}"
 
-#: src/gui/window.rs:828
+#: src/gui/window.rs:867
 msgid "Copied URL"
 msgstr "URL đã sao chép"
 
-#: src/gui/window.rs:848
+#: src/gui/window.rs:885
+#, fuzzy
+#| msgid "Failed to spawn video downloader"
+msgid "Failed to remove downloaded file"
+msgstr "Không thể tạo trình tải xuống video"
+
+#: src/gui/window.rs:890
+msgid "Removed downloaded copy of the video"
+msgstr ""
+
+#: src/gui/window.rs:927
 msgid "Started Download"
 msgstr "Bắt đầu tải xuống"
 
-#: src/gui/window.rs:860
-msgid "Failed to spawn video downloader"
-msgstr "Không thể tạo trình tải xuống video"
+#: src/gui/window.rs:936
+msgid "Error creating the directory where the video will be downloaded"
+msgstr ""
 
-#: src/gui/window.rs:865
+#: src/gui/window.rs:977 src/gui/window.rs:1002
+#, fuzzy
+#| msgid "Error loading one channel"
+#| msgid_plural "Error loading {} channels"
+msgid "Error downloading a video"
+msgstr "Lỗi tải {} kênh"
+
+#: src/gui/window.rs:996
 msgid "Finished Download"
 msgstr "Đã tải xuống xong"
 
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: src/gui/window.rs:1083
+#: src/gui/window.rs:1256
 msgid "translator-credits"
 msgstr ""
 
-#: src/gui/window.rs:1274
+#: src/gui/window.rs:1447
 msgid "Failed to set up application"
 msgstr "Không thể thiết lập ứng dụng"
 
-#: src/gui/window.rs:1299
+#: src/gui/window.rs:1472
 msgid "More Information"
 msgstr "Thêm thông tin"
 
@@ -1208,7 +1363,7 @@ msgctxt "Displayed as a splash text"
 msgid "Pipeline was once called Tubefeeder."
 msgstr "Pipeline từng được gọi là Tubefeeder."
 
-#: src/splashes.rs:15
+#: src/splashes.rs:17
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline was built for mobile linux devices like the PinePhone. That it "
@@ -1217,39 +1372,39 @@ msgstr ""
 "Pipeline được xây dựng cho các thiết bị linux di động như PinePhone. Việc nó "
 "hoạt động trên máy tính để bàn chỉ là một tác dụng phụ đáng mừng."
 
-#: src/splashes.rs:20
+#: src/splashes.rs:23
 msgctxt "Displayed as a splash text"
 msgid "The first commit of Pipeline was {} days ago."
 msgstr "Commit đầu tiên của Pipeline là {} ngày trước."
 
-#: src/splashes.rs:32
+#: src/splashes.rs:35
 msgctxt "Displayed as a splash text"
 msgid "You are running commit number {} of Pipeline."
 msgstr "Bạn đang chạy số commit {} của Pipeline."
 
-#: src/splashes.rs:39
+#: src/splashes.rs:42
 msgctxt "Displayed as a splash text"
 msgid "You are running release number {} of Pipeline."
 msgstr "Bạn đang chạy số phát hành {} của Pipeline."
 
-#: src/splashes.rs:46
+#: src/splashes.rs:49
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Rust code."
 msgstr "Pipeline được xây dựng từ {} dòng mã Rust."
 
-#: src/splashes.rs:53
+#: src/splashes.rs:56
 msgctxt "Displayed as a splash text"
 msgid "Pipeline is built from {} lines of Blueprint UI markup."
 msgstr ""
 "Pipeline được xây dựng từ {} dòng đánh dấu giao diện người dùng Blueprint."
 
-#: src/splashes.rs:61
+#: src/splashes.rs:64
 msgctxt "Displayed as a splash text"
 msgid "There are {} different splash texts which can be displayed here."
 msgstr "Có {} splash text khác nhau có thể được hiển thị ở đây."
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
-#: src/splashes.rs:71
+#: src/splashes.rs:74
 msgctxt "Displayed as a splash text"
 msgid ""
 "In expectation, you will need to reload {} times to have seen all splash "
@@ -1258,7 +1413,7 @@ msgstr ""
 "Dự kiến, bạn sẽ phải tải lại {} lần để xem tất cả splash text ít nhất một "
 "lần."
 
-#: src/splashes.rs:77
+#: src/splashes.rs:80
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline is translated in {languages} different languages by {translators} "
@@ -1267,7 +1422,7 @@ msgstr ""
 "Pipeline được dịch sang {languages} ngôn ngữ khác nhau bởi các dịch giả "
 "{translators}"
 
-#: src/splashes.rs:91
+#: src/splashes.rs:94
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can help translate Pipeline using <a href=\"https://hosted.weblate.org/"
@@ -1276,7 +1431,7 @@ msgstr ""
 "Bạn có thể giúp dịch Pipeline bằng <a href=\"https://hosted.weblate.org/"
 "engage/schmiddi-on-mobile/\">Weblate</a>."
 
-#: src/splashes.rs:97
+#: src/splashes.rs:100
 msgctxt "Displayed as a splash text"
 msgid ""
 "The source code of Pipeline is hosted on <a href=\"https://gitlab.com/"
@@ -1285,7 +1440,7 @@ msgstr ""
 "Mã nguồn của Pipeline được lưu trữ trên <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/pipeline\">GitLab</a>."
 
-#: src/splashes.rs:103
+#: src/splashes.rs:106
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1295,7 +1450,7 @@ msgstr ""
 "Chúng tôi có <a href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Phòng "
 "Matrix</a> nơi bạn có thể đến và trò chuyện với chúng tôi."
 
-#: src/splashes.rs:109
+#: src/splashes.rs:112
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline has a <a href=\"https://mobile.schmidhuberj.de/pipeline\">website</"
@@ -1304,7 +1459,7 @@ msgstr ""
 "Pipeline có <a href=\"https://mobile.schmidhuberj.de/pipeline\">trang web</"
 "a>."
 
-#: src/splashes.rs:115
+#: src/splashes.rs:118
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can get Pipeline on <a href=\"https://flathub.org/apps/"
@@ -1313,7 +1468,7 @@ msgstr ""
 "Bạn có thể tải Pipeline trên <a href=\"https://flathub.org/apps/"
 "de.schmidhuberj.tubefeeder\">Flathub</a>."
 
-#: src/splashes.rs:121
+#: src/splashes.rs:124
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://github.com/Rafostar/clapper\">Clapper</a> as the "
@@ -1322,7 +1477,7 @@ msgstr ""
 "Chúng tôi sử dụng <a href=\"https://github.com/Rafostar/clapper\">Clapper</"
 "a> làm trình phát video."
 
-#: src/splashes.rs:127
+#: src/splashes.rs:130
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
@@ -1332,7 +1487,7 @@ msgstr ""
 "\">rustypipe</a> và <a href=\"https://piped.video/\">Piped</a> để lấy dữ "
 "liệu từ YouTube."
 
-#: src/splashes.rs:133
+#: src/splashes.rs:136
 msgctxt "Displayed as a splash text"
 msgid ""
 "The creator of Pipeline has also built other applications, like <a "
@@ -1343,7 +1498,7 @@ msgstr ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.DieBahn\">Railway</a> và <a "
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
-#: src/splashes.rs:139
+#: src/splashes.rs:142
 #, fuzzy
 #| msgctxt "Displayed as a splash text"
 #| msgid ""
@@ -1363,7 +1518,7 @@ msgstr ""
 "docs.piped.video/docs/self-hosting/\">hosting Piped</a> và cung cấp dịch vụ "
 "này cho mọi người."
 
-#: src/splashes.rs:145
+#: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
 msgid ""
 "No animals were harmed while making this application. But two cats were "
@@ -1372,7 +1527,7 @@ msgstr ""
 "Không có động vật nào bị tổn thương trong khi tạo ra ứng dụng này. Nhưng có "
 "hai con mèo đã được vuốt ve."
 
-#: src/splashes.rs:150
+#: src/splashes.rs:155
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
@@ -1381,7 +1536,7 @@ msgstr ""
 "Thêm video vào danh sách xem sau của bạn bằng cách hiển thị menu ngữ cảnh "
 "của chúng hoặc trực tiếp khi xem video."
 
-#: src/splashes.rs:153
+#: src/splashes.rs:161
 msgctxt "Displayed as a splash text"
 msgid ""
 "Seeing something you don't like? You can hide videos from your feed based on "
@@ -1390,7 +1545,7 @@ msgstr ""
 "Bạn nhìn thấy điều gì đó bạn không thích? Bạn có thể ẩn video khỏi feed của "
 "mình dựa trên tiêu đề và người tải lên video."
 
-#: src/splashes.rs:158
+#: src/splashes.rs:167
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
@@ -1399,14 +1554,14 @@ msgstr ""
 "Bạn có thể ẩn video bạn đã xem. Kích hoạt tính năng này bằng cách quản lý bộ "
 "lọc của bạn."
 
-#: src/splashes.rs:164
+#: src/splashes.rs:173
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
 "Bạn có thể nhanh chóng bật và tắt bộ lọc trong feed từ hộp thoại bộ lọc."
 
-#: src/splashes.rs:170
+#: src/splashes.rs:179
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
@@ -1415,7 +1570,7 @@ msgstr ""
 "Bạn muốn giữ đăng ký của mình từ YouTube hoặc NewPipe? Bạn có thể nhập chúng "
 "vào Pipeline."
 
-#: src/splashes.rs:176
+#: src/splashes.rs:185
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to bring your own video player instead of the one built-in? You can "
@@ -1426,7 +1581,7 @@ msgstr ""
 "tích hợp sẵn? Bạn có thể quản lý trình phát video bên ngoài trong cài đặt và "
 "yêu cầu Pipeline sử dụng nó theo mặc định."
 
-#: src/splashes.rs:182
+#: src/splashes.rs:191
 msgctxt "Displayed as a splash text"
 msgid ""
 "You want to keep a video you watched? You can directly download it from the "
@@ -1435,7 +1590,7 @@ msgstr ""
 "Bạn muốn giữ lại một video bạn đã xem? Bạn có thể tải trực tiếp từ trang "
 "video."
 
-#: src/splashes.rs:188
+#: src/splashes.rs:197
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to share a video? You can copy its URL to the clipboard directly from "
@@ -1444,7 +1599,7 @@ msgstr ""
 "Bạn muốn chia sẻ một video? Bạn có thể sao chép URL của nó vào clipboard "
 "trực tiếp từ trang video."
 
-#: src/splashes.rs:194
+#: src/splashes.rs:203
 msgctxt "Displayed as a splash text"
 msgid ""
 "Are you hosting your own Piped instance? You can tell Pipeline to use it in "
@@ -1453,7 +1608,7 @@ msgstr ""
 "Bạn có đang lưu trữ phiên bản Piped của riêng mình không? Bạn có thể yêu cầu "
 "Pipeline sử dụng nó trong cài đặt."
 
-#: src/splashes.rs:201
+#: src/splashes.rs:210
 msgctxt "Displayed as a splash text"
 msgid ""
 "Not interested in those splash texts? You can disable them in the settings."
@@ -1461,7 +1616,7 @@ msgstr ""
 "Không quan tâm đến những splash text đó? Bạn có thể vô hiệu hóa chúng trong "
 "cài đặt."
 
-#: src/splashes.rs:207
+#: src/splashes.rs:216
 msgctxt "Displayed as a splash text"
 msgid ""
 "Don't like YouTube anymore? Pipeline also works with <a href=\"https://"
@@ -1470,7 +1625,7 @@ msgstr ""
 "Bạn không thích YouTube nữa? Pipeline cũng hoạt động với <a href=\"https://"
 "joinpeertube.org\">PeerTube</a>."
 
-#: src/splashes.rs:213
+#: src/splashes.rs:222
 msgctxt "Displayed as a splash text"
 msgid ""
 "Searching for something? Pipeline can help you with that and search for "
@@ -1479,14 +1634,14 @@ msgstr ""
 "Đang tìm kiếm thứ gì đó? Pipeline có thể giúp bạn điều đó và tìm kiếm các "
 "kênh cũng như video trên YouTube và Peertube."
 
-#: src/splashes.rs:219
+#: src/splashes.rs:228
 msgctxt "Displayed as a splash text"
 msgid ""
 "Pipeline has four different ways to fetch videos from YouTube. Just to be "
 "sure you don't miss any of your precious cat videos."
 msgstr ""
 
-#: src/splashes.rs:234
+#: src/splashes.rs:243
 #, c-format
 msgctxt "Displayed as a splash text"
 msgid ""
@@ -1496,28 +1651,28 @@ msgstr ""
 "Bạn có ý tưởng cho splash text hơn nữa? Hãy cho chúng tôi biết về <a "
 "href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix</a>."
 
-#: src/splashes.rs:240
+#: src/splashes.rs:249
 msgctxt "Displayed as a splash text"
 msgid "Pretty sure {year} will be the year of the Linux desktop."
 msgstr "Khá chắc chắn rằng {year} sẽ là năm của máy tính để bàn Linux."
 
 #. Translators: A reference to the "I use Arch btw" meme.
-#: src/splashes.rs:246
+#: src/splashes.rs:255
 msgctxt "Displayed as a splash text"
 msgid "I can be used on Arch btw."
 msgstr "Tiện thể tôi có thể được sử dụng trên Arch."
 
-#: src/splashes.rs:251
+#: src/splashes.rs:260
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
 msgstr ""
 
-#: src/splashes.rs:268
+#: src/splashes.rs:277
 msgctxt "Displayed as a splash text"
 msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
 msgstr ""
 
-#: src/splashes.rs:322
+#: src/splashes.rs:331
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
 msgstr "Ngoài ra hãy thử {}!"
