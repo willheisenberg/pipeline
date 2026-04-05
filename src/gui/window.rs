@@ -296,6 +296,8 @@ pub mod imp {
         #[property(get, set = Self::set_video_page_for_bottom_bar, nullable)]
         video_page_for_bottom_bar: RefCell<Option<NavigationPage>>,
 
+        #[property(get, set)]
+        split_view_collapsed_before_fullscreen: Cell<bool>,
         #[property(get, set = Self::set_breakpoint_collapsed)]
         breakpoint_collapsed: Cell<bool>,
 
@@ -335,6 +337,7 @@ pub mod imp {
 
                 settings: gtk::gio::Settings::new(BASE_ID),
 
+                split_view_collapsed_before_fullscreen: Default::default(),
                 breakpoint_collapsed: Default::default(),
                 main_show_sidebar_visible: Default::default(),
                 watch_history_enabled: Default::default(),
@@ -571,13 +574,18 @@ pub mod imp {
                     let fullscreen = page.fullscreened();
                     obj.set_fullscreened(fullscreen);
                     if fullscreen {
+                        obj.set_split_view_collapsed_before_fullscreen(
+                            obj.imp().split_view.is_collapsed(),
+                        );
                         obj.imp().split_view.set_show_sidebar(false);
                         obj.imp().view_switcher.set_reveal(false);
                     } else if obj.current_breakpoint().is_some() {
                         obj.imp().split_view.set_show_sidebar(false);
                         obj.imp().view_switcher.set_reveal(true);
                     } else {
-                        obj.imp().split_view.set_show_sidebar(true);
+                        obj.imp()
+                            .split_view
+                            .set_show_sidebar(obj.split_view_collapsed_before_fullscreen());
                         obj.imp().view_switcher.set_reveal(false);
                     }
                 }
