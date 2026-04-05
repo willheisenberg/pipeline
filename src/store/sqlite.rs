@@ -307,7 +307,7 @@ impl Store {
         transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
         transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live, requires_payment) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live, video.requires_payment))?;
         transaction.execute(
-            "INSERT OR IGNORE INTO watch_history (platform, video_id, watched_at) VALUES (?1, ?2, ?3)",
+            "INSERT OR REPLACE INTO watch_history (platform, video_id, watched_at) VALUES (?1, ?2, ?3)",
             (&video.id.platform, &video.id.id, watched_at),
         )?;
         transaction.commit()?;
