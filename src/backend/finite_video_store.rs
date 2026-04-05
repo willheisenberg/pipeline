@@ -20,8 +20,8 @@ impl Default for FiniteVideoStore {
 
 #[derive(Debug, Default, Clone, Copy)]
 pub enum VideoSort {
-    #[default]
     UploadedAscending,
+    #[default]
     UploadedDescending,
     WatchedAscending,
     WatchedDescending,
@@ -30,10 +30,10 @@ pub enum VideoSort {
 impl VideoSort {
     fn compare(&self, a: &Video, b: &Video) -> std::cmp::Ordering {
         let primary_comparison = match self {
-            VideoSort::UploadedAscending => a.uploaded().cmp(&b.uploaded()),
-            VideoSort::UploadedDescending => a.uploaded().cmp(&b.uploaded()).reverse(),
-            VideoSort::WatchedAscending => a.watched_at().cmp(&b.watched_at()),
-            VideoSort::WatchedDescending => a.watched_at().cmp(&b.watched_at()).reverse(),
+            VideoSort::UploadedAscending => a.uploaded().cmp(&b.uploaded()).reverse(),
+            VideoSort::UploadedDescending => a.uploaded().cmp(&b.uploaded()),
+            VideoSort::WatchedAscending => a.watched_at().cmp(&b.watched_at()).reverse(),
+            VideoSort::WatchedDescending => a.watched_at().cmp(&b.watched_at()),
         };
 
         primary_comparison
