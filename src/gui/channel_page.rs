@@ -1,4 +1,5 @@
 use glib::{Object, clone, object::Cast};
+// Forward all signals from the video list.
 use gtk::prelude::WidgetExt;
 
 use crate::{
@@ -68,21 +69,13 @@ pub mod imp {
     use adw::subclass::bin::BinImpl;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
-    use glib::BoxedAnyObject;
-    use glib::Object;
     use glib::Properties;
     use glib::clone;
-    use glib::closure;
-    use glib::closure_local;
     use glib::subclass::InitializingObject;
     use glib::subclass::Signal;
     use gtk::Button;
     use gtk::CompositeTemplate;
-    use gtk::GridView;
     use gtk::Label;
-    use gtk::PositionType;
-    use gtk::SignalListItemFactory;
-    use gtk::Widget;
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
@@ -93,16 +86,13 @@ pub mod imp {
     use crate::backend::PlayType;
     use crate::backend::Video;
     use crate::backend::VideoFetcherStream;
-    use crate::gui::channel_page::LOAD_COUNT;
     use crate::gui::utility::Utility;
-    use crate::gui::video_item::VideoItem;
+    use crate::gui::video_list::VideoList;
 
     #[derive(CompositeTemplate, Default, Properties)]
     #[template(resource = "/ui/channel_page.ui")]
     #[properties(wrapper_type = super::ChannelPage)]
     pub struct ChannelPage {
-        #[template_child]
-        video_list: TemplateChild<GridView>,
         #[template_child]
         box_main_area: TemplateChild<gtk::Box>,
         #[template_child]
@@ -111,6 +101,9 @@ pub mod imp {
         button_subscribe: TemplateChild<Button>,
         #[template_child]
         multi_layout_view: TemplateChild<MultiLayoutView>,
+
+        #[template_child]
+        video_list: TemplateChild<VideoList>,
 
         #[property(get, set = Self::set_channel, nullable)]
         channel: RefCell<Option<Channel>>,
@@ -122,8 +115,8 @@ pub mod imp {
         #[property(get, set = Self::set_compact)]
         compact: Cell<bool>,
 
-        #[property(get, set = Self::set_model)]
-        model: RefCell<Option<VideoFetcherStream>>,
+        #[property(get, set)]
+        model: RefCell<VideoFetcherStream>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -134,39 +127,10 @@ pub mod imp {
             self.compact.set(compact);
 
             if compact {
-                self.video_list.set_max_columns(1);
                 self.multi_layout_view.set_layout_name("compact");
             } else {
-                self.video_list.set_max_columns(6);
                 self.multi_layout_view.set_layout_name("wide");
             }
-        }
-
-        fn set_model(&self, model: VideoFetcherStream) {
-            let obj = self.obj();
-
-            model.connect_local(
-                "error",
-                false,
-                clone!(
-                    #[weak]
-                    obj,
-                    #[upgrade_or_default]
-                    move |err| {
-                        let err = err[1]
-                            .get::<BoxedAnyObject>()
-                            .expect("Error to be BoxedAnyObject");
-                        let err: &(String, RefCell<Option<pcore::Error>>) = &err.borrow();
-                        obj.window().display_error(
-                            err.0.clone(),
-                            Box::new(err.1.take().expect("Error to be present")),
-                        );
-                        None
-                    }
-                ),
-            );
-
-            self.model.borrow_mut().replace(model);
         }
 
         // Recommended syntax is ugly and the item will be moved to `pedantic` soon.
@@ -179,128 +143,28 @@ pub mod imp {
         fn setup(&self) {
             let obj = self.obj();
 
-            let factory = SignalListItemFactory::new();
-            factory.connect_setup(clone!(
-                #[weak]
-                obj,
-                move |_, list_item| {
-                    let list_item = list_item.downcast_ref::<gtk::ListItem>().unwrap();
-                    let video_item = VideoItem::new();
-                    list_item.set_child(Some(&video_item));
-
-                    list_item
-                        .property_expression("item")
-                        .bind(&video_item, "video", Widget::NONE);
-                    obj.property_expression("client")
-                        .bind(&video_item, "client", Widget::NONE);
-                    obj.property_expression("compact")
-                        .bind(&video_item, "compact", Widget::NONE);
-                    video_item
-                        .property_expression("video")
-                        .chain_closure::<Option<String>>(closure!(
-                            |_: Option<Object>, video: Option<Video>| {
-                                video.map(Utility::accessible_description_for_video)
-                            }
-                        ))
-                        .bind(list_item, "accessible-label", Widget::NONE);
-                    video_item.connect_closure(
-                        "play-video",
-                        false,
-                        closure_local!(
-                            #[weak]
-                            obj,
-                            move |_: VideoItem, video: Video, play_type: PlayType| {
-                                obj.emit_by_name::<()>("play-video", &[&video, &play_type]);
-                            }
-                        ),
-                    );
-                    video_item.connect_closure(
-                        "copy-video-url",
-                        false,
-                        closure_local!(
-                            #[weak]
-                            obj,
-                            move |_: VideoItem, video: Video| {
-                                obj.emit_by_name::<()>("copy-video-url", &[&video]);
-                            }
-                        ),
-                    );
-                    video_item.connect_closure(
-                        "download",
-                        false,
-                        closure_local!(
-                            #[weak]
-                            obj,
-                            move |_: VideoItem, video: Video| {
-                                obj.emit_by_name::<()>("download", &[&video]);
-                            }
-                        ),
-                    );
-                    video_item.connect_closure(
-                        "remove-downloaded",
-                        false,
-                        closure_local!(
-                            #[weak]
-                            obj,
-                            move |_: VideoItem, video: Video| {
-                                obj.emit_by_name::<()>("remove-downloaded", &[&video]);
-                            }
-                        ),
-                    );
-                }
-            ));
-            // Downcasting the ListItem causes a segfault
-            // Instead we must use this non-typesafe pattern
-            factory.connect_bind(clone!(
-                #[weak]
-                obj,
-                move |_, list_item: &Object| {
-                    let widget = list_item
-                        .property::<VideoItem>("child")
-                        .property::<Widget>("parent");
-                    obj.bind_property("compact", &widget, "halign")
-                        .transform_to(|_, val: bool| {
-                            Some(if val {
-                                gtk::Align::Fill
-                            } else {
-                                gtk::Align::Center
-                            })
-                        })
-                        .sync_create()
-                        .build();
-                }
-            ));
-            self.video_list.set_factory(Some(&factory));
-
-            self.video_list.set_single_click_activate(true);
-            self.video_list.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |list_view, position| {
-                    let model = list_view.model().expect("The model has to exist.");
-                    let video = model
-                        .item(position)
-                        .expect("The item has to exist.")
-                        .downcast::<Video>()
-                        .expect("The item has to be an `Video`.");
-
-                    obj.emit_by_name::<()>("play-video", &[&video, &PlayType::Default]);
-                }
-            ));
+            // Forward all signals from the video list.
+            for signal in Self::signals() {
+                let name = signal.name();
+                self.video_list.connect_local(
+                    name,
+                    false,
+                    clone!(
+                        #[weak]
+                        obj,
+                        #[upgrade_or_default]
+                        move |vals| {
+                            // Argument 0 is the video list; strip that out.
+                            obj.emit_by_name_with_values(name, &vals[1..]);
+                            None
+                        }
+                    ),
+                );
+            }
         }
 
         fn add_actions(&self) {
             let obj = self.obj();
-            let action_more = SimpleAction::new("more-videos", None);
-            action_more.connect_activate(clone!(
-                #[weak]
-                obj,
-                move |_, _| {
-                    if let Some(model) = obj.model() {
-                        model.load_more(LOAD_COUNT);
-                    }
-                }
-            ));
             let action_reload = SimpleAction::new("reload", None);
             action_reload.connect_activate(clone!(
                 #[weak]
@@ -312,7 +176,6 @@ pub mod imp {
 
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("channel-page", Some(&actions));
-            actions.add_action(&action_more);
             actions.add_action(&action_reload);
         }
     }
@@ -332,17 +195,6 @@ pub mod imp {
             } else {
                 self.button_subscribe.add_css_class("suggested-action");
                 gettextrs::gettext("Subscribe")
-            }
-        }
-
-        #[template_callback]
-        fn edge_reached(&self, pos: PositionType) {
-            if pos == PositionType::Bottom {
-                let _ = gtk::prelude::WidgetExt::activate_action(
-                    self.obj().as_ref(),
-                    "channel-page.more-videos",
-                    None,
-                );
             }
         }
     }

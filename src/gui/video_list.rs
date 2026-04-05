@@ -153,6 +153,11 @@ pub mod imp {
         selected: RefCell<Option<Video>>,
         #[property(get, set = Self::set_compact)]
         compact: Cell<bool>,
+        #[property(get, set)]
+        filter_out_similar_enabled: Cell<bool>,
+
+        #[property(get, set, default = 1862)]
+        clamped_to: Cell<u64>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -219,6 +224,11 @@ pub mod imp {
                         .bind(&video_item, "client", Widget::NONE);
                     obj.property_expression("compact")
                         .bind(&video_item, "compact", Widget::NONE);
+                    obj.property_expression("filter-out-similar-enabled").bind(
+                        &video_item,
+                        "filter-out-similar-enabled",
+                        Widget::NONE,
+                    );
                     video_item
                         .property_expression("video")
                         .chain_closure::<Option<String>>(closure!(

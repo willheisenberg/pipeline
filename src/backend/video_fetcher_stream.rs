@@ -20,6 +20,12 @@ gtk::glib::wrapper! {
         @implements gio::ListModel, gtk::SelectionModel;
 }
 
+impl Default for VideoFetcherStream {
+    fn default() -> Self {
+        Self::empty()
+    }
+}
+
 impl VideoFetcherStream {
     pub fn new(
         stream: Pin<Box<dyn pcore::VideoFetcherStream>>,
