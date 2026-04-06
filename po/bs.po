@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-05 13:02+0200\n"
-"PO-Revision-Date: 2026-02-24 23:12+0000\n"
+"PO-Revision-Date: 2026-04-07 07:09+0000\n"
 "Last-Translator: pacavarn <nahadster@gmail.com>\n"
 "Language-Team: Bosnian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/bs/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16.1-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -142,11 +142,11 @@ msgstr "Program za preuzimanje koji treba koristiti"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The default format for downloading videos."
-msgstr ""
+msgstr "Zadani format za preuzimanje videozapisa."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Additional yt-dlp arguments."
-msgstr ""
+msgstr "Dodatni yt-dlp argumenti."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Let Pipeline fetch videos from YouTube"
@@ -252,11 +252,10 @@ msgstr ""
 "Pohranjuje posljednju vrijednost brzine koja se primjenjuje pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:127
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores whether subtitles are enabled value to apply on startup"
 msgstr ""
-"Pohranjuje posljednju vrijednost brzine koja se primjenjuje pri pokretanju"
+"Vrijednost koja označava da li su titlovi omogućeni, primjenjuje se pri "
+"pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:132
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
@@ -514,25 +513,18 @@ msgid "Import from NewPipe"
 msgstr "Uvoz iz NewPipe-a"
 
 #: data/resources/ui/import_dialog.blp:137
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from Invidious, you need to export your "
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
-"Da biste uvezli pretplate iz NewPipe-a, potrebno je da ih izvezete u JSON "
+"Da biste uvezli pretplate iz Invidious-a, potrebno je da ih izvezete u JSON "
 "datoteku. Nakon toga, odaberite preuzetu datoteku da biste je uvezli u "
 "Pipeline."
 
 #: data/resources/ui/import_dialog.blp:149
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Import from Invidious"
-msgstr "Uvoz s YouTubea"
+msgstr "Uvoz iz Invidious-a"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -549,23 +541,21 @@ msgid "Keep Watch History"
 msgstr "Sačuvaj historiju gledanja"
 
 #: data/resources/ui/preferences_dialog.blp:32
-#, fuzzy
-#| msgid "External Video Downloader"
 msgid "Video Downloads"
-msgstr "Vanjski program za preuzimanje videa"
+msgstr "Preuzimanje videa"
 
 #. Translators: The format a video will be downloaded in.
 #: data/resources/ui/preferences_dialog.blp:36
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
-msgstr ""
+msgstr "Prilagođeni format za preuzimanje"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "Custom yt-dlp Arguments"
-msgstr ""
+msgstr "Prilagođeni yt-dlp argumenti"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
@@ -857,10 +847,8 @@ msgid "Unsubscribe"
 msgstr "Odjava"
 
 #: data/resources/ui/video_item.blp:143
-#, fuzzy
-#| msgid "Video is Buffering"
 msgid "Video is downloading"
-msgstr "Video se učitava u međumemoriju"
+msgstr "Video se preuzima"
 
 #: data/resources/ui/video_item.blp:202
 msgid "More Actions"
@@ -878,7 +866,7 @@ msgstr "Preuzmi"
 #: data/resources/ui/video_page.blp:358 src/gui/video_item.rs:283
 #: src/gui/video_item.rs:324
 msgid "Remove Local Copy"
-msgstr ""
+msgstr "Ukloni lokalnu kopiju"
 
 #: data/resources/ui/video_page.blp:379
 msgid "Copy Video Link"
@@ -932,34 +920,28 @@ msgstr ""
 "prikazali"
 
 #: data/resources/ui/window.blp:324
-#, fuzzy
-#| msgid "Download"
 msgid "Downloads"
-msgstr "Preuzmi"
+msgstr "Preuzimanja"
 
 #: data/resources/ui/window.blp:343
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgid "Download videos to display them here"
-msgstr ""
-"Dodajte videozapise na listu za kasnije gledanje kako biste ih ovdje "
-"prikazali"
+msgstr "Preuzmite videozapise da biste ih ovdje prikazali"
 
 #: data/resources/ui/window.blp:351
 msgid "History"
-msgstr ""
+msgstr "Historija"
 
 #: data/resources/ui/window.blp:369 data/resources/ui/window.blp:377
 msgid "No History"
-msgstr ""
+msgstr "Nema historije"
 
 #: data/resources/ui/window.blp:370
 msgid "Watched videos will be displayed here"
-msgstr ""
+msgstr "Ovdje će biti prikazani pregledani videozapisi"
 
 #: data/resources/ui/window.blp:378
 msgid "You turned off your watch history in the preferences"
-msgstr ""
+msgstr "Isključili ste historiju gledanja u postavkama"
 
 #: data/resources/ui/window.blp:386
 msgid "Subscriptions"
@@ -1110,28 +1092,22 @@ msgid "Error importing NewPipe subscriptions"
 msgstr "Greška pri uvozu NewPipe pretplata"
 
 #: src/gui/import_dialog.rs:184
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import Invidious Subscriptions"
-msgstr "Uvezi pretplate"
+msgstr "Uvezi Invidious pretplate"
 
 #: src/gui/import_dialog.rs:198
-#, fuzzy
-#| msgid "Error importing YouTube subscriptions"
 msgid "Error importing Invidious subscriptions"
-msgstr "Greška pri uvozu YouTube pretplata"
+msgstr "Greška pri uvozu Invidious pretplata"
 
 #. Translators: For selecting the best video format when downloading.
 #: src/gui/preferences_dialog.rs:31
 msgid "Best"
-msgstr ""
+msgstr "Najbolji"
 
 #. Translators: For selecting a custom video format when downloading.
 #: src/gui/preferences_dialog.rs:33
-#, fuzzy
-#| msgid "Custom Filters"
 msgid "Custom"
-msgstr "Prilagođeni filteri"
+msgstr "Prilagođen"
 
 #: src/gui/preferences_dialog.rs:463
 msgid "Automatically Manage Piped Instances"
@@ -1183,6 +1159,10 @@ msgid ""
 "additional permissions. See <a href=\"https://gitlab.com/schmiddi-on-mobile/"
 "pipeline/-/wikis/External-Player-for-Flatpak\">this page</a> for details."
 msgstr ""
+"Da biste koristili eksterne plejere sa Pipeline-om, morat ćete Pipeline-u "
+"dati dodatne dozvole. Pogledajte <a href=\"https://gitlab.com/schmiddi-on-"
+"mobile/pipeline/-/wikis/External-Player-for-Flatpak\">ovu stranicu</a> za "
+"detalje."
 
 #: src/gui/utility.rs:62
 msgid "One Subscriber"
@@ -1255,11 +1235,8 @@ msgstr "%Y-%m-%d"
 
 #. Translators: Formatting for percentage labels (e.g. "50%").
 #: src/gui/utility.rs:219
-#, fuzzy
-#| msgctxt "number-formatting"
-#| msgid "{}B"
 msgid "{}%"
-msgstr "{}B"
+msgstr "{}%"
 
 #: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
@@ -1283,7 +1260,7 @@ msgstr "Filtriraj slične videozapise"
 
 #: src/gui/video_page.rs:111
 msgid "Configure your external player in the preferences first"
-msgstr ""
+msgstr "Prvo konfigurišite svoj vanjski plejer u postavkama"
 
 #: src/gui/video_page.rs:137
 msgid "Failed to spawn video player"
@@ -1291,7 +1268,7 @@ msgstr "Pokretanje video čitača nije uspjelo"
 
 #: src/gui/video_page.rs:190 src/gui/window.rs:898
 msgid "Downloaded video not available locally anymore"
-msgstr ""
+msgstr "Preuzeti video više nije dostupan lokalno"
 
 #: src/gui/video_page.rs:347
 msgid "Failed to populate video information"
@@ -1342,14 +1319,12 @@ msgid "Copied URL"
 msgstr "Kopirani URL"
 
 #: src/gui/window.rs:885
-#, fuzzy
-#| msgid "Failed to spawn video downloader"
 msgid "Failed to remove downloaded file"
-msgstr "Pokretanje programa za preuzimanje videa nije uspjelo"
+msgstr "Uklanjanje preuzete datoteke nije uspjelo"
 
 #: src/gui/window.rs:890
 msgid "Removed downloaded copy of the video"
-msgstr ""
+msgstr "Uklonjena je preuzeta kopija videa"
 
 #: src/gui/window.rs:927
 msgid "Started Download"
@@ -1357,14 +1332,11 @@ msgstr "Preuzimanje je započeto"
 
 #: src/gui/window.rs:936
 msgid "Error creating the directory where the video will be downloaded"
-msgstr ""
+msgstr "Greška prilikom kreiranja direktorija u koji će se preuzeti video"
 
 #: src/gui/window.rs:977 src/gui/window.rs:1002
-#, fuzzy
-#| msgid "Error loading one channel"
-#| msgid_plural "Error loading {} channels"
 msgid "Error downloading a video"
-msgstr "Greška pri učitavanju jednog kanala"
+msgstr "Greška pri preuzimanju videa"
 
 #: src/gui/window.rs:996
 msgid "Finished Download"
