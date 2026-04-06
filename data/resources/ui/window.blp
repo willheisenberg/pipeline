@@ -71,7 +71,7 @@ template $TFWindow: Adw.ApplicationWindow {
 
     sidebar: sidebar_page;
     show-sidebar: true;
-    collapsed: bind template.breakpoint_collapsed;
+    collapsed: bind $or(template.breakpoint_collapsed, template.sidebar-pinned) as <bool>;
   };
 }
 
@@ -432,6 +432,15 @@ Adw.NavigationPage sidebar_page {
         tooltip-text: _("Hide Sidebar");
         action-name: "win.toggle-sidebar";
         icon-name: "sidebar-show-symbolic";
+      }
+
+      [end]
+      Gtk.ToggleButton toggle_sidebar_pinned {
+        active: bind template.sidebar-pinned bidirectional inverted;
+        visible: bind template.breakpoint_collapsed inverted;
+        focus-on-click: false;
+        tooltip-text: _("Pin Sidebar");
+        icon-name: "view-pin-symbolic";
       }
 
       title-widget: Gtk.Box {

@@ -300,6 +300,8 @@ pub mod imp {
         split_view_collapsed_before_fullscreen: Cell<bool>,
         #[property(get, set = Self::set_breakpoint_collapsed)]
         breakpoint_collapsed: Cell<bool>,
+        #[property(get, set, default = true)]
+        sidebar_pinned: Cell<bool>,
 
         #[property(get, set)]
         main_show_sidebar_visible: Cell<bool>,
@@ -339,6 +341,7 @@ pub mod imp {
 
                 split_view_collapsed_before_fullscreen: Default::default(),
                 breakpoint_collapsed: Default::default(),
+                sidebar_pinned: Default::default(),
                 main_show_sidebar_visible: Default::default(),
                 watch_history_enabled: Default::default(),
 
@@ -825,7 +828,7 @@ pub mod imp {
                 );
             }
 
-            if obj.breakpoint_collapsed() {
+            if obj.breakpoint_collapsed() || obj.sidebar_pinned() {
                 self.split_view.set_show_sidebar(false);
             }
         }
