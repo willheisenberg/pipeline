@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-05 13:02+0200\n"
-"PO-Revision-Date: 2026-04-08 22:24+0000\n"
+"PO-Revision-Date: 2026-04-09 23:09+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -1146,6 +1146,10 @@ msgid ""
 "additional permissions. See <a href=\"https://gitlab.com/schmiddi-on-mobile/"
 "pipeline/-/wikis/External-Player-for-Flatpak\">this page</a> for details."
 msgstr ""
+"Et saaksid Pipeline'iga kasutada väliseid meediapleiereid, pead Pipeline'ile "
+"andma täiendavaid õigusi. Üksikasjad leiad <a href=\"https://gitlab.com/"
+"schmiddi-on-mobile/pipeline/-/wikis/External-Player-for-Flatpak\">sellelt "
+"lehelt</a>."
 
 #: src/gui/utility.rs:62
 msgid "One Subscriber"
@@ -1217,11 +1221,8 @@ msgstr "%d.%m.%Y"
 
 #. Translators: Formatting for percentage labels (e.g. "50%").
 #: src/gui/utility.rs:219
-#, fuzzy
-#| msgctxt "number-formatting"
-#| msgid "{}B"
 msgid "{}%"
-msgstr "{}mlrd"
+msgstr "{}%"
 
 #: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
@@ -1245,7 +1246,7 @@ msgstr "Eralda sarnased videod"
 
 #: src/gui/video_page.rs:111
 msgid "Configure your external player in the preferences first"
-msgstr ""
+msgstr "Esmalt seadista eelistustes väline meediapleier"
 
 #: src/gui/video_page.rs:137
 msgid "Failed to spawn video player"
@@ -1253,7 +1254,7 @@ msgstr "Meediamängija protsessi käivitamine ei õnnestunud"
 
 #: src/gui/video_page.rs:190 src/gui/window.rs:898
 msgid "Downloaded video not available locally anymore"
-msgstr ""
+msgstr "Allalaaditud video pole kohalikus seadmes enam saadaval"
 
 #: src/gui/video_page.rs:347
 msgid "Failed to populate video information"
@@ -1303,14 +1304,12 @@ msgid "Copied URL"
 msgstr "Veebiaadress on kopeeritud"
 
 #: src/gui/window.rs:885
-#, fuzzy
-#| msgid "Failed to spawn video downloader"
 msgid "Failed to remove downloaded file"
-msgstr "Video allalaadija protsessi käivitamine ei õnnestunud"
+msgstr "Allalaaditud faili kustutamine ei õnnestunud"
 
 #: src/gui/window.rs:890
 msgid "Removed downloaded copy of the video"
-msgstr ""
+msgstr "Video allalaaditud koopia on kustutatud"
 
 #: src/gui/window.rs:927
 msgid "Started Download"
