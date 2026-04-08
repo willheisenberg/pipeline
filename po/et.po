@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-05 13:02+0200\n"
-"PO-Revision-Date: 2026-02-21 15:09+0000\n"
+"PO-Revision-Date: 2026-04-08 22:24+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.1-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -142,11 +142,11 @@ msgstr "Kasutatav allalaadimisrakendus"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The default format for downloading videos."
-msgstr ""
+msgstr "Videote allalaadimisel kasutatav vaikimisi vorming."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Additional yt-dlp arguments."
-msgstr ""
+msgstr "Täiendavad yt-dlp argumendid."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Let Pipeline fetch videos from YouTube"
@@ -249,11 +249,8 @@ msgstr ""
 "Salvestame viimatikasutatud esituskiiruse kasutamiseks järgmisel käivitusel"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:127
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores whether subtitles are enabled value to apply on startup"
-msgstr ""
-"Salvestame viimatikasutatud esituskiiruse kasutamiseks järgmisel käivitusel"
+msgstr "Salvestame subtiitrite oleku kasutamiseks järgmisel käivitusel"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:132
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
@@ -511,24 +508,17 @@ msgid "Import from NewPipe"
 msgstr "Impordi NewPipe'ist"
 
 #: data/resources/ui/import_dialog.blp:137
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from Invidious, you need to export your "
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
-"Importimaks NewPipe'i tellimusi, pead nad esmalt eksportima JSON-faili. "
+"Importimaks Invidiouse tellimusi, pead nad esmalt eksportima JSON-faili. "
 "Seejärel saad allalaaditud faili valida Pipeline'i importimiseks."
 
 #: data/resources/ui/import_dialog.blp:149
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Import from Invidious"
-msgstr "Impordi YouTube'ist"
+msgstr "Impordi Invidiousest"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -545,23 +535,21 @@ msgid "Keep Watch History"
 msgstr "Säilita vaatamiste ajalugu"
 
 #: data/resources/ui/preferences_dialog.blp:32
-#, fuzzy
-#| msgid "External Video Downloader"
 msgid "Video Downloads"
-msgstr "Väline meediaallalaadija"
+msgstr "Videote allalaadimised"
 
 #. Translators: The format a video will be downloaded in.
 #: data/resources/ui/preferences_dialog.blp:36
 msgid "Format"
-msgstr ""
+msgstr "Vorming"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
-msgstr ""
+msgstr "Sinu valitud vorming allalaadimiseks"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "Custom yt-dlp Arguments"
-msgstr ""
+msgstr "Sinu lisatud yt-dlp argumendid"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
@@ -849,10 +837,8 @@ msgid "Unsubscribe"
 msgstr "Loobu tellimusest"
 
 #: data/resources/ui/video_item.blp:143
-#, fuzzy
-#| msgid "Video is Buffering"
 msgid "Video is downloading"
-msgstr "Video andmed on puhverdamisel"
+msgstr "Video on allalaadimisel"
 
 #: data/resources/ui/video_item.blp:202
 msgid "More Actions"
@@ -870,7 +856,7 @@ msgstr "Laadi alla"
 #: data/resources/ui/video_page.blp:358 src/gui/video_item.rs:283
 #: src/gui/video_item.rs:324
 msgid "Remove Local Copy"
-msgstr ""
+msgstr "Eemalda kohalik koopia"
 
 #: data/resources/ui/video_page.blp:379
 msgid "Copy Video Link"
@@ -922,32 +908,28 @@ msgid "Add videos to your watch later list to display them here"
 msgstr "Lisa siia loendisse videod hilisemaks vaatamiseks"
 
 #: data/resources/ui/window.blp:324
-#, fuzzy
-#| msgid "Download"
 msgid "Downloads"
-msgstr "Laadi alla"
+msgstr "Allalaadimised"
 
 #: data/resources/ui/window.blp:343
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgid "Download videos to display them here"
-msgstr "Lisa siia loendisse videod hilisemaks vaatamiseks"
+msgstr "Allalaaditud videod saavad olema nähtavad siin"
 
 #: data/resources/ui/window.blp:351
 msgid "History"
-msgstr ""
+msgstr "Ajalugu"
 
 #: data/resources/ui/window.blp:369 data/resources/ui/window.blp:377
 msgid "No History"
-msgstr ""
+msgstr "Ajalugu puudub"
 
 #: data/resources/ui/window.blp:370
 msgid "Watched videos will be displayed here"
-msgstr ""
+msgstr "Vaadatud videod saavad olema nähtavad siin"
 
 #: data/resources/ui/window.blp:378
 msgid "You turned off your watch history in the preferences"
-msgstr ""
+msgstr "Sa oled vaatamiste ajaloo salvestamise eelistustest välja lülitanud"
 
 #: data/resources/ui/window.blp:386
 msgid "Subscriptions"
@@ -1096,28 +1078,22 @@ msgid "Error importing NewPipe subscriptions"
 msgstr "Viga NewPipe'i videote importimisel"
 
 #: src/gui/import_dialog.rs:184
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import Invidious Subscriptions"
-msgstr "Impordi tellimusi"
+msgstr "Impordi Invidiouse tellimused"
 
 #: src/gui/import_dialog.rs:198
-#, fuzzy
-#| msgid "Error importing YouTube subscriptions"
 msgid "Error importing Invidious subscriptions"
-msgstr "Viga YouTube'i videote importimisel"
+msgstr "Viga Invidiouse tellimuste importimisel"
 
 #. Translators: For selecting the best video format when downloading.
 #: src/gui/preferences_dialog.rs:31
 msgid "Best"
-msgstr ""
+msgstr "Parim"
 
 #. Translators: For selecting a custom video format when downloading.
 #: src/gui/preferences_dialog.rs:33
-#, fuzzy
-#| msgid "Custom Filters"
 msgid "Custom"
-msgstr "Sinu loodud filtrid"
+msgstr "Sinu valitud vorming"
 
 #: src/gui/preferences_dialog.rs:463
 msgid "Automatically Manage Piped Instances"
@@ -1342,14 +1318,11 @@ msgstr "Allalaadimine algas"
 
 #: src/gui/window.rs:936
 msgid "Error creating the directory where the video will be downloaded"
-msgstr ""
+msgstr "Viga kausta loomisel, kuhu video peaks alla laadima"
 
 #: src/gui/window.rs:977 src/gui/window.rs:1002
-#, fuzzy
-#| msgid "Error loading one channel"
-#| msgid_plural "Error loading {} channels"
 msgid "Error downloading a video"
-msgstr "Viga ühe kanali laadimisel"
+msgstr "Viga video allalaadimisel"
 
 #: src/gui/window.rs:996
 msgid "Finished Download"
