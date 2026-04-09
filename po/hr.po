@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-05 13:02+0200\n"
-"PO-Revision-Date: 2025-08-28 01:02+0000\n"
+"PO-Revision-Date: 2026-04-09 23:09+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/hr/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.13\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -142,11 +142,11 @@ msgstr "Korišteni program za preuzimanje"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The default format for downloading videos."
-msgstr ""
+msgstr "Zadani format za preuzimanje videa."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Additional yt-dlp arguments."
-msgstr ""
+msgstr "Dodatni yt-dlp argumenti."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Let Pipeline fetch videos from YouTube"
@@ -170,6 +170,9 @@ msgid ""
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
+"Kako pretraživati podatke s YouTubea; može biti \"rustyipe\", \"piped\", "
+"\"rustypipe-then-piped\" ili \"piped-then-rustypipe\" (s potencijalnim "
+"budućim vrijednostima rezervirana za budućnost)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:56
 msgid "Let Pipeline fetch videos from PeerTube"
@@ -225,6 +228,8 @@ msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
+"Da li primijeniti sezonsko stiliziranje na aplikaciju, na temelju godišnjih "
+"proslava (npr. mjesec ponosa)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:109
 msgid "Whether the setup window was already shown."
@@ -243,10 +248,9 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Sprema zadnju vrijednost brzine koja se primjenjuje pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:127
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores whether subtitles are enabled value to apply on startup"
-msgstr "Sprema zadnju vrijednost brzine koja se primjenjuje pri pokretanju"
+msgstr ""
+"Sprema jesu li titlovi uključena vrijednost za primjenjivanje pri pokretanju"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:132
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
@@ -307,9 +311,8 @@ msgstr "Postavke"
 #: data/resources/ui/channel_page.blp:311
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:524
 #: data/resources/ui/window.blp:480 src/gui/window.rs:1471
-#, fuzzy
 msgid "Privacy Notice"
-msgstr "Privatnost"
+msgstr "Napomena o privatnosti"
 
 #: data/resources/ui/channel_page.blp:316 data/resources/ui/video_page.blp:529
 #: data/resources/ui/window.blp:485
@@ -502,24 +505,17 @@ msgid "Import from NewPipe"
 msgstr "Uvezi s NewPipea"
 
 #: data/resources/ui/import_dialog.blp:137
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from Invidious, you need to export your "
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
 "import it into Pipeline."
 msgstr ""
-"Za uvoz pretplata s NewPipea, izvezi ih u JSON datoteku. Nakon toga odaberi "
-"preuzetu datoteku za uvoz u Pipeline."
+"Za uvoz pretplata s Invidiousa, izvezi ih u JSON datoteku. Nakon toga "
+"odaberi preuzetu datoteku za uvoz u Pipeline."
 
 #: data/resources/ui/import_dialog.blp:149
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Import from Invidious"
-msgstr "Uvezi s YouTubea"
+msgstr "Uvezi s Invidiousa"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -536,23 +532,21 @@ msgid "Keep Watch History"
 msgstr "Sačuvaj povijest gledanja"
 
 #: data/resources/ui/preferences_dialog.blp:32
-#, fuzzy
-#| msgid "External Video Downloader"
 msgid "Video Downloads"
-msgstr "Eksterni preuzimač videa"
+msgstr "Preuzimanja videa"
 
 #. Translators: The format a video will be downloaded in.
 #: data/resources/ui/preferences_dialog.blp:36
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
-msgstr ""
+msgstr "Prilagođeni format za preuzimanje"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "Custom yt-dlp Arguments"
-msgstr ""
+msgstr "Prilagođeni yt-dlp argumenti"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
@@ -571,69 +565,60 @@ msgid "YouTube Preferences"
 msgstr "YouTube postavke"
 
 #: data/resources/ui/preferences_dialog.blp:78
-#, fuzzy
 msgid "Enable YouTube"
-msgstr "Koristi YouTube"
+msgstr "Uključi YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:79
-#, fuzzy
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr "Dozvoli da Pipeline dohvaća videa s YouTubea"
+msgstr "Dozvoli da Pipeline dohvaća YouTube videa"
 
 #: data/resources/ui/preferences_dialog.blp:94
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Prefer Fetching Information Directly from YouTube"
-msgstr "Uvezi s YouTubea"
+msgstr "Dohvati informacije izravno s YouTubea"
 
 #: data/resources/ui/preferences_dialog.blp:95
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
+"U slučaju grešaka, pokušaj dohvatiti informacije pomoću Pipeda. Preporučuje "
+"se."
 
 #: data/resources/ui/preferences_dialog.blp:103
 msgid "Prefer Fetching Information Using Piped"
-msgstr ""
+msgstr "Dohvati informacije pomoću Pipeda"
 
 #: data/resources/ui/preferences_dialog.blp:104
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "On errors, try to fetch information from YouTube"
-msgstr "Uvezi s YouTubea"
+msgstr "U slučaju grešaka, pokušaj dohvatiti informacije s YouTubea"
 
 #: data/resources/ui/preferences_dialog.blp:112
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Always Fetch Information Directly from YouTube"
-msgstr "Uvezi s YouTubea"
+msgstr "Uvijek dohvati informacije izravno s YouTubea"
 
 #: data/resources/ui/preferences_dialog.blp:120
 msgid "Always Fetch Information Using Piped"
-msgstr ""
+msgstr "Uvijek dohvati informacije pomoću Pipeda"
 
 #: data/resources/ui/preferences_dialog.blp:136
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "Datoteka YouTube kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:137
 msgid "No cookies file used"
-msgstr ""
+msgstr "Nijedna datoteka kolačića nije korištena"
 
 #: data/resources/ui/preferences_dialog.blp:142
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "Odaberi datoteku kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:148
-#, fuzzy
-#| msgid "Remove Filter"
 msgid "Remove cookies file"
-msgstr "Ukloni filtar"
+msgstr "Ukloni datoteku kolačića"
 
 #: data/resources/ui/preferences_dialog.blp:153
 msgid "Extractor Arguments for yt-dlp"
-msgstr ""
+msgstr "Argumenti izdvajača za yt-dlp"
 
 #: data/resources/ui/preferences_dialog.blp:165
-#, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -655,14 +640,12 @@ msgid "Peertube Preferences"
 msgstr "Peertube postavke"
 
 #: data/resources/ui/preferences_dialog.blp:188
-#, fuzzy
 msgid "Enable Peertube"
-msgstr "Koristi Peertube"
+msgstr "Uključi Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:189
-#, fuzzy
 msgid "Allow Pipeline to fetch Peertube videos"
-msgstr "Dozvoli da Pipeline dohvaća videa s Peertubea"
+msgstr "Dozvoli da Pipeline dohvaća Peertube videa"
 
 #: data/resources/ui/preferences_dialog.blp:193
 msgid "Search Instance"
@@ -671,7 +654,7 @@ msgstr "Traži instancu"
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
 #: data/resources/ui/preferences_dialog.blp:204
 msgid "Fun"
-msgstr ""
+msgstr "Zabavno"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:208
@@ -686,13 +669,15 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:214
 msgid "Seasonal Styling"
-msgstr ""
+msgstr "Sezonsko stiliziranje"
 
 #: data/resources/ui/preferences_dialog.blp:215
 msgid ""
 "The progress bar will be styled based on annual celebrations, for example "
 "pride month."
 msgstr ""
+"Traka napretka će se prikazati u stilu koji se temelji na godišnjim "
+"proslavama, na primjer mjeseca ponosa."
 
 #: data/resources/ui/preferences_dialog.blp:220
 msgid "Performance"
@@ -722,7 +707,7 @@ msgstr "Korištenje Cairo biblioteke za prikaz"
 
 #: data/resources/ui/privacy_notice.blp:30
 msgid "Dismiss"
-msgstr ""
+msgstr "Odbaci"
 
 #: data/resources/ui/privacy_notice.blp:46
 msgid ""
@@ -730,6 +715,10 @@ msgid ""
 "playing videos. Pipeline can be configured to use Piped for retrieving "
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
+"Pipeline se izravno povezuje s YouTubeom i PeerTubeom za dohvaćanje podataka "
+"i reprodukciju videa. Pipeline se može konfigurirati za korištenje Pipeda za "
+"dohvaćanje podataka s YouTubea, ali videa se i dalje reproduciraju preko "
+"YouTubea"
 
 #: data/resources/ui/shortcuts.blp:10
 msgid "Go Back"
@@ -752,10 +741,8 @@ msgid "Open Menu"
 msgstr "Otvori izbornik"
 
 #: data/resources/ui/shortcuts.blp:35
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Toggle Sidebar"
-msgstr "Sakrij bočnu traku"
+msgstr "Uključi/Isključi bočnu traku"
 
 #: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
@@ -853,10 +840,8 @@ msgid "Unsubscribe"
 msgstr "Odjavi pretplatu"
 
 #: data/resources/ui/video_item.blp:143
-#, fuzzy
-#| msgid "Video is Buffering"
 msgid "Video is downloading"
-msgstr "Video se predučitava"
+msgstr "Video se preuzima"
 
 #: data/resources/ui/video_item.blp:202
 msgid "More Actions"
@@ -874,7 +859,7 @@ msgstr "Preuzmi"
 #: data/resources/ui/video_page.blp:358 src/gui/video_item.rs:283
 #: src/gui/video_item.rs:324
 msgid "Remove Local Copy"
-msgstr ""
+msgstr "Ukloni lokalnu kopiju"
 
 #: data/resources/ui/video_page.blp:379
 msgid "Copy Video Link"
@@ -893,9 +878,8 @@ msgid "No Subscriptions Yet"
 msgstr "Još nema pretplata"
 
 #: data/resources/ui/window.blp:190 data/resources/ui/window.blp:394
-#, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
-msgstr "Najprije se pretplati na kanale"
+msgstr "Pretplati se na kanale ili uvezi svoje pretplate"
 
 #: data/resources/ui/window.blp:199 data/resources/ui/window.blp:403
 msgid "Import Subscriptions"
@@ -927,34 +911,28 @@ msgid "Add videos to your watch later list to display them here"
 msgstr "Dodaj videa u tvoj popis „Gledaj kasnije” da bi se ovdje prikazali"
 
 #: data/resources/ui/window.blp:324
-#, fuzzy
-#| msgid "Download"
 msgid "Downloads"
-msgstr "Preuzmi"
+msgstr "Preuzimanja"
 
 #: data/resources/ui/window.blp:343
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgid "Download videos to display them here"
-msgstr "Dodaj videa u tvoj popis „Gledaj kasnije” da bi se ovdje prikazali"
+msgstr "Preuzmi videa da bi se ovdje prikazali"
 
 #: data/resources/ui/window.blp:351
 msgid "History"
-msgstr ""
+msgstr "Povijest"
 
 #: data/resources/ui/window.blp:369 data/resources/ui/window.blp:377
 msgid "No History"
-msgstr ""
+msgstr "Nema povijesti"
 
 #: data/resources/ui/window.blp:370
 msgid "Watched videos will be displayed here"
-msgstr ""
+msgstr "Gledana videa će se ovdje prikazati"
 
 #: data/resources/ui/window.blp:378
-#, fuzzy
-#| msgid "Please check your player in the preferences."
 msgid "You turned off your watch history in the preferences"
-msgstr "Provjeri player u postavkama."
+msgstr "Isključio/la si povijest gledanja u postavkama"
 
 #: data/resources/ui/window.blp:386
 msgid "Subscriptions"
@@ -1105,37 +1083,30 @@ msgid "Error importing NewPipe subscriptions"
 msgstr "Greška prilikom uvoza NewPipe pretplata"
 
 #: src/gui/import_dialog.rs:184
-#, fuzzy
-#| msgid "Import Subscriptions"
 msgid "Import Invidious Subscriptions"
-msgstr "Uvezi pretplate"
+msgstr "Uvezi Invidious pretplate"
 
 #: src/gui/import_dialog.rs:198
-#, fuzzy
-#| msgid "Error importing YouTube subscriptions"
 msgid "Error importing Invidious subscriptions"
-msgstr "Greška prilikom uvoza YouTube pretplata"
+msgstr "Greška prilikom uvoza Invidious pretplata"
 
 #. Translators: For selecting the best video format when downloading.
 #: src/gui/preferences_dialog.rs:31
 msgid "Best"
-msgstr ""
+msgstr "Najbolji"
 
 #. Translators: For selecting a custom video format when downloading.
 #: src/gui/preferences_dialog.rs:33
-#, fuzzy
-#| msgid "Custom Filters"
 msgid "Custom"
-msgstr "Prilagođeni filtri"
+msgstr "Prilagođen"
 
 #: src/gui/preferences_dialog.rs:463
-#, fuzzy
 msgid "Automatically Manage Piped Instances"
-msgstr "Automatski upravljaj Piped instancama."
+msgstr "Automatski upravljaj Piped instancama"
 
 #: src/gui/preferences_dialog.rs:464
 msgid "Recommended"
-msgstr ""
+msgstr "Preporučeno"
 
 #: src/gui/preferences_dialog.rs:485
 msgid "New Piped API"
@@ -1152,20 +1123,26 @@ msgid ""
 "due to not using offical YouTube applications. The developers of Pipeline "
 "are not responsible for your account being deactivated."
 msgstr ""
+"Ako gledaš previše YouTube videa, YouTube može zatražiti potvrdu da su "
+"stvarna osoba. To se postiže prijavom na tvoj račun pomoću kolačića koji su "
+"spremljeni u tvom pregledniku. Pogledaj <a href=\"https://github.com/yt-dlp/"
+"yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp\">yt-dlp dokumentaciju</a> o "
+"tome kako dobiti takvu datoteku. Imaj na umu da se na taj način videa koje "
+"gledaš povezuju s tvojim računom. Nadalje, ovo može dovesti do deaktiviranja "
+"tvog računa jer ne koristiš službene YouTube aplikacije. Programeri "
+"Pipelinea nisu odgovorni za deaktiviranje tvog računa."
 
 #: src/gui/preferences_dialog.rs:541
 msgid "Accept the Risk and Continue"
-msgstr ""
+msgstr "Prihvati rizik i nastavi"
 
 #: src/gui/preferences_dialog.rs:562
-#, fuzzy
-#| msgid "Save Filter"
 msgid "Select File"
-msgstr "Spremi filtar"
+msgstr "Odaberi datoteku"
 
 #: src/gui/preferences_dialog.rs:563
 msgid "Select Cookies File"
-msgstr ""
+msgstr "Odaberi datoteku kolačića"
 
 #: src/gui/preferences_dialog.rs:812
 msgid ""
@@ -1173,6 +1150,9 @@ msgid ""
 "additional permissions. See <a href=\"https://gitlab.com/schmiddi-on-mobile/"
 "pipeline/-/wikis/External-Player-for-Flatpak\">this page</a> for details."
 msgstr ""
+"Za korištenje eksternih playera s Pipelineom, Pipelineu moraš dati dodatna "
+"dozvole. Pogledaj <a href=\"https://gitlab.com/schmiddi-on-mobile/pipeline/-/"
+"wikis/External-Player-for-Flatpak\">ovu stranicu</a> za detalje."
 
 #: src/gui/utility.rs:62
 msgid "One Subscriber"
@@ -1245,11 +1225,8 @@ msgstr "%d. %m. %Y."
 
 #. Translators: Formatting for percentage labels (e.g. "50%").
 #: src/gui/utility.rs:219
-#, fuzzy
-#| msgctxt "number-formatting"
-#| msgid "{}B"
 msgid "{}%"
-msgstr "{} mlrd."
+msgstr "{} %"
 
 #: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
@@ -1272,10 +1249,8 @@ msgid "Filter out Similar Videos"
 msgstr "Filtriraj slična videa"
 
 #: src/gui/video_page.rs:111
-#, fuzzy
-#| msgid "Please check your player in the preferences."
 msgid "Configure your external player in the preferences first"
-msgstr "Provjeri player u postavkama."
+msgstr "Najprije konfiguriraj svoj eksterni player u postavkama"
 
 #: src/gui/video_page.rs:137
 msgid "Failed to spawn video player"
@@ -1283,7 +1258,7 @@ msgstr "Neuspjelo pokretanje video playera"
 
 #: src/gui/video_page.rs:190 src/gui/window.rs:898
 msgid "Downloaded video not available locally anymore"
-msgstr ""
+msgstr "Preuzeti video više nije dostupan lokalno"
 
 #: src/gui/video_page.rs:347
 msgid "Failed to populate video information"
@@ -1334,14 +1309,12 @@ msgid "Copied URL"
 msgstr "URL je kopiran"
 
 #: src/gui/window.rs:885
-#, fuzzy
-#| msgid "Failed to spawn video downloader"
 msgid "Failed to remove downloaded file"
-msgstr "Neuspjelo pokretanje preuzimača videa"
+msgstr "Neuspjelo uklanjanje preuzete datoteke"
 
 #: src/gui/window.rs:890
 msgid "Removed downloaded copy of the video"
-msgstr ""
+msgstr "Preuzeta kopija videa je uklonjena"
 
 #: src/gui/window.rs:927
 msgid "Started Download"
@@ -1349,14 +1322,11 @@ msgstr "Preuzimanje je započelo"
 
 #: src/gui/window.rs:936
 msgid "Error creating the directory where the video will be downloaded"
-msgstr ""
+msgstr "Greška pri stvaranju direktorija u koji će se preuzeti video"
 
 #: src/gui/window.rs:977 src/gui/window.rs:1002
-#, fuzzy
-#| msgid "Error loading one channel"
-#| msgid_plural "Error loading {} channels"
 msgid "Error downloading a video"
-msgstr "Greška prilikom učitavanja jednog kanala"
+msgstr "Greška prilikom preuzimanja videa"
 
 #: src/gui/window.rs:996
 msgid "Finished Download"
@@ -1372,9 +1342,8 @@ msgid "Failed to set up application"
 msgstr "Neuspjelo postavljanje aplikacije"
 
 #: src/gui/window.rs:1472
-#, fuzzy
 msgid "More Information"
-msgstr "Podaci videa"
+msgstr "Više informacija"
 
 #: src/splashes.rs:11
 msgctxt "Displayed as a splash text"
@@ -1494,14 +1463,14 @@ msgstr ""
 "video player."
 
 #: src/splashes.rs:130
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
-"Koristimo <a href=\"https://piped.video/\">Piped</a> za dohvaćanje podataka "
-"od YouTubea."
+"Za dohvaćanje podataka od YouTubea koristimo <a href=\"https://codeberg.org/"
+"ThetaDev/rustypipe/\">rustypipe</a> i <a href=\"https://piped.video/\">"
+"Piped</a>."
 
 #: src/splashes.rs:136
 msgctxt "Displayed as a splash text"
@@ -1515,7 +1484,6 @@ msgstr ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:142
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "When using Piped to fetch data, Pipeline will be able to fetch your "
@@ -1523,9 +1491,10 @@ msgid ""
 "href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and "
 "making it available for everyone."
 msgstr ""
-"Što više javnih Piped instanci postoji, Pipeline će moći brže dohvatiti "
-"tvoje pretplate. Stoga razmisli o <a href=\"https://docs.piped.video/docs/"
-"self-hosting/\">vlastitom hostingu Pipeda</a> i učiniti ga dostupnim svima."
+"Kada koristi Piped za dohvaćanje podataka, Pipeline će moći brže dohvaćati "
+"tvoje pretplate s više javnih Piped instanci. Stoga razmisli o <a "
+"href=\"https://docs.piped.video/docs/self-hosting/\">vlastitom hostingu "
+"Pipeda</a> i učiniti ga dostupnim svima."
 
 #: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
@@ -1555,19 +1524,18 @@ msgstr ""
 "i osobe koja ih je prenijela."
 
 #: src/splashes.rs:167
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
-msgstr "Gledana videa možeš sakriti pomoću filtara u glavnom izborniku."
+msgstr ""
+"Već gledana videa možeš sakriti. Uključi ovu funkciju upravljajući filtrima."
 
 #: src/splashes.rs:173
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
-msgstr "Filtre u feedu možeš brzo uključiti i isključiti u glavnom izborniku."
+msgstr "Filtre u feedu možeš brzo uključiti i isključiti u dijalogu filtara."
 
 #: src/splashes.rs:179
 msgctxt "Displayed as a splash text"
@@ -1643,6 +1611,9 @@ msgid ""
 "Pipeline has four different ways to fetch videos from YouTube. Just to be "
 "sure you don't miss any of your precious cat videos."
 msgstr ""
+"Pipeline ima četiri različita načina za preuzimanje videa s YouTubea. Kao "
+"sigurnost, da ne propustiš nijedan od svojih dragocjenih videozapisa o "
+"mačkama."
 
 #: src/splashes.rs:243
 #, c-format
@@ -1668,12 +1639,12 @@ msgstr "Usput rečeno, mogu se koristiti na Archu."
 #: src/splashes.rs:260
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
-msgstr ""
+msgstr "Želiš ovdje oglašavati? Ne možeš."
 
 #: src/splashes.rs:277
 msgctxt "Displayed as a splash text"
 msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
-msgstr ""
+msgstr "🎉 Pipeline je danas napunio {} godina. Sretan rođendan! 🎉"
 
 #: src/splashes.rs:331
 msgctxt "Displayed as a splash text"
