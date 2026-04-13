@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use chrono::{DateTime, Utc};
 use gdk::gdk_pixbuf::Pixbuf;
 use gdk::gio::prelude::{FileExt, ListModelExtManual};
-use gdk::gio::{Cancellable, File, MemoryInputStream, SettingsBindFlags};
+use gdk::gio::{File, MemoryInputStream, SettingsBindFlags};
 use gdk::prelude::{SettingsExt, SettingsExtManual};
 use glib::object::ObjectExt;
 use glib::{Bytes, clone};
@@ -366,7 +366,7 @@ impl Client {
     async fn pixbuf_for_url(&self, url: Url) -> Option<Pixbuf> {
         let bytes = self.bytes_for_url(url).await.ok()?;
         let stream = MemoryInputStream::from_bytes(&bytes);
-        Pixbuf::from_stream(&stream, None::<&Cancellable>).ok()
+        Pixbuf::from_stream_future(&stream).await.ok()
     }
 
     async fn populate_avatar(&self, channel: &Channel) {
