@@ -383,6 +383,15 @@ pub mod imp {
             }
         }
 
+        #[template_callback(function)]
+        fn pin_label(pinned: bool) -> String {
+            if pinned {
+                gettextrs::gettext("Unpin Sidebar")
+            } else {
+                gettextrs::gettext("Pin Sidebar")
+            }
+        }
+
         #[template_callback]
         fn bottom_bar_clicked(&self) {
             let obj = self.obj();
@@ -828,7 +837,7 @@ pub mod imp {
                 );
             }
 
-            if obj.breakpoint_collapsed() || obj.sidebar_pinned() {
+            if obj.breakpoint_collapsed() || !obj.sidebar_pinned() {
                 self.split_view.set_show_sidebar(false);
             }
         }
@@ -1619,6 +1628,10 @@ pub mod imp {
 
             self.settings
                 .bind("watch-history-enabled", &*obj, "watch-history-enabled")
+                .build();
+
+            self.settings
+                .bind("sidebar-pinned", &*obj, "sidebar-pinned")
                 .build();
 
             if !self.settings.boolean("setup-window-shown") {

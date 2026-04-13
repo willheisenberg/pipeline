@@ -71,7 +71,7 @@ template $TFWindow: Adw.ApplicationWindow {
 
     sidebar: sidebar_page;
     show-sidebar: true;
-    collapsed: bind $or(template.breakpoint_collapsed, template.sidebar-pinned) as <bool>;
+    collapsed: bind $or(template.breakpoint_collapsed, $not(template.sidebar-pinned) as <bool>) as <bool>;
   };
 }
 
@@ -86,7 +86,7 @@ Adw.NavigationPage main_page {
 
       [start]
       Gtk.ToggleButton main_toggle_sidebar {
-        visible: bind $or(template.main-show-sidebar-visible, template.breakpoint_collapsed) as <bool>;
+        visible: bind $or(template.main-show-sidebar-visible, template.breakpoint_collapsed, $not(template.sidebar-pinned) as <bool>) as <bool>;
         focus-on-click: false;
         tooltip-text: _("Show Sidebar");
         action-name: "win.toggle-sidebar";
@@ -436,10 +436,10 @@ Adw.NavigationPage sidebar_page {
 
       [end]
       Gtk.ToggleButton toggle_sidebar_pinned {
-        active: bind template.sidebar-pinned bidirectional inverted;
+        active: bind template.sidebar-pinned bidirectional;
         visible: bind template.breakpoint_collapsed inverted;
         focus-on-click: false;
-        tooltip-text: _("Pin Sidebar");
+        tooltip-text: bind $pin_label(template.sidebar-pinned) as <string>;
         icon-name: "view-pin-symbolic";
       }
 
