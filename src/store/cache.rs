@@ -4,7 +4,13 @@ use std::{
     time::{Duration, SystemTime},
 };
 
-use gdk::gdk_pixbuf::Pixbuf;
+use gdk::{
+    gdk_pixbuf::Pixbuf,
+    gio::{
+        File, FileCreateFlags,
+        prelude::{FileExt, IOStreamExt},
+    },
+};
 use url::Url;
 
 // Two Weeks
@@ -28,12 +34,24 @@ impl Cache {
             .with_extension("jpg")
     }
 
-    pub fn get(&self, url: &Url) -> Option<Pixbuf> {
-        Pixbuf::from_file(self.path_for_url(url)).ok()
+    pub async fn get(&self, url: &Url) -> Option<Pixbuf> {
+        let file = File::for_path(self.path_for_url(url));
+        Pixbuf::from_stream_future(&file.read_future(glib::Priority::LOW).await.ok()?)
+            .await
+            .ok()
     }
 
-    pub fn store(&self, url: &Url, pixbuf: Pixbuf) {
-        let _ = pixbuf.savev(self.path_for_url(url), "jpeg", &[]);
+    pub async fn store(&self, url: &Url, pixbuf: Pixbuf) {
+        let file = File::for_path(self.path_for_url(url));
+        let _ = file
+            .create_future(FileCreateFlags::NONE, glib::Priority::LOW)
+            .await;
+        let Ok(stream) = file.open_readwrite_future(glib::Priority::LOW).await else {
+            return;
+        };
+        let _ = pixbuf
+            .save_to_streamv_future(&stream.output_stream(), "jpeg", &[])
+            .await;
     }
 
     pub async fn get_or_fetch<F: FnOnce(Url) -> Fut, Fut: Future<Output = Option<Pixbuf>>>(
@@ -41,10 +59,10 @@ impl Cache {
         url: Url,
         fetch: F,
     ) -> Option<Pixbuf> {
-        if let Some(pixbuf) = self.get(&url) {
+        if let Some(pixbuf) = self.get(&url).await {
             Some(pixbuf)
         } else if let Some(pixbuf) = fetch(url.clone()).await {
-            self.store(&url, pixbuf.clone());
+            self.store(&url, pixbuf.clone()).await;
             Some(pixbuf)
         } else {
             None
