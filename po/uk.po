@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-05 13:02+0200\n"
-"PO-Revision-Date: 2025-07-04 23:01+0000\n"
-"Last-Translator: Oleh <mister_oll@yahoo.com>\n"
+"PO-Revision-Date: 2026-04-16 15:09+0000\n"
+"Last-Translator: Roma <roma.shulha@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/uk/>\n"
 "Language: uk\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -44,7 +44,7 @@ msgid ""
 "allows you to enjoy content on any screen size."
 msgstr ""
 "Pipeline дозволяє переглядати та завантажувати відео з YouTube та PeerTube "
-"без необхідності переходити на різні веб-сайти. Його адаптивний дизайн "
+"без необхідності переходити на інші веб-сайти. Його адаптивний дизайн "
 "дозволяє насолоджуватися вмістом на екрані будь-якого розміру."
 
 #. Translators: Part of the description of the application in the metainfo.
@@ -111,12 +111,10 @@ msgid "Viewing Videos of a Channel"
 msgstr "Перегляд відео з каналу"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "Керування підписками…"
+msgstr "Керування підписками"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
-#, fuzzy
 msgid "Listing Videos to Watch Later"
 msgstr "Додати до списку \"Переглянути пізніше\""
 
@@ -142,27 +140,27 @@ msgstr "Який завантажувач використовувати"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The default format for downloading videos."
-msgstr ""
+msgstr "Стандартний формат для завантаження відео."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "Additional yt-dlp arguments."
-msgstr ""
+msgstr "Додаткові аргументи yt-dlp."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Let Pipeline fetch videos from YouTube"
-msgstr ""
+msgstr "Дозвольте Pipeline завантажувати відео з YouTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "The piped api url"
-msgstr "URL-адреса Piped API"
+msgstr "Piped api URL-адреса"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "Automatically manage Piped instances."
-msgstr ""
+msgstr "Автоматично керувати екземплярами Piped."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "The piped api urls"
-msgstr "URL-адреси Piped API"
+msgstr "Piped api URL-адреса"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:51
 msgid ""
@@ -170,14 +168,17 @@ msgid ""
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
+"Як здійснювати пошук за даними YouTube; це можуть бути «rustyipe», «piped», «"
+"rustypipe-then-piped» або «piped-then-rustypipe» (з можливими майбутніми "
+"значеннями, зарезервованими для використання в майбутньому)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:56
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "Дозвольте Pipeline завантажувати відео з PeerTube"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "The peertube api used for searches"
-msgstr "API PeerTube, що використовується для пошуку"
+msgstr "Peertube api, що використовується для пошуку"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "Only show videos of yesterday."
@@ -218,22 +219,23 @@ msgstr "Чи відтворювати через зовнішній програ
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:101
 msgid "Whether to show the splash text when reloading the feed."
-msgstr ""
+msgstr "Чи відображати спливаюче повідомлення під час оновлення стрічки."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:105
 msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
+"Чи варто застосовувати сезонне оформлення додатка з урахуванням щорічних "
+"свят (наприклад, Місяця гордості)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:109
-#, fuzzy
 msgid "Whether the setup window was already shown."
-msgstr "Чи увімкнено фільтр."
+msgstr "Чи було вже показано вікно налаштування."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:113
 msgid "Whether cairo should be used for rendering."
-msgstr ""
+msgstr "Чи слід використовувати cairo для візуалізації."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:119
 msgid "Stores last volume value to apply on startup"
@@ -256,13 +258,12 @@ msgstr "Зберігає останнє значення швидкості дл
 
 #: data/resources/ui/bottom_bar.blp:118
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "Прибрати нижню панель"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:91
-#, fuzzy
 msgid "Show Sidebar"
-msgstr "Бічне меню"
+msgstr "Показати бічну панель"
 
 #: data/resources/ui/channel_page.blp:31 data/resources/ui/window.blp:108
 msgid "Reload"
@@ -298,9 +299,8 @@ msgstr "Імпорт"
 #: data/resources/ui/channel_page.blp:299 data/resources/ui/video_page.blp:512
 #: data/resources/ui/window.blp:468 src/gui/export_dialog.rs:58
 #: src/gui/export_dialog.rs:98 src/gui/export_dialog.rs:140
-#, fuzzy
 msgid "Export"
-msgstr "Імпорт"
+msgstr "Експорт"
 
 #: data/resources/ui/channel_page.blp:306 data/resources/ui/video_page.blp:519
 #: data/resources/ui/window.blp:475
@@ -311,7 +311,7 @@ msgstr "Уподобання"
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:524
 #: data/resources/ui/window.blp:480 src/gui/window.rs:1471
 msgid "Privacy Notice"
-msgstr ""
+msgstr "Політика конфіденційності"
 
 #: data/resources/ui/channel_page.blp:316 data/resources/ui/video_page.blp:529
 #: data/resources/ui/window.blp:485
@@ -336,11 +336,12 @@ msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance."
 msgstr ""
+"Експортуйте всі дані, що зберігаються в Pipeline, для створення резервної "
+"копії або перенесення в інший екземпляр Pipeline."
 
 #: data/resources/ui/export_dialog.blp:46
-#, fuzzy
 msgid "Export to Pipeline"
-msgstr "Про Pipeline"
+msgstr "Експортувати до Pipeline"
 
 #: data/resources/ui/export_dialog.blp:68
 msgid ""
@@ -348,76 +349,73 @@ msgid ""
 "can be used in other applications. This only exports YouTube subscriptions "
 "and not subscriptions from any other platform."
 msgstr ""
+"Експортувати у формат CSV YouTube. Хоча сам YouTube не може імпортувати цей "
+"файл, його можна використовувати в інших програмах. Експортуються лише "
+"підписки з YouTube, але не підписки з інших платформ."
 
 #: data/resources/ui/export_dialog.blp:81
-#, fuzzy
 msgid "Export to YouTube"
-msgstr "Імпортувати з YouTube"
+msgstr "Експортувати з YouTube"
 
 #: data/resources/ui/export_dialog.blp:103
 msgid ""
 "This will produce a JSON file which you can import into NewPipe in the "
 "subscriptions tab. This will only export your subscriptions."
 msgstr ""
+"Буде створено файл JSON, який ви зможете імпортувати в NewPipe на вкладці «"
+"Підписки». При цьому будуть експортовані лише ваші підписки."
 
 #: data/resources/ui/export_dialog.blp:115
 msgid "Export to NewPipe"
-msgstr ""
+msgstr "Експортувати до NewPipe"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
 msgstr "Керувати фільтрами"
 
 #: data/resources/ui/filter_dialog.blp:19
-#, fuzzy
 msgid "Use Filters"
-msgstr "Фільтри"
+msgstr "Застосувати фільтри"
 
 #: data/resources/ui/filter_dialog.blp:20
-#, fuzzy
 msgid "Hide videos from the feed"
-msgstr "Приховати відео за сьогодні"
+msgstr "Приховати відео з стрічки"
 
 #: data/resources/ui/filter_dialog.blp:26
 msgid "General Filters"
 msgstr "Загальні фільтри"
 
 #: data/resources/ui/filter_dialog.blp:30
-#, fuzzy
 msgid "Hide Watched Videos"
-msgstr "Приховати короткі відео"
+msgstr "Приховати переглянуті відео"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Приховати вже переглянуті відео"
+msgstr "Приховати переглянуті відео"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Приховати короткі відео"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Приховати відео тривалістю менше однієї хвилини."
+msgstr "Приховати з каналу відео тривалістю менше однієї хвилини"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "Приховати оплачені відео"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Приховати відео, що вимагають оплати"
+msgstr "Приховати з каналу відео, за перегляд яких потрібно платити"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
 msgstr "Приховати відео за сьогодні"
 
 #: data/resources/ui/filter_dialog.blp:46
-#, fuzzy
 msgid "Hide videos that came out today from the feed"
-msgstr "Приховати відео, що вийшли сьогодні"
+msgstr "Приховати у стрічці відео, опубліковані сьогодні"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
@@ -446,9 +444,8 @@ msgid ""
 msgstr "Відфільтрувати відео, що мають вказані назву та автора"
 
 #: data/resources/ui/filter_similar_dialog.blp:15
-#, fuzzy
 msgid "Phrase to Filter"
-msgstr "Індивідуальні фільтри"
+msgstr "Фільтрувати фразу"
 
 #: data/resources/ui/filter_similar_dialog.blp:19
 msgid "Channel"
@@ -492,7 +489,7 @@ msgstr ""
 
 #: data/resources/ui/import_dialog.blp:115
 msgid "Import from NewPipe"
-msgstr ""
+msgstr "Імпортувати з NewPipe"
 
 #: data/resources/ui/import_dialog.blp:137
 msgid ""
@@ -530,15 +527,15 @@ msgstr "Зовнішній завантажувач відео"
 #. Translators: The format a video will be downloaded in.
 #: data/resources/ui/preferences_dialog.blp:36
 msgid "Format"
-msgstr ""
+msgstr "Формат"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
-msgstr ""
+msgstr "Індивідуальний формат завантаження"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "Custom yt-dlp Arguments"
-msgstr ""
+msgstr "Налаштовувані аргументи yt-dlp"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
@@ -564,7 +561,7 @@ msgstr "YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:79
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr ""
+msgstr "Дозволити Pipeline завантажувати відео з YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:94
 #, fuzzy
@@ -575,10 +572,12 @@ msgstr "Імпортувати з YouTube"
 #: data/resources/ui/preferences_dialog.blp:95
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
+"У разі виникнення помилок спробуйте отримати інформацію за допомогою Piped. "
+"Рекомендується."
 
 #: data/resources/ui/preferences_dialog.blp:103
 msgid "Prefer Fetching Information Using Piped"
-msgstr ""
+msgstr "Віддавати перевагу завантаженню інформації за допомогою Piped"
 
 #: data/resources/ui/preferences_dialog.blp:104
 #, fuzzy
@@ -594,19 +593,19 @@ msgstr "Імпортувати з YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:120
 msgid "Always Fetch Information Using Piped"
-msgstr ""
+msgstr "Завжди отримувати інформацію за допомогою Piped"
 
 #: data/resources/ui/preferences_dialog.blp:136
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "Файл cookie YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:137
 msgid "No cookies file used"
-msgstr ""
+msgstr "Файли cookie не використовуються"
 
 #: data/resources/ui/preferences_dialog.blp:142
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "Виберіть файл cookie"
 
 #: data/resources/ui/preferences_dialog.blp:148
 #, fuzzy
@@ -615,7 +614,7 @@ msgstr "Перемкнути фільтри"
 
 #: data/resources/ui/preferences_dialog.blp:153
 msgid "Extractor Arguments for yt-dlp"
-msgstr ""
+msgstr "Аргументи екстрактора для yt-dlp"
 
 #: data/resources/ui/preferences_dialog.blp:165
 #, fuzzy
@@ -639,7 +638,7 @@ msgstr "Уподобання Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:188
 msgid "Enable Peertube"
-msgstr ""
+msgstr "Увімкнути Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:189
 msgid "Allow Pipeline to fetch Peertube videos"
