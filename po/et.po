@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-04-09 23:09+0000\n"
+"PO-Revision-Date: 2026-04-19 12:09+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -133,10 +133,8 @@ msgid "Window maximized state"
 msgstr "Akna maksimaalne vaade"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the sidebar is pinned"
-msgstr "Kas filter on kasutusel."
+msgstr "Kas külgriba on tõstetud esile"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
@@ -349,37 +347,28 @@ msgid "Format"
 msgstr "Vorming"
 
 #: data/resources/ui/export_dialog.blp:60
-#, fuzzy
-#| msgid ""
-#| "Export all the data Pipeline stores, in order to backup the data or "
-#| "import into another Pipeline instance."
 msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance"
 msgstr ""
 "Ekspordi kõik Pipeline'i salvestatud andmed kas lihtsalt varundamiseks või "
-"teise arvutisse/seadmesse tõstmiseks."
+"teise arvutisse/seadmesse tõstmiseks"
 
 #: data/resources/ui/export_dialog.blp:76
-#, fuzzy
-#| msgid ""
-#| "Export as a YouTube CSV format. While YouTube itself cannot import it, it "
-#| "can be used in other applications. This only exports YouTube "
-#| "subscriptions and not subscriptions from any other platform."
 msgid ""
 "Export as a YouTube CSV format. While YouTube itself cannot import it, it "
 "can be used in other applications. This only exports YouTube subscriptions"
 msgstr ""
 "Sellega eksporditakse andmed YouTube'i CSV-vormingus. Kuigi sa seda "
 "YouTube'i importida ei saa, siis muud rakendused oskavad neid andmeid "
-"kasutada. Sellega eksporditakse vaid YouTube'i tellimused ja muude teenuste "
-"omad jäävad välja."
+"kasutada. Sellega eksporditakse vaid YouTube'i tellimused"
 
 #: data/resources/ui/export_dialog.blp:92
 msgid ""
 "Produces a JSON file with your subscriptions which can be imported into "
 "NewPipe"
 msgstr ""
+"Tulemuseks on JSON-fail sinu tellimustega, mida saad importida NewPipe'i"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
@@ -474,26 +463,14 @@ msgid "Cancel"
 msgstr "Katkesta"
 
 #: data/resources/ui/import_dialog.blp:62
-#, fuzzy
-#| msgid ""
-#| "Import data from a previous Pipeline data export. <b>This will overwrite "
-#| "all data Pipeline currently stores.</b> A restart after importing the "
-#| "data is recommended."
 msgid ""
 "Importing data from a previous Pipeline export will overwrite all current "
 "data. Restarting is recommended after importing"
 msgstr ""
-"Impordi varasemalt Pipeline'ist eksporditud andmed.<b>Järgnevaga asendatakse "
-"kõik Pipeline'is seni leidunud andmed.</b>Peale importimist palun käivita "
-"rakendus uuesti."
+"Importides varasemalt Pipeline'ist eksporditud andmed kirjutab olemasolevad "
+"andmed üle. Peale importimist palun käivita rakendus uuesti"
 
 #: data/resources/ui/import_dialog.blp:78
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from YouTube, you need to export your "
-#| "subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/"
-#| "takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded "
-#| "file to import it into Pipeline."
 msgid ""
 "To import subscriptions from YouTube, you need to export your subscriptions "
 "as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
@@ -503,35 +480,25 @@ msgstr ""
 "Importimaks YouTube'i tellimusi, pead nad esmalt <a href=\"https://"
 "takeout.google.com/settings/takeout/downloads\">Google Takeouti</a> "
 "teenusest eksportima CSV-faili. Seejärel saad allalaaditud faili valida "
-"Pipeline'i importimiseks."
+"Pipeline'i importimiseks"
 
 #: data/resources/ui/import_dialog.blp:95
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from NewPipe, you need to export your subscriptions "
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline"
 msgstr ""
 "Importimaks NewPipe'i tellimusi, pead nad esmalt eksportima JSON-faili. "
-"Seejärel saad allalaaditud faili valida Pipeline'i importimiseks."
+"Seejärel saad allalaaditud faili valida Pipeline'i importimiseks"
 
 #: data/resources/ui/import_dialog.blp:111
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from Invidious, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from Invidious, you need to export your "
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
 "import it into Pipeline"
 msgstr ""
 "Importimaks Invidiouse tellimusi, pead nad esmalt eksportima JSON-faili. "
-"Seejärel saad allalaaditud faili valida Pipeline'i importimiseks."
+"Seejärel saad allalaaditud faili valida Pipeline'i importimiseks"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -1288,16 +1255,12 @@ msgstr[0] "Üks viga"
 msgstr[1] "{} viga"
 
 #: src/gui/window.rs:389
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Unpin Sidebar"
-msgstr "Peida külgriba"
+msgstr "Lõpeta külgriba esiletõstmine"
 
 #: src/gui/window.rs:391
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Pin Sidebar"
-msgstr "Peida külgriba"
+msgstr "Tõsta külgriba esile"
 
 #: src/gui/window.rs:495
 msgid "Switched to video page {}"
