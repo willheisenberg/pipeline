@@ -2,158 +2,126 @@ using Gtk 4.0;
 using Adw 1;
 
 template $TFImportDialog: Adw.Dialog {
+  title: _("Import");
   content-width: 400;
-  content-height: 210;
+  content-height: 250;
 
   child: Adw.ToolbarView {
     [top]
-    Adw.HeaderBar {
-      title-widget: Adw.ViewSwitcher {
-        stack: platform_stack;
-      };
-    }
+    Adw.HeaderBar {}
 
-    Gtk.ScrolledWindow {
-      hscrollbar-policy: never;
+    Gtk.Box {
+      margin-start: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-top: 6;
+      orientation: vertical;
+      vexpand: true;
+      valign: center;
+      halign: center;
+      spacing: 12;
 
-      Adw.ViewStack platform_stack {
-        Adw.ViewStackPage {
-          name: "pipeline";
-          icon-name: "icon-symbolic";
-          title: "Pipeline";
+      Gtk.ListBox {
+        styles [
+          "boxed-list",
+        ]
 
-          child: Gtk.Box {
-            orientation: vertical;
-            margin-top: 6;
-            margin-bottom: 12;
-            margin-start: 12;
-            margin-end: 12;
+        selection-mode: none;
 
-            Gtk.Label {
-              label: _("Import data from a previous Pipeline data export. <b>This will overwrite all data Pipeline currently stores.</b> A restart after importing the data is recommended.");
-              wrap: true;
-              use-markup: true;
-              justify: center;
-              vexpand: true;
-            }
+        Adw.ComboRow format_row {
+          title: _("Format");
 
-            Gtk.Button {
-              styles [
-                "pill",
-                "suggested-action",
-              ]
+          model: Gtk.StringList {
+            strings [
+              "YouTube",
+              "Pipeline",
+              "NewPipe",
+              "Invidious",
+            ]
+          };
+        }
+      }
 
-              label: _("Import from Pipeline");
-              valign: end;
-              vexpand: true;
-              halign: center;
-              clicked => $import_pipeline() swapped;
-            }
+      Gtk.Stack stack {
+        styles [
+          "dimmed",
+        ]
+
+        visible-child-name: bind $get_format(format_row as <Adw.ComboRow>.selected-item) as <string>;
+
+        StackPage {
+          name: "Pipeline";
+
+          child: Gtk.Label {
+            styles [
+              "warning",
+              "caption",
+            ]
+
+            label: _("Importing data from a previous Pipeline export will overwrite all current data. Restarting is recommended after importing");
+            wrap: true;
+            justify: center;
           };
         }
 
-        Adw.ViewStackPage {
-          name: "youtube";
-          icon-name: "youtube-symbolic";
-          title: "YouTube";
+        StackPage {
+          name: "YouTube";
 
-          child: Gtk.Box {
-            orientation: vertical;
-            margin-top: 6;
-            margin-bottom: 12;
-            margin-start: 12;
-            margin-end: 12;
+          child: Gtk.Label {
+            styles [
+              "caption",
+            ]
 
-            Gtk.Label {
-              label: _("To import subscriptions from YouTube, you need to export your subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded file to import it into Pipeline.");
-              wrap: true;
-              use-markup: true;
-              justify: center;
-              vexpand: true;
-            }
-
-            Gtk.Button {
-              styles [
-                "pill",
-                "suggested-action",
-              ]
-
-              label: _("Import from YouTube");
-              valign: end;
-              vexpand: true;
-              halign: center;
-              clicked => $import_youtube() swapped;
-            }
+            label: _("To import subscriptions from YouTube, you need to export your subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded file to import it into Pipeline");
+            wrap: true;
+            use-markup: true;
+            justify: center;
           };
         }
 
-        Adw.ViewStackPage {
-          name: "newpipe";
-          icon-name: "newpipe-symbolic";
-          title: "NewPipe";
+        StackPage {
+          name: "NewPipe";
 
-          child: Gtk.Box {
-            orientation: vertical;
-            margin-top: 6;
-            margin-bottom: 12;
-            margin-start: 12;
-            margin-end: 12;
+          child: Gtk.Label {
+            styles [
+              "caption",
+            ]
 
-            Gtk.Label {
-              label: _("To import subscriptions from NewPipe, you need to export your subscriptions to a JSON file. Afterwards, select the downloaded file to import it into Pipeline.");
-              wrap: true;
-              justify: center;
-              vexpand: true;
-            }
-
-            Gtk.Button {
-              styles [
-                "pill",
-                "suggested-action",
-              ]
-
-              label: _("Import from NewPipe");
-              valign: end;
-              vexpand: true;
-              halign: center;
-              clicked => $import_newpipe() swapped;
-            }
+            label: _("To import subscriptions from NewPipe, you need to export your subscriptions to a JSON file. Afterwards, select the downloaded file to import it into Pipeline");
+            wrap: true;
+            justify: center;
           };
         }
 
-        Adw.ViewStackPage {
-          name: "invidious";
-          icon-name: "invidious-symbolic";
-          title: "Invidious";
+        StackPage {
+          name: "Invidious";
 
-          child: Gtk.Box {
-            orientation: vertical;
-            margin-top: 6;
-            margin-bottom: 12;
-            margin-start: 12;
-            margin-end: 12;
+          child: Gtk.Label {
+            styles [
+              "caption",
+            ]
 
-            Gtk.Label {
-              label: _("To import subscriptions from Invidious, you need to export your subscriptions to a JSON file. Afterwards, select the downloaded file to import it into Pipeline.");
-              wrap: true;
-              justify: center;
-              vexpand: true;
-            }
-
-            Gtk.Button {
-              styles [
-                "pill",
-                "suggested-action",
-              ]
-
-              label: _("Import from Invidious");
-              valign: end;
-              vexpand: true;
-              halign: center;
-              clicked => $import_invidious() swapped;
-            }
+            label: _("To import subscriptions from Invidious, you need to export your subscriptions to a JSON file. Afterwards, select the downloaded file to import it into Pipeline");
+            wrap: true;
+            justify: center;
           };
         }
+      }
+
+      Gtk.Button button {
+        styles [
+          "suggested-action",
+          "pill",
+        ]
+
+        child: Adw.ButtonContent {
+          icon-name: "folder-drag-accept-symbolic";
+          label: _("Import");
+        };
+
+        margin-top: 6;
+        halign: center;
+        clicked => $import() swapped;
       }
     }
   };

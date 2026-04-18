@@ -4,122 +4,104 @@ using Adw 1;
 template $TFExportDialog: Adw.Dialog {
   content-width: 400;
   content-height: 210;
+  title: _("Export");
 
   child: Adw.ToolbarView {
     [top]
-    Adw.HeaderBar {
-      title-widget: Adw.ViewSwitcher {
-        stack: platform_stack;
-      };
-    }
+    Adw.HeaderBar {}
 
-    Gtk.ScrolledWindow {
-      hscrollbar-policy: never;
+    Gtk.Box {
+      margin-start: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-top: 6;
+      orientation: vertical;
+      vexpand: true;
+      valign: center;
+      halign: center;
+      spacing: 12;
 
-      Adw.ViewStack platform_stack {
-        Adw.ViewStackPage {
-          name: "pipeline";
-          icon-name: "icon-symbolic";
-          title: "Pipeline";
+      Gtk.ListBox {
+        styles [
+          "boxed-list",
+        ]
 
-          child: Gtk.Box {
-            orientation: vertical;
-            margin-top: 6;
-            margin-bottom: 12;
-            margin-start: 12;
-            margin-end: 12;
+        selection-mode: none;
 
-            Gtk.Label {
-              label: _("Export all the data Pipeline stores, in order to backup the data or import into another Pipeline instance.");
-              wrap: true;
-              use-markup: true;
-              justify: center;
-              vexpand: true;
-            }
+        Adw.ComboRow format_row {
+          title: _("Format");
 
-            Gtk.Button {
-              styles [
-                "pill",
-                "suggested-action",
-              ]
+          model: Gtk.StringList {
+            strings [
+              "Pipeline",
+              "YouTube",
+              "NewPipe",
+            ]
+          };
+        }
+      }
 
-              label: _("Export to Pipeline");
-              valign: end;
-              vexpand: true;
-              halign: center;
-              clicked => $export_pipeline() swapped;
-            }
+      Gtk.Stack stack {
+        styles [
+          "dimmed",
+        ]
+
+        visible-child-name: bind $get_format(format_row as <Adw.ComboRow>.selected-item) as <string>;
+
+        StackPage {
+          name: "Pipeline";
+
+          child: Gtk.Label {
+            styles [
+              "caption",
+            ]
+
+            label: _("Export all the data Pipeline stores, in order to backup the data or import into another Pipeline instance");
+            wrap: true;
+            justify: center;
           };
         }
 
-        Adw.ViewStackPage {
-          name: "youtube";
-          icon-name: "youtube-symbolic";
-          title: "YouTube";
+        StackPage {
+          name: "YouTube";
 
-          child: Gtk.Box {
-            orientation: vertical;
-            margin-top: 6;
-            margin-bottom: 12;
-            margin-start: 12;
-            margin-end: 12;
+          child: Gtk.Label {
+            styles [
+              "caption",
+            ]
 
-            Gtk.Label {
-              label: _("Export as a YouTube CSV format. While YouTube itself cannot import it, it can be used in other applications. This only exports YouTube subscriptions and not subscriptions from any other platform.");
-              wrap: true;
-              use-markup: true;
-              justify: center;
-              vexpand: true;
-            }
-
-            Gtk.Button {
-              styles [
-                "pill",
-                "suggested-action",
-              ]
-
-              label: _("Export to YouTube");
-              valign: end;
-              vexpand: true;
-              halign: center;
-              clicked => $export_youtube() swapped;
-            }
+            label: _("Export as a YouTube CSV format. While YouTube itself cannot import it, it can be used in other applications. This only exports YouTube subscriptions");
+            wrap: true;
+            use-markup: true;
+            justify: center;
           };
         }
 
-        Adw.ViewStackPage {
-          name: "newpipe";
-          icon-name: "newpipe-symbolic";
-          title: "NewPipe";
+        StackPage {
+          name: "NewPipe";
 
-          child: Gtk.Box {
-            orientation: vertical;
-            margin-top: 6;
-            margin-bottom: 12;
-            margin-start: 12;
-            margin-end: 12;
+          child: Gtk.Label {
+            styles [
+              "caption",
+            ]
 
-            Gtk.Label {
-              label: _("This will produce a JSON file which you can import into NewPipe in the subscriptions tab. This will only export your subscriptions.");
-              wrap: true;
-              justify: center;
-              vexpand: true;
-            }
-
-            Gtk.Button {
-              styles [
-                "pill",
-                "suggested-action",
-              ]
-
-              label: _("Export to NewPipe");
-              valign: end;
-              vexpand: true;
-              halign: center;
-              clicked => $export_newpipe() swapped;
-            }
+            label: _("Produces a JSON file with your subscriptions which can be imported into NewPipe");
+            wrap: true;
+            justify: center;
           };
         }
+      }
+
+      Gtk.Button {
+        styles [
+          "suggested-action",
+          "pill",
+        ]
+
+        label: _("Export");
+        margin-top: 6;
+        halign: center;
+        clicked => $export() swapped;
       }
     }
   };
