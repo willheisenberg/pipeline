@@ -221,7 +221,9 @@ template $TFVideoItem: Box {
         "avatar-card",
       ]
 
-      custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
+      custom-image: bind $pixbuf_to_paintable(
+        template.video as <$TFVideo>.uploader as <$TFChannel>.avatar
+        ) as <Gdk.Paintable>;
       text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
       size: 24;
     }

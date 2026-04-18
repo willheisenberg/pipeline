@@ -55,7 +55,9 @@ template $TFFilterDialog: Adw.PreferencesDialog {
 
     Adw.PreferencesGroup {
       title: _("Custom Filters");
-      description: _("Hide a channel's videos whose titles contain a certain word or phrase\n\nYou can create custom filters either here or prepopulate the information from a video's context menu");
+      description: _(
+        "Hide a channel's videos whose titles contain a certain word or phrase\n\nYou can create custom filters either here or prepopulate the information from a video's context menu"
+      );
       sensitive: bind global_toggle.active;
 
       ListBox {

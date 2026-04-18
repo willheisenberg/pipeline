@@ -50,7 +50,9 @@ template $TFBottomBar: Adw.Bin {
             ]
 
             content-fit: fill;
-            paintable: bind $pixbuf_to_paintable(template.video_page as <$TFVideoPage>.video as <$TFVideo>.thumbnail) as <Gdk.Paintable>;
+            paintable: bind $pixbuf_to_paintable(
+              template.video_page as <$TFVideoPage>.video as <$TFVideo>.thumbnail
+              ) as <Gdk.Paintable>;
           }
         }
 
@@ -91,7 +93,10 @@ template $TFBottomBar: Adw.Bin {
             "monospace",
           ]
 
-          label: bind $format_duration(template.video_page as <$TFVideoPage>.position, template.video_page as <$TFVideoPage>.duration) as <string>;
+          label: bind $format_duration(
+            template.video_page as <$TFVideoPage>.position,
+            template.video_page as <$TFVideoPage>.duration
+            ) as <string>;
         }
 
         Gtk.Button {

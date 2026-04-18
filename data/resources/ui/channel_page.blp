@@ -20,7 +20,9 @@ template $TFChannelPage: Adw.Bin {
       [start]
       Gtk.Stack {
         transition-type: crossfade;
-        visible-child-name: bind $refresh_button_visible_child_name(template.model as <$TFVideoFetcherStream>.loading) as <string>;
+        visible-child-name: bind $refresh_button_visible_child_name(
+          template.model as <$TFVideoFetcherStream>.loading
+          ) as <string>;
 
         StackPage {
           name: 'button';
@@ -211,7 +213,10 @@ template $TFChannelPage: Adw.Bin {
       }
 
       Adw.StatusPage {
-        visible: bind $and(template.model as <$TFVideoFetcherStream>.loading, template.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+        visible: bind $and(
+          template.model as <$TFVideoFetcherStream>.loading,
+          template.model as <$TFVideoFetcherStream>.is-empty
+          ) as <bool>;
         hexpand: true;
         vexpand: true;
         title: _("Loading Videos");
@@ -219,7 +224,12 @@ template $TFChannelPage: Adw.Bin {
       }
 
       $TFVideoList video_list {
-        visible: bind $not($and(template.model as <$TFVideoFetcherStream>.loading, template.model as <$TFVideoFetcherStream>.is-empty) as <bool>) as <bool>;
+        visible: bind $not(
+          $and(
+            template.model as <$TFVideoFetcherStream>.loading,
+            template.model as <$TFVideoFetcherStream>.is-empty
+            ) as <bool>
+        ) as <bool>;
         model: bind template.model;
         client: bind template.client;
         compact: bind template.compact;

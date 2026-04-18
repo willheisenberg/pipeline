@@ -42,7 +42,9 @@ template $TFWindow: Adw.ApplicationWindow {
             "main-toolbar",
           ]
 
-          bottom-bar-style: bind $bottom_bar_style_for_video_bar_visible(video_action_bar.reveal-child) as <Adw.ToolbarStyle>;
+          bottom-bar-style: bind $bottom_bar_style_for_video_bar_visible(
+            video_action_bar.reveal-child
+            ) as <Adw.ToolbarStyle>;
 
           content: Adw.NavigationView main_navigation {
             popped => $navigation_popped() swapped;
@@ -86,7 +88,11 @@ Adw.NavigationPage main_page {
 
       [start]
       Gtk.ToggleButton main_toggle_sidebar {
-        visible: bind $or(template.main-show-sidebar-visible, template.breakpoint_collapsed, $not(template.sidebar-pinned) as <bool>) as <bool>;
+        visible: bind $or(
+          template.main-show-sidebar-visible,
+          template.breakpoint_collapsed,
+          $not(template.sidebar-pinned) as <bool>
+        ) as <bool>;
         focus-on-click: false;
         tooltip-text: _("Show Sidebar");
         action-name: "win.toggle-sidebar";
@@ -97,7 +103,9 @@ Adw.NavigationPage main_page {
       Gtk.Stack {
         transition-type: crossfade;
         visible: bind $feed_visible(main_stack.visible-child-name) as <bool>;
-        visible-child-name: bind $refresh_button_visible_child_name(video_list.model as <$TFVideoFetcherStream>.loading) as <string>;
+        visible-child-name: bind $refresh_button_visible_child_name(
+          video_list.model as <$TFVideoFetcherStream>.loading
+          ) as <string>;
 
         StackPage {
           name: 'button';
@@ -185,7 +193,10 @@ Adw.ViewStack main_stack {
         }
 
         Adw.StatusPage {
-          visible: bind $and(template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty, video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+          visible: bind $and(
+            template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty,
+            video_list.model as <$TFVideoFetcherStream>.is-empty
+            ) as <bool>;
           hexpand: true;
           title: _("No Subscriptions Yet");
           description: _("Subscribe to channels or import your subscriptions");
@@ -203,7 +214,10 @@ Adw.ViewStack main_stack {
         }
 
         Gtk.Overlay overlay_videos {
-          visible: bind $and(video_list.model as <$TFVideoFetcherStream>.loading, video_list.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+          visible: bind $and(
+            video_list.model as <$TFVideoFetcherStream>.loading,
+            video_list.model as <$TFVideoFetcherStream>.is-empty
+            ) as <bool>;
 
           Adw.StatusPage {
             hexpand: true;
@@ -226,7 +240,11 @@ Adw.ViewStack main_stack {
         }
 
         Adw.StatusPage {
-          visible: bind $and(video_list.model as <$TFVideoFetcherStream>.is-empty, $not(video_list.model as <$TFVideoFetcherStream>.loading) as <bool>, $not(template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty) as <bool>) as <bool>;
+          visible: bind $and(
+            video_list.model as <$TFVideoFetcherStream>.is-empty,
+            $not(video_list.model as <$TFVideoFetcherStream>.loading) as <bool>,
+            $not(template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty) as <bool>
+          ) as <bool>;
           hexpand: true;
           title: _("No Videos");
           description: _("Try Reloading");
@@ -273,7 +291,10 @@ Adw.ViewStack main_stack {
       }
 
       Adw.StatusPage status_search {
-        visible: bind $and(search_list.model as <$TFSearchStream>.loading, search_list.model as <$TFSearchStream>.is-empty) as <bool>;
+        visible: bind $and(
+          search_list.model as <$TFSearchStream>.loading,
+          search_list.model as <$TFSearchStream>.is-empty
+          ) as <bool>;
         hexpand: true;
         vexpand: true;
         title: _("Searching");
@@ -284,7 +305,10 @@ Adw.ViewStack main_stack {
       }
 
       Adw.StatusPage {
-        visible: bind $and($not(search_list.model as <$TFSearchStream>.loading) as <bool>, search_list.model as <$TFSearchStream>.is-empty) as <bool>;
+        visible: bind $and(
+          $not(search_list.model as <$TFSearchStream>.loading) as <bool>,
+          search_list.model as <$TFSearchStream>.is-empty
+          ) as <bool>;
         hexpand: true;
         vexpand: true;
         title: _("Search");
@@ -300,7 +324,9 @@ Adw.ViewStack main_stack {
 
     child: Box {
       $TFFiniteVideoList watch_later_list {
-        visible: bind $not(template.client as <$TFClient>.watch-later-store as <$TFFiniteVideoStore>.is-empty) as <bool>;
+        visible: bind $not(
+          template.client as <$TFClient>.watch-later-store as <$TFFiniteVideoStore>.is-empty
+          ) as <bool>;
         client: bind template.client;
         model: bind template.client as <$TFClient>.watch-later-store;
         compact: bind template.breakpoint_collapsed;
@@ -365,7 +391,10 @@ Adw.ViewStack main_stack {
       }
 
       Adw.StatusPage {
-        visible: bind $and(template.client as <$TFClient>.watched-store as <$TFFiniteVideoStore>.is-empty, template.watch-history-enabled) as <bool>;
+        visible: bind $and(
+          template.client as <$TFClient>.watched-store as <$TFFiniteVideoStore>.is-empty,
+          template.watch-history-enabled
+          ) as <bool>;
         hexpand: true;
         title: _("No History");
         description: _("Watched videos will be displayed here");
@@ -407,7 +436,9 @@ Adw.ViewStack main_stack {
       }
 
       $TFSubscriptionsList subscription_list {
-        visible: bind $not(template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty) as <bool>;
+        visible: bind $not(
+          template.client as <$TFClient>.subscriptions-store as <$TFSubscriptionsStore>.is-empty
+          ) as <bool>;
         compact: bind template.breakpoint_collapsed;
         client: bind template.client;
         model: bind template.client as <$TFClient>.subscriptions-store;

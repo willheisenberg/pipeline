@@ -43,7 +43,9 @@ template $TFPrivacyNotice: Adw.Dialog {
       orientation: vertical;
 
       Gtk.Label {
-        label: _("Pipeline connects directly to YouTube and PeerTube for getting data and when playing videos. Pipeline can be configured to use Piped for retrieving Youtube data, but videos are still played over YouTube");
+        label: _(
+          "Pipeline connects directly to YouTube and PeerTube for getting data and when playing videos. Pipeline can be configured to use Piped for retrieving Youtube data, but videos are still played over YouTube"
+        );
         wrap: true;
         xalign: 0;
         use-markup: false;

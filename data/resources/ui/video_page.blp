@@ -258,7 +258,9 @@ template $TFVideoPage: Adw.Bin {
                   spacing: 12;
 
                   Adw.Avatar {
-                    custom-image: bind $pixbuf_to_paintable(template.video as <$TFVideo>.uploader as <$TFChannel>.avatar) as <Gdk.Paintable>;
+                    custom-image: bind $pixbuf_to_paintable(
+                      template.video as <$TFVideo>.uploader as <$TFChannel>.avatar
+                      ) as <Gdk.Paintable>;
                     text: bind template.video as <$TFVideo>.uploader as <$TFChannel>.name;
                     size: 32;
                   }
@@ -297,7 +299,9 @@ template $TFVideoPage: Adw.Bin {
                           "dim-label",
                         ]
 
-                        label: bind $format_subscribers(template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers) as <string>;
+                        label: bind $format_subscribers(
+                          template.video as <$TFVideo>.uploader as <$TFChannel>.subscribers
+                          ) as <string>;
                         visible: bind template.video as <$TFVideo>.uploader as <$TFChannel>.has-subscribers;
                         single-line-mode: true;
                         justify: left;

@@ -162,7 +162,9 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         ]
 
         visible: bind $and(switch_source_youtube.active, $not(check_button_rustypipe.active) as <bool>) as <bool>;
-        label: _("Specify the list of instances to use. Pipeline can maintain this list automatically, which will refresh it on every startup. You can freely modify this list if you have your own Piped instances you want to use. The requests will be balanced across all listed instances. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>.");
+        label: _(
+          "Specify the list of instances to use. Pipeline can maintain this list automatically, which will refresh it on every startup. You can freely modify this list if you have your own Piped instances you want to use. The requests will be balanced across all listed instances. For a complete list of public APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/docs/public-instances/index.md\">Instances page</a>."
+        );
         xalign: 0;
         use-markup: true;
         margin-top: 6;
@@ -218,7 +220,9 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
 
     Adw.PreferencesGroup {
       title: _("Performance");
-      description: _("If Pipeline performs badly on your device, you may want to change some of those settings. In general, keeping the default settings is recommended. For older devices which do not support GLES 3.0 like the PinePhone, you may want to switch to software rendering. Changing these settings require a restart of Pipeline.");
+      description: _(
+        "If Pipeline performs badly on your device, you may want to change some of those settings. In general, keeping the default settings is recommended. For older devices which do not support GLES 3.0 like the PinePhone, you may want to switch to software rendering. Changing these settings require a restart of Pipeline."
+      );
 
       Adw.SwitchRow switch_cairo {
         title: _("Software Rendering");
