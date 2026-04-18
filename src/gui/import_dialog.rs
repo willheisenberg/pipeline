@@ -32,9 +32,9 @@ pub mod imp {
     use gdk::gio::Cancellable;
     use glib::subclass::InitializingObject;
     use glib::{Properties, clone};
-    use gtk::prelude::ObjectExt;
+    use gtk::prelude::{ObjectExt, WidgetExt};
     use gtk::subclass::prelude::*;
-    use gtk::{CompositeTemplate, FileDialog, FileFilter};
+    use gtk::{Button, CompositeTemplate, FileDialog, FileFilter, Stack};
     use gtk::{glib, template_callbacks};
 
     use crate::backend::Client;
@@ -43,6 +43,10 @@ pub mod imp {
     #[properties(wrapper_type = super::ImportDialog)]
     #[template(resource = "/ui/import_dialog.ui")]
     pub struct ImportDialog {
+        #[template_child]
+        stack: TemplateChild<Stack>,
+        #[template_child]
+        button: TemplateChild<Button>,
         #[property(get, set)]
         client: RefCell<Client>,
     }
@@ -85,9 +89,8 @@ pub mod imp {
                                     "Successfully imported data. A restart of the application is recommended.",
                                 )));
                             }
+                            obj.close();
                         }
-
-                        obj.close();
                     }
                 ),
             )
@@ -125,9 +128,8 @@ pub mod imp {
                                     "Successfully imported subscriptions",
                                 )));
                             }
+                            obj.close();
                         }
-
-                        obj.close();
                     }
                 ),
             )
@@ -164,9 +166,8 @@ pub mod imp {
                                     "Successfully imported subscriptions",
                                 )));
                             }
+                            obj.close();
                         }
-
-                        obj.close();
                     }
                 ),
             )
@@ -203,12 +204,44 @@ pub mod imp {
                                     "Successfully imported subscriptions",
                                 )));
                             }
+                            obj.close();
                         }
-
-                        obj.close();
                     }
                 ),
             )
+        }
+
+        #[template_callback]
+        fn import(&self) {
+            match self.stack.visible_child_name().as_deref() {
+                Some("YouTube") => self.import_youtube(),
+                Some("Pipeline") => self.import_pipeline(),
+                Some("NewPipe") => self.import_newpipe(),
+                Some("Invidious") => self.import_invidious(),
+                _ => log::warn!("Unknown import format; doing nothing"),
+            }
+        }
+
+        #[template_callback(function)]
+        fn get_format(object: &gtk::StringObject) -> glib::GString {
+            object.string()
+        }
+
+        fn setup(&self) {
+            self.stack.connect_visible_child_name_notify(clone!(
+                #[strong(rename_to=obj)]
+                self.obj(),
+                move |stack| {
+                    let button = &obj.imp().button;
+                    if stack.visible_child_name().as_deref() == Some("Pipeline") {
+                        button.add_css_class("destructive-action");
+                        button.remove_css_class("suggested-action");
+                    } else {
+                        button.add_css_class("suggested-action");
+                        button.remove_css_class("destructive-action");
+                    }
+                }
+            ));
         }
     }
 
@@ -229,7 +262,12 @@ pub mod imp {
     }
 
     #[glib::derived_properties]
-    impl ObjectImpl for ImportDialog {}
+    impl ObjectImpl for ImportDialog {
+        fn constructed(&self) {
+            self.parent_constructed();
+            self.setup();
+        }
+    }
     impl WidgetImpl for ImportDialog {}
     impl AdwDialogImpl for ImportDialog {}
 }

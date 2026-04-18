@@ -34,7 +34,7 @@ pub mod imp {
     use glib::{Properties, clone};
     use gtk::prelude::ObjectExt;
     use gtk::subclass::prelude::*;
-    use gtk::{CompositeTemplate, FileDialog, FileFilter};
+    use gtk::{CompositeTemplate, FileDialog, FileFilter, Stack};
     use gtk::{glib, template_callbacks};
 
     use crate::backend::Client;
@@ -43,6 +43,8 @@ pub mod imp {
     #[properties(wrapper_type = super::ExportDialog)]
     #[template(resource = "/ui/export_dialog.ui")]
     pub struct ExportDialog {
+        #[template_child]
+        stack: TemplateChild<Stack>,
         #[property(get, set)]
         client: RefCell<Client>,
     }
@@ -79,9 +81,8 @@ pub mod imp {
                                     "Successfully exported data",
                                 )));
                             }
+                            obj.close();
                         }
-
-                        obj.close();
                     }
                 ),
             )
@@ -120,9 +121,8 @@ pub mod imp {
                                     "Successfully exported subscriptions",
                                 )));
                             }
+                            obj.close();
                         }
-
-                        obj.close();
                     }
                 ),
             )
@@ -162,12 +162,26 @@ pub mod imp {
                                     "Successfully exported subscriptions",
                                 )));
                             }
+                            obj.close();
                         }
-
-                        obj.close();
                     }
                 ),
             )
+        }
+
+        #[template_callback]
+        fn export(&self) {
+            match self.stack.visible_child_name().as_deref() {
+                Some("YouTube") => self.export_youtube(),
+                Some("Pipeline") => self.export_pipeline(),
+                Some("NewPipe") => self.export_newpipe(),
+                _ => log::warn!("Unknown import format; doing nothing"),
+            }
+        }
+
+        #[template_callback(function)]
+        fn get_format(object: &gtk::StringObject) -> glib::GString {
+            object.string()
         }
     }
 
