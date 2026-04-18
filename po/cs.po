@@ -7,8 +7,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-03-28 20:09+0000\n"
-"Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>\n"
+"PO-Revision-Date: 2026-04-19 12:09+0000\n"
+"Last-Translator: Rosťa Václavík <placa22@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/cs/>\n"
 "Language: cs\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -130,10 +130,8 @@ msgid "Window maximized state"
 msgstr "Maximalizovaný stav okna"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the sidebar is pinned"
-msgstr "Zda je filtr zapnut."
+msgstr "Zda postranní panel připnutý"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
@@ -145,7 +143,7 @@ msgstr "Služba stahování k použití"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The default format for downloading videos."
-msgstr ""
+msgstr "Výchozí formát pro stahování videí."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Additional yt-dlp arguments."
@@ -196,7 +194,7 @@ msgstr "Odebrat videa které vyžadují platbu."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "Odstraňte videa, která jste již shlédli."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Whether the filter is enabled."
