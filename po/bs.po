@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-04-07 07:09+0000\n"
+"PO-Revision-Date: 2026-04-19 12:09+0000\n"
 "Last-Translator: pacavarn <nahadster@gmail.com>\n"
 "Language-Team: Bosnian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/bs/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -133,10 +133,8 @@ msgid "Window maximized state"
 msgstr "Maksimizirano stanje prozora"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the sidebar is pinned"
-msgstr "Da li je filter omogućen."
+msgstr "Da li je bočna traka zakačena"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
@@ -354,36 +352,27 @@ msgid "Format"
 msgstr "Format"
 
 #: data/resources/ui/export_dialog.blp:60
-#, fuzzy
-#| msgid ""
-#| "Export all the data Pipeline stores, in order to backup the data or "
-#| "import into another Pipeline instance."
 msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance"
 msgstr ""
 "Izvezite sve podatke koje Pipeline pohranjuje kako biste napravili "
-"sigurnosnu kopiju podataka ili ih uvezi u drugi primjerak Pipeline-a."
+"sigurnosnu kopiju podataka ili ih uvezli u drugu instancu Pipeline-a"
 
 #: data/resources/ui/export_dialog.blp:76
-#, fuzzy
-#| msgid ""
-#| "Export as a YouTube CSV format. While YouTube itself cannot import it, it "
-#| "can be used in other applications. This only exports YouTube "
-#| "subscriptions and not subscriptions from any other platform."
 msgid ""
 "Export as a YouTube CSV format. While YouTube itself cannot import it, it "
 "can be used in other applications. This only exports YouTube subscriptions"
 msgstr ""
-"Izvezi kao YouTube CSV format. Iako ga sam YouTube ne može uvesti, može se "
-"koristiti u drugim aplikacijama. Ovo izvozi samo YouTube pretplate, a ne "
-"pretplate s bilo koje druge platforme."
+"Izvezi kao YouTube CSV format. Iako sam YouTube ne može da ga uveze, može se "
+"koristiti u drugim aplikacijama. Ovo izvozi samo YouTube pretplate."
 
 #: data/resources/ui/export_dialog.blp:92
 msgid ""
 "Produces a JSON file with your subscriptions which can be imported into "
 "NewPipe"
 msgstr ""
+"Proizvodi JSON datoteku s vašim pretplatama koja se može uvesti u NewPipe"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
@@ -478,26 +467,14 @@ msgid "Cancel"
 msgstr "Otkaži"
 
 #: data/resources/ui/import_dialog.blp:62
-#, fuzzy
-#| msgid ""
-#| "Import data from a previous Pipeline data export. <b>This will overwrite "
-#| "all data Pipeline currently stores.</b> A restart after importing the "
-#| "data is recommended."
 msgid ""
 "Importing data from a previous Pipeline export will overwrite all current "
 "data. Restarting is recommended after importing"
 msgstr ""
-"Uvezite podatke iz prethodnog izvoza podataka iz Pipeline-a. <b>Ovo će "
-"prepisati sve podatke koje Pipeline trenutno pohranjuje.</b> Preporučuje se "
-"ponovno pokretanje nakon uvoza podataka."
+"Uvoz podataka iz prethodnog izvoza u Pipeline će prepisati sve trenutne "
+"podatke. Preporučuje se ponovno pokretanje nakon uvoza."
 
 #: data/resources/ui/import_dialog.blp:78
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from YouTube, you need to export your "
-#| "subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/"
-#| "takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded "
-#| "file to import it into Pipeline."
 msgid ""
 "To import subscriptions from YouTube, you need to export your subscriptions "
 "as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
@@ -507,14 +484,9 @@ msgstr ""
 "Da biste uvezli pretplate s YouTubea, potrebno je da izvezete svoje "
 "pretplate kao CSV datoteku iz <a href=\"https://takeout.google.com/settings/"
 "takeout/downloads\">Google Takeouta</a>. Nakon toga, odaberite preuzetu "
-"datoteku da biste je uvezli u Pipeline."
+"datoteku da biste je uvezli u Pipeline"
 
 #: data/resources/ui/import_dialog.blp:95
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from NewPipe, you need to export your subscriptions "
 "to a JSON file. Afterwards, select the downloaded file to import it into "
@@ -522,14 +494,9 @@ msgid ""
 msgstr ""
 "Da biste uvezli pretplate iz NewPipe-a, potrebno je da ih izvezete u JSON "
 "datoteku. Nakon toga, odaberite preuzetu datoteku da biste je uvezli u "
-"Pipeline."
+"Pipeline"
 
 #: data/resources/ui/import_dialog.blp:111
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from Invidious, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from Invidious, you need to export your "
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
@@ -537,7 +504,7 @@ msgid ""
 msgstr ""
 "Da biste uvezli pretplate iz Invidious-a, potrebno je da ih izvezete u JSON "
 "datoteku. Nakon toga, odaberite preuzetu datoteku da biste je uvezli u "
-"Pipeline."
+"Pipeline"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -1303,16 +1270,12 @@ msgstr[1] "{} Greške"
 msgstr[2] "{} Grešaka"
 
 #: src/gui/window.rs:389
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Unpin Sidebar"
-msgstr "Sakrij bočnu traku"
+msgstr "Otkači bočnu traku"
 
 #: src/gui/window.rs:391
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Pin Sidebar"
-msgstr "Sakrij bočnu traku"
+msgstr "Zakači bočnu traku"
 
 #: src/gui/window.rs:495
 msgid "Switched to video page {}"
