@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-02-17 16:09+0000\n"
+"PO-Revision-Date: 2026-04-20 17:09+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fa/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16.1-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -338,7 +338,7 @@ msgstr "پاک سازی خطاها"
 #: data/resources/ui/import_dialog.blp:32
 #: data/resources/ui/preferences_dialog.blp:36
 msgid "Format"
-msgstr ""
+msgstr "قالب"
 
 #: data/resources/ui/export_dialog.blp:60
 msgid ""
@@ -623,7 +623,7 @@ msgstr "جست‌وجوی نمونه"
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
 #: data/resources/ui/preferences_dialog.blp:206
 msgid "Fun"
-msgstr ""
+msgstr "سرگرمی"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:210
@@ -870,10 +870,8 @@ msgid "Add videos to your watch later list to display them here"
 msgstr "افزودن ویدیو به سیاههٔ تماشا برای نمایش در این‌جا"
 
 #: data/resources/ui/window.blp:351
-#, fuzzy
-#| msgid "Download"
 msgid "Downloads"
-msgstr "بارگیری"
+msgstr "بارگیری‌ها"
 
 #: data/resources/ui/window.blp:370
 #, fuzzy
@@ -883,7 +881,7 @@ msgstr "افزودن ویدیو به سیاههٔ تماشا برای نمایش
 
 #: data/resources/ui/window.blp:378
 msgid "History"
-msgstr ""
+msgstr "تاریخچه"
 
 #: data/resources/ui/window.blp:399 data/resources/ui/window.blp:407
 msgid "No History"
@@ -1059,14 +1057,12 @@ msgstr "خطای درون ریزی اشتراک‌های یوتوب"
 #. Translators: For selecting the best video format when downloading.
 #: src/gui/preferences_dialog.rs:31
 msgid "Best"
-msgstr ""
+msgstr "بهترین"
 
 #. Translators: For selecting a custom video format when downloading.
 #: src/gui/preferences_dialog.rs:33
-#, fuzzy
-#| msgid "Custom Filters"
 msgid "Custom"
-msgstr "پالایه‌های سفارشی"
+msgstr "سفارشی"
 
 #: src/gui/preferences_dialog.rs:463
 msgid "Automatically Manage Piped Instances"
@@ -1181,11 +1177,8 @@ msgstr "%Oy-%Om-%Od"
 
 #. Translators: Formatting for percentage labels (e.g. "50%").
 #: src/gui/utility.rs:219
-#, fuzzy
-#| msgctxt "number-formatting"
-#| msgid "{}B"
 msgid "{}%"
-msgstr "{} میلیارد"
+msgstr "{}٪"
 
 #: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
