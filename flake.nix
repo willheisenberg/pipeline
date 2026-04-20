@@ -31,11 +31,11 @@
                 lockFile = ./Cargo.lock;
 
                 outputHashes = {
-                  "pipeline-api-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
-                  "pipeline-core-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
-                  "pipeline-provider-piped-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
-                  "pipeline-provider-peertube-0.1.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
-                  "piped-openapi-sdk-1.0.0" = "sha256-fHYpj6tyl3bvJNkyVLRufF769KxF5SHLYfOVJWu9Skk=";
+                  "pipeline-api-0.1.0" = "sha256-7iRIZcKmJD9+xHGAx3lAiEI+BMPjKVlFMsGBU9gcflA=";
+                  "pipeline-core-0.1.0" = "sha256-7iRIZcKmJD9+xHGAx3lAiEI+BMPjKVlFMsGBU9gcflA=";
+                  "pipeline-provider-piped-0.1.0" = "sha256-7iRIZcKmJD9+xHGAx3lAiEI+BMPjKVlFMsGBU9gcflA=";
+                  "pipeline-provider-peertube-0.1.0" = "sha256-7iRIZcKmJD9+xHGAx3lAiEI+BMPjKVlFMsGBU9gcflA=";
+                  "piped-openapi-sdk-1.0.0" = "sha256-7iRIZcKmJD9+xHGAx3lAiEI+BMPjKVlFMsGBU9gcflA=";
                   "rustypipe-0.11.4" = "sha256-PFI2/cDAO/ahIf6rt/JDvu5INbHBK7PWMTYhjrvlObc=";
                 };
               };
@@ -132,8 +132,8 @@
                       boot.loader.efi.canTouchEfiVariables = true;
 
                       services.xserver.enable = true;
-                      services.xserver.displayManager.gdm.enable = true;
-                      services.xserver.desktopManager.gnome.enable = true;
+                      services.displayManager.gdm.enable = true;
+                      services.desktopManager.gnome.enable = true;
                       services.displayManager.autoLogin.enable = true;
                       services.displayManager.autoLogin.user = "alice";
 
@@ -184,10 +184,12 @@
                       sleep = duration: "machine.sleep(${toString duration})";
 
                       execution = [
-                        (key "esc") # Close setup window
-
                         (key "tab")
                         (key "tab")
+                        (key "tab")
+                        (key "tab")
+                        (key "down")
+                        (key "down")
                         (key "down")
                         (key "down")
                         (key "down")
@@ -198,6 +200,7 @@
                         "machine.execute(\"mv /home/${username}/Pictures/Screenshots/* screenshot-subscriptions.png\")"
                         "machine.copy_from_vm(\"screenshot-subscriptions.png\", \".\")"
 
+                        (key "tab")
                         (key "tab")
                         (key "down")
                         (key "down")
@@ -215,15 +218,20 @@
                         (key "shift-tab")
                         (key "shift-tab")
                         (key "shift-tab")
+                        (key "shift-tab")
+                        (key "up")
+                        (key "up")
                         (key "up")
                         (key "ret")
                         (key "tab")
                         (key "down")
                         (key "down")
+                        (key "down")
                         (key "ret")
-                        (sleep 120) # XXX: Staring a video inside the VM takes ages for some reason. Maybe due to missing hardware acceleration.
+                        (sleep 180) # XXX: Staring a video inside the VM takes ages for some reason. Maybe due to missing hardware acceleration.
                         (key "spc")
                         (key "0")
+                        (sleep 5)
                         (key "right")
                         (key "right")
                         (key "right")
@@ -245,12 +253,16 @@
                       preExecution = [
                         (sleep 20)
                         "machine.copy_from_host(\"./screenshot-aux/data.sqlite\", \"/home/alice/.local/share/tubefeeder/data.sqlite\")"
+                        "machine.copy_from_host(\"./screenshot-aux/data.sqlite-wal\", \"/home/alice/.local/share/tubefeeder/data.sqlite-wal\")"
+                        "machine.copy_from_host(\"./screenshot-aux/data.sqlite-shm\", \"/home/alice/.local/share/tubefeeder/data.sqlite-shm\")"
                         "machine.copy_from_host(\"./screenshot-aux/cache\", \"/home/alice/.cache/tubefeeder\")"
+                        (sleep 20)
                         (type "Pipeline")
+                        (sleep 1)
                         (key "ret")
                       ];
 
-                      fullExecution = l.flatten [preExecution (sleep 10) execution ];
+                      fullExecution = l.flatten [preExecution (sleep 20) execution];
 
                       code = lib.concatStringsSep "\nmachine.sleep(1)\n" fullExecution;
                     in
