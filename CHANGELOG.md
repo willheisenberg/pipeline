@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### BREAKING
 
 - The flatpak distributed on Flathub does not have the permission to run external commands, and therefore also not external players, by default.
-  If you use external players, you will need to manually grant the permission, as detailed in the preferences dialog and the following wiki page: https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/External-Player-for-Flatpak.
+  If you use external players, you will need to manually grant the permission, as detailed in the preferences dialog.
 
 ### Added
 
