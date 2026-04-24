@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2024-11-07 12:00+0000\n"
-"Last-Translator: Ahmed Mohammed <ira.traq@outlook.com>\n"
+"PO-Revision-Date: 2026-04-25 09:12+0000\n"
+"Last-Translator: Abdullah Albaroty <albaroty@gmail.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/ar/>\n"
 "Language: ar\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -108,14 +108,12 @@ msgid "Viewing Videos of a Channel"
 msgstr "يعرض مقاطع الفيديو لقناة"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
-#, fuzzy
 msgid "Managing your Subscriptions"
-msgstr "تعديل الإشتراكات…"
+msgstr "إدارة اشتراكاتك"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
-#, fuzzy
 msgid "Listing Videos to Watch Later"
-msgstr "أضِف الفيديو إلى «المشاهدة لاحقًا»"
+msgstr "أضف مقاطع فيديو لمشاهدتها لاحقًا"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -130,10 +128,8 @@ msgid "Window maximized state"
 msgstr "حالة النافذة القصوى"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the sidebar is pinned"
-msgstr "فيما إذا كان المرشح مفعلًا."
+msgstr "ما إذا كان الشريط الجانبي مثبتًا"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
@@ -230,9 +226,8 @@ msgid ""
 msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:113
-#, fuzzy
 msgid "Whether the setup window was already shown."
-msgstr "فيما إذا كان المرشح مفعلًا."
+msgstr "ما إذا كانت نافذة الإعداد ظهرت بالفعل."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:117
 msgid "Whether cairo should be used for rendering."
@@ -247,10 +242,8 @@ msgid "Stores last speed value to apply on startup"
 msgstr "يخزن آخر قيمة لمستوى السرعة كي يطبقها عند البدء"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:131
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores whether subtitles are enabled value to apply on startup"
-msgstr "يخزن آخر قيمة لمستوى السرعة كي يطبقها عند البدء"
+msgstr "يخزن ما إذا كانت الترجمة المصاحبة مفعلة كقيمة تطبق عند بدء التشغيل"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:136
 #, fuzzy
@@ -394,9 +387,8 @@ msgid "Hide Short Videos"
 msgstr "أخفِ مقاطع الفيديو القصيرة"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "يخفي مقاطع الفيديو التي لا تتجاوز مدتها دقيقة."
+msgstr "اخف مقاطع الفيديو التي تقل مدتها عن دقيقة واحدة من صفحة الأخبار"
 
 #: data/resources/ui/filter_dialog.blp:40
 #, fuzzy
@@ -894,9 +886,8 @@ msgid "Watched videos will be displayed here"
 msgstr ""
 
 #: data/resources/ui/window.blp:408
-#, fuzzy
 msgid "You turned off your watch history in the preferences"
-msgstr "تأكد من اعدادات المشغل."
+msgstr "لقد أوقفت تشغيل سجل المشاهدة في الإعدادات"
 
 #: data/resources/ui/window.blp:416
 msgid "Subscriptions"
@@ -1187,7 +1178,7 @@ msgstr ""
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:158
 msgid "%H:%M"
-msgstr "%OH:%OM"
+msgstr "%H:%M"
 
 #: src/gui/utility.rs:160
 msgid "Tomorrow"
@@ -1200,7 +1191,7 @@ msgstr "البارحة"
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:165
 msgid "%a, %d. %B"
-msgstr "%Oa، %Od. %OB"
+msgstr "%a, %d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:168
@@ -1236,9 +1227,8 @@ msgid "Filter out Similar Videos"
 msgstr ""
 
 #: src/gui/video_page.rs:111
-#, fuzzy
 msgid "Configure your external player in the preferences first"
-msgstr "تأكد من اعدادات المشغل."
+msgstr "كون أولا مشغلك الخارجي في الإعدادات"
 
 #: src/gui/video_page.rs:137
 msgid "Failed to spawn video player"
@@ -1296,9 +1286,8 @@ msgid "Switched to channel page {}"
 msgstr "انتقل لصفحة «المشاهدة لاحقًا»"
 
 #: src/gui/window.rs:735
-#, fuzzy
 msgid "Unsubscribed from {channel}"
-msgstr "اشترك في قناة…"
+msgstr "أُلغي الاشتراك في {channel}"
 
 #: src/gui/window.rs:740
 msgid "Undo"
@@ -1345,10 +1334,7 @@ msgstr "اكتمل التنزيل"
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: src/gui/window.rs:1276
 msgid "translator-credits"
-msgstr ""
-"Original translators: please add here\n"
-"\n"
-"Waleed: waleed.exe@gmail.com"
+msgstr "Waleed <waleed.exe@gmail.com> albaroty <albaroty@gmail.com>"
 
 #: src/gui/window.rs:1467
 msgid "Failed to set up application"
@@ -1491,12 +1477,13 @@ msgid ""
 msgstr ""
 
 #: src/splashes.rs:155
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
-msgstr "أضِف مقاطع الفيديو إلى قائمة «المشاهدة لاحقًا» لعرضهم هنا"
+msgstr ""
+"أضف مقاطع الفيديو إلى قائمة المشاهدة-لاحقا عن طريق فتح قائمة السياق الخاصة بها"
+"، أو مباشرةً أثناء مشاهدة مقاطع الفيديو."
 
 #: src/splashes.rs:161
 msgctxt "Displayed as a splash text"
