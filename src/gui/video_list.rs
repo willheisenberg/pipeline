@@ -156,8 +156,8 @@ pub mod imp {
         #[property(get, set)]
         filter_out_similar_enabled: Cell<bool>,
 
-        #[property(get, set, default = 1862)]
-        clamped_to: Cell<u64>,
+        #[property(get, set)]
+        clamped_to: Cell<u32>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -366,6 +366,7 @@ pub mod imp {
             // Set the video stream to some empty dummy.
             // If it would be set to None, UI elements would not be able to check whether it is empty, and therefore display the wrong status pages.
             self.set_model(VideoFetcherStream::empty());
+            self.obj().set_clamped_to(1862);
         }
 
         fn signals() -> &'static [Signal] {
