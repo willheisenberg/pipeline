@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Very wide feed and channel page layouts having a single-column video view.
+
 ## [4.0.0] - 2026-04-22
 
 ### BREAKING
