@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="4.0.1" date="2026-04-28">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Very wide feed and channel page layouts having a single-column video view.</li> </ul>
+      </description>
+    </release>
     <release version="4.0.0" date="2026-04-22">
       <description translate="no">
         <p>BREAKING</p> <ul> <li>The flatpak distributed on Flathub does not have the permission to run external commands, and therefore also not external players, by default. If you use external players, you will need to manually grant the permission, as detailed in the preferences dialog.</li> </ul> <p>Added</p> <ul> <li>Heavily reworked downloading functionality: Downloading is now built-in into Pipeline, backed by yt-dlp. You can also now play downloaded videos in the internal (or external) player. You can display the list of all videos you have downloaded in a new page.</li> <li>Introduced a history page.</li> <li>On a mobile layout, the downloads, history, and subscription entries were moved into an overlay sidebar.</li> <li>Add the ability to pin and unpin the sidebar on desktop mode.</li> <li>Improved the UI of the import and export dialogs.</li> </ul> <p>Changed</p> <ul> <li>Improved image loading performance for thumbnails and avatars.</li> <li>By default, the external player is now unset, informing the user to set it if he tries to play videos externally.</li> </ul> <p>Fixed</p> <ul> <li>Un-fullscreening a video always showing the sidebar, even though it was hidden before fullscreening.</li> <li>Fixed spaced in front of links being stripped in descriptions.</li> </ul>
