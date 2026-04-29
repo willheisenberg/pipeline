@@ -516,7 +516,7 @@
   </screenshots>
 
   <url type="homepage">https://mobile.schmidhuberj.de/pipeline/</url>
-  <url type="bugtracker">https://gitlab.com/schmiddi-on-mobile/pipeline/issues</url>
+  <url type="bugtracker">https://gitlab.com/schmiddi-on-mobile/pipeline/-/work_items</url>
   <url type="help">https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/home</url>
   <url type="contact">https://matrix.to/#/#pipelineapp:matrix.org</url>
   <url type="vcs-browser">https://gitlab.com/schmiddi-on-mobile/pipeline</url>
