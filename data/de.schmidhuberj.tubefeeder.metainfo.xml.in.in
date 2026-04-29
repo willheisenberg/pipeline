@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="4.0.2" date="2026-04-29">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Fixed 4.0.1 release not containing vendored crates.</li> </ul>
+      </description>
+    </release>
     <release version="4.0.1" date="2026-04-28">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Very wide feed and channel page layouts having a single-column video view.</li> </ul>
