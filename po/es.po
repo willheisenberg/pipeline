@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-05-07 17:11+0000\n"
-"Last-Translator: Rafael Mira <rangex40@gmail.com>\n"
+"PO-Revision-Date: 2026-05-11 08:30+0000\n"
+"Last-Translator: David Trigo <david.trigo@gmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/es/>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17.1\n"
+"X-Generator: Weblate 2026.5-dev\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -269,7 +269,7 @@ msgstr ""
 
 #: data/resources/ui/bottom_bar.blp:123
 msgid "Dismiss bottom bar"
-msgstr ""
+msgstr "Omitir barra inferior"
 
 #: data/resources/ui/channel_page.blp:15 data/resources/ui/video_page.blp:121
 #: data/resources/ui/window.blp:97
@@ -367,7 +367,7 @@ msgid ""
 msgstr ""
 "Exportar en formato CSV de YouTube. Aunque YouTube no puede importarlo "
 "directamente, se puede utilizar en otras aplicaciones. Esto solo exporta las "
-"suscripciones de YouTube."
+"suscripciones de YouTube"
 
 #: data/resources/ui/export_dialog.blp:92
 msgid ""
@@ -399,27 +399,24 @@ msgid "Hide Watched Videos"
 msgstr "Ocultar vídeos vistos"
 
 #: data/resources/ui/filter_dialog.blp:31
-#, fuzzy
 msgid "Hide videos you have already watched from the feed"
-msgstr "Oculta videos ya vistos."
+msgstr "Oculta videos ya vistos"
 
 #: data/resources/ui/filter_dialog.blp:35
 msgid "Hide Short Videos"
 msgstr "Ocultar vídeos cortos"
 
 #: data/resources/ui/filter_dialog.blp:36
-#, fuzzy
 msgid "Hide videos shorter than one minute from the feed"
-msgstr "Ocultar vídeos de menos de 1 minuto de duración."
+msgstr "Ocultar vídeos de menos de 1 minuto de duración"
 
 #: data/resources/ui/filter_dialog.blp:40
 msgid "Hide Payed Videos"
 msgstr "Ocultar vídeos de paga"
 
 #: data/resources/ui/filter_dialog.blp:41
-#, fuzzy
 msgid "Hide videos that require a payment from the feed"
-msgstr "Oculta videos que requieren pago."
+msgstr "Oculta videos que requieren pago"
 
 #: data/resources/ui/filter_dialog.blp:45
 msgid "Hide Videos from Today"
@@ -478,18 +475,13 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: data/resources/ui/import_dialog.blp:62
-#, fuzzy
-#| msgid ""
-#| "Import data from a previous Pipeline data export. <b>This will overwrite "
-#| "all data Pipeline currently stores.</b> A restart after importing the "
-#| "data is recommended."
 msgid ""
 "Importing data from a previous Pipeline export will overwrite all current "
 "data. Restarting is recommended after importing"
 msgstr ""
-"Importar datos de una exportación de datos de Pipeline anterior. <b>Esto "
-"sobrescribirá todos los datos actuales almacenados por Pipeline.</b> Después "
-"de importar datos se recomienda reiniciar."
+"Importar datos de una Pipeline de exportación de datos anterior. Esto "
+"sobrescribirá todos los datos actuales. Después de importar se recomienda "
+"reiniciar"
 
 #: data/resources/ui/import_dialog.blp:78
 #, fuzzy
@@ -554,10 +546,8 @@ msgid "Keep Watch History"
 msgstr "Guardar historial"
 
 #: data/resources/ui/preferences_dialog.blp:32
-#, fuzzy
-#| msgid "External Video Downloader"
 msgid "Video Downloads"
-msgstr "Descargador de vídeo externo"
+msgstr "Descargas de Video"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
@@ -580,14 +570,12 @@ msgid "External Video Player"
 msgstr "Reproductor de vídeo externo"
 
 #: data/resources/ui/preferences_dialog.blp:68
-#, fuzzy
 msgid "YouTube Preferences"
-msgstr "Ajustes de Peertube"
+msgstr "Preferencias de YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:78
-#, fuzzy
 msgid "Enable YouTube"
-msgstr "YouTube"
+msgstr "Habilita YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:79
 msgid "Allow Pipeline to fetch YouTube videos"
