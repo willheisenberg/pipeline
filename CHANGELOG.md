@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Restoring a backed up Pipeline-export failing in the Flatpak.
   Note that you need to do a new export for the fix to work, old exports remain broken.
+- Very wide feed and channel page layouts having a single-column video view (again).
 
 ## [4.0.2] - 2026-04-29
 
