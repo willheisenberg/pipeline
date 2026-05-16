@@ -29,7 +29,17 @@ impl Store {
     }
 
     pub fn backup<P: AsRef<Path>>(&self, path: P) -> Result<(), Error> {
+        // Note: Ensure that the journal mode of the backup is "delete" instead of "wal":
+        // If it were in wal-mode, restoring from the backup would create the "-wal" and "-shm" files in the directory where the restored file is contained within.
+        // This causes issues in the Flatpak, where Pipeline only has permissions to the sqlite-file itself, but does not have permissions to create the "-wal" and "-shm" file.
+        // See https://gitlab.com/schmiddi-on-mobile/pipeline/-/work_items/321.
+        let result: String =
+            self.connection
+                .pragma_update_and_check(None, "journal_mode", "delete", |p| p.get(0))?;
+        assert!(&result == "delete");
+
         self.connection.backup(rusqlite::MAIN_DB, path, None)?;
+        self.connection.pragma_update(None, "journal_mode", "wal")?;
         Ok(())
     }
 
