@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-03-28 20:09+0000\n"
+"PO-Revision-Date: 2026-05-17 02:11+0000\n"
 "Last-Translator: Hyper Demon <developer.accounts.copper758@aleeas.com>\n"
 "Language-Team: Telugu <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/te/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2026.6.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -29,7 +29,7 @@ msgstr "నాళం"
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:5
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:7
 msgid "Follow video creators"
-msgstr "దృశ్యకర్తలను అనుసరించండి"
+msgstr "వీడియోకర్తలను అనుసరించండి"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:11
 msgid "youtube;peertube;video;"
@@ -42,9 +42,9 @@ msgid ""
 "without needing to navigate through different websites. Its adaptive design "
 "allows you to enjoy content on any screen size."
 msgstr ""
-"యూట్యూబ్, పీర్ట్యూబ్ దృశ్యాలను వీక్షించడానికి మరియు దిగుమతి చేసుకోవడానికి 'నాళం' తోడ్పడుతుంది; అది కూడా "
-"వివిధ అంతర్జాల వేదికలను దర్శించాల్సిన అవసరం లేకుండానే. దీని అనుకూల రూపకల్పన వలన ఏ పరిమాణపు "
-"తెరపైనైనా దృశ్యాలను ఆస్వాదించవచ్చు."
+"యూట్యూబ్, పీర్ట్యూబ్ వీడియోకర్తలను వీక్షించడానికి మరియు దించుకోవడానికి 'నాళం' తోడ్పడుతుంది; అది కూడా వివిధ "
+"అంతర్జాల వేదికల అవసరం లేకుండానే. దీని అనుకూల రూపకల్పన వలన ఏ పరిమాణపు తెరపైనైనా అవసరం "
+"ఆస్వాదించవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
@@ -54,7 +54,7 @@ msgstr "నాళం ద్వారా మీరు:"
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:471
 msgid "Search for you favorite channels and subscribe to them."
-msgstr "మీకు ఇష్టమైన వాహినులను అన్వేషించి, చందాదారులవ్వచ్చు."
+msgstr "మీకు ఇష్టమైన ఛానల్సు వెతికి, చందాదారులవ్వచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
@@ -66,24 +66,26 @@ msgstr "మీ చందాలన్నింటినీ ఒకే ప్రవ
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
-msgstr "ప్రవాహం నుండి అనవసరమైన అంశాలను, అనగా లఘుదృశ్యాలను లేదా ధారావాహికలను, తొలగించవచ్చు."
+msgstr ""
+"వీడియోప్రవాహం నుండి అనవసరమైన అంశాలను, అనగా షోర్టులను లేదా సీర్యల్లను, తొలగించవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:477
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
-msgstr "దృశ్యాలను ఉన్న అంతర్గత వీక్షణిలో లేదా మీకు నచ్చిన ఇతర వీక్షణిలో చూడవచ్చు."
+msgstr ""
+"దృశ్యాలను ఉన్న ప్లేయర్లో లేదా మీకు నచ్చిన ఇతర వీడియోప్లేయర్లలో చూడవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:479
 msgid "Download videos for offline viewing."
-msgstr "దృశ్యాలను దించుకొని, అంతర్జాలం లేకుండా చూడవచ్చు."
+msgstr "దృశ్యాలను దించుకొని, అంతర్జాలం వాడకుండా చూడవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:481
 msgid "Manage videos you want to watch later."
-msgstr "తరువాత వీక్షించాలనుకునే దృశ్యాలను నిర్వహించుకోవచ్చు."
+msgstr "వీడియోలను తరువాత చూడడానికి పెట్టుకోవచ్చు."
 
 #. Translators: Part of the description of the application in the metainfo.
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:483
@@ -95,23 +97,24 @@ msgstr "న్యూపైప్ లేదా యూట్యూబ్ నుం
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
-msgstr "యూట్యూబ్, పీర్ట్యూబ్‌లను ఇది సమర్థిస్తుంది; భవిష్యత్తులో మరిన్ని వేదికలు రావచ్చు."
+msgstr ""
+"యూట్యూబ్, పీర్ట్యూబ్‌లను సమర్థిస్తుంది; భవిష్యత్తులో మరిన్ని వేదికలు రావచ్చు."
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:491
 msgid "Playing a Video"
-msgstr "దృశ్య వీక్షణ"
+msgstr "వీడియో నడవడం"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
 msgid "Viewing Videos of a Channel"
-msgstr "వాహిని దృశ్యాలు"
+msgstr "ఛానల్ వీడియోలు చూడడం"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
 msgid "Managing your Subscriptions"
-msgstr "చందాల జాబితా"
+msgstr "చందాలను చూసుకోవడం"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
 msgid "Listing Videos to Watch Later"
-msgstr "తరువాత వీక్షణ జాబితా"
+msgstr "తరువాత చూసే వీడియోలు"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -127,15 +130,15 @@ msgstr "చట్రం గరిష్ఠ స్థితి"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "Whether the sidebar is pinned"
-msgstr ""
+msgstr "సైడ్బార్ స్థిరంగా ఉందా"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
-msgstr "వాడే వీక్షణి"
+msgstr "వాడే ప్లేయర్"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:26
 msgid "The downloader to use"
-msgstr "వాడే దింపణి"
+msgstr "వాడే దౌన్లోడర్"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The default format for downloading videos."
@@ -147,11 +150,11 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Let Pipeline fetch videos from YouTube"
-msgstr ""
+msgstr "నాళం యూట్యూబ్ నుంచి వీడియోలు తెచ్చీయని"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:42
 msgid "The piped api url"
-msgstr ""
+msgstr "పైప్డ్ api url"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:46
 msgid "Automatically manage Piped instances."
@@ -170,7 +173,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "నాళం పీయర్ట్యూబ్ నుంచి వీడియోలు తెచ్చీయని"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "The peertube api used for searches"
@@ -178,27 +181,27 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:68
 msgid "Only show videos of yesterday."
-msgstr ""
+msgstr "నిన్నటి వీడియోలే చూపించు."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:72
 msgid "Remove short videos."
-msgstr ""
+msgstr "షోర్తులు తీనే."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:76
 msgid "Remove videos which require payment."
-msgstr ""
+msgstr "డబ్బు కట్టాలసిన వీడియోలు తీసే."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:80
 msgid "Remove videos which have already been watched."
-msgstr ""
+msgstr "చూసేసిన వీడియోలు తీసే."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:84
 msgid "Whether the filter is enabled."
-msgstr ""
+msgstr "ఫిల్టర్ పెట్టుందా."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:88
 msgid "Whether the application keeps the history of watched videos."
-msgstr ""
+msgstr "వీడియోల చరిత్ర ఉంచాలా."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:92
 msgid "The type of platform for which the last subscription was added."
