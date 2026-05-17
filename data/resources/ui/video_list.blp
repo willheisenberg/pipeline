@@ -6,6 +6,15 @@ template $TFVideoList: Adw.BreakpointBin {
   height-request: 1;
   // Ideally, the GridView would be a FlowBox, but that has accessibility and performance problems.
   // Hopefully this hack can be removed in the future.
+  // Dummy breakpoint that is always active, to set the default clamped-to.
+  Adw.Breakpoint {
+    condition ("min-width: 0sp")
+
+    setters {
+      template.clamped-to: 1862;
+    }
+  }
+
   Adw.Breakpoint {
     condition ("max-width: 1861sp")
 
