@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### HOTFIX
+
+- Fixed only very few videos from YouTube showing up.
+  The workaround has negative performance implications, we will try to fix this in a subsequent MR.
+
 ### Fixed
 
 - Restoring a backed up Pipeline-export failing in the Flatpak.
