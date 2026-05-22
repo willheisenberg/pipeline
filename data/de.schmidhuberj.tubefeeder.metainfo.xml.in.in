@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="4.0.3" date="2026-05-22">
+      <description translate="no">
+        <p>HOTFIX</p> <ul> <li>Fixed only very few videos from YouTube showing up. The workaround has negative performance implications, we will try to fix this in a subsequent MR.</li> </ul> <p>Fixed</p> <ul> <li>Restoring a backed up Pipeline-export failing in the Flatpak. Note that you need to do a new export for the fix to work, old exports remain broken.</li> <li>Very wide feed and channel page layouts having a single-column video view (again).</li> </ul>
+      </description>
+    </release>
     <release version="4.0.2" date="2026-04-29">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Fixed 4.0.1 release not containing vendored crates.</li> </ul>
