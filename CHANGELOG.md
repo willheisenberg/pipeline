@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.4] - 2026-05-24
+
 ### Fixed
 
 - Proper fix for videos from YouTube not showing up.
@@ -496,7 +498,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.3...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.4...master
+[4.0.4]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.3...4.0.4
 [4.0.3]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.2...4.0.3
 [4.0.2]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.1...4.0.2
 [4.0.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.0...4.0.1
