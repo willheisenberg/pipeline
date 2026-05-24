@@ -1905,7 +1905,7 @@ checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
 [[package]]
 name = "piped-openapi-sdk"
 version = "1.0.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "reqwest",
  "serde",
@@ -1918,7 +1918,7 @@ dependencies = [
 [[package]]
 name = "pipeline-api"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "futures",
  "log",
@@ -1928,7 +1928,7 @@ dependencies = [
 [[package]]
 name = "pipeline-core"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1940,7 +1940,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-peertube"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1954,7 +1954,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-piped"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1972,7 +1972,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-rustypipe"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1990,7 +1990,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-youtube-rss"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "async-stream",
  "bytes",
@@ -2007,7 +2007,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-yt-dlp"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36#20ab5ff4469f2c164c0c4e503c1a8c1b8da89e36"
+source = "git+https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git?rev=c42f29c48c828b5d75c8a7b44d28a87a246fbbfb#c42f29c48c828b5d75c8a7b44d28a87a246fbbfb"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2367,7 +2367,7 @@ checksum = "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d"
 [[package]]
 name = "rustypipe"
 version = "0.11.4"
-source = "git+https://codeberg.org/ThetaDev/rustypipe.git?rev=6035e6db4e#6035e6db4e613038e14fe775f0d2eae889737d93"
+source = "git+https://gitlab.com/schmiddi-on-mobile/rustypipe.git?rev=a5c9ca89f26651419a53ca73e81ffdd572c80011#a5c9ca89f26651419a53ca73e81ffdd572c80011"
 dependencies = [
  "data-encoding",
  "fancy-regex",

@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Proper fix for videos from YouTube not showing up.
+
 ## [4.0.3] - 2026-05-22
 
 ### HOTFIX

@@ -295,9 +295,9 @@ impl Client {
             let rustypipe = prustypipe::RustyPipeProvider::new(rustypipe_path)
                 .expect("Failed to setup rustypipe");
 
-            let direct = pytdlp::YtdlpYouTubeProvider::new()
+            let direct = rustypipe
                 .fallback_to(pyoutuberss::YouTubeRssProvider::new(client.clone()))
-                .fallback_to(rustypipe);
+                .fallback_to(pytdlp::YtdlpYouTubeProvider::new());
 
             let youtube_mode = settings.string("youtube-mode");
             match &youtube_mode[..] {
