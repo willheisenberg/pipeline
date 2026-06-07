@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2025-02-28 00:59+0000\n"
+"PO-Revision-Date: 2026-06-08 15:01+0000\n"
 "Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Kabyle <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/kab/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.10.2-rc\n"
+"X-Generator: Weblate 2026.6\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -511,7 +511,7 @@ msgstr "Sken-d ismenyifen"
 
 #: data/resources/ui/preferences_dialog.blp:78
 msgid "Enable YouTube"
-msgstr ""
+msgstr "Sermed YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:79
 msgid "Allow Pipeline to fetch YouTube videos"
@@ -578,7 +578,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:190
 msgid "Enable Peertube"
-msgstr ""
+msgstr "Sermed Peertube"
 
 #: data/resources/ui/preferences_dialog.blp:191
 msgid "Allow Pipeline to fetch Peertube videos"
@@ -1045,7 +1045,7 @@ msgstr ""
 #. Translators: For selecting a custom video format when downloading.
 #: src/gui/preferences_dialog.rs:33
 msgid "Custom"
-msgstr ""
+msgstr "Udmawan"
 
 #: src/gui/preferences_dialog.rs:463
 msgid "Automatically Manage Piped Instances"
@@ -1164,7 +1164,7 @@ msgstr "%d-%m-%Y"
 #. Translators: Formatting for percentage labels (e.g. "50%").
 #: src/gui/utility.rs:219
 msgid "{}%"
-msgstr ""
+msgstr "{}%"
 
 #: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
@@ -1290,7 +1290,7 @@ msgstr ""
 
 #: src/gui/window.rs:1492
 msgid "More Information"
-msgstr ""
+msgstr "Ugar n yisallen"
 
 #: src/splashes.rs:11
 msgctxt "Displayed as a splash text"
