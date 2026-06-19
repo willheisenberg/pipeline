@@ -311,6 +311,7 @@ impl Store {
         Ok(videos.collect::<Result<_, _>>()?)
     }
 
+    /// watched adds video to the watch history.
     pub fn watched(&mut self, video: &Video, watched_at: &DateTime<Utc>) -> Result<(), Error> {
         let transaction = self.connection.transaction()?;
         let channel = &video.uploader;
@@ -321,6 +322,15 @@ impl Store {
             (&video.id.platform, &video.id.id, watched_at),
         )?;
         transaction.commit()?;
+        Ok(())
+    }
+
+    /// unwatched deletes video from the watch history.
+    pub fn unwatched(&mut self, video: &Video) -> Result<(), Error> {
+        self.connection.execute(
+            "DELETE FROM watch_history WHERE platform = ?1 AND video_id = ?2",
+            (&video.id.platform, &video.id.id),
+        )?;
         Ok(())
     }
 
