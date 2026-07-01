@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-06-23 14:01+0000\n"
-"Last-Translator: Thomas Boom <thomasnowprod@proton.me>\n"
+"PO-Revision-Date: 2026-07-02 14:01+0000\n"
+"Last-Translator: luke <cont-misc.xm2mj@aleeas.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "pipeline/nl/>\n"
 "Language: nl\n"
@@ -133,10 +133,8 @@ msgid "Window maximized state"
 msgstr "Gemaximaliseerde venster staat"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the sidebar is pinned"
-msgstr "Of de filter is geactiveerd."
+msgstr "Of de zijbalk is vastgezet."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
@@ -152,7 +150,7 @@ msgstr "Het standaardformaat voor video's downloaden."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Additional yt-dlp arguments."
-msgstr ""
+msgstr "Extra argumenten voor yt-dlp."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Let Pipeline fetch videos from YouTube"
@@ -240,6 +238,8 @@ msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
+"Of er seizoensgebonden styling aan de applicatie moet worden toegepast, op "
+"basis van jaarlijkse vieringen (bijvoorbeeld Pride-maand)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:113
 msgid "Whether the setup window was already shown."
@@ -351,7 +351,7 @@ msgstr "Fouten wissen"
 #: data/resources/ui/import_dialog.blp:32
 #: data/resources/ui/preferences_dialog.blp:36
 msgid "Format"
-msgstr ""
+msgstr "Formaat"
 
 #: data/resources/ui/export_dialog.blp:60
 #, fuzzy
@@ -385,6 +385,8 @@ msgid ""
 "Produces a JSON file with your subscriptions which can be imported into "
 "NewPipe"
 msgstr ""
+"Maakt een JSON-bestand aan met je abonnementen, dat in NewPipe kan worden "
+"geïmporteerd"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
@@ -562,11 +564,11 @@ msgstr "Externe video-downloader"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
-msgstr ""
+msgstr "Aangepast downloadformaat"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "Custom yt-dlp Arguments"
-msgstr ""
+msgstr "Aangepaste yt-dlp-argumenten"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
@@ -600,7 +602,7 @@ msgstr "Haal informatie rechtstreeks van YouTube"
 
 #: data/resources/ui/preferences_dialog.blp:95
 msgid "On errors, try to fetch information using Piped. Recommended."
-msgstr ""
+msgstr "Probeer bij fouten informatie op te halen met Piped. Aanbevolen."
 
 #: data/resources/ui/preferences_dialog.blp:103
 #, fuzzy
@@ -628,15 +630,15 @@ msgstr "Informatie ophalen met behulp van Pipe"
 
 #: data/resources/ui/preferences_dialog.blp:136
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "YouTube-cookiesbestand"
 
 #: data/resources/ui/preferences_dialog.blp:137
 msgid "No cookies file used"
-msgstr ""
+msgstr "Geen cookiebestand gebruikt"
 
 #: data/resources/ui/preferences_dialog.blp:142
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "Kies een cookies-bestand"
 
 #: data/resources/ui/preferences_dialog.blp:148
 #, fuzzy
@@ -646,7 +648,7 @@ msgstr "Filter verwijderen"
 
 #: data/resources/ui/preferences_dialog.blp:153
 msgid "Extractor Arguments for yt-dlp"
-msgstr ""
+msgstr "Extractor argumenten voor yt-dlp"
 
 #: data/resources/ui/preferences_dialog.blp:166
 msgid ""
@@ -684,7 +686,7 @@ msgstr "Voorbeeld doorzoeken"
 #. Translators: Preferences section containing some fun features of the application, like showing a random splash text or seasonal styling.
 #: data/resources/ui/preferences_dialog.blp:206
 msgid "Fun"
-msgstr ""
+msgstr "Leuk"
 
 #. Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash.
 #: data/resources/ui/preferences_dialog.blp:210
@@ -698,13 +700,15 @@ msgstr "Bij het herladen van de feed wordt een willekeurige tekst weergegeven."
 
 #: data/resources/ui/preferences_dialog.blp:216
 msgid "Seasonal Styling"
-msgstr ""
+msgstr "Seizoensgebonden styling"
 
 #: data/resources/ui/preferences_dialog.blp:217
 msgid ""
 "The progress bar will be styled based on annual celebrations, for example "
 "pride month."
 msgstr ""
+"De voortgangsbalk krijgt een stijl die is afgestemd op jaarlijkse "
+"evenementen, zoals Pride Month."
 
 #: data/resources/ui/preferences_dialog.blp:222
 msgid "Performance"
