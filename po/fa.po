@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-04-20 17:09+0000\n"
+"PO-Revision-Date: 2026-07-02 14:01+0000\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fa/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2026.7.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -131,10 +131,8 @@ msgid "Window maximized state"
 msgstr "وضعیت بیشینگی پنجره"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
-#, fuzzy
-#| msgid "Whether the filter is enabled."
 msgid "Whether the sidebar is pinned"
-msgstr "این که پالایه به کار افتاده یا نه."
+msgstr "این که نوار کناری سنجاق شده یا نه"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
@@ -146,11 +144,11 @@ msgstr "بارگیر استفاده شده"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The default format for downloading videos."
-msgstr ""
+msgstr "قالب پیش‌گزیده برای بار گرفتن ویدیوها."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Additional yt-dlp arguments."
-msgstr ""
+msgstr "آرگومان‌های اضافی yt-dlp."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Let Pipeline fetch videos from YouTube"
@@ -453,12 +451,6 @@ msgid ""
 msgstr ""
 
 #: data/resources/ui/import_dialog.blp:78
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from YouTube, you need to export your "
-#| "subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/"
-#| "takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded "
-#| "file to import it into Pipeline."
 msgid ""
 "To import subscriptions from YouTube, you need to export your subscriptions "
 "as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
@@ -468,35 +460,25 @@ msgstr ""
 "برای درون‌ریزی اشتراک‌ها از یوتوب، باید اشتراک‌هایتان را در قالب CSV از <a "
 "href=\"https://takeout.google.com/settings/takeout/downloads\">برون بری "
 "گوگل</a> برون‌ریزی منید. سپس برای درون‌ریزی در خط لوله پروندهٔ بار گرفته را "
-"برگزینید."
+"برگزینید"
 
 #: data/resources/ui/import_dialog.blp:95
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from NewPipe, you need to export your subscriptions "
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline"
 msgstr ""
 "برای درون‌ریزی از نیوپایپ باید اشتراک‌هایتان را به پرونده‌ای JSON برون ریخته و "
-"پروندهٔ بار گرفته را برای درون‌ریزی در خط لوله برگزینید."
+"پروندهٔ بار گرفته را برای درون‌ریزی در خط لوله برگزینید"
 
 #: data/resources/ui/import_dialog.blp:111
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from Invidious, you need to export your "
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
 "import it into Pipeline"
 msgstr ""
 "برای درون‌ریزی از نیوپایپ باید اشتراک‌هایتان را به پرونده‌ای JSON برون ریخته و "
-"پروندهٔ بار گرفته را برای درون‌ریزی در خط لوله برگزینید."
+"پروندهٔ بار گرفته را برای درون‌ریزی در خط لوله برگزینید"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -513,10 +495,8 @@ msgid "Keep Watch History"
 msgstr "نگه داشتن تاریخجهٔ تماشا"
 
 #: data/resources/ui/preferences_dialog.blp:32
-#, fuzzy
-#| msgid "External Video Downloader"
 msgid "Video Downloads"
-msgstr "بارگیری ویدیوی خارجی"
+msgstr "بارگیری‌های ویدیو"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
@@ -637,7 +617,7 @@ msgstr "هنگام بازخوانی خوراک متن آموزشی کاتوره�
 
 #: data/resources/ui/preferences_dialog.blp:216
 msgid "Seasonal Styling"
-msgstr ""
+msgstr "سبک دهی فصلی"
 
 #: data/resources/ui/preferences_dialog.blp:217
 msgid ""
@@ -818,7 +798,7 @@ msgstr "بارگیری"
 #: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:283
 #: src/gui/video_item.rs:324
 msgid "Remove Local Copy"
-msgstr ""
+msgstr "برداشتن رونوشت محلی"
 
 #: data/resources/ui/video_page.blp:383
 msgid "Copy Video Link"
@@ -885,7 +865,7 @@ msgstr "تاریخچه"
 
 #: data/resources/ui/window.blp:399 data/resources/ui/window.blp:407
 msgid "No History"
-msgstr ""
+msgstr "بدون تاریخچه"
 
 #: data/resources/ui/window.blp:400
 msgid "Watched videos will be displayed here"
@@ -1237,16 +1217,12 @@ msgstr[0] "یک خطا"
 msgstr[1] "{} خطا"
 
 #: src/gui/window.rs:389
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Unpin Sidebar"
-msgstr "نهفتن نوار کناری"
+msgstr "سنجاق نکردن نوار کناری"
 
 #: src/gui/window.rs:391
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Pin Sidebar"
-msgstr "نهفتن نوار کناری"
+msgstr "سنجاق کردن نوار کناری"
 
 #: src/gui/window.rs:495
 msgid "Switched to video page {}"
@@ -1273,10 +1249,8 @@ msgid "Copied URL"
 msgstr "نشانی رونوشت شده"
 
 #: src/gui/window.rs:905
-#, fuzzy
-#| msgid "Failed to spawn video downloader"
 msgid "Failed to remove downloaded file"
-msgstr "شکست در اجرای بارگیر ویدیو"
+msgstr "شکست در برداشتن پروندهٔ بار گرفته"
 
 #: src/gui/window.rs:910
 msgid "Removed downloaded copy of the video"
@@ -1291,11 +1265,8 @@ msgid "Error creating the directory where the video will be downloaded"
 msgstr ""
 
 #: src/gui/window.rs:997 src/gui/window.rs:1022
-#, fuzzy
-#| msgid "Error loading one channel"
-#| msgid_plural "Error loading {} channels"
 msgid "Error downloading a video"
-msgstr "خطای بار کردن یک کانال"
+msgstr "خطای بار گرفتن ویدیو"
 
 #: src/gui/window.rs:1016
 msgid "Finished Download"
