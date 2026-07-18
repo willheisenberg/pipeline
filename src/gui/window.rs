@@ -1645,7 +1645,7 @@ pub mod imp {
         fn close_request(&self) -> Propagation {
             let obj = self.obj();
             if let Err(err) = obj.save_window_size() {
-                log::warn!("Failed to save window state, {}", &err);
+                log::warn!("Failed to save window state, {}", err);
             }
 
             // In particular, this marks all videos currently in the navigation as watched.

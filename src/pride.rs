@@ -167,7 +167,7 @@ pub fn remove_seasonal_style(widget: &impl IsA<gtk::Widget>) {
 pub fn apply_seasonal_style(widget: &impl IsA<gtk::Widget>) {
     remove_seasonal_style(widget);
     if let Some(season) = Season::current() {
-        log::debug!("Adding pride CSS class {}", &css_class(season));
+        log::debug!("Adding pride CSS class {}", css_class(season));
         widget.add_css_class(&css_class(season));
     }
 }
