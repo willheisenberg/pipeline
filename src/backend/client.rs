@@ -694,6 +694,41 @@ impl Client {
         }
     }
 
+    pub fn toggle_watched(&self, video: Video, timestamp: DateTime<Utc>) {
+        if self.imp().settings.boolean("watch-history-enabled") {
+            self.toggle_watched_internal(video, timestamp, true);
+        }
+    }
+
+    fn toggle_watched_internal(
+        &self,
+        video: Video,
+        timestamp: DateTime<Utc>,
+        interact_with_store: bool,
+    ) {
+        let watched = self.watched_store().toggle(video.clone());
+        if watched {
+            self.watched_store().remove(video.clone());
+            video.set_watched_at(Some(timestamp));
+            self.watched_store().add(video.clone());
+        } else {
+            video.set_watched_at(None);
+        }
+
+        self.filter_store().changed(gtk::FilterChange::Different);
+
+        if interact_with_store {
+            let mut binding = self.imp().store.borrow_mut();
+            let store = binding.as_mut().expect("Store to be set up");
+            // TODO: Error handling?
+            if watched {
+                let _ = store.watched(&video.video(), &timestamp);
+            } else {
+                let _ = store.unwatched(&video.video());
+            }
+        }
+    }
+
     pub fn delete_watch_history(&self) {
         // Delete from store.
         let mut binding = self.imp().store.borrow_mut();

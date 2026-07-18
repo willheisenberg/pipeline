@@ -26,6 +26,7 @@ pub mod imp {
 
     use adw::MultiLayoutView;
     use adw::prelude::AdwDialogExt;
+    use chrono::Utc;
     use gdk::Rectangle;
     use gdk::gio;
     use gdk::gio::Settings;
@@ -166,6 +167,18 @@ pub mod imp {
 
         fn setup_actions(&self) {
             let obj = self.obj();
+
+            let action_toggle_watched = SimpleAction::new("toggle-watched", None);
+            action_toggle_watched.connect_activate(clone!(
+                #[weak]
+                obj,
+                move |_, _| {
+                    if let Some(video) = obj.video() {
+                        obj.client().toggle_watched(video, Utc::now())
+                    }
+                }
+            ));
+
             let action_watch_later = SimpleAction::new("watch-later", None);
             action_watch_later.connect_activate(clone!(
                 #[weak]
@@ -228,6 +241,7 @@ pub mod imp {
 
             let actions = SimpleActionGroup::new();
             obj.insert_action_group("video-item", Some(&actions));
+            actions.add_action(&action_toggle_watched);
             actions.add_action(&action_watch_later);
             actions.add_action(&action_play_external);
             actions.add_action(&action_copy_video_url);
@@ -297,6 +311,20 @@ pub mod imp {
                 );
             }
 
+            if self.settings.boolean("watch-history-enabled") {
+                if self.obj().video().is_some_and(|v| v.watched_at().is_none()) {
+                    menu.append(
+                        Some(&gettextrs::gettext("Mark as watched")),
+                        Some("video-item.toggle-watched"),
+                    );
+                } else {
+                    menu.append(
+                        Some(&gettextrs::gettext("Remove from history")),
+                        Some("video-item.toggle-watched"),
+                    );
+                }
+            }
+
             menu
         }
 
@@ -336,6 +364,20 @@ pub mod imp {
                     Some(&gettextrs::gettext("Filter out Similar Videos")),
                     Some("video-item.filter-out-similar"),
                 );
+            }
+
+            if self.settings.boolean("watch-history-enabled") {
+                if self.obj().video().is_some_and(|v| v.watched_at().is_none()) {
+                    menu.append(
+                        Some(&gettextrs::gettext("Mark as watched")),
+                        Some("video-item.toggle-watched"),
+                    );
+                } else {
+                    menu.append(
+                        Some(&gettextrs::gettext("Remove from history")),
+                        Some("video-item.toggle-watched"),
+                    );
+                }
             }
 
             menu
