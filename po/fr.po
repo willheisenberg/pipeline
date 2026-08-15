@@ -1625,6 +1625,8 @@ msgid ""
 "Have ideas for further splash text? Tell us on <a href=\"https://matrix.to/#/"
 "%23pipelineapp:matrix.org\">Matrix</a>."
 msgstr ""
+"Avez-vous des idées pour plus de messages aléatoires ? Parles-en sur <a "
+"href=\"https://matrix.to/#/%23pipelineapp:matrix.org\">Matrix</a>."
 
 #: src/splashes.rs:249
 msgctxt "Displayed as a splash text"
