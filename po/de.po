@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-04-19 12:09+0000\n"
-"Last-Translator: Kachelkaiser <kachelkaiser@htpst.de>\n"
+"PO-Revision-Date: 2026-08-23 14:54+0000\n"
+"Last-Translator: leso-kn <info@lesosoftware.com>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/de/>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2026.9.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -145,11 +145,11 @@ msgstr "Den zu benutzenden Downloader"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:30
 msgid "The default format for downloading videos."
-msgstr ""
+msgstr "Standard-Format für das Herunterladen von Videos."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:34
 msgid "Additional yt-dlp arguments."
-msgstr ""
+msgstr "Zusätzliche Argumente für yt-dlp."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:38
 msgid "Let Pipeline fetch videos from YouTube"
@@ -179,7 +179,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "Let Pipeline fetch videos from PeerTube"
-msgstr ""
+msgstr "Pipeline Videos von PeerTube herunterladen lassen"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:64
 msgid "The peertube api used for searches"
@@ -232,6 +232,8 @@ msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
+"Saisionale Dekorationen in der App anwenden, basierend auf jährlichen Feiern "
+"(bspw. Pride Monat)"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:113
 msgid "Whether the setup window was already shown."
@@ -250,10 +252,9 @@ msgid "Stores last speed value to apply on startup"
 msgstr "Speichert den letzten Geschwindigkeitswert für den Start"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:131
-#, fuzzy
-#| msgid "Stores last speed value to apply on startup"
 msgid "Stores whether subtitles are enabled value to apply on startup"
-msgstr "Speichert den letzten Geschwindigkeitswert für den Start"
+msgstr ""
+"Speichert den letzten Zustand, ob Untertitel aktiviert sind, für den Start"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:136
 msgid "Stores initial adaptive streaming bitrate to apply on startup"
@@ -318,7 +319,7 @@ msgstr "Einstellungen"
 #: data/resources/ui/privacy_notice.blp:13 data/resources/ui/video_page.blp:528
 #: data/resources/ui/window.blp:521 src/gui/window.rs:1491
 msgid "Privacy Notice"
-msgstr ""
+msgstr "Datenschutzerklärung"
 
 #: data/resources/ui/channel_page.blp:267 data/resources/ui/video_page.blp:533
 #: data/resources/ui/window.blp:526
@@ -343,34 +344,32 @@ msgstr "Entferne Fehler"
 #: data/resources/ui/import_dialog.blp:32
 #: data/resources/ui/preferences_dialog.blp:36
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #: data/resources/ui/export_dialog.blp:60
 msgid ""
 "Export all the data Pipeline stores, in order to backup the data or import "
 "into another Pipeline instance"
 msgstr ""
+"Daten von Pipeline exportieren, um sie zu sichern oder in einer anderen "
+"Pipeline Instanz zu importieren"
 
 #: data/resources/ui/export_dialog.blp:76
-#, fuzzy
-#| msgid ""
-#| "Export as a YouTube CSV format. While YouTube itself cannot import it, it "
-#| "can be used in other applications. This only exports YouTube "
-#| "subscriptions and not subscriptions from any other platform."
 msgid ""
 "Export as a YouTube CSV format. While YouTube itself cannot import it, it "
 "can be used in other applications. This only exports YouTube subscriptions"
 msgstr ""
 "Als YouTube-CSV-Format exportieren. YouTube selbst kann dieses Format zwar "
 "nicht importieren, es kann jedoch in anderen Anwendungen verwendet werden. "
-"Dabei werden nur YouTube-Abonnements exportiert, nicht jedoch Abonnements "
-"von anderen Plattformen."
+"Dabei werden nur YouTube-Abonnements exportiert."
 
 #: data/resources/ui/export_dialog.blp:92
 msgid ""
 "Produces a JSON file with your subscriptions which can be imported into "
 "NewPipe"
 msgstr ""
+"Erzeugt eine JSON-Datei mit deinen Abonoments, die in NewPipe importiert "
+"werden kann"
 
 #: data/resources/ui/filter_dialog.blp:5 data/resources/ui/filter_dialog.blp:8
 msgid "Manage Filters"
@@ -433,6 +432,11 @@ msgid ""
 "You can create custom filters either here or prepopulate the information "
 "from a video's context menu"
 msgstr ""
+"Videos auf Kanälen ausblenden, deren Titel ein bestimmtes Wort oder eine "
+"Phrase beinhalten\n"
+"\n"
+"Du kannst eigene Filter hier manuell erstellen oder die Informationen über "
+"das Kontextmenü von einem Video vorausfüllen"
 
 #: data/resources/ui/filter_dialog.blp:71
 #: data/resources/ui/filter_similar_dialog.blp:5
