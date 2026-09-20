@@ -31,7 +31,6 @@ flatpak:
     # Report the installed versions of the runtime
     - flatpak info org.gnome.Platform
     - flatpak info org.gnome.Sdk
-    - appstreamcli --version
 
     # Print the date, since appstream depends on local timezone
     - date && date -u
