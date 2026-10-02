@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-08-23 14:54+0000\n"
-"Last-Translator: leso-kn <info@lesosoftware.com>\n"
+"PO-Revision-Date: 2026-10-03 01:17+0000\n"
+"Last-Translator: Daniel Ummelmann "
+"<ummelmann@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/de/>\n"
 "Language: de\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.10\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -133,7 +134,7 @@ msgstr "Maximales Fenster"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:18
 msgid "Whether the sidebar is pinned"
-msgstr "Ob die Sidebar angepinnt ist."
+msgstr "Ob die Sidebar angepinnt ist"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:22
 msgid "The player to use"
@@ -173,9 +174,9 @@ msgid ""
 "\"rustypipe-then-piped\", or \"piped-then-rustypipe\" (with potential future "
 "values reserved for in the future)."
 msgstr ""
-"Wie Daten von YouTube abgerufen werden; Optionen: \"rustyipe\", \"piped\", "
-"\"rustypipe-then-piped\", oder \"piped-then-rustypipe\" (weitere Optionen in "
-"Zukunft möglich)"
+"So werden Daten von YouTube abgefragt; dies kann entweder „rustyipe“, „piped"
+"“, „rustypipe-then-piped“ oder „piped-then-rustypipe“ sein (wobei mögliche "
+"zukünftige Werte für später reserviert sind)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:60
 msgid "Let Pipeline fetch videos from PeerTube"
@@ -232,8 +233,8 @@ msgid ""
 "Whether to apply seasonal styling to the application, based on annual "
 "celebrations (e.g. pride month)."
 msgstr ""
-"Saisionale Dekorationen in der App anwenden, basierend auf jährlichen Feiern "
-"(bspw. Pride Monat)"
+"Ob die Anwendung saisonale Gestaltungselemente enthalten soll, die sich an "
+"jährlichen Feierlichkeiten orientieren (z. B. Pride-Monat)."
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:113
 msgid "Whether the setup window was already shown."
@@ -361,7 +362,7 @@ msgid ""
 msgstr ""
 "Als YouTube-CSV-Format exportieren. YouTube selbst kann dieses Format zwar "
 "nicht importieren, es kann jedoch in anderen Anwendungen verwendet werden. "
-"Dabei werden nur YouTube-Abonnements exportiert."
+"Dabei werden nur YouTube-Abonnements exportiert"
 
 #: data/resources/ui/export_dialog.blp:92
 msgid ""
@@ -416,9 +417,8 @@ msgid "Hide Videos from Today"
 msgstr "Videos von heute ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:46
-#, fuzzy
 msgid "Hide videos that came out today from the feed"
-msgstr "Blende heute veröffentlichte Videos aus"
+msgstr "Videos, die heute veröffentlicht wurden, aus dem Feed ausblenden"
 
 #: data/resources/ui/filter_dialog.blp:52
 #: data/resources/ui/filter_dialog.blp:57
@@ -445,18 +445,16 @@ msgid "Add Filter"
 msgstr "Filter hinzufügen"
 
 #: data/resources/ui/filter_similar_dialog.blp:7
-#, fuzzy
 msgid ""
 "Hide videos from the feed if they contain a specific phrase in their titles "
 "and were uploaded by a specific channel"
 msgstr ""
-"Videos können herausgefiltert werden, die einen bestimmten Titel enthalten "
-"und von einem bestimmten Kanal hochgeladen wurden"
+"Videos ausblenden, deren Titel einen bestimmten Ausdruck enthalten und von "
+"einem bestimmten Kanal hochgeladen wurden"
 
 #: data/resources/ui/filter_similar_dialog.blp:17
-#, fuzzy
 msgid "Phrase to Filter"
-msgstr "Individuelle Filter"
+msgstr "Filter aus Ausdruck"
 
 #: data/resources/ui/filter_similar_dialog.blp:21
 msgid "Channel"
@@ -472,14 +470,10 @@ msgid ""
 "Importing data from a previous Pipeline export will overwrite all current "
 "data. Restarting is recommended after importing"
 msgstr ""
+"Das Importieren von Daten aus einem früheren Pipeline-Export überschreibt "
+"alle aktuellen Daten. Nach dem Import wird ein Neustart empfohlen"
 
 #: data/resources/ui/import_dialog.blp:78
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from YouTube, you need to export your "
-#| "subscriptions as a CSV from <a href=\"https://takeout.google.com/settings/"
-#| "takeout/downloads\">Google Takeout</a>. Afterwards, select the downloaded "
-#| "file to import it into Pipeline."
 msgid ""
 "To import subscriptions from YouTube, you need to export your subscriptions "
 "as a CSV from <a href=\"https://takeout.google.com/settings/takeout/"
@@ -487,16 +481,11 @@ msgid ""
 "import it into Pipeline"
 msgstr ""
 "Um Abonnements von YouTube zu importieren, müssen Sie diese zuerst als CSV-"
-"Datei aus <a href=\"https://takeout.google.com/settings/takeout/"
-"downloads\">Google Takeout</a> exportieren. Anschließend kann die "
-"heruntergeladene Datei in Pipeline importiert werden."
+"Datei aus <a href=\"https://takeout.google.com/settings/takeout/downloads\">"
+"Google Takeout</a> exportieren. Anschließend kann die heruntergeladene Datei "
+"in Pipeline importiert werden"
 
 #: data/resources/ui/import_dialog.blp:95
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from NewPipe, you need to export your subscriptions "
 "to a JSON file. Afterwards, select the downloaded file to import it into "
@@ -504,22 +493,17 @@ msgid ""
 msgstr ""
 "Um Abonnements von NewPipe zu importieren, müssen Sie diese zuerst als JSON-"
 "Datei exportieren. Anschließend kann die heruntergeladene Datei in Pipeline "
-"importiert werden."
+"importiert werden"
 
 #: data/resources/ui/import_dialog.blp:111
-#, fuzzy
-#| msgid ""
-#| "To import subscriptions from NewPipe, you need to export your "
-#| "subscriptions to a JSON file. Afterwards, select the downloaded file to "
-#| "import it into Pipeline."
 msgid ""
 "To import subscriptions from Invidious, you need to export your "
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
 "import it into Pipeline"
 msgstr ""
-"Um Abonnements von NewPipe zu importieren, müssen Sie diese zuerst als JSON-"
-"Datei exportieren. Anschließend kann die heruntergeladene Datei in Pipeline "
-"importiert werden."
+"Um Abonnements von Invidious zu importieren, müssen Sie diese zuerst als "
+"JSON-Datei exportieren. Anschließend kann die heruntergeladene Datei in "
+"Pipeline importiert werden"
 
 #: data/resources/ui/preferences_dialog.blp:6
 #: data/resources/ui/preferences_dialog.blp:10
@@ -536,18 +520,16 @@ msgid "Keep Watch History"
 msgstr "Wiedergabeverlauf speichern"
 
 #: data/resources/ui/preferences_dialog.blp:32
-#, fuzzy
-#| msgid "External Video Downloader"
 msgid "Video Downloads"
-msgstr "Externer Video Downloader"
+msgstr "Video Downloads"
 
 #: data/resources/ui/preferences_dialog.blp:40
 msgid "Custom Download Format"
-msgstr ""
+msgstr "Benutzerdefiniertes Downloadformat"
 
 #: data/resources/ui/preferences_dialog.blp:46
 msgid "Custom yt-dlp Arguments"
-msgstr ""
+msgstr "Benutzerdefinierte yt-dlp-Argumente"
 
 #: data/resources/ui/preferences_dialog.blp:53
 msgid "External Programs"
@@ -562,72 +544,63 @@ msgid "External Video Player"
 msgstr "Externer Video Player"
 
 #: data/resources/ui/preferences_dialog.blp:68
-#, fuzzy
 msgid "YouTube Preferences"
-msgstr "Peertube Einstellungen"
+msgstr "YouTube Einstellungen"
 
 #: data/resources/ui/preferences_dialog.blp:78
-#, fuzzy
 msgid "Enable YouTube"
-msgstr "YouTube"
+msgstr "YouTube aktivieren"
 
 #: data/resources/ui/preferences_dialog.blp:79
 msgid "Allow Pipeline to fetch YouTube videos"
-msgstr ""
+msgstr "Pipeline erlauben, YouTube-Videos zu laden"
 
 #: data/resources/ui/preferences_dialog.blp:94
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Prefer Fetching Information Directly from YouTube"
-msgstr "Importiere aus YouTube"
+msgstr "Informationen bevorzugt direkt von YouTube laden"
 
 #: data/resources/ui/preferences_dialog.blp:95
 msgid "On errors, try to fetch information using Piped. Recommended."
 msgstr ""
+"Im Fehlerfall versuchen, Informationen mittels Piped zu laden (empfohlen)."
 
 #: data/resources/ui/preferences_dialog.blp:103
 msgid "Prefer Fetching Information Using Piped"
-msgstr ""
+msgstr "Bevorzugt Informationen über Piped beziehen"
 
 #: data/resources/ui/preferences_dialog.blp:104
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "On errors, try to fetch information from YouTube"
-msgstr "Importiere aus YouTube"
+msgstr "Im Fehlerfall versuchen, Informationen von YouTube zu laden"
 
 #: data/resources/ui/preferences_dialog.blp:112
-#, fuzzy
-#| msgid "Import from YouTube"
 msgid "Always Fetch Information Directly from YouTube"
-msgstr "Importiere aus YouTube"
+msgstr "Informationen immer direkt von YouTube laden"
 
 #: data/resources/ui/preferences_dialog.blp:120
 msgid "Always Fetch Information Using Piped"
-msgstr ""
+msgstr "Informationen immer direkt von Piped laden"
 
 #: data/resources/ui/preferences_dialog.blp:136
 msgid "YouTube Cookies File"
-msgstr ""
+msgstr "YouTube Cookies-Datei"
 
 #: data/resources/ui/preferences_dialog.blp:137
 msgid "No cookies file used"
-msgstr ""
+msgstr "Keine Cookies-Datei verwendet"
 
 #: data/resources/ui/preferences_dialog.blp:142
 msgid "Choose a cookies file"
-msgstr ""
+msgstr "Cookies-Datei auswählen"
 
 #: data/resources/ui/preferences_dialog.blp:148
-#, fuzzy
 msgid "Remove cookies file"
-msgstr "Filter ein/aus"
+msgstr "Cookies Datei entfernen"
 
 #: data/resources/ui/preferences_dialog.blp:153
 msgid "Extractor Arguments for yt-dlp"
-msgstr ""
+msgstr "Argumente für den Extraktor von yt-dlp"
 
 #: data/resources/ui/preferences_dialog.blp:166
-#, fuzzy
 msgid ""
 "Specify the list of instances to use. Pipeline can maintain this list "
 "automatically, which will refresh it on every startup. You can freely modify "
@@ -636,26 +609,25 @@ msgid ""
 "APIs, see the <a href=\"https://github.com/TeamPiped/documentation/blob/main/"
 "content/docs/public-instances/index.md\">Instances page</a>."
 msgstr ""
-"Pipeline nutzt Piped-Instanzen, um YouTube-Videos abzurufen. Pipeline kann "
-"diese Liste automatisch verwalten und bei jedem Start aktualisieren. Die "
-"Liste lässt sich jedoch auch jederzeit anpassen, falls eigene Piped-"
-"Instanzen verwendet werden sollen. Anfragen werden gleichmäßig auf alle "
-"gelisteten Instanzen verteilt. Eine vollständige Liste der öffentlichen APIs "
-"kann <a href=\"https://github.com/TeamPiped/documentation/blob/main/content/"
-"docs/public-instances/index.md\">hier</a> gefunden werden."
+"Geben Sie die Liste der zu verwendenden Instanzen an. Pipeline kann diese "
+"Liste automatisch verwalten und aktualisiert sie bei jedem Start. Sie können "
+"diese Liste beliebig ändern, wenn Sie eigene Piped-Instanzen verwenden "
+"möchten. Die Anfragen werden auf alle aufgeführten Instanzen verteilt. Eine "
+"vollständige Liste der öffentlichen APIs finden Sie auf der Seite „Instanzen"
+"“ unter <a href=\"https://github.com/TeamPiped/documentation/blob/main/"
+"content/docs/public-instances/index.md\">Instances page</a>."
 
 #: data/resources/ui/preferences_dialog.blp:186
 msgid "Peertube Preferences"
 msgstr "Peertube Einstellungen"
 
 #: data/resources/ui/preferences_dialog.blp:190
-#, fuzzy
 msgid "Enable Peertube"
-msgstr "Peertube nutzen"
+msgstr "Peertube aktivieren"
 
 #: data/resources/ui/preferences_dialog.blp:191
 msgid "Allow Pipeline to fetch Peertube videos"
-msgstr ""
+msgstr "Pipeline das Abrufen von Peertube-Videos erlauben"
 
 #: data/resources/ui/preferences_dialog.blp:195
 msgid "Search Instance"
@@ -678,17 +650,19 @@ msgstr "Beim Neuladen des Feeds wird ein zufälliger Splash-Text angezeigt."
 
 #: data/resources/ui/preferences_dialog.blp:216
 msgid "Seasonal Styling"
-msgstr ""
+msgstr "Saisonales Theme"
 
 #: data/resources/ui/preferences_dialog.blp:217
 msgid ""
 "The progress bar will be styled based on annual celebrations, for example "
 "pride month."
 msgstr ""
+"Der Fortschrittsbalken wird an jährliche Feierlichkeiten angepasst, zu "
+"Beispiel den Pride-Month."
 
 #: data/resources/ui/preferences_dialog.blp:222
 msgid "Performance"
-msgstr ""
+msgstr "Leistung"
 
 #: data/resources/ui/preferences_dialog.blp:224
 msgid ""
@@ -698,18 +672,24 @@ msgid ""
 "to switch to software rendering. Changing these settings require a restart "
 "of Pipeline."
 msgstr ""
+"Sollte Pipeline auf Ihrem Gerät nicht optimal funktionieren, sollten Sie "
+"möglicherweise einige dieser Einstellungen ändern. Im Allgemeinen wird "
+"empfohlen, die Standardeinstellungen beizubehalten. Bei älteren Geräten, die "
+"GLES 3.0 nicht unterstützen, wie beispielsweise das PinePhone, sollten Sie "
+"möglicherweise auf Software-Rendering umstellen. Das Ändern dieser "
+"Einstellungen erfordert einen Neustart von Pipeline."
 
 #: data/resources/ui/preferences_dialog.blp:228
 msgid "Software Rendering"
-msgstr ""
+msgstr "Software-Rendering"
 
 #: data/resources/ui/preferences_dialog.blp:229
 msgid "Using the Cairo renderer"
-msgstr ""
+msgstr "Cairo-Renderer verwenden"
 
 #: data/resources/ui/privacy_notice.blp:30
 msgid "Dismiss"
-msgstr ""
+msgstr "verwerfen"
 
 #: data/resources/ui/privacy_notice.blp:47
 msgid ""
@@ -717,6 +697,10 @@ msgid ""
 "playing videos. Pipeline can be configured to use Piped for retrieving "
 "Youtube data, but videos are still played over YouTube"
 msgstr ""
+"Pipeline verbindet sich direkt mit YouTube und PeerTube, um Daten abzurufen "
+"und Videos abzuspielen. Pipeline kann so konfiguriert werden, dass Piped zum "
+"Abrufen von YouTube-Daten verwendet wird, die Videos werden jedoch weiterhin "
+"über YouTube abgespielt"
 
 #: data/resources/ui/shortcuts.blp:10
 msgid "Go Back"
@@ -739,10 +723,8 @@ msgid "Open Menu"
 msgstr "Öffne das Menü"
 
 #: data/resources/ui/shortcuts.blp:35
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Toggle Sidebar"
-msgstr "Seitenleiste ausblenden"
+msgstr "Seitenleiste ein-/ausblenden"
 
 #: data/resources/ui/shortcuts.blp:40
 msgid "Pages"
@@ -818,9 +800,8 @@ msgid "Toggle Mute"
 msgstr "Ton stummschalten/aktivieren"
 
 #: data/resources/ui/shortcuts.blp:116
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Filter ein/aus"
+msgstr "Filter umschalten"
 
 #: data/resources/ui/shortcuts.blp:121
 msgid "Application"
@@ -841,14 +822,12 @@ msgid "Unsubscribe"
 msgstr "Deabonniere"
 
 #: data/resources/ui/video_item.blp:143
-#, fuzzy
 msgid "Video is downloading"
-msgstr "Video Titel"
+msgstr "Video wird heruntergeladen"
 
 #: data/resources/ui/video_item.blp:202
-#, fuzzy
 msgid "More Actions"
-msgstr "Mehr Informationen"
+msgstr "Weitere Aktionen"
 
 #: data/resources/ui/video_page.blp:183
 msgid "Video is Playing Externally"
@@ -862,7 +841,7 @@ msgstr "Herunterladen"
 #: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:283
 #: src/gui/video_item.rs:324
 msgid "Remove Local Copy"
-msgstr ""
+msgstr "Lokale Kopie entfernen"
 
 #: data/resources/ui/video_page.blp:383
 msgid "Copy Video Link"
@@ -881,14 +860,12 @@ msgid "No Subscriptions Yet"
 msgstr "Noch keine Abonnements"
 
 #: data/resources/ui/window.blp:202 data/resources/ui/window.blp:424
-#, fuzzy
 msgid "Subscribe to channels or import your subscriptions"
-msgstr "Abonniere zuerst Kanäle"
+msgstr "Kanäle abonnieren oder Abonements importieren"
 
 #: data/resources/ui/window.blp:211 data/resources/ui/window.blp:433
-#, fuzzy
 msgid "Import Subscriptions"
-msgstr "Youtube-Abonnements importieren"
+msgstr "Abonnements importieren"
 
 #: data/resources/ui/window.blp:249 data/resources/ui/window.blp:342
 #: data/resources/ui/window.blp:369
@@ -900,9 +877,8 @@ msgid "Try Reloading"
 msgstr "Versuche neu laden"
 
 #: data/resources/ui/window.blp:273
-#, fuzzy
 msgid "Explore videos and creators"
-msgstr "Folge Video-Erstellern"
+msgstr "Videos und Video-Ersteller entdecken"
 
 #: data/resources/ui/window.blp:300
 msgid "Searching"
@@ -917,34 +893,30 @@ msgid "Add videos to your watch later list to display them here"
 msgstr "Füge Videos deiner Später-Ansehen Liste hinzu, um sie hier zu sehen"
 
 #: data/resources/ui/window.blp:351
-#, fuzzy
-#| msgid "Download"
 msgid "Downloads"
-msgstr "Herunterladen"
+msgstr "Downloads"
 
 #: data/resources/ui/window.blp:370
-#, fuzzy
-#| msgid "Add videos to your watch later list to display them here"
 msgid "Download videos to display them here"
-msgstr "Füge Videos deiner Später-Ansehen Liste hinzu, um sie hier zu sehen"
+msgstr "Lade Videos herunter, um sie hier anzuzeigen"
 
 #: data/resources/ui/window.blp:378
 msgid "History"
-msgstr ""
+msgstr "Verlauf"
 
 #: data/resources/ui/window.blp:399 data/resources/ui/window.blp:407
 msgid "No History"
-msgstr ""
+msgstr "Kein Verlauf"
 
 #: data/resources/ui/window.blp:400
 msgid "Watched videos will be displayed here"
-msgstr ""
+msgstr "Angesehene Videos werden hier angezeigt"
 
 #: data/resources/ui/window.blp:408
-#, fuzzy
-#| msgid "Please check your player in the preferences."
 msgid "You turned off your watch history in the preferences"
-msgstr "Bitte überprüfe dein Abspiel-Programm in den Einstellungen."
+msgstr ""
+"Sie haben in den Einstellungen den Verlauf Ihrer angesehenen Videos "
+"deaktiviert"
 
 #: data/resources/ui/window.blp:416
 msgid "Subscriptions"
@@ -978,28 +950,25 @@ msgstr[0] "Konnte einen Kanal nicht laden"
 msgstr[1] "Konnte {} Kanäle nicht laden"
 
 #: src/gui/bottom_bar.rs:94
-#, fuzzy
 msgid "Pause Video"
-msgstr "Starte oder pausiere das Video"
+msgstr "Video pausieren"
 
 #: src/gui/bottom_bar.rs:95
 msgid "Resume Video"
-msgstr ""
+msgstr "Video fortsetzen"
 
 #: src/gui/bottom_bar.rs:96
 msgid "Video is Buffering"
-msgstr ""
+msgstr "Das Video wird geladen"
 
 #. Should never happen
 #: src/gui/bottom_bar.rs:98 src/gui/bottom_bar.rs:99
-#, fuzzy
 msgid "Video is Stopped"
-msgstr "Video Titel"
+msgstr "Video angehalten"
 
 #: src/gui/bottom_bar.rs:114
-#, fuzzy
 msgid "Expand Video \"{title}\""
-msgstr "Video Titel"
+msgstr "Erweitere Video \"{title}\""
 
 #: src/gui/channel_item.rs:132 src/gui/channel_page.rs:197
 msgid "Subscribe"
@@ -1010,43 +979,36 @@ msgid "Failed to load channel data"
 msgstr "Konnte Kanaldaten nicht herunterladen"
 
 #: src/gui/export_dialog.rs:61
-#, fuzzy
 msgid "Export Pipeline"
-msgstr "Über Pipeline"
+msgstr "Pipeline exportieren"
 
 #: src/gui/export_dialog.rs:76
-#, fuzzy
 msgid "Error exporting pipeline subscriptions"
-msgstr "Fehler beim Importieren von NewPipe-Abonnements"
+msgstr "Fehler beim Exportieren von Pipeline-Abonnements"
 
 #: src/gui/export_dialog.rs:81
 msgid "Successfully exported data"
-msgstr ""
+msgstr "Daten erfolgreich exportiert"
 
 #: src/gui/export_dialog.rs:101
-#, fuzzy
 msgid "Export YouTube Subscriptions"
-msgstr "Youtube-Abonnements importieren"
+msgstr "Youtube-Abonnements exportieren"
 
 #: src/gui/export_dialog.rs:116
-#, fuzzy
 msgid "Error exporting YouTube subscriptions"
-msgstr "Fehler beim Importieren von YouTube-Abonnements"
+msgstr "Fehler beim Exportieren von YouTube-Abonnements"
 
 #: src/gui/export_dialog.rs:121 src/gui/export_dialog.rs:162
-#, fuzzy
 msgid "Successfully exported subscriptions"
-msgstr "Wähle eine NewPipe Abonnements-Export Datei"
+msgstr "Abonnements erfolgreich exportiert"
 
 #: src/gui/export_dialog.rs:142
-#, fuzzy
 msgid "Export NewPipe Subscriptions"
-msgstr "NewPipe-Abonnements importieren"
+msgstr "NewPipe-Abonnements exportieren"
 
 #: src/gui/export_dialog.rs:157
-#, fuzzy
 msgid "Error exporting NewPipe subscriptions"
-msgstr "Fehler beim Importieren von NewPipe-Abonnements"
+msgstr "Fehler beim Exportieren von NewPipe-Abonnements"
 
 #: src/gui/filter_dialog.rs:89
 msgid ""
@@ -1058,34 +1020,30 @@ msgstr ""
 "Filter zu benutzen."
 
 #: src/gui/filter_dialog.rs:154 src/gui/filter_similar_dialog.rs:34
-#, fuzzy
 msgid "Edit Filter"
-msgstr "Filter hinzufügen"
+msgstr "Filter bearbeiten"
 
 #: src/gui/filter_dialog.rs:181
-#, fuzzy
 msgid "Remove Filter"
-msgstr "Filter ein/aus"
+msgstr "Filter entfernen"
 
 #: src/gui/filter_similar_dialog.rs:35
-#, fuzzy
 msgid "Save Filter"
-msgstr "Verwalte Filter"
+msgstr "Filter speichern"
 
 #: src/gui/import_dialog.rs:70
-#, fuzzy
 msgid "Import Pipeline Data"
-msgstr "Über Pipeline"
+msgstr "Pipeline-Daten importieren"
 
 #: src/gui/import_dialog.rs:84
-#, fuzzy
 msgid "Error importing Pipeline Data"
-msgstr "Fehler beim Importieren von NewPipe-Abonnements"
+msgstr "Fehler beim Importieren von Pipeline-Daten"
 
 #: src/gui/import_dialog.rs:89
 msgid ""
 "Successfully imported data. A restart of the application is recommended."
 msgstr ""
+"Daten erfolgreich importiert. Ein Neustart der Anwendung wird empfohlen."
 
 #: src/gui/import_dialog.rs:109
 msgid "Import YouTube Subscriptions"
@@ -1097,9 +1055,8 @@ msgstr "Fehler beim Importieren von YouTube-Abonnements"
 
 #: src/gui/import_dialog.rs:128 src/gui/import_dialog.rs:166
 #: src/gui/import_dialog.rs:204
-#, fuzzy
 msgid "Successfully imported subscriptions"
-msgstr "Wähle eine NewPipe Abonnements-Export Datei"
+msgstr "Abonnements erfolgreich importiert"
 
 #: src/gui/import_dialog.rs:147
 msgid "Import NewPipe Subscriptions"
@@ -1110,36 +1067,30 @@ msgid "Error importing NewPipe subscriptions"
 msgstr "Fehler beim Importieren von NewPipe-Abonnements"
 
 #: src/gui/import_dialog.rs:185
-#, fuzzy
 msgid "Import Invidious Subscriptions"
-msgstr "Youtube-Abonnements importieren"
+msgstr "Invidious-Abonnements importieren"
 
 #: src/gui/import_dialog.rs:199
-#, fuzzy
-#| msgid "Error importing YouTube subscriptions"
 msgid "Error importing Invidious subscriptions"
-msgstr "Fehler beim Importieren von YouTube-Abonnements"
+msgstr "Fehler beim Importieren von Invidious-Abonnements"
 
 #. Translators: For selecting the best video format when downloading.
 #: src/gui/preferences_dialog.rs:31
 msgid "Best"
-msgstr ""
+msgstr "Beste"
 
 #. Translators: For selecting a custom video format when downloading.
 #: src/gui/preferences_dialog.rs:33
-#, fuzzy
-#| msgid "Custom Filters"
 msgid "Custom"
-msgstr "Individuelle Filter"
+msgstr "Individuell"
 
 #: src/gui/preferences_dialog.rs:463
-#, fuzzy
 msgid "Automatically Manage Piped Instances"
-msgstr "Automatische Verwaltung von Piped-Instanzen."
+msgstr "Automatische Verwaltung von Piped-Instanzen"
 
 #: src/gui/preferences_dialog.rs:464
 msgid "Recommended"
-msgstr ""
+msgstr "empfohlen"
 
 #: src/gui/preferences_dialog.rs:485
 msgid "New Piped API"
@@ -1156,10 +1107,20 @@ msgid ""
 "due to not using offical YouTube applications. The developers of Pipeline "
 "are not responsible for your account being deactivated."
 msgstr ""
+"Wenn Sie zu viele YouTube-Videos ansehen, kann YouTube eine Bestätigung "
+"verlangen, dass Sie eine echte Person sind. Dies geschieht durch die "
+"Anmeldung bei Ihrem Konto mithilfe von Cookies, die in Ihrem Browser "
+"gespeichert sind. Informationen dazu, wie Sie eine solche Datei erhalten, "
+"finden Sie in der <a href=\"https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-"
+"i-pass-cookies-to-yt-dlp\">yt-dlp-Dokumentation</a>. Beachten Sie, dass "
+"dadurch die von Ihnen angesehenen Videos mit Ihrem Konto verknüpft werden. "
+"Darüber hinaus kann dies dazu führen, dass Ihr Konto deaktiviert wird, da "
+"Sie keine offiziellen YouTube-Anwendungen verwenden. Die Entwickler von "
+"Pipeline übernehmen keine Verantwortung für die Deaktivierung Ihres Kontos."
 
 #: src/gui/preferences_dialog.rs:541
 msgid "Accept the Risk and Continue"
-msgstr ""
+msgstr "Risiko akzeptieren und fortsetzen"
 
 #: src/gui/preferences_dialog.rs:562
 msgid "Select File"
@@ -1167,7 +1128,7 @@ msgstr "Datei auswählen"
 
 #: src/gui/preferences_dialog.rs:563
 msgid "Select Cookies File"
-msgstr ""
+msgstr "Cookies-Datei auswählen"
 
 #: src/gui/preferences_dialog.rs:812
 msgid ""
@@ -1175,6 +1136,10 @@ msgid ""
 "additional permissions. See <a href=\"https://gitlab.com/schmiddi-on-mobile/"
 "pipeline/-/wikis/External-Player-for-Flatpak\">this page</a> for details."
 msgstr ""
+"Um externe Player mit Pipeline nutzen zu können, müssen Sie Pipeline "
+"zusätzliche Berechtigungen erteilen. Weitere Informationen finden Sie auf <a "
+"href=\"https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/External-"
+"Player-for-Flatpak\">dieser Seite</a>."
 
 #: src/gui/utility.rs:62
 msgid "One Subscriber"
@@ -1183,9 +1148,8 @@ msgstr[0] "Ein Abonnent"
 msgstr[1] "{} Abonnenten"
 
 #: src/gui/utility.rs:68
-#, fuzzy
 msgid "No Subscribers"
-msgstr "Ein Abonnent"
+msgstr "Keine Abonnenten"
 
 #: src/gui/utility.rs:84
 msgid "Remove video from Watch Later"
@@ -1220,7 +1184,7 @@ msgstr "{title} hochgeladen von {channel}, am {date}"
 #. Translators: For accessibility about a channel, e.g. "Channel Name with 100 subscribers".
 #: src/gui/utility.rs:136
 msgid "{name} with {subscribers} subscribers"
-msgstr ""
+msgstr "{name} mit {subscribers} Abonnenten"
 
 #. Translators: formatting of time of day in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:158
@@ -1247,11 +1211,8 @@ msgstr "%d.%m.%Y"
 
 #. Translators: Formatting for percentage labels (e.g. "50%").
 #: src/gui/utility.rs:219
-#, fuzzy
-#| msgctxt "number-formatting"
-#| msgid "{}B"
 msgid "{}%"
-msgstr "{}Mrd."
+msgstr "{}%"
 
 #: src/gui/video_item.rs:254
 msgid "Remove from Watch Later"
@@ -1274,10 +1235,8 @@ msgid "Filter out Similar Videos"
 msgstr "Ähnliche Videos filtern"
 
 #: src/gui/video_page.rs:111
-#, fuzzy
-#| msgid "Please check your player in the preferences."
 msgid "Configure your external player in the preferences first"
-msgstr "Bitte überprüfe dein Abspiel-Programm in den Einstellungen."
+msgstr "Konfigurieren Sie zunächst Ihren externen Player in den Einstellungen"
 
 #: src/gui/video_page.rs:137
 msgid "Failed to spawn video player"
@@ -1285,7 +1244,7 @@ msgstr "Video Player konnte nicht gestartet werden"
 
 #: src/gui/video_page.rs:190 src/gui/window.rs:918
 msgid "Downloaded video not available locally anymore"
-msgstr ""
+msgstr "Das heruntergeladene Video ist lokal nicht mehr verfügbar"
 
 #: src/gui/video_page.rs:347
 msgid "Failed to populate video information"
@@ -1302,7 +1261,7 @@ msgstr "Hinaufgeladen {}"
 #: src/gui/video_page.rs:469 src/gui/video_page.rs:482
 #: src/gui/video_page.rs:506 src/gui/video_page.rs:511
 msgid "10 Seconds"
-msgstr ""
+msgstr "10 Sekunden"
 
 #: src/gui/window.rs:174
 msgid "One Error"
@@ -1311,54 +1270,44 @@ msgstr[0] "Ein Fehler"
 msgstr[1] "{} Fehler"
 
 #: src/gui/window.rs:389
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Unpin Sidebar"
-msgstr "Seitenleiste ausblenden"
+msgstr "Seitenleiste lösen"
 
 #: src/gui/window.rs:391
-#, fuzzy
-#| msgid "Hide Sidebar"
 msgid "Pin Sidebar"
-msgstr "Seitenleiste ausblenden"
+msgstr "Seitenleiste anheften"
 
 #: src/gui/window.rs:495
-#, fuzzy
 msgid "Switched to video page {}"
-msgstr "Wechsle zur Feed Seite"
+msgstr "Zur Videoseite gewechselt {}"
 
 #: src/gui/window.rs:626
-#, fuzzy
 msgid "Switched to channel page {}"
-msgstr "Wechsle zur Später-Ansehen Seite"
+msgstr "Zur Kanal-Seite gewechselt {}"
 
 #: src/gui/window.rs:735
-#, fuzzy
 msgid "Unsubscribed from {channel}"
-msgstr "Kanäle abonnieren"
+msgstr "{channel} deabonniert"
 
 #: src/gui/window.rs:740
 msgid "Undo"
-msgstr ""
+msgstr "Rückgängig"
 
 #: src/gui/window.rs:835 src/gui/window.rs:875
-#, fuzzy
 msgid "Switched to page {}"
-msgstr "Wechsle zur Feed Seite"
+msgstr "Zu Seite gewechselt {}"
 
 #: src/gui/window.rs:887
 msgid "Copied URL"
 msgstr "URL kopiert"
 
 #: src/gui/window.rs:905
-#, fuzzy
-#| msgid "Failed to spawn video downloader"
 msgid "Failed to remove downloaded file"
-msgstr "Konnte Video Downloader nicht starten"
+msgstr "Das Löschen der heruntergeladenen Datei ist fehlgeschlagen"
 
 #: src/gui/window.rs:910
 msgid "Removed downloaded copy of the video"
-msgstr ""
+msgstr "Die heruntergeladene Kopie des Videos wurde gelöscht"
 
 #: src/gui/window.rs:947
 msgid "Started Download"
@@ -1367,13 +1316,12 @@ msgstr "Herunterladen begonnen"
 #: src/gui/window.rs:956
 msgid "Error creating the directory where the video will be downloaded"
 msgstr ""
+"Fehler beim Erstellen des Verzeichnisses, in welches das Video "
+"heruntergeladen werden soll"
 
 #: src/gui/window.rs:997 src/gui/window.rs:1022
-#, fuzzy
-#| msgid "Error loading one channel"
-#| msgid_plural "Error loading {} channels"
 msgid "Error downloading a video"
-msgstr "Konnte einen Kanal nicht laden"
+msgstr "Fehler beim Herunterladen eines Videos"
 
 #: src/gui/window.rs:1016
 msgid "Finished Download"
@@ -1382,16 +1330,15 @@ msgstr "Herunterladen abgeschlossen"
 #. translators: One per line: How you want to be credited as a translator, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: src/gui/window.rs:1276
 msgid "translator-credits"
-msgstr "translator-credits"
+msgstr "\"Daniel Ummelmann\" <daniel@famu.ms>"
 
 #: src/gui/window.rs:1467
 msgid "Failed to set up application"
 msgstr "Konnte Anwendung nicht vorbereiten"
 
 #: src/gui/window.rs:1492
-#, fuzzy
 msgid "More Information"
-msgstr "Videoinformationen"
+msgstr "mehr Informationen"
 
 #: src/splashes.rs:11
 msgctxt "Displayed as a splash text"
@@ -1512,13 +1459,13 @@ msgstr ""
 "clapper\">Clapper</a>."
 
 #: src/splashes.rs:130
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "We use <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">rustypipe</a> "
 "and <a href=\"https://piped.video/\">Piped</a> to get data from YouTube."
 msgstr ""
-"Wir verwenden <a href=\"https://piped.video/\">Piped</a> um Daten von "
+"Wir verwenden <a href=\"https://codeberg.org/ThetaDev/rustypipe/\">"
+"rustypipe</a> und <a href=\"https://piped.video/\">Piped </a> um Daten von "
 "YouTube abzurufen."
 
 #: src/splashes.rs:136
@@ -1533,7 +1480,6 @@ msgstr ""
 "href=\"https://flathub.org/apps/de.schmidhuberj.Flare\">Flare</a>."
 
 #: src/splashes.rs:142
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "When using Piped to fetch data, Pipeline will be able to fetch your "
@@ -1541,10 +1487,11 @@ msgid ""
 "href=\"https://docs.piped.video/docs/self-hosting/\">hosting Piped</a> and "
 "making it available for everyone."
 msgstr ""
-"Je mehr öffentliche Piped-Instanzen verfügbar sind, desto schneller kann "
-"Pipeline deine Abonnements abrufen. Zieh also in Betracht, <a href=\"https://"
-"docs.piped.video/docs/self-hosting/\">Piped selbst zu hosten</a> und es für "
-"alle zugänglich zu machen."
+"Wenn Sie Piped zum Abrufen von Daten verwenden, kann Pipeline Ihre "
+"Abonnements umso schneller abrufen, je mehr öffentliche Piped-Instanzen zur "
+"Verfügung stehen. Ziehen Sie daher in Betracht, <a href=\"https://"
+"docs.piped.video/docs/self-hosting/\">Piped</a> zu hosten und es für alle "
+"zugänglich zu machen."
 
 #: src/splashes.rs:148
 msgctxt "Displayed as a splash text"
@@ -1574,33 +1521,30 @@ msgstr ""
 "werden, basierend auf Titel und Uploader des Videos."
 
 #: src/splashes.rs:167
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can hide videos you already watched. Enable this by managing your "
 "filters."
 msgstr ""
-"Bereits gesehene Videos lassen sich ausblenden. Dies wird durch die "
-"Verwaltung der Filter im Hauptmenü aktiviert."
+"Bereits gesehene Videos können ausgeblendet werden. Diese Funktion kann "
+"aktiviert werden, indem man die Filter verwaltet."
 
 #: src/splashes.rs:173
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "You can quickly toggle on and off filters in the feed from the filter dialog."
 msgstr ""
-"Filter im Feed können schnell über das Hauptmenü aktiviert und deaktiviert "
+"Filter im Feed können schnell über den Filter-Dialog ein- und ausgeschaltet "
 "werden."
 
 #: src/splashes.rs:179
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
 "Um deine Abonnements von YouTube oder NewPipe zu behalten, kannst du sie in "
-"NewPipe importieren."
+"Pipeline importieren."
 
 #: src/splashes.rs:185
 msgctxt "Displayed as a splash text"
@@ -1672,6 +1616,8 @@ msgid ""
 "Pipeline has four different ways to fetch videos from YouTube. Just to be "
 "sure you don't miss any of your precious cat videos."
 msgstr ""
+"Pipeline hat vier verschiedene Methoden um Videos von Youtube zu laden. Nur "
+"um sicherzustellen, dass Sie keine wertvollen Katzenvideos verpassen."
 
 #: src/splashes.rs:243
 #, c-format
@@ -1697,18 +1643,17 @@ msgstr "Ach ja, Ich funktioniere auch auf Arch."
 #: src/splashes.rs:260
 msgctxt "Displayed as a splash text"
 msgid "Do you want to advertise here? You can't."
-msgstr ""
+msgstr "Sie wollen hier Werbung schalten? Können Sie nicht."
 
 #: src/splashes.rs:277
 msgctxt "Displayed as a splash text"
 msgid "🎉 Pipeline turned {} years old today. Happy Birthday! 🎉"
-msgstr ""
+msgstr "🎉 Pipeline wird heute {} Jahre alt. Alles Gute zum Geburtstag! 🎉"
 
 #: src/splashes.rs:331
-#, fuzzy
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
-msgstr "Probier auch:"
+msgstr "Probier auch {}!"
 
 #~ msgid "Export to Pipeline"
 #~ msgstr "In die Pipeline exportieren"
