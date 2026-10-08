@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-18 11:19+0200\n"
-"PO-Revision-Date: 2026-10-03 01:17+0000\n"
-"Last-Translator: Daniel Ummelmann "
-"<ummelmann@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-10-09 00:53+0000\n"
+"Last-Translator: Vri 🌈 <weblate@vrifox.eu>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/de/>\n"
 "Language: de\n"
@@ -18,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10\n"
+"X-Generator: Weblate 2026.10.1.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -302,7 +301,7 @@ msgstr "Lade Videos"
 #: src/gui/import_dialog.rs:107 src/gui/import_dialog.rs:145
 #: src/gui/import_dialog.rs:183
 msgid "Import"
-msgstr "Importiere"
+msgstr "Importieren"
 
 #: data/resources/ui/channel_page.blp:250 data/resources/ui/export_dialog.blp:7
 #: data/resources/ui/export_dialog.blp:105 data/resources/ui/video_page.blp:516
@@ -813,13 +812,13 @@ msgstr "Markiere Video oder abonniere Kanal"
 
 #: data/resources/ui/shortcuts.blp:130
 msgid "Reload Video Feed or Channel Page"
-msgstr "Lade Video Feed oder Kanalseite neu"
+msgstr "Lade Video-Feed oder Kanalseite neu"
 
 #: data/resources/ui/subscription_item.blp:82
 #: data/resources/ui/subscription_item.blp:94 src/gui/channel_item.rs:127
 #: src/gui/channel_page.rs:194
 msgid "Unsubscribe"
-msgstr "Deabonniere"
+msgstr "Deabonnieren"
 
 #: data/resources/ui/video_item.blp:143
 msgid "Video is downloading"
@@ -861,7 +860,7 @@ msgstr "Noch keine Abonnements"
 
 #: data/resources/ui/window.blp:202 data/resources/ui/window.blp:424
 msgid "Subscribe to channels or import your subscriptions"
-msgstr "Kanäle abonnieren oder Abonements importieren"
+msgstr "Kanäle abonnieren oder Abonnements importieren"
 
 #: data/resources/ui/window.blp:211 data/resources/ui/window.blp:433
 msgid "Import Subscriptions"
@@ -890,7 +889,7 @@ msgstr "Später ansehen"
 
 #: data/resources/ui/window.blp:343
 msgid "Add videos to your watch later list to display them here"
-msgstr "Füge Videos deiner Später-Ansehen Liste hinzu, um sie hier zu sehen"
+msgstr "Füge Videos deiner „Später ansehen“-Liste hinzu, um sie hier anzuzeigen"
 
 #: data/resources/ui/window.blp:351
 msgid "Downloads"
@@ -972,7 +971,7 @@ msgstr "Erweitere Video \"{title}\""
 
 #: src/gui/channel_item.rs:132 src/gui/channel_page.rs:197
 msgid "Subscribe"
-msgstr "Abonniere"
+msgstr "Abonnieren"
 
 #: src/gui/channel_page.rs:45
 msgid "Failed to load channel data"
