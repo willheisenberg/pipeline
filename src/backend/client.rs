@@ -23,6 +23,8 @@ gtk::glib::wrapper! {
     pub struct Client(ObjectSubclass<imp::Client>);
 }
 
+const PIPED_INSTANCES_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(1);
+
 impl std::default::Default for Client {
     fn default() -> Self {
         Self::new()
@@ -234,10 +236,15 @@ impl Client {
             .expect("Client to be set up");
         let settings = &self.imp().settings;
 
-        if let Ok(instances) =
-            tspawn!(async move { ppiped::PipedProvider::find_instances(&client).await })
-                .await
-                .expect("Failed to spawn tokio")
+        if let Ok(Ok(instances)) = tspawn!(async move {
+            tokio::time::timeout(
+                PIPED_INSTANCES_TIMEOUT,
+                ppiped::PipedProvider::find_instances(&client),
+            )
+            .await
+        })
+        .await
+        .expect("Failed to spawn tokio")
         {
             if instances.is_empty() {
                 log::warn!("Got an empty list of Piped instances. Keeping the old instance list");
