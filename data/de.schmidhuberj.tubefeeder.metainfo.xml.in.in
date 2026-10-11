@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="4.1.1" date="2026-10-11">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Fetching Piped instance list timing out, preventing loading the feed.</li> </ul>
+      </description>
+    </release>
     <release version="4.1.0" date="2026-07-22">
       <description translate="no">
         <p>Added</p> <ul> <li>Added a menu entry to mark videos as watched or unwatched.</li> </ul>
