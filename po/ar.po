@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 11:19+0200\n"
+"POT-Creation-Date: 2026-10-22 08:37+0200\n"
 "PO-Revision-Date: 2026-04-25 09:12+0000\n"
 "Last-Translator: Abdullah Albaroty <albaroty@gmail.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -23,7 +23,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:479
-#: src/gui/video_page.rs:606 src/main.rs:163
+#: src/gui/video_page.rs:606 src/main.rs:166
 msgid "Pipeline"
 msgstr "بايبلاين"
 
@@ -37,7 +37,7 @@ msgid "youtube;peertube;video;"
 msgstr "يوتيوب;بيرتيوب;فيديو;فديو;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -48,29 +48,29 @@ msgstr ""
 "تريد."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:500
 msgid "Pipeline allows you to:"
 msgstr "يسمح لك بايبلاين بالتالي:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:471
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:506
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "البحث عن قنواتك المفضلة، والاشتراك بهم."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:508
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "تجميع مقاطع اشتراكاتك في موجز واحد."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:475
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:510
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr "ترشيح ما لا ترغب به من الموجز، كمقاطع الفيديو القصيرة، أو السلاسل."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:477
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:512
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -78,40 +78,40 @@ msgstr ""
 "تشغيل مقاطع الفيديو من خلال مشغل الفيديو المدمج، أو أي مشغل من اختيارك."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:479
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:514
 msgid "Download videos for offline viewing."
 msgstr "تنزيل مقاطع الفيديو لمشاهدتها دون شبكة."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:481
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:516
 msgid "Manage videos you want to watch later."
 msgstr "إدارة مقاطع الفيديو لمشاهدتها لاحقًا."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:483
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:518
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "استيراد اشتراكاتك من NewPipe أو YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:485
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:520
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr "دعم منصتي يوتيوب وبيرتيوب، مع قابلية التوسع لمنصات أخرى عند الطلب."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:491
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:526
 msgid "Playing a Video"
 msgstr "يشغِّل فيديو"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:530
 msgid "Viewing Videos of a Channel"
 msgstr "يعرض مقاطع الفيديو لقناة"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:534
 msgid "Managing your Subscriptions"
 msgstr "إدارة اشتراكاتك"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:538
 msgid "Listing Videos to Watch Later"
 msgstr "أضف مقاطع فيديو لمشاهدتها لاحقًا"
 
@@ -799,13 +799,13 @@ msgstr "المزيد"
 msgid "Video is Playing Externally"
 msgstr "يُشَغَّل الفيديو خارجيًا"
 
-#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:288
-#: src/gui/video_item.rs:329
+#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:302
+#: src/gui/video_item.rs:357
 msgid "Download"
 msgstr "نزِّل"
 
-#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:283
-#: src/gui/video_item.rs:324
+#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:297
+#: src/gui/video_item.rs:352
 msgid "Remove Local Copy"
 msgstr ""
 
@@ -853,7 +853,7 @@ msgstr "تابِّع صناع الفيديو"
 msgid "Searching"
 msgstr "يبحث"
 
-#: data/resources/ui/window.blp:322 src/gui/video_item.rs:259
+#: data/resources/ui/window.blp:322 src/gui/video_item.rs:273
 msgid "Watch Later"
 msgstr "المشاهدة لاحقًا"
 
@@ -1206,25 +1206,35 @@ msgstr "%Oy-%Om-%Od"
 msgid "{}%"
 msgstr "{}ب"
 
-#: src/gui/video_item.rs:254
+#: src/gui/video_item.rs:268
 msgid "Remove from Watch Later"
 msgstr "أزِل من «المشاهدة لاحقًا»"
 
-#: src/gui/video_item.rs:266 src/gui/video_item.rs:307
+#: src/gui/video_item.rs:280 src/gui/video_item.rs:335
 msgid "Play with Internal Player"
 msgstr "شغِّل بمشغِّل داخلي"
 
-#: src/gui/video_item.rs:271 src/gui/video_item.rs:312
+#: src/gui/video_item.rs:285 src/gui/video_item.rs:340
 msgid "Play with External Player"
 msgstr "شغِّل بمشغِّل خارجي"
 
-#: src/gui/video_item.rs:277 src/gui/video_item.rs:318
+#: src/gui/video_item.rs:291 src/gui/video_item.rs:346
 msgid "Copy Video URL"
 msgstr "انسخ مسار الفيديو"
 
-#: src/gui/video_item.rs:295 src/gui/video_item.rs:336
+#: src/gui/video_item.rs:309 src/gui/video_item.rs:364
 msgid "Filter out Similar Videos"
 msgstr ""
+
+#: src/gui/video_item.rs:317 src/gui/video_item.rs:372
+msgid "Mark as Watched"
+msgstr ""
+
+#: src/gui/video_item.rs:322 src/gui/video_item.rs:377
+#, fuzzy
+#| msgid "Remove from Watch Later"
+msgid "Remove from History"
+msgstr "أزِل من «المشاهدة لاحقًا»"
 
 #: src/gui/video_page.rs:111
 msgid "Configure your external player in the preferences first"
@@ -1482,8 +1492,8 @@ msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
 msgstr ""
-"أضف مقاطع الفيديو إلى قائمة المشاهدة-لاحقا عن طريق فتح قائمة السياق الخاصة بها"
-"، أو مباشرةً أثناء مشاهدة مقاطع الفيديو."
+"أضف مقاطع الفيديو إلى قائمة المشاهدة-لاحقا عن طريق فتح قائمة السياق الخاصة "
+"بها، أو مباشرةً أثناء مشاهدة مقاطع الفيديو."
 
 #: src/splashes.rs:161
 msgctxt "Displayed as a splash text"

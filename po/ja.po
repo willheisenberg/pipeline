@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 11:19+0200\n"
+"POT-Creation-Date: 2026-10-22 08:37+0200\n"
 "PO-Revision-Date: 2025-08-13 07:02+0000\n"
 "Last-Translator: maboroshin <maboroshin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -22,7 +22,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:479
-#: src/gui/video_page.rs:606 src/main.rs:163
+#: src/gui/video_page.rs:606 src/main.rs:166
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;動画;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -47,29 +47,29 @@ msgstr ""
 "めます。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:500
 msgid "Pipeline allows you to:"
 msgstr "Pipelineの機能:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:471
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:506
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "好きなチャンネルを探し、チャンネル登録。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:508
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "すべてのチャンネルの動画をひとつの新着動画フィードに集約。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:475
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:510
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr "ショート動画やシリーズの動画など、新着動画に不要な項目を条件で除外。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:477
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:512
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -77,41 +77,41 @@ msgstr ""
 "動画は、内蔵の動画プレーヤーや好きな外部の動画プレーヤーで再生できます。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:479
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:514
 msgid "Download videos for offline viewing."
 msgstr "オフラインで視聴するために動画をダウンロード。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:481
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:516
 msgid "Manage videos you want to watch later."
 msgstr "「後で見る」で動画を管理。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:483
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:518
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "NewPipeや YouTube から登録チャンネルをインポート。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:485
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:520
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr ""
 "YouTube、PeerTube に対応し、要望により他のプラットフォームにも拡張できます。"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:491
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:526
 msgid "Playing a Video"
 msgstr "動画を再生中"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:530
 msgid "Viewing Videos of a Channel"
 msgstr "チャンネルの動画を表示中"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:534
 msgid "Managing your Subscriptions"
 msgstr "登録チャンネルの管理"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:538
 msgid "Listing Videos to Watch Later"
 msgstr "後で見るに動画を追加"
 
@@ -861,13 +861,13 @@ msgstr "ほかの操作"
 msgid "Video is Playing Externally"
 msgstr "動画は外部で再生中"
 
-#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:288
-#: src/gui/video_item.rs:329
+#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:302
+#: src/gui/video_item.rs:357
 msgid "Download"
 msgstr "ダウンロード"
 
-#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:283
-#: src/gui/video_item.rs:324
+#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:297
+#: src/gui/video_item.rs:352
 msgid "Remove Local Copy"
 msgstr ""
 
@@ -913,7 +913,7 @@ msgstr "動画と作成者を探索"
 msgid "Searching"
 msgstr "検索中"
 
-#: data/resources/ui/window.blp:322 src/gui/video_item.rs:259
+#: data/resources/ui/window.blp:322 src/gui/video_item.rs:273
 msgid "Watch Later"
 msgstr "後で見る"
 
@@ -1241,25 +1241,35 @@ msgstr "%Y-%m-%d"
 msgid "{}%"
 msgstr "{}B"
 
-#: src/gui/video_item.rs:254
+#: src/gui/video_item.rs:268
 msgid "Remove from Watch Later"
 msgstr "後で見るから削除"
 
-#: src/gui/video_item.rs:266 src/gui/video_item.rs:307
+#: src/gui/video_item.rs:280 src/gui/video_item.rs:335
 msgid "Play with Internal Player"
 msgstr "内蔵プレイヤーで再生"
 
-#: src/gui/video_item.rs:271 src/gui/video_item.rs:312
+#: src/gui/video_item.rs:285 src/gui/video_item.rs:340
 msgid "Play with External Player"
 msgstr "外部プレイヤーで再生"
 
-#: src/gui/video_item.rs:277 src/gui/video_item.rs:318
+#: src/gui/video_item.rs:291 src/gui/video_item.rs:346
 msgid "Copy Video URL"
 msgstr "動画のURLをコピー"
 
-#: src/gui/video_item.rs:295 src/gui/video_item.rs:336
+#: src/gui/video_item.rs:309 src/gui/video_item.rs:364
 msgid "Filter out Similar Videos"
 msgstr "類似の動画を非表示"
+
+#: src/gui/video_item.rs:317 src/gui/video_item.rs:372
+msgid "Mark as Watched"
+msgstr ""
+
+#: src/gui/video_item.rs:322 src/gui/video_item.rs:377
+#, fuzzy
+#| msgid "Remove from Watch Later"
+msgid "Remove from History"
+msgstr "後で見るから削除"
 
 #: src/gui/video_page.rs:111
 #, fuzzy

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 11:19+0200\n"
+"POT-Creation-Date: 2026-10-22 08:37+0200\n"
 "PO-Revision-Date: 2026-07-02 14:01+0000\n"
 "Last-Translator: luke <cont-misc.xm2mj@aleeas.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
@@ -22,7 +22,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:479
-#: src/gui/video_page.rs:606 src/main.rs:163
+#: src/gui/video_page.rs:606 src/main.rs:166
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;video;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -48,22 +48,22 @@ msgstr ""
 "genieten."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:500
 msgid "Pipeline allows you to:"
 msgstr "Pipeline laat u toe:"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:471
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:506
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "Zoek je favoriete kanalen en abonneer u erop."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:508
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "Verzamel de video's van alle abonnementen in één feed."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:475
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:510
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
@@ -72,7 +72,7 @@ msgstr ""
 "serie."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:477
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:512
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
@@ -81,22 +81,22 @@ msgstr ""
 "naar keuze."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:479
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:514
 msgid "Download videos for offline viewing."
 msgstr "Download video's om offline te bekijken."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:481
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:516
 msgid "Manage videos you want to watch later."
 msgstr "Beheer video's die u later wilt bekijken."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:483
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:518
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "Importeer uw abonnementen van NewPipe of YouTube."
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:485
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:520
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
@@ -104,19 +104,19 @@ msgstr ""
 "Ondersteunt YouTube, PeerTube met de mogelijkheid om uit te breiden naar "
 "andere platforms op aanvraag."
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:491
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:526
 msgid "Playing a Video"
 msgstr "Speelt een video af"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:530
 msgid "Viewing Videos of a Channel"
 msgstr "Video's van een kanaal bekijken"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:534
 msgid "Managing your Subscriptions"
 msgstr "Uw abonnementen beheren"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:538
 msgid "Listing Videos to Watch Later"
 msgstr "Video's opslaan om later te bekĳken"
 
@@ -887,13 +887,13 @@ msgstr "Meer acties"
 msgid "Video is Playing Externally"
 msgstr "Video wordt extern afgespeeld"
 
-#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:288
-#: src/gui/video_item.rs:329
+#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:302
+#: src/gui/video_item.rs:357
 msgid "Download"
 msgstr "Download"
 
-#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:283
-#: src/gui/video_item.rs:324
+#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:297
+#: src/gui/video_item.rs:352
 msgid "Remove Local Copy"
 msgstr ""
 
@@ -939,7 +939,7 @@ msgstr "Ontdek video's en makers"
 msgid "Searching"
 msgstr "Zoeken"
 
-#: data/resources/ui/window.blp:322 src/gui/video_item.rs:259
+#: data/resources/ui/window.blp:322 src/gui/video_item.rs:273
 msgid "Watch Later"
 msgstr "Later bekijken"
 
@@ -1271,25 +1271,35 @@ msgstr "%d-%m-%Y"
 msgid "{}%"
 msgstr "{}mld"
 
-#: src/gui/video_item.rs:254
+#: src/gui/video_item.rs:268
 msgid "Remove from Watch Later"
 msgstr "Verwijderen uit 'Later bekijken'"
 
-#: src/gui/video_item.rs:266 src/gui/video_item.rs:307
+#: src/gui/video_item.rs:280 src/gui/video_item.rs:335
 msgid "Play with Internal Player"
 msgstr "Afspelen met de interne speler"
 
-#: src/gui/video_item.rs:271 src/gui/video_item.rs:312
+#: src/gui/video_item.rs:285 src/gui/video_item.rs:340
 msgid "Play with External Player"
 msgstr "Afspelen met de externe speler"
 
-#: src/gui/video_item.rs:277 src/gui/video_item.rs:318
+#: src/gui/video_item.rs:291 src/gui/video_item.rs:346
 msgid "Copy Video URL"
 msgstr "Kopieer de video URL"
 
-#: src/gui/video_item.rs:295 src/gui/video_item.rs:336
+#: src/gui/video_item.rs:309 src/gui/video_item.rs:364
 msgid "Filter out Similar Videos"
 msgstr "Vergelijkbare video's filteren"
+
+#: src/gui/video_item.rs:317 src/gui/video_item.rs:372
+msgid "Mark as Watched"
+msgstr ""
+
+#: src/gui/video_item.rs:322 src/gui/video_item.rs:377
+#, fuzzy
+#| msgid "Remove from Watch Later"
+msgid "Remove from History"
+msgstr "Verwijderen uit 'Later bekijken'"
 
 #: src/gui/video_page.rs:111
 #, fuzzy

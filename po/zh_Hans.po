@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 11:19+0200\n"
+"POT-Creation-Date: 2026-10-22 08:37+0200\n"
 "PO-Revision-Date: 2025-11-27 08:00+0000\n"
 "Last-Translator: MM 喵了个 <mimiaominecraft@outlook.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -22,7 +22,7 @@ msgstr ""
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
 #: data/resources/ui/window.blp:8 data/resources/ui/window.blp:479
-#: src/gui/video_page.rs:606 src/main.rs:163
+#: src/gui/video_page.rs:606 src/main.rs:166
 msgid "Pipeline"
 msgstr "Pipeline"
 
@@ -36,7 +36,7 @@ msgid "youtube;peertube;video;"
 msgstr "youtube;peertube;视频;"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:460
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
 msgid ""
 "Pipeline lets you watch and download videos from YouTube and PeerTube, all "
 "without needing to navigate through different websites. Its adaptive design "
@@ -46,69 +46,69 @@ msgstr ""
 "适应设计能够让您在任何尺寸的屏幕上欣赏视频内容。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:465
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:500
 msgid "Pipeline allows you to:"
 msgstr "Pipeline可以让您："
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:471
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:506
 msgid "Search for you favorite channels and subscribe to them."
 msgstr "搜索并订阅您喜欢的频道。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:473
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:508
 msgid "Aggregate the videos of all subscriptions into a single feed."
 msgstr "将来自所有订阅的视频汇总到单个信息流中。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:475
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:510
 msgid ""
 "Filter out unwanted items from the feed, like short videos or videos from a "
 "series."
 msgstr "从Feed中筛选掉短视频或系列视频等不想观看的内容。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:477
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:512
 msgid ""
 "Play those videos either in the built-in video player or with any other "
 "video player of your choice."
 msgstr "使用内置播放器或您选择的其他播放器播放视频。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:479
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:514
 msgid "Download videos for offline viewing."
 msgstr "下载视频以供离线观看。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:481
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:516
 msgid "Manage videos you want to watch later."
 msgstr "管理您想稍后观看的视频。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:483
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:518
 msgid "Import your subscriptions from NewPipe or YouTube."
 msgstr "从NewPipe或YouTube导入订阅。"
 
 #. Translators: Part of the description of the application in the metainfo.
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:485
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:520
 msgid ""
 "Supports YouTube, PeerTube with the possibility to extend to other platforms "
 "on request."
 msgstr "支持YouTube、PeerTube以及可能扩展到请求支持的其他平台。"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:491
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:526
 msgid "Playing a Video"
 msgstr "播放视频"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:495
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:530
 msgid "Viewing Videos of a Channel"
 msgstr "查看频道内的视频"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:499
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:534
 msgid "Managing your Subscriptions"
 msgstr "管理您的订阅"
 
-#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:503
+#: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:538
 #, fuzzy
 msgid "Listing Videos to Watch Later"
 msgstr "添加视频到稍后观看"
@@ -802,13 +802,13 @@ msgstr ""
 msgid "Video is Playing Externally"
 msgstr "视频正在使用外置播放器播放"
 
-#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:288
-#: src/gui/video_item.rs:329
+#: data/resources/ui/video_page.blp:328 src/gui/video_item.rs:302
+#: src/gui/video_item.rs:357
 msgid "Download"
 msgstr "下载"
 
-#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:283
-#: src/gui/video_item.rs:324
+#: data/resources/ui/video_page.blp:362 src/gui/video_item.rs:297
+#: src/gui/video_item.rs:352
 msgid "Remove Local Copy"
 msgstr ""
 
@@ -857,7 +857,7 @@ msgstr "跟踪视频创作者"
 msgid "Searching"
 msgstr "搜索中"
 
-#: data/resources/ui/window.blp:322 src/gui/video_item.rs:259
+#: data/resources/ui/window.blp:322 src/gui/video_item.rs:273
 msgid "Watch Later"
 msgstr "稍后观看"
 
@@ -1196,25 +1196,35 @@ msgstr "%Y年%m月%d日"
 msgid "{}%"
 msgstr "{}十亿"
 
-#: src/gui/video_item.rs:254
+#: src/gui/video_item.rs:268
 msgid "Remove from Watch Later"
 msgstr "从稍后观看中移除"
 
-#: src/gui/video_item.rs:266 src/gui/video_item.rs:307
+#: src/gui/video_item.rs:280 src/gui/video_item.rs:335
 msgid "Play with Internal Player"
 msgstr "使用内置播放器播放"
 
-#: src/gui/video_item.rs:271 src/gui/video_item.rs:312
+#: src/gui/video_item.rs:285 src/gui/video_item.rs:340
 msgid "Play with External Player"
 msgstr "使用外置播放器播放"
 
-#: src/gui/video_item.rs:277 src/gui/video_item.rs:318
+#: src/gui/video_item.rs:291 src/gui/video_item.rs:346
 msgid "Copy Video URL"
 msgstr "复制视频链接"
 
-#: src/gui/video_item.rs:295 src/gui/video_item.rs:336
+#: src/gui/video_item.rs:309 src/gui/video_item.rs:364
 msgid "Filter out Similar Videos"
 msgstr ""
+
+#: src/gui/video_item.rs:317 src/gui/video_item.rs:372
+msgid "Mark as Watched"
+msgstr ""
+
+#: src/gui/video_item.rs:322 src/gui/video_item.rs:377
+#, fuzzy
+#| msgid "Remove from Watch Later"
+msgid "Remove from History"
+msgstr "从稍后观看中移除"
 
 #: src/gui/video_page.rs:111
 msgid "Configure your external player in the preferences first"
