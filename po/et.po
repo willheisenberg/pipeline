@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-22 08:37+0200\n"
-"PO-Revision-Date: 2026-04-19 12:09+0000\n"
+"PO-Revision-Date: 2026-10-23 06:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2026.11.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -1221,13 +1221,11 @@ msgstr "Eralda sarnased videod"
 
 #: src/gui/video_item.rs:317 src/gui/video_item.rs:372
 msgid "Mark as Watched"
-msgstr ""
+msgstr "Märgi vaadatuks"
 
 #: src/gui/video_item.rs:322 src/gui/video_item.rs:377
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove from History"
-msgstr "Eemalda hilisemate vaatamiste loendist"
+msgstr "Eemalda ajaloost"
 
 #: src/gui/video_page.rs:111
 msgid "Configure your external player in the preferences first"
