@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-22 08:37+0200\n"
-"PO-Revision-Date: 2026-08-01 15:01+0000\n"
+"PO-Revision-Date: 2026-10-23 06:51+0000\n"
 "Last-Translator: H2Oufoe <regularwater@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/pt_BR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.11.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -885,11 +885,11 @@ msgstr "Pesquisando"
 
 #: data/resources/ui/window.blp:322 src/gui/video_item.rs:273
 msgid "Watch Later"
-msgstr "Assistir Mais Tarde"
+msgstr "Assistir mais tarde"
 
 #: data/resources/ui/window.blp:343
 msgid "Add videos to your watch later list to display them here"
-msgstr "Adicione vídeos à sua lista Assistir Mais Tarde para mostrá-los aqui"
+msgstr "Adicione vídeos à sua lista de Assistir mais tarde para mostrá-los aqui"
 
 #: data/resources/ui/window.blp:351
 msgid "Downloads"
@@ -1148,11 +1148,11 @@ msgstr "Nenhum assinante"
 
 #: src/gui/utility.rs:84
 msgid "Remove video from Watch Later"
-msgstr "Remover vídeo do Assistir Mais Tarde"
+msgstr "Remover vídeo de Assistir mais tarde"
 
 #: src/gui/utility.rs:86
 msgid "Add video to Watch Later"
-msgstr "Adicionar vídeo ao Assistir Mais Tarde"
+msgstr "Adicionar vídeo ao Assistir mais tarde"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:102
@@ -1211,7 +1211,7 @@ msgstr "{}%"
 
 #: src/gui/video_item.rs:268
 msgid "Remove from Watch Later"
-msgstr "Remover de Assistir Mais Tarde"
+msgstr "Remover de Assistir mais tarde"
 
 #: src/gui/video_item.rs:280 src/gui/video_item.rs:335
 msgid "Play with Internal Player"
@@ -1231,13 +1231,11 @@ msgstr "Filtrar vídeos semelhantes"
 
 #: src/gui/video_item.rs:317 src/gui/video_item.rs:372
 msgid "Mark as Watched"
-msgstr ""
+msgstr "Marcar como assistido"
 
 #: src/gui/video_item.rs:322 src/gui/video_item.rs:377
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove from History"
-msgstr "Remover de Assistir Mais Tarde"
+msgstr "Remover do Histórico"
 
 #: src/gui/video_page.rs:111
 msgid "Configure your external player in the preferences first"
