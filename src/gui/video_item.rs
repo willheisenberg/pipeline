@@ -314,12 +314,12 @@ pub mod imp {
             if self.settings.boolean("watch-history-enabled") {
                 if self.obj().video().is_some_and(|v| v.watched_at().is_none()) {
                     menu.append(
-                        Some(&gettextrs::gettext("Mark as watched")),
+                        Some(&gettextrs::gettext("Mark as Watched")),
                         Some("video-item.toggle-watched"),
                     );
                 } else {
                     menu.append(
-                        Some(&gettextrs::gettext("Remove from history")),
+                        Some(&gettextrs::gettext("Remove from History")),
                         Some("video-item.toggle-watched"),
                     );
                 }
@@ -369,12 +369,12 @@ pub mod imp {
             if self.settings.boolean("watch-history-enabled") {
                 if self.obj().video().is_some_and(|v| v.watched_at().is_none()) {
                     menu.append(
-                        Some(&gettextrs::gettext("Mark as watched")),
+                        Some(&gettextrs::gettext("Mark as Watched")),
                         Some("video-item.toggle-watched"),
                     );
                 } else {
                     menu.append(
-                        Some(&gettextrs::gettext("Remove from history")),
+                        Some(&gettextrs::gettext("Remove from History")),
                         Some("video-item.toggle-watched"),
                     );
                 }
