@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-22 08:37+0200\n"
-"PO-Revision-Date: 2026-10-23 06:51+0000\n"
+"PO-Revision-Date: 2026-10-24 14:51+0000\n"
 "Last-Translator: H2Oufoe <regularwater@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/pipeline/pt_BR/>\n"
@@ -113,7 +113,7 @@ msgstr "Assistindo a vídeos de um canal"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:534
 msgid "Managing your Subscriptions"
-msgstr "Gerenciando suas subscrições"
+msgstr "Gerenciando suas inscrições"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:538
 msgid "Listing Videos to Watch Later"
@@ -480,8 +480,8 @@ msgid ""
 "downloads\">Google Takeout</a>. Afterwards, select the downloaded file to "
 "import it into Pipeline"
 msgstr ""
-"Para importar assinaturas do YouTube, você precisa exportá-las como um "
-"arquivo CSV do <a href=\"https://takeout.google.com/settings/takeout/"
+"Para importar suas inscrições do YouTube, você precisa exportá-las como um "
+"arquivo CSV no <a href=\"https://takeout.google.com/settings/takeout/"
 "downloads\">Google Takeout</a>. Em seguida, selecione o arquivo baixado para "
 "importá-lo para o Pipeline"
 
@@ -491,7 +491,7 @@ msgid ""
 "to a JSON file. Afterwards, select the downloaded file to import it into "
 "Pipeline"
 msgstr ""
-"Para importar assinaturas do NewPipe, você precisa exportar suas assinaturas "
+"Para importar inscrições do NewPipe, você precisa exportar suas assinaturas "
 "para um arquivo JSON. Depois, selecione o arquivo baixado para importá-lo "
 "para o Pipeline"
 
@@ -501,8 +501,8 @@ msgid ""
 "subscriptions to a JSON file. Afterwards, select the downloaded file to "
 "import it into Pipeline"
 msgstr ""
-"Para importar assinaturas do Invidious, você precisa exportar suas "
-"assinaturas para um arquivo JSON. Depois, selecione o arquivo baixado para "
+"Para importar suas inscrições do Invidious, você precisa exportar suas "
+"inscrições para um arquivo JSON. Depois, selecione o arquivo baixado para "
 "importá-lo para o Pipeline"
 
 #: data/resources/ui/preferences_dialog.blp:6
@@ -864,7 +864,7 @@ msgstr "Inscreva-se em canais ou importe suas inscrições"
 
 #: data/resources/ui/window.blp:211 data/resources/ui/window.blp:433
 msgid "Import Subscriptions"
-msgstr "Assinaturas de importação"
+msgstr "Importar Inscrições"
 
 #: data/resources/ui/window.blp:249 data/resources/ui/window.blp:342
 #: data/resources/ui/window.blp:369
@@ -981,7 +981,7 @@ msgstr "Pipeline de exportação"
 
 #: src/gui/export_dialog.rs:76
 msgid "Error exporting pipeline subscriptions"
-msgstr "Erro ao exportar assinaturas de pipeline"
+msgstr "Erro ao exportar as inscrições do Pipeline"
 
 #: src/gui/export_dialog.rs:81
 msgid "Successfully exported data"
@@ -989,23 +989,23 @@ msgstr "Dados exportados com sucesso"
 
 #: src/gui/export_dialog.rs:101
 msgid "Export YouTube Subscriptions"
-msgstr "Exportar assinaturas do YouTube"
+msgstr "Exportar inscrições do YouTube"
 
 #: src/gui/export_dialog.rs:116
 msgid "Error exporting YouTube subscriptions"
-msgstr "Erro ao exportar assinaturas do YouTube"
+msgstr "Erro ao exportar as inscrições do YouTube"
 
 #: src/gui/export_dialog.rs:121 src/gui/export_dialog.rs:162
 msgid "Successfully exported subscriptions"
-msgstr "Assinaturas exportadas com sucesso"
+msgstr "Inscrições exportadas com sucesso"
 
 #: src/gui/export_dialog.rs:142
 msgid "Export NewPipe Subscriptions"
-msgstr "Exportar assinaturas NewPipe"
+msgstr "Exportar as inscrições do NewPipe"
 
 #: src/gui/export_dialog.rs:157
 msgid "Error exporting NewPipe subscriptions"
-msgstr "Erro ao exportar assinaturas do NewPipe"
+msgstr "Erro ao exportar as inscrições do NewPipe"
 
 #: src/gui/filter_dialog.rs:89
 msgid ""
@@ -1043,32 +1043,32 @@ msgstr "Dados importados com sucesso. Recomenda-se reiniciar o aplicativo."
 
 #: src/gui/import_dialog.rs:109
 msgid "Import YouTube Subscriptions"
-msgstr "Importar assinaturas do YouTube"
+msgstr "Importar as inscrições do YouTube"
 
 #: src/gui/import_dialog.rs:123
 msgid "Error importing YouTube subscriptions"
-msgstr "Erro ao importar assinaturas do YouTube"
+msgstr "Erro ao importar as inscrições do YouTube"
 
 #: src/gui/import_dialog.rs:128 src/gui/import_dialog.rs:166
 #: src/gui/import_dialog.rs:204
 msgid "Successfully imported subscriptions"
-msgstr "Assinaturas importadas com sucesso"
+msgstr "Inscrições importadas com sucesso"
 
 #: src/gui/import_dialog.rs:147
 msgid "Import NewPipe Subscriptions"
-msgstr "Importar assinaturas NewPipe"
+msgstr "Importar as inscrições do NewPipe"
 
 #: src/gui/import_dialog.rs:161
 msgid "Error importing NewPipe subscriptions"
-msgstr "Erro ao importar assinaturas do NewPipe"
+msgstr "Erro ao importar as inscrições do NewPipe"
 
 #: src/gui/import_dialog.rs:185
 msgid "Import Invidious Subscriptions"
-msgstr "Importar inscrições do Invidious"
+msgstr "Importar as inscrições do Invidious"
 
 #: src/gui/import_dialog.rs:199
 msgid "Error importing Invidious subscriptions"
-msgstr "Erro ao importar inscrições do Invidious"
+msgstr "Erro ao importar as inscrições do Invidious"
 
 #. Translators: For selecting the best video format when downloading.
 #: src/gui/preferences_dialog.rs:31
@@ -1545,7 +1545,7 @@ msgid ""
 "Want to keep your subscriptions from YouTube or NewPipe? You can import "
 "those into Pipeline."
 msgstr ""
-"Quer manter suas assinaturas do YouTube ou do NewPipe? Você pode importá-las "
+"Quer manter suas inscrições do YouTube ou do NewPipe? Você pode importá-las "
 "para o Pipeline."
 
 #: src/splashes.rs:185
