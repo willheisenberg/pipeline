@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-22 08:37+0200\n"
-"PO-Revision-Date: 2026-08-16 02:09+0000\n"
-"Last-Translator: Zekovski <zekovski@e.email>\n"
+"PO-Revision-Date: 2026-11-12 17:51+0000\n"
+"Last-Translator: syl <syl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fr/>\n"
 "Language: fr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -692,7 +692,7 @@ msgstr "Utiliser le moteur de rendu Cairo"
 
 #: data/resources/ui/privacy_notice.blp:30
 msgid "Dismiss"
-msgstr "Annuler"
+msgstr "Fermer"
 
 #: data/resources/ui/privacy_notice.blp:47
 msgid ""
@@ -894,8 +894,7 @@ msgstr "Regarder plus tard"
 #: data/resources/ui/window.blp:343
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
-"Ajoutez des vidéos à votre liste « À regarder plus tard » pour les afficher "
-"ici"
+"Ajoutez des vidéos à votre liste « Regarder plus tard » pour les afficher ici"
 
 #: data/resources/ui/window.blp:351
 msgid "Downloads"
@@ -1156,11 +1155,11 @@ msgstr "Aucune abonné"
 
 #: src/gui/utility.rs:84
 msgid "Remove video from Watch Later"
-msgstr "Retirer la vidéo de \"à regarder plus tard\""
+msgstr "Retirer la vidéo de \"Regarder plus tard\""
 
 #: src/gui/utility.rs:86
 msgid "Add video to Watch Later"
-msgstr "Ajouter la vidéo à \"à regarder plus tard\""
+msgstr "Ajouter la vidéo à \"Regarder plus tard\""
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:102
@@ -1219,7 +1218,7 @@ msgstr "{}%"
 
 #: src/gui/video_item.rs:268
 msgid "Remove from Watch Later"
-msgstr "Retirer de \"à regarder plus tard\""
+msgstr "Retirer de \"Regarder plus tard\""
 
 #: src/gui/video_item.rs:280 src/gui/video_item.rs:335
 msgid "Play with Internal Player"
@@ -1235,17 +1234,15 @@ msgstr "Copier l’URL de la vidéo"
 
 #: src/gui/video_item.rs:309 src/gui/video_item.rs:364
 msgid "Filter out Similar Videos"
-msgstr "Filtrer les Vidéos Similaires"
+msgstr "Filtrer les vidéos similaires"
 
 #: src/gui/video_item.rs:317 src/gui/video_item.rs:372
 msgid "Mark as Watched"
-msgstr ""
+msgstr "Marquer comme vu"
 
 #: src/gui/video_item.rs:322 src/gui/video_item.rs:377
-#, fuzzy
-#| msgid "Remove from Watch Later"
 msgid "Remove from History"
-msgstr "Retirer de \"à regarder plus tard\""
+msgstr "Retirer de l'historique"
 
 #: src/gui/video_page.rs:111
 msgid "Configure your external player in the preferences first"
@@ -1520,7 +1517,7 @@ msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
 msgstr ""
-"Ajoutez des vidéos à votre liste « À regarder plus tard » en ouvrant le menu "
+"Ajoutez des vidéos à votre liste « Regarder plus tard » en ouvrant le menu "
 "contextuel ou lors du visionnage."
 
 #: src/splashes.rs:161
@@ -1665,7 +1662,7 @@ msgstr "🎉 Pipeline a {} ans aujourd'hui. Joyeux anniversaire ! 🎉"
 #: src/splashes.rs:331
 msgctxt "Displayed as a splash text"
 msgid "Also try {}!"
-msgstr "Essayez aussi {}!"
+msgstr "Essayez aussi {} !"
 
 #~ msgid "Export to Pipeline"
 #~ msgstr "Exporter vers Pipeline"
