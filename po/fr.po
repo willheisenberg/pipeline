@@ -9,7 +9,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-22 08:37+0200\n"
 "PO-Revision-Date: 2026-11-12 17:51+0000\n"
-"Last-Translator: syl <syl@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Raphael GREGORI <raphael-"
+"gregori@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fr/>\n"
 "Language: fr\n"
@@ -654,7 +655,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:216
 msgid "Seasonal Styling"
-msgstr ""
+msgstr "Style saisonnier"
 
 #: data/resources/ui/preferences_dialog.blp:217
 msgid ""
