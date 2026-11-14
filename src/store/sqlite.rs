@@ -38,7 +38,10 @@ impl Store {
                 .pragma_update_and_check(None, "journal_mode", "delete", |p| p.get(0))?;
         assert!(&result == "delete");
 
-        self.connection.backup(rusqlite::MAIN_DB, path, None)?;
+        fn progress(_: rusqlite::backup::Progress) {}
+
+        self.connection
+            .backup(rusqlite::MAIN_DB, path, Some(progress))?;
         self.connection.pragma_update(None, "journal_mode", "wal")?;
         Ok(())
     }
@@ -203,22 +206,22 @@ impl Store {
     }
 
     pub fn update_channel_if_exists(&mut self, channel: &Channel) -> Result<(), Error> {
-        self.connection.execute("UPDATE OR IGNORE channels SET platform = ?1, id = ?2, name = ?3, avatar = ?4, banner = ?5, description = ?6, subscribers = ?7 WHERE platform = ?1 AND id = ?2;", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
+        self.connection.execute("UPDATE OR IGNORE channels SET platform = ?1, id = ?2, name = ?3, avatar = ?4, banner = ?5, description = ?6, subscribers = ?7 WHERE platform = ?1 AND id = ?2;", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers.map(|i| i as i64)))?;
         Ok(())
     }
 
     pub fn update_video_if_exists(&mut self, video: &Video) -> Result<(), Error> {
         let transaction = self.connection.transaction()?;
         let channel = &video.uploader;
-        transaction.execute("UPDATE OR IGNORE channels SET platform = ?1, id = ?2, name = ?3, avatar = ?4, banner = ?5, description = ?6, subscribers = ?7 WHERE platform = ?1 AND id = ?2;", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
-        transaction.execute("UPDATE OR IGNORE videos SET platform = ?1, id = ?2, playable_url = ?3, uploader_id = ?4, title = ?5, uploaded = ?6, duration = ?7, thumbnail = ?8, description = ?9, views = ?10, likes = ?11, dislikes = ?12, is_live = ?13, requires_payment = ?14) WHERE platform = ?1 AND id = ?2);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live, video.requires_payment))?;
+        transaction.execute("UPDATE OR IGNORE channels SET platform = ?1, id = ?2, name = ?3, avatar = ?4, banner = ?5, description = ?6, subscribers = ?7 WHERE platform = ?1 AND id = ?2;", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers.map(|i| i as i64)))?;
+        transaction.execute("UPDATE OR IGNORE videos SET platform = ?1, id = ?2, playable_url = ?3, uploader_id = ?4, title = ?5, uploaded = ?6, duration = ?7, thumbnail = ?8, description = ?9, views = ?10, likes = ?11, dislikes = ?12, is_live = ?13, requires_payment = ?14) WHERE platform = ?1 AND id = ?2);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views.map(|i| i as i64), video.likes.map(|i| i as i64), video.dislikes.map(|i| i as i64), video.is_live, video.requires_payment))?;
         transaction.commit()?;
         Ok(())
     }
 
     pub fn subscribe(&mut self, channel: &Channel) -> Result<(), Error> {
         let transaction = self.connection.transaction()?;
-        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
+        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers.map(|i| i as i64)))?;
         transaction.execute(
             "INSERT OR IGNORE INTO subscriptions (platform, channel_id) VALUES (?1, ?2)",
             (&channel.id.platform, &channel.id.id),
@@ -247,7 +250,7 @@ impl Store {
                 avatar: row.get(3)?,
                 banner: row.get(4)?,
                 description: row.get(5)?,
-                subscribers: row.get(6)?,
+                subscribers: row.get::<usize, Option<i64>>(6)?.map(|i| i as u64),
             })
         })?;
 
@@ -257,8 +260,8 @@ impl Store {
     pub fn watch_later(&mut self, video: &Video) -> Result<(), Error> {
         let transaction = self.connection.transaction()?;
         let channel = &video.uploader;
-        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
-        transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live, requires_payment) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live, video.requires_payment))?;
+        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers.map(|i| i as i64)))?;
+        transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live, requires_payment) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views.map(|i| i as i64), video.likes.map(|i| i as i64), video.dislikes.map(|i| i as i64), video.is_live, video.requires_payment))?;
         transaction.execute(
             "INSERT OR IGNORE INTO watch_later (platform, video_id) VALUES (?1, ?2)",
             (&video.id.platform, &video.id.id),
@@ -293,16 +296,16 @@ impl Store {
                     avatar: row.get(15)?,
                     banner: row.get(16)?,
                     description: row.get(17)?,
-                    subscribers: row.get(18)?,
+                    subscribers: row.get::<usize, Option<i64>>(18)?.map(|i| i as u64),
                 },
                 title: row.get(3)?,
                 uploaded: row.get(4)?,
                 duration: row.get::<usize, Option<i64>>(5)?.map(TimeDelta::seconds),
                 thumbnail: row.get(6)?,
                 description: row.get(7)?,
-                views: row.get(8)?,
-                likes: row.get(9)?,
-                dislikes: row.get(10)?,
+                views: row.get::<usize, Option<i64>>(8)?.map(|i| i as u64),
+                likes: row.get::<usize, Option<i64>>(9)?.map(|i| i as u64),
+                dislikes: row.get::<usize, Option<i64>>(10)?.map(|i| i as u64),
                 is_live: row.get(11)?,
                 requires_payment: row.get(12)?,
             })
@@ -315,8 +318,8 @@ impl Store {
     pub fn watched(&mut self, video: &Video, watched_at: &DateTime<Utc>) -> Result<(), Error> {
         let transaction = self.connection.transaction()?;
         let channel = &video.uploader;
-        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers))?;
-        transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live, requires_payment) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views, video.likes, video.dislikes, video.is_live, video.requires_payment))?;
+        transaction.execute("INSERT OR REPLACE INTO channels (platform, id, name, avatar, banner, description, subscribers) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);", (&channel.id.platform, &channel.id.id, &channel.name, &channel.avatar, &channel.banner, &channel.description, channel.subscribers.map(|i| i as i64)))?;
+        transaction.execute("INSERT OR REPLACE INTO videos (platform, id, playable_url, uploader_id, title, uploaded, duration, thumbnail, description, views, likes, dislikes, is_live, requires_payment) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14);", (&video.id.platform, &video.id.id, &video.playable_url, &video.uploader.id.id, &video.title, &video.uploaded, video.duration.map(|d| d.num_seconds()), &video.thumbnail, &video.description, video.views.map(|i| i as i64), video.likes.map(|i| i as i64), video.dislikes.map(|i| i as i64), video.is_live, video.requires_payment))?;
         transaction.execute(
             "INSERT OR REPLACE INTO watch_history (platform, video_id, watched_at) VALUES (?1, ?2, ?3)",
             (&video.id.platform, &video.id.id, watched_at),
@@ -358,16 +361,16 @@ impl Store {
                         avatar: row.get(15)?,
                         banner: row.get(16)?,
                         description: row.get(17)?,
-                        subscribers: row.get(18)?,
+                        subscribers: row.get::<usize, Option<i64>>(18)?.map(|i| i as u64),
                     },
                     title: row.get(3)?,
                     uploaded: row.get(4)?,
                     duration: row.get::<usize, Option<i64>>(5)?.map(TimeDelta::seconds),
                     thumbnail: row.get(6)?,
                     description: row.get(7)?,
-                    views: row.get(8)?,
-                    likes: row.get(9)?,
-                    dislikes: row.get(10)?,
+                    views: row.get::<usize, Option<i64>>(8)?.map(|i| i as u64),
+                    likes: row.get::<usize, Option<i64>>(9)?.map(|i| i as u64),
+                    dislikes: row.get::<usize, Option<i64>>(10)?.map(|i| i as u64),
                     is_live: row.get(11)?,
                     requires_payment: row.get(12)?,
                 },
@@ -414,16 +417,16 @@ impl Store {
                         avatar: row.get(15)?,
                         banner: row.get(16)?,
                         description: row.get(17)?,
-                        subscribers: row.get(18)?,
+                        subscribers: row.get::<usize, Option<i64>>(18)?.map(|i| i as u64),
                     },
                     title: row.get(3)?,
                     uploaded: row.get(4)?,
                     duration: row.get::<usize, Option<i64>>(5)?.map(TimeDelta::seconds),
                     thumbnail: row.get(6)?,
                     description: row.get(7)?,
-                    views: row.get(8)?,
-                    likes: row.get(9)?,
-                    dislikes: row.get(10)?,
+                    views: row.get::<usize, Option<i64>>(8)?.map(|i| i as u64),
+                    likes: row.get::<usize, Option<i64>>(9)?.map(|i| i as u64),
+                    dislikes: row.get::<usize, Option<i64>>(10)?.map(|i| i as u64),
                     is_live: row.get(11)?,
                     requires_payment: row.get(12)?,
                 },
