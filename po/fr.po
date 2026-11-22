@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: tubefeeder\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-22 08:37+0200\n"
-"PO-Revision-Date: 2026-11-12 17:51+0000\n"
-"Last-Translator: Raphael GREGORI <raphael-"
-"gregori@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-15 09:51+0000\n"
+"Last-Translator: syl <syl@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/pipeline/fr/>\n"
 "Language: fr\n"
@@ -18,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: data/de.schmidhuberj.tubefeeder.desktop.in.in:4
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:6
@@ -118,7 +117,7 @@ msgstr "Gestion de vos abonnements"
 
 #: data/de.schmidhuberj.tubefeeder.metainfo.xml.in.in:538
 msgid "Listing Videos to Watch Later"
-msgstr "Liste des vidéos à regarder plus tard"
+msgstr "Liste des vidéos « À regarder plus tard »"
 
 #: data/de.schmidhuberj.tubefeeder.gschema.xml:6
 msgid "Window width"
@@ -745,7 +744,7 @@ msgstr "Rechercher"
 
 #: data/resources/ui/shortcuts.blp:54
 msgid "Switch to Watch-Later Page"
-msgstr "Basculer vers la page des vidéos à regarder plus tard"
+msgstr "Basculer vers la page des vidéos « À regarder plus tard »"
 
 #: data/resources/ui/shortcuts.blp:59
 msgid "Switch to Subscriptions Page"
@@ -890,12 +889,13 @@ msgstr "Recherche"
 
 #: data/resources/ui/window.blp:322 src/gui/video_item.rs:273
 msgid "Watch Later"
-msgstr "Regarder plus tard"
+msgstr "À regarder plus tard"
 
 #: data/resources/ui/window.blp:343
 msgid "Add videos to your watch later list to display them here"
 msgstr ""
-"Ajoutez des vidéos à votre liste « Regarder plus tard » pour les afficher ici"
+"Ajoutez des vidéos à votre liste « À regarder plus tard » pour les afficher "
+"ici"
 
 #: data/resources/ui/window.blp:351
 msgid "Downloads"
@@ -1156,11 +1156,11 @@ msgstr "Aucune abonné"
 
 #: src/gui/utility.rs:84
 msgid "Remove video from Watch Later"
-msgstr "Retirer la vidéo de \"Regarder plus tard\""
+msgstr "Retirer la vidéo de « À regarder plus tard »"
 
 #: src/gui/utility.rs:86
 msgid "Add video to Watch Later"
-msgstr "Ajouter la vidéo à \"Regarder plus tard\""
+msgstr "Ajouter la vidéo à « À regarder plus tard »"
 
 #. Note to translators: Format numbers compactly. For numbers at least one billion.
 #: src/gui/utility.rs:102
@@ -1219,7 +1219,7 @@ msgstr "{}%"
 
 #: src/gui/video_item.rs:268
 msgid "Remove from Watch Later"
-msgstr "Retirer de \"Regarder plus tard\""
+msgstr "Retirer de « À regarder plus tard »"
 
 #: src/gui/video_item.rs:280 src/gui/video_item.rs:335
 msgid "Play with Internal Player"
@@ -1518,7 +1518,7 @@ msgid ""
 "Add videos to your watch-later list by bringing up their context menu, or "
 "directly when watching videos."
 msgstr ""
-"Ajoutez des vidéos à votre liste « Regarder plus tard » en ouvrant le menu "
+"Ajoutez des vidéos à votre liste « À regarder plus tard » en ouvrant le menu "
 "contextuel ou lors du visionnage."
 
 #: src/splashes.rs:161
