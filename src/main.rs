@@ -143,7 +143,9 @@ fn main() {
     // This improves performance of Clapper a lot.
     // It still has some bugs though, that is why it is deactivated in Clapper by default.
     // But as multiple people reported those performance issues compared with the external Clapper player, I'll set this either way.
-    glib::setenv("CLAPPER_USE_PLAYBIN3", "1", false).unwrap();
+    unsafe {
+        glib::setenv("CLAPPER_USE_PLAYBIN3", "1", false).unwrap();
+    }
     clapper::init().expect("Failed to initialize clapper");
 
     let app = gtk::Application::builder()
