@@ -11,13 +11,6 @@
           pkgs = import nixpkgs {
             inherit system;
           };
-          gettext-patched = pkgs.gettext.overrideAttrs (prev: self: rec {
-            version = "0.23";
-            src = pkgs.fetchurl {
-              url = "mirror://gnu/gettext/${self.pname}-${version}.tar.gz";
-              hash = "sha256-lF3XACoC3XEIrQUQYC4TQWtB0yeJjPhSIgG8avEJB6Y=";
-            };
-          });
 
           name = "pipeline";
           legacyname = "tubefeeder";
@@ -52,8 +45,8 @@
                     ]);
               };
 
-              buildInputs = with pkgs; [ pkgs.libadwaita pkgs.clapper-unwrapped pkgs.clapper-enhancers pkgs.yt-dlp pkgs.gst_all_1.gstreamer pkgs.gst_all_1.gst-plugins-base pkgs.gst_all_1.gst-plugins-good pkgs.gst_all_1.gst-plugins-bad pkgs.gst_all_1.gst-plugins-ugly pkgs.gst_all_1.gst-libav pkgs.gst_all_1.gst-vaapi pkgs.glib-networking sqlite ];
-              nativeBuildInputs = with pkgs; [ pkgs.clapper-unwrapped pkgs.clapper-enhancers pkgs.yt-dlp pkgs.wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext pkgs.glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl pkgs.blueprint-compiler pkgs.glib-networking gettext-patched ];
+              buildInputs = with pkgs; [ pkgs.libadwaita pkgs.clapper-unwrapped pkgs.clapper-enhancers pkgs.yt-dlp pkgs.gst_all_1.gstreamer pkgs.gst_all_1.gst-plugins-base pkgs.gst_all_1.gst-plugins-good pkgs.gst_all_1.gst-plugins-bad pkgs.gst_all_1.gst-plugins-ugly pkgs.gst_all_1.gst-libav pkgs.glib-networking sqlite ];
+              nativeBuildInputs = with pkgs; [ pkgs.clapper-unwrapped pkgs.clapper-enhancers pkgs.yt-dlp pkgs.wrapGAppsHook4 rustPlatform.cargoSetupHook meson gettext pkgs.glib pkg-config desktop-file-utils appstream ninja rustc cargo openssl pkgs.blueprint-compiler pkgs.glib-networking ];
 
               inherit name;
             };
@@ -87,7 +80,6 @@
               nativeBuildInputs = self.packages.${system}.default.nativeBuildInputs ++ [ rustfmt python3 libxml2 gdb cargo-deny clippy pkgs.glib-networking sysprof pkgs.md4c ] ++ [ run check format debug prof ];
               shellHook = ''
                 # export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${pkgs.glib-networking}/lib/gio/modules
-                export PATH=${gettext-patched}/bin:$PATH
                 meson setup -Dprofile=development build
               '';
               GSETTINGS_SCHEMA_DIR = "${pkgs.gtk4}/share/gsettings-schemas/${pkgs.gtk4.name}/glib-2.0/schemas/:${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas/:./build/data/";
