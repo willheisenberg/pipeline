@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="4.1.2" date="2026-11-25">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Video downloading sometimes repeatedly reporting finished downloads.</li> </ul>
+      </description>
+    </release>
     <release version="4.1.1" date="2026-10-11">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Fetching Piped instance list timing out, preventing loading the feed.</li> </ul>

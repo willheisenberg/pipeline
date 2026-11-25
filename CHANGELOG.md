@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.2] - 2026-11-25
+
 ### Fixed
 
 - Video downloading sometimes repeatedly reporting finished downloads.
@@ -514,7 +516,8 @@ A complete rewrite of the application, in order to allow for easier maintenance,
 
 - File chooser dialog for importing videos not working.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.1.1...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.1.2...master
+[4.1.2]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.1.1...4.1.2
 [4.1.1]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.1.0...4.1.1
 [4.1.0]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.4...4.1.0
 [4.0.4]: https://gitlab.com/schmiddi-on-mobile/pipeline/-/compare/4.0.3...4.0.4
