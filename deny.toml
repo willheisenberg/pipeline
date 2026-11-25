@@ -51,5 +51,5 @@ gitlab = ["schmiddi-on-mobile"]
 
 [advisories]
 ignore = [
-    "RUSTSEC-2026-0441", # "pin-utils" is unmaintained, but used everywhere.
+    "RUSTSEC-2026-0543", # "chrono" is unmaintained, but used everywhere.
 ]
