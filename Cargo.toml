@@ -50,3 +50,13 @@ prustypipe = { package = "pipeline-provider-rustypipe", git = "https://gitlab.co
 pytdlp = { package = "pipeline-provider-yt-dlp", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "c42f29c48c828b5d75c8a7b44d28a87a246fbbfb" }
 pyoutuberss = { package = "pipeline-provider-youtube-rss", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "c42f29c48c828b5d75c8a7b44d28a87a246fbbfb" }
 ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git", rev = "c42f29c48c828b5d75c8a7b44d28a87a246fbbfb" }
+
+# Uncomment for local development versions of the dependencies.
+# [patch."https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git"]
+# pcore = { package = "pipeline-core", path = "../pipeline-backend/pipeline-core" }
+# papi = { package = "pipeline-api", path = "../pipeline-backend/pipeline-api" }
+# ppiped = { package = "pipeline-provider-piped", path = "../pipeline-backend/pipeline-provider-piped" }
+# prustypipe = { package = "pipeline-provider-rustypipe", path = "../pipeline-backend/pipeline-provider-rustypipe" }
+# pytdlp = { package = "pipeline-provider-yt-dlp", path = "../pipeline-backend/pipeline-provider-yt-dlp" }
+# pyoutuberss = { package = "pipeline-provider-youtube-rss", path = "../pipeline-backend/pipeline-provider-youtube-rss" }
+# ppeertube = { package = "pipeline-provider-peertube", path = "../pipeline-backend/pipeline-provider-peertube" }

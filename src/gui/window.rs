@@ -1002,6 +1002,7 @@ pub mod imp {
 
                     let mut stream = stream.unwrap();
 
+                    let mut filename = None;
                     while let Some(result) = stream.next().await {
                         match result {
                             pytdlp::DownloadOutput::Log(l) => log::trace!("Download log: {}", l),
@@ -1010,12 +1011,7 @@ pub mod imp {
                                 video.set_download_progress(p.percent / 100.0);
                             }
                             pytdlp::DownloadOutput::Finished(c) => {
-                                obj.client().downloaded(video.clone(), c.filename);
-
-                                let toast = Toast::builder()
-                                    .title(gettextrs::gettext("Finished Download"))
-                                    .build();
-                                obj.show_toast(toast);
+                                filename = Some(c.filename);
                             }
                             pytdlp::DownloadOutput::Error(e) => {
                                 obj.display_error(
@@ -1024,6 +1020,14 @@ pub mod imp {
                                 );
                             }
                         }
+                    }
+
+                    if let Some(filename) = filename {
+                        let toast = Toast::builder()
+                            .title(gettextrs::gettext("Finished Download"))
+                            .build();
+                        obj.show_toast(toast);
+                        obj.client().downloaded(video.clone(), filename);
                     }
 
                     video.set_downloading(false);
