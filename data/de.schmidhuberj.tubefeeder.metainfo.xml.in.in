@@ -15,6 +15,11 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <releases>
+    <release version="4.1.3" date="2026-11-25">
+      <description translate="no">
+        <p>Note: This release is a re-release of 4.1.2, which failed to release.</p> <p>Fixed</p> <ul> <li>Video downloading sometimes repeatedly reporting finished downloads.</li> </ul>
+      </description>
+    </release>
     <release version="4.1.2" date="2026-11-25">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Video downloading sometimes repeatedly reporting finished downloads.</li> </ul>
