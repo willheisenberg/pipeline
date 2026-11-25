@@ -63,7 +63,7 @@ build:
     GIT_DEPTH: 0
   script:
     - env
-    - pacman -Syu rustup meson gtk4 git cmake libadwaita libgirepository python-gobject libclapper libclapper-gtk sqlite --noconfirm
+    - pacman -Syu rustup meson gtk4 git cmake libadwaita libgirepository python-gobject libclapper libclapper-gtk sqlite blueprint-compiler --noconfirm
     - rustup default stable
     - meson setup $BUILD_RELEASE
     # Don't test, as Flatpak already builds it.
