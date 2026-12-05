@@ -560,6 +560,16 @@ msgid "Allow Pipeline to fetch YouTube videos"
 msgstr ""
 
 #: data/resources/ui/preferences_dialog.blp:94
+msgid "Use DeArrow"
+msgstr "Używaj DeArrow"
+
+#: data/resources/ui/preferences_dialog.blp:95
+msgid ""
+"Replace clickbait titles and thumbnails with community-submitted ones. Contacts the DeArrow servers, which learn the IDs of videos that have a replacement thumbnail."
+msgstr ""
+"Zastępuj clickbaitowe tytuły i miniatury propozycjami społeczności. Łączy się z serwerami DeArrow, które poznają identyfikatory filmów z zastępczą miniaturą."
+
+#: data/resources/ui/preferences_dialog.blp:94
 msgid "Prefer Fetching Information Directly from YouTube"
 msgstr ""
 

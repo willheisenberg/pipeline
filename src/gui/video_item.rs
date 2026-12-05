@@ -386,7 +386,7 @@ pub mod imp {
         async fn on_long_mapped(&self) {
             let obj = self.obj();
             if let Some(video) = obj.video()
-                && video.thumbnail().is_none()
+                && (video.thumbnail().is_none() || obj.client().needs_branding(&video))
             {
                 obj.client().populate_thumbnail(&video).await;
             }

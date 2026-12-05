@@ -124,6 +124,8 @@ pub mod imp {
         #[template_child]
         switch_show_splash: TemplateChild<SwitchRow>,
         #[template_child]
+        switch_dearrow: TemplateChild<SwitchRow>,
+        #[template_child]
         switch_seasonal_style: TemplateChild<SwitchRow>,
         #[template_child]
         entry_external_player: TemplateChild<EntryRow>,
@@ -192,6 +194,10 @@ pub mod imp {
                 .build();
             self.settings
                 .bind("show-splash", &self.switch_show_splash.get(), "active")
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+            self.settings
+                .bind("dearrow-enabled", &self.switch_dearrow.get(), "active")
                 .flags(SettingsBindFlags::DEFAULT)
                 .build();
             self.settings
@@ -824,6 +830,7 @@ pub mod imp {
                 group_external: Default::default(),
                 switch_external_default: Default::default(),
                 switch_show_splash: Default::default(),
+                switch_dearrow: Default::default(),
                 switch_seasonal_style: Default::default(),
                 entry_external_player: Default::default(),
                 entry_custom_yt_dlp_arguments: Default::default(),

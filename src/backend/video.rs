@@ -7,6 +7,7 @@ use pcore::VideoId;
 use url::Url;
 
 use super::Channel;
+use super::dearrow::Branding;
 
 #[derive(glib::Enum, Clone, Copy, Debug, PartialEq, Eq)]
 #[enum_type(name = "TFPlayType")]
@@ -30,6 +31,38 @@ impl Video {
 
     pub fn thumbnail_url(&self) -> Option<Url> {
         self.imp().video.borrow().thumbnail.clone()
+    }
+
+    /// The title as provided by the platform, ignoring a DeArrow replacement.
+    pub fn original_title(&self) -> String {
+        imp::first_line(&self.imp().video.borrow().title)
+    }
+
+    /// The DeArrow branding of this video, if it was already fetched.
+    ///
+    /// `None` means it was not fetched yet, `Some(None)` that DeArrow does not have any trusted branding.
+    pub fn branding(&self) -> Option<Option<Branding>> {
+        self.imp().branding.borrow().clone()
+    }
+
+    pub fn set_branding(&self, branding: Option<Option<Branding>>) {
+        let old = self.imp().branding.replace(branding);
+        let new = self.imp().branding.borrow();
+        let title = |b: &Option<Option<Branding>>| b.clone().flatten().and_then(|b| b.title);
+        if title(&old) != title(&new) {
+            drop(new);
+            self.notify_title();
+        }
+    }
+
+    /// The DeArrow replacement thumbnail, if there is one.
+    pub fn branding_thumbnail_url(&self) -> Option<Url> {
+        self.imp()
+            .branding
+            .borrow()
+            .clone()
+            .flatten()
+            .and_then(|b| b.thumbnail)
     }
 
     pub fn playable_url(&self) -> Url {
@@ -116,12 +149,17 @@ mod imp {
     use gdk::subclass::prelude::{DerivedObjectProperties, ObjectImpl, ObjectSubclass};
 
     use crate::backend::Channel;
+    use crate::backend::dearrow::Branding;
     use crate::gui::utility::Utility;
+
+    pub(super) fn first_line(s: &str) -> String {
+        s.lines().next().unwrap_or_default().to_owned()
+    }
 
     #[derive(Properties)]
     #[properties(wrapper_type = super::Video)]
     pub struct Video {
-        #[property(name = "title", type = String, get = |d: &Self| d.video.borrow().title.lines().next().unwrap().to_owned())]
+        #[property(name = "title", type = String, get = |d: &Self| d.branding.borrow().clone().flatten().and_then(|b| b.title).unwrap_or_else(|| first_line(&d.video.borrow().title)))]
         #[property(name = "uploaded-unix", type = i64, get = |d: &Self| d.video.borrow().uploaded.timestamp())]
         #[property(name = "uploaded-label", type = String, get = |d: &Self| Utility::format_date_human(&d.video.borrow().uploaded))]
         #[property(name = "duration-label", type = String, get = |d: &Self| d.video.borrow().duration.map(Utility::format_duration_human).unwrap_or_default())]
@@ -154,6 +192,7 @@ mod imp {
         uploader: RefCell<Channel>,
 
         pub(super) watched_at: RefCell<Option<DateTime<Utc>>>,
+        pub(super) branding: RefCell<Option<Option<Branding>>>,
         #[property(get = |d: &Self| d.watched_at.borrow().is_some())]
         watched: PhantomData<bool>,
     }
@@ -215,6 +254,7 @@ mod imp {
                     subscribers: Default::default(),
                 })),
                 watched_at: Default::default(),
+                branding: Default::default(),
             }
         }
     }

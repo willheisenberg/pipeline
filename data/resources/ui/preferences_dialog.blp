@@ -90,6 +90,23 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
         selection-mode: none;
         sensitive: bind switch_source_youtube.active;
 
+        Adw.SwitchRow switch_dearrow {
+          title: _("Use DeArrow");
+          subtitle: _("Replace clickbait titles and thumbnails with community-submitted ones. Contacts the DeArrow servers, which learn the IDs of videos that have a replacement thumbnail.");
+          subtitle-lines: 0;
+        }
+
+        margin-bottom: 12;
+      }
+
+      ListBox {
+        styles [
+          "boxed-list",
+        ]
+
+        selection-mode: none;
+        sensitive: bind switch_source_youtube.active;
+
         Adw.ActionRow {
           title: _("Prefer Fetching Information Directly from YouTube");
           subtitle: _("On errors, try to fetch information using Piped. Recommended.");

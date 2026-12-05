@@ -62,10 +62,14 @@ mod imp {
 
             let platform_matches = video.id().platform.contains(&obj.platform());
             let channel_matches = video.uploader().name().contains(&obj.channel());
-            let title_matches = video
-                .title()
-                .to_lowercase()
-                .contains(&obj.title().to_lowercase());
+            // Match both the displayed title (which may be a DeArrow replacement) and the original title,
+            // such that filters keep working regardless of whether DeArrow is enabled.
+            let filter_title = obj.title().to_lowercase();
+            let title_matches = video.title().to_lowercase().contains(&filter_title)
+                || video
+                    .original_title()
+                    .to_lowercase()
+                    .contains(&filter_title);
 
             !(platform_matches && channel_matches && title_matches)
         }
