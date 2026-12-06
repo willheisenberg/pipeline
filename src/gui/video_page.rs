@@ -625,9 +625,22 @@ pub mod imp {
             ));
 
             // Remember the size of the player chosen by dragging the divider.
-            settings
-                .bind("video-pane-position", &self.paned.get(), "position")
-                .build();
+            // A negative value means "never dragged", leaving the size to GTK.
+            // Not a plain binding, as GtkPaned rejects negative positions.
+            let paned = self.paned.get();
+            let position = settings.int("video-pane-position");
+            if position >= 0 {
+                paned.set_position(position);
+            }
+            paned.connect_position_notify(clone!(
+                #[weak]
+                settings,
+                move |p| {
+                    if p.is_position_set() {
+                        let _ = settings.set_int("video-pane-position", p.position());
+                    }
+                }
+            ));
             settings
                 .bind("show-comments", &*obj, "show-comments")
                 .get()
