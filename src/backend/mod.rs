@@ -1,5 +1,6 @@
 mod channel;
 mod client;
+mod dearrow;
 mod filter;
 mod filter_store;
 mod finite_video_store;

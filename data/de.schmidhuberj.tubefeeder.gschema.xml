@@ -55,6 +55,11 @@
       <summary>How to query data from YouTube; can be either "rustyipe", "piped", "rustypipe-then-piped", or "piped-then-rustypipe" (with potential future values reserved for in the future).</summary>
     </key>
 
+    <key name="dearrow-enabled" type="b">
+      <default>false</default>
+      <summary>Replace YouTube titles and thumbnails with community-submitted ones from DeArrow</summary>
+    </key>
+
     <key name="enable-source-peertube" type="b">
       <default>true</default>
       <summary>Let Pipeline fetch videos from PeerTube</summary>

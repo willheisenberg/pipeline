@@ -17,6 +17,7 @@ use crate::backend::{FilterStore, FiniteVideoStore, SubscriptionsStore};
 use crate::store::{Cache, Store, export, import};
 use crate::{gspawn, tspawn};
 
+use super::dearrow::{self, Branding};
 use super::{Channel, Filter, SearchItem, SearchStream, Video, VideoFetcherStream};
 
 gtk::glib::wrapper! {
@@ -109,6 +110,14 @@ impl Client {
                 move |_, _| {
                     gspawn!(async move { s.update_internal().await });
                 }
+            ),
+        );
+        settings.connect_changed(
+            Some("dearrow-enabled"),
+            clone!(
+                #[weak(rename_to = s)]
+                self,
+                move |_, _| s.on_dearrow_changed()
             ),
         );
         settings
@@ -390,7 +399,129 @@ impl Client {
         }
     }
 
+    fn dearrow_enabled(&self) -> bool {
+        self.imp().settings.boolean("dearrow-enabled")
+    }
+
+    /// Whether DeArrow branding should be fetched for the video, but was not yet.
+    pub fn needs_branding(&self, video: &Video) -> bool {
+        self.dearrow_enabled()
+            && video.id().platform == ppiped::PipedProvider::platform_id()
+            && video.branding().is_none()
+    }
+
+    /// Fetch the DeArrow branding (title and thumbnail) of the video if enabled.
+    ///
+    /// Returns whether a DeArrow thumbnail was set.
+    async fn populate_branding(&self, video: &Video) -> bool {
+        if !self.dearrow_enabled() || video.id().platform != ppiped::PipedProvider::platform_id() {
+            return false;
+        }
+
+        let newly_fetched = video.branding().is_none();
+        if newly_fetched {
+            let id = video.id();
+            let cached = self.imp().branding_cache.borrow().get(&id).cloned();
+            let branding = if let Some(branding) = cached {
+                branding
+            } else {
+                match self.fetch_branding(id.id.clone()).await {
+                    Ok(branding) => {
+                        self.imp()
+                            .branding_cache
+                            .borrow_mut()
+                            .insert(id, branding.clone());
+                        branding
+                    }
+                    Err(e) => {
+                        // Keep the original branding and retry the next time.
+                        log::warn!(
+                            "Failed to fetch DeArrow branding for video '{}': {}",
+                            video.title(),
+                            e
+                        );
+                        return false;
+                    }
+                }
+            };
+            video.set_branding(Some(branding));
+        }
+
+        if let Some(url) = video.branding_thumbnail_url()
+            && (newly_fetched || video.thumbnail().is_none())
+        {
+            let cache = self.imp().cache.borrow().clone();
+            // DeArrow responds without content if it could not generate the thumbnail, in which case the original
+            // thumbnail is used.
+            if let Some(pixbuf) = cache
+                .as_ref()
+                .expect("Cache to be set up")
+                .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
+                .await
+            {
+                video.set_thumbnail(Some(pixbuf));
+                return true;
+            }
+        }
+        false
+    }
+
+    async fn fetch_branding(&self, video_id: String) -> Result<Option<Branding>, reqwest::Error> {
+        let client = self
+            .imp()
+            .reqwest_client
+            .borrow()
+            .clone()
+            .expect("Client to be set up");
+        tspawn!(dearrow::fetch_branding(client, video_id))
+            .await
+            .expect("Failed to spawn tokio")
+    }
+
+    /// Apply or revert DeArrow branding for all videos that were already displayed.
+    fn on_dearrow_changed(&self) {
+        let enabled = self.dearrow_enabled();
+        let videos: Vec<Video> = self
+            .imp()
+            .video_cache
+            .borrow()
+            .values()
+            .filter_map(|v| v.upgrade())
+            .collect();
+
+        for video in videos {
+            // Only touch videos that were already displayed, others are handled once they get displayed.
+            if video.thumbnail().is_none() && video.branding().is_none() {
+                continue;
+            }
+            if !enabled {
+                let had_branding_thumbnail = video.branding_thumbnail_url().is_some();
+                video.set_branding(None);
+                if !had_branding_thumbnail {
+                    continue;
+                }
+                video.set_thumbnail(None::<&Pixbuf>);
+            }
+            gspawn!(
+                clone!(
+                    #[weak(rename_to = s)]
+                    self,
+                    #[weak]
+                    video,
+                    async move {
+                        s.populate_thumbnail(&video).await;
+                    }
+                ),
+                glib::Priority::LOW
+            );
+        }
+    }
+
     pub async fn populate_thumbnail(&self, video: &Video) {
+        if self.populate_branding(video).await {
+            return;
+        }
+
         if let Some(url) = video.thumbnail_url()
             && video.thumbnail().is_none()
         {
@@ -896,6 +1027,7 @@ mod imp {
     use std::{cell::RefCell, collections::HashMap, sync::Arc};
     use tokio::sync::Mutex;
 
+    use crate::backend::dearrow::Branding;
     use crate::backend::{Channel, FilterStore, FiniteVideoStore, SubscriptionsStore, Video};
     use crate::store::{Cache, Store};
 
@@ -911,6 +1043,7 @@ mod imp {
         pub(super) channel_cache: RefCell<HashMap<pcore::ChannelId, WeakRef<Channel>>>,
         pub(super) video_cache: RefCell<HashMap<pcore::VideoId, WeakRef<Video>>>,
         pub(super) title_cache: RefCell<HashMap<pcore::VideoId, String>>,
+        pub(super) branding_cache: RefCell<HashMap<pcore::VideoId, Option<Branding>>>,
 
         #[property(get, set)]
         pub(super) subscriptions_store: RefCell<SubscriptionsStore>,
@@ -938,6 +1071,7 @@ mod imp {
                 channel_cache: Default::default(),
                 video_cache: Default::default(),
                 title_cache: Default::default(),
+                branding_cache: Default::default(),
                 subscriptions_store: Default::default(),
                 watch_later_store: Default::default(),
                 downloaded_store: Default::default(),
