@@ -290,12 +290,54 @@ impl Utility {
 }
 
 impl Utility {
-    /// Escape `text` for use as Pango markup and turn the URLs in it into links.
+    /// Escape untrusted `text` (e.g. comments) for use as Pango markup and turn the http(s) URLs
+    /// in it into links.
+    ///
+    /// Unlike for video descriptions, existing `<a>` tags are not restored, such that the text of a
+    /// link always is its target.
     pub fn format_text_with_links(text: &str) -> String {
-        // Links are only detected after whitespace.
-        Self::format_description(Some(&format!(" {text}")))
-            .unwrap_or_default()
-            .trim_start()
-            .to_owned()
+        use regex::Regex;
+        use std::sync::LazyLock;
+        static REGEX_LINKS: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"https?://[^\s<>\x22']+").expect("Valid regex"));
+
+        let mut result = String::with_capacity(text.len());
+        let mut last = 0;
+        for m in REGEX_LINKS.find_iter(text) {
+            // Do not include trailing punctuation in links.
+            let url = m
+                .as_str()
+                .trim_end_matches(['.', ',', ';', ':', '!', '?', ')']);
+            let end = m.start() + url.len();
+            result.push_str(glib::markup_escape_text(&text[last..m.start()]).as_str());
+            let url = glib::markup_escape_text(url);
+            result.push_str(&format!(r#"<a href="{url}">{url}</a>"#));
+            last = end;
+        }
+        result.push_str(glib::markup_escape_text(&text[last..]).as_str());
+        result
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Utility;
+
+    #[test]
+    fn comment_markup_is_escaped() {
+        assert_eq!(
+            Utility::format_text_with_links(
+                r#"<a href="https://evil.example">https://good.example</a>"#
+            ),
+            r#"&lt;a href=&quot;<a href="https://evil.example">https://evil.example</a>&quot;&gt;<a href="https://good.example">https://good.example</a>&lt;/a&gt;"#
+        );
+        assert_eq!(
+            Utility::format_text_with_links("see https://a.example/x?b=1&c=2. <b>"),
+            r#"see <a href="https://a.example/x?b=1&amp;c=2">https://a.example/x?b=1&amp;c=2</a>. &lt;b&gt;"#
+        );
+        assert_eq!(
+            Utility::format_text_with_links("javascript:alert(1) file:///etc"),
+            "javascript:alert(1) file:///etc"
+        );
     }
 }
