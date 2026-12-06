@@ -142,6 +142,10 @@ pub mod imp {
         #[template_child]
         switch_show_comments: TemplateChild<SwitchRow>,
         #[template_child]
+        combo_video_quality: TemplateChild<ComboRow>,
+        #[template_child]
+        combo_streaming_format: TemplateChild<ComboRow>,
+        #[template_child]
         switch_watch_history_enabled: TemplateChild<SwitchRow>,
         #[template_child]
         btn_clear_watch_history: TemplateChild<ButtonRow>,
@@ -186,6 +190,39 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl PreferencesDialog {
         fn init_settings(&self) {
+            // Same order as in the model of the combo row.
+            const QUALITIES: [&str; 7] = ["auto", "2160", "1440", "1080", "720", "480", "360"];
+            self.settings
+                .bind(
+                    "player-video-quality",
+                    &self.combo_video_quality.get(),
+                    "selected",
+                )
+                .mapping(|variant, _| {
+                    let quality = variant.str()?;
+                    let index = QUALITIES.iter().position(|q| *q == quality).unwrap_or(0);
+                    Some((index as u32).to_value())
+                })
+                .set_mapping(|value, _| {
+                    let index = value.get::<u32>().ok()? as usize;
+                    QUALITIES
+                        .get(index)
+                        .map(glib::prelude::ToVariant::to_variant)
+                })
+                .build();
+            self.settings
+                .bind(
+                    "player-prefer-hls",
+                    &self.combo_streaming_format.get(),
+                    "selected",
+                )
+                .mapping(|variant, _| Some(u32::from(variant.get::<bool>()?).to_value()))
+                .set_mapping(|value, _| {
+                    Some(glib::prelude::ToVariant::to_variant(
+                        &(value.get::<u32>().ok()? == 1),
+                    ))
+                })
+                .build();
             self.settings
                 .bind(
                     "reload-on-startup",
@@ -844,6 +881,8 @@ pub mod imp {
                 entry_custom_download_format: Default::default(),
                 switch_reload_on_startup: Default::default(),
                 switch_show_comments: Default::default(),
+                combo_video_quality: Default::default(),
+                combo_streaming_format: Default::default(),
                 switch_watch_history_enabled: Default::default(),
                 switch_cairo: Default::default(),
                 btn_clear_watch_history: Default::default(),

@@ -143,6 +143,23 @@
       <default>true</default>
       <summary>Stores whether subtitles are enabled value to apply on startup</summary>
     </key>
+    <key name="player-video-quality" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="2160"/>
+        <choice value="1440"/>
+        <choice value="1080"/>
+        <choice value="720"/>
+        <choice value="480"/>
+        <choice value="360"/>
+      </choices>
+      <default>"auto"</default>
+      <summary>Video quality to play: "auto" to adapt to the bandwidth, otherwise the best height up to this value</summary>
+    </key>
+    <key name="player-prefer-hls" type="b">
+      <default>false</default>
+      <summary>Prefer HLS over DASH streams; HLS may show a blocky picture with YouTube</summary>
+    </key>
     <!-- Changed type to "u" as the type of the property is unsigned -->
     <key name="player-adaptive-start-bitrate" type="u">
       <default>1600000</default>

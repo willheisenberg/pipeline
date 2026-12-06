@@ -34,6 +34,39 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
     }
 
     Adw.PreferencesGroup {
+      title: _("Playback");
+
+      Adw.ComboRow combo_video_quality {
+        title: _("Video Quality");
+        subtitle: _("A fixed quality does not adapt to the bandwidth");
+
+        model: StringList {
+          strings [
+            _("Automatic"),
+            "2160p",
+            "1440p",
+            "1080p",
+            "720p",
+            "480p",
+            "360p",
+          ]
+        };
+      }
+
+      Adw.ComboRow combo_streaming_format {
+        title: _("Streaming Format");
+        subtitle: _("HLS may show a blocky picture with YouTube videos");
+
+        model: StringList {
+          strings [
+            _("DASH (Recommended)"),
+            "HLS",
+          ]
+        };
+      }
+    }
+
+    Adw.PreferencesGroup {
       title: _("Video Downloads");
 
       Adw.ComboRow combo_download_format {

@@ -1,4 +1,4 @@
-use std::{borrow::Borrow, path::Path};
+use std::{borrow::Borrow, cell::RefCell, path::Path, rc::Rc};
 
 use adw::Toast;
 use clapper::MediaItem;
@@ -49,6 +49,36 @@ impl VideoPage {
         } else {
             self.pause();
         }
+    }
+
+    /// Restart the current video at the same position, e.g. to apply changed playback options.
+    fn reload_at_position(&self) {
+        let Some(player) = self.imp().clapper.player() else {
+            return;
+        };
+        if self.video().is_none()
+            || self.external()
+            || player.state() == clapper::PlayerState::Stopped
+        {
+            return;
+        }
+        let position = player.position();
+        self.play();
+
+        let handler: Rc<RefCell<Option<glib::SignalHandlerId>>> = Default::default();
+        let id = player.connect_state_notify(clone!(
+            #[strong]
+            handler,
+            move |p| {
+                if p.state() == clapper::PlayerState::Playing {
+                    p.seek(position);
+                    if let Some(id) = handler.take() {
+                        glib::prelude::ObjectExt::disconnect(p, id);
+                    }
+                }
+            }
+        ));
+        handler.replace(Some(id));
     }
 
     pub fn play_pause(&self) {
@@ -286,6 +316,8 @@ pub mod imp {
         paned: TemplateChild<gtk::Paned>,
         #[template_child]
         comments_toggle: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        quality_button: TemplateChild<gtk::MenuButton>,
 
         #[property(get, set)]
         fullscreened: Cell<bool>,
@@ -314,6 +346,7 @@ pub mod imp {
                 billboard: Default::default(),
                 paned: Default::default(),
                 comments_toggle: Default::default(),
+                quality_button: Default::default(),
                 fullscreened: Default::default(),
                 state: Default::default(),
                 position: Default::default(),
@@ -601,7 +634,9 @@ pub mod imp {
             // Make sure that every instance of VideoPage gets its own own_name, otherwise having multiple videos opened at the same time (e.g. one in the bottom bar and one in the navigation stack) would overwrite each other.
             let player = self.clapper.player().expect("Clapper to have a Player");
             let proxies = player.enhancer_proxies();
-            let mpris = proxies.and_then(|p| p.proxy_by_module("clapper-mpris"));
+            let mpris = proxies
+                .as_ref()
+                .and_then(|p| p.proxy_by_module("clapper-mpris"));
 
             if let Some(mpris) = mpris {
                 mpris.set_locally(HashMap::from([
@@ -618,6 +653,57 @@ pub mod imp {
                     ("desktop-entry", &APP_ID.to_value()),
                 ]));
                 mpris.set_target_creation_allowed(true);
+            }
+
+            // Playback options, only understood by the yt-dlp enhancer patched for Pipeline.
+            let ytdlp = proxies
+                .as_ref()
+                .and_then(|p| p.proxy_by_module("clapper_yt_dlp"))
+                .filter(|p| p.version().is_some_and(|v| v.contains("pipeline")));
+            if let Some(ytdlp) = ytdlp {
+                let apply = clone!(
+                    #[weak]
+                    settings,
+                    #[weak]
+                    ytdlp,
+                    move || {
+                        ytdlp.set_locally(HashMap::from([
+                            (
+                                "video-height",
+                                &settings
+                                    .string("player-video-quality")
+                                    .parse::<i32>()
+                                    .unwrap_or(0)
+                                    .to_value(),
+                            ),
+                            (
+                                "prefer-hls",
+                                &settings.boolean("player-prefer-hls").to_value(),
+                            ),
+                        ]));
+                    }
+                );
+                apply();
+                for key in ["player-video-quality", "player-prefer-hls"] {
+                    settings.connect_changed(
+                        Some(key),
+                        clone!(
+                            #[weak]
+                            obj,
+                            #[strong]
+                            apply,
+                            move |_, _| {
+                                apply();
+                                obj.reload_at_position();
+                            }
+                        ),
+                    );
+                }
+                let quality_actions = SimpleActionGroup::new();
+                quality_actions.add_action(&settings.create_action("player-video-quality"));
+                obj.insert_action_group("quality", Some(&quality_actions));
+            } else {
+                self.quality_button.set_visible(false);
             }
 
             player.connect_state_notify(clone!(
