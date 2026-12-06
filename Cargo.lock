@@ -285,6 +285,7 @@ dependencies = [
  "iana-time-zone",
  "js-sys",
  "num-traits",
+ "pure-rust-locales",
  "serde",
  "wasm-bindgen",
  "windows-link",
@@ -2008,7 +2009,7 @@ checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
 [[package]]
 name = "piped-openapi-sdk"
 version = "1.0.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "reqwest",
  "serde",
@@ -2021,7 +2022,7 @@ dependencies = [
 [[package]]
 name = "pipeline-api"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "futures",
  "log",
@@ -2031,7 +2032,7 @@ dependencies = [
 [[package]]
 name = "pipeline-core"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2043,7 +2044,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-peertube"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2057,7 +2058,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-piped"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2075,7 +2076,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-rustypipe"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2093,7 +2094,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-youtube-rss"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "async-stream",
  "bytes",
@@ -2110,7 +2111,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-yt-dlp"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=795f1f54f53d42215c7dda6ad63845cbba59353f#795f1f54f53d42215c7dda6ad63845cbba59353f"
+source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=9eddd467f1bf6cb24fe981f4290bf99b165fce85#9eddd467f1bf6cb24fe981f4290bf99b165fce85"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2184,6 +2185,12 @@ checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
 ]
+
+[[package]]
+name = "pure-rust-locales"
+version = "0.8.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "869675ad2d7541aea90c6d88c81f46a7f4ea9af8cd0395d38f11a95126998a0d"
 
 [[package]]
 name = "quote"

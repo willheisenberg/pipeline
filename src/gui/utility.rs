@@ -162,7 +162,7 @@ impl Utility {
             gettextrs::gettext("Yesterday")
         } else if today.year() == date.year() {
             // Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-            date.format(&gettextrs::gettext("%a, %d. %B")).to_string()
+            date.format_localized(&gettextrs::gettext("%a, %d. %B"), time_locale()).to_string()
         } else {
             // Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
             date.format(&gettextrs::gettext("%Y-%m-%d")).to_string()
@@ -340,4 +340,42 @@ mod tests {
             "javascript:alert(1) file:///etc"
         );
     }
+}
+
+/// The locale used for names of weekdays and months, taken from the environment.
+fn time_locale() -> chrono::Locale {
+    glib::language_names_with_category("LC_TIME")
+        .iter()
+        .filter_map(|l| {
+            let l = l.split(['.', '@']).next().unwrap_or_default();
+            chrono::Locale::try_from(l).ok().or_else(|| {
+                // A bare language like "fr" (e.g. from the language setting) has no locale
+                // of its own, use the one of its main country.
+                let upper = l.to_uppercase();
+                let country = match l {
+                    "ar" => "EG",
+                    "bs" => "BA",
+                    "ca" | "eu" => "ES",
+                    "cs" => "CZ",
+                    "da" => "DK",
+                    "en" => "US",
+                    "et" => "EE",
+                    "fa" => "IR",
+                    "ia" => "FR",
+                    "ja" => "JP",
+                    "kab" => "DZ",
+                    "kw" => "GB",
+                    "nn" => "NO",
+                    "sv" => "SE",
+                    "ta" | "te" => "IN",
+                    "uk" => "UA",
+                    "vi" => "VN",
+                    "zh_Hans" => return chrono::Locale::try_from("zh_CN").ok(),
+                    _ => &upper,
+                };
+                chrono::Locale::try_from(format!("{l}_{country}").as_str()).ok()
+            })
+        })
+        .next()
+        .unwrap_or(chrono::Locale::POSIX)
 }

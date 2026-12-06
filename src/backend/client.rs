@@ -308,8 +308,13 @@ impl Client {
             rustypipe_path.push("rustypipe");
             // TODO: Error
             let _ = std::fs::create_dir_all(&rustypipe_path);
-            let rustypipe = prustypipe::RustyPipeProvider::new(rustypipe_path)
-                .expect("Failed to setup rustypipe");
+            let language = content_language();
+            log::debug!("Requesting YouTube content in language {language:?}");
+            let rustypipe = prustypipe::RustyPipeProvider::new_with_language(
+                rustypipe_path,
+                language.as_deref(),
+            )
+            .expect("Failed to setup rustypipe");
 
             let direct = rustypipe
                 .fallback_to(pyoutuberss::YouTubeRssProvider::new(client.clone()))
@@ -1093,4 +1098,26 @@ mod imp {
 
     #[glib::derived_properties]
     impl ObjectImpl for Client {}
+}
+
+/// The language in which YouTube content is requested.
+///
+/// This is the language of the user interface (see the `language` setting, which is
+/// applied via the `LANGUAGE` environment variable at startup), e.g. `de_DE.UTF-8`
+/// becomes `de-DE`.
+fn content_language() -> Option<String> {
+    glib::language_names_with_category("LC_MESSAGES")
+        .iter()
+        .map(|l| {
+            l.split(['.', '@'])
+                .next()
+                .unwrap_or_default()
+                .replace('_', "-")
+        })
+        .find(|l| {
+            !l.is_empty()
+                && l != "C"
+                && l != "POSIX"
+                && prustypipe::RustyPipeProvider::is_supported_language(l)
+        })
 }

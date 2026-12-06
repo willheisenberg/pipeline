@@ -9,6 +9,11 @@ template $TFPreferencesDialog: Adw.PreferencesDialog {
     Adw.PreferencesGroup {
       title: _("General");
 
+      Adw.ComboRow combo_language {
+        title: _("Language");
+        subtitle: _("Also used for video titles and dates, applied after a restart");
+      }
+
       Adw.SwitchRow switch_reload_on_startup {
         title: _("Reload on Startup");
       }

@@ -24,7 +24,7 @@ clapper-gtk = { package = "clapper-player-gtk", version = "0.10.1", features = [
 
 tokio = { version = "1.54.0", features = ["full"] }
 futures = "0.3.31"
-chrono = { version = "0.4.42" }
+chrono = { version = "0.4.42", features = ["unstable-locales"] }
 csv = "1.4.0"
 reqwest = "0.12.26"
 regex = "1.12.2"
@@ -43,13 +43,13 @@ serde_json = "1.0"
 rusqlite = { version = "0.41.0", features = ["url", "chrono", "backup"] }
 rusqlite_migration = "2.7"
 
-pcore = { package = "pipeline-core", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "795f1f54f53d42215c7dda6ad63845cbba59353f" }
-papi = { package = "pipeline-api", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "795f1f54f53d42215c7dda6ad63845cbba59353f" }
-ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "795f1f54f53d42215c7dda6ad63845cbba59353f" }
-prustypipe = { package = "pipeline-provider-rustypipe", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "795f1f54f53d42215c7dda6ad63845cbba59353f" }
-pytdlp = { package = "pipeline-provider-yt-dlp", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "795f1f54f53d42215c7dda6ad63845cbba59353f" }
-pyoutuberss = { package = "pipeline-provider-youtube-rss", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "795f1f54f53d42215c7dda6ad63845cbba59353f" }
-ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "795f1f54f53d42215c7dda6ad63845cbba59353f" }
+pcore = { package = "pipeline-core", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "9eddd467f1bf6cb24fe981f4290bf99b165fce85" }
+papi = { package = "pipeline-api", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "9eddd467f1bf6cb24fe981f4290bf99b165fce85" }
+ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "9eddd467f1bf6cb24fe981f4290bf99b165fce85" }
+prustypipe = { package = "pipeline-provider-rustypipe", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "9eddd467f1bf6cb24fe981f4290bf99b165fce85" }
+pytdlp = { package = "pipeline-provider-yt-dlp", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "9eddd467f1bf6cb24fe981f4290bf99b165fce85" }
+pyoutuberss = { package = "pipeline-provider-youtube-rss", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "9eddd467f1bf6cb24fe981f4290bf99b165fce85" }
+ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "9eddd467f1bf6cb24fe981f4290bf99b165fce85" }
 
 # Uncomment for local development versions of the dependencies.
 # [patch."https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git"]

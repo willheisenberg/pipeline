@@ -138,6 +138,8 @@ pub mod imp {
         entry_custom_yt_dlp_arguments: TemplateChild<EntryRow>,
 
         #[template_child]
+        combo_language: TemplateChild<ComboRow>,
+        #[template_child]
         switch_reload_on_startup: TemplateChild<SwitchRow>,
         #[template_child]
         switch_show_comments: TemplateChild<SwitchRow>,
@@ -190,6 +192,77 @@ pub mod imp {
     #[gtk::template_callbacks]
     impl PreferencesDialog {
         fn init_settings(&self) {
+            // Languages Pipeline is translated to (see po/LINGUAS), with their own names.
+            // The empty code stands for the language of the system.
+            const LANGUAGES: [(&str, &str); 36] = [
+                ("", ""),
+                ("ar", "العربية"),
+                ("bs", "Bosanski"),
+                ("ca", "Català"),
+                ("cs", "Čeština"),
+                ("da", "Dansk"),
+                ("de", "Deutsch"),
+                ("en", "English"),
+                ("es", "Español"),
+                ("et", "Eesti"),
+                ("eu", "Euskara"),
+                ("fa", "فارسی"),
+                ("fi", "Suomi"),
+                ("fr", "Français"),
+                ("hr", "Hrvatski"),
+                ("hu", "Magyar"),
+                ("ia", "Interlingua"),
+                ("it", "Italiano"),
+                ("ja", "日本語"),
+                ("kab", "Taqbaylit"),
+                ("kw", "Kernewek"),
+                ("nb_NO", "Norsk bokmål"),
+                ("nl", "Nederlands"),
+                ("nn", "Norsk nynorsk"),
+                ("pl", "Polski"),
+                ("pt", "Português"),
+                ("pt_BR", "Português (Brasil)"),
+                ("ro", "Română"),
+                ("ru", "Русский"),
+                ("sv", "Svenska"),
+                ("ta", "தமிழ்"),
+                ("te", "తెలుగు"),
+                ("tr", "Türkçe"),
+                ("uk", "Українська"),
+                ("vi", "Tiếng Việt"),
+                ("zh_Hans", "简体中文"),
+            ];
+            let names: Vec<String> = LANGUAGES
+                .iter()
+                .map(|(code, name)| {
+                    if code.is_empty() {
+                        gettextrs::gettext("System Language")
+                    } else {
+                        (*name).to_owned()
+                    }
+                })
+                .collect();
+            let names: Vec<&str> = names.iter().map(String::as_str).collect();
+            self.combo_language
+                .set_model(Some(&gtk::StringList::new(&names)));
+            self.settings
+                .bind("language", &self.combo_language.get(), "selected")
+                .mapping(|variant, _| {
+                    let language = variant.str()?;
+                    let index = LANGUAGES
+                        .iter()
+                        .position(|(code, _)| *code == language)
+                        .unwrap_or(0);
+                    Some((index as u32).to_value())
+                })
+                .set_mapping(|value, _| {
+                    let index = value.get::<u32>().ok()? as usize;
+                    LANGUAGES
+                        .get(index)
+                        .map(|(code, _)| glib::prelude::ToVariant::to_variant(code))
+                })
+                .build();
+
             // Same order as in the model of the combo row.
             const QUALITIES: [&str; 7] = ["auto", "2160", "1440", "1080", "720", "480", "360"];
             self.settings
@@ -879,6 +952,7 @@ pub mod imp {
                 entry_custom_yt_dlp_arguments: Default::default(),
                 combo_download_format: Default::default(),
                 entry_custom_download_format: Default::default(),
+                combo_language: Default::default(),
                 switch_reload_on_startup: Default::default(),
                 switch_show_comments: Default::default(),
                 combo_video_quality: Default::default(),

@@ -156,6 +156,10 @@
       <default>"auto"</default>
       <summary>Video quality to play: "auto" to adapt to the bandwidth, otherwise the best height up to this value</summary>
     </key>
+    <key name="language" type="s">
+      <default>""</default>
+      <summary>Language of the user interface and of YouTube content, e.g. "de"; empty for the system language. Applied on restart</summary>
+    </key>
     <key name="player-prefer-hls" type="b">
       <default>false</default>
       <summary>Prefer HLS over DASH streams; HLS may show a blocky picture with YouTube</summary>

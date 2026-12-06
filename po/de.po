@@ -1212,7 +1212,7 @@ msgstr "gestern"
 #. Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:165
 msgid "%a, %d. %B"
-msgstr "%a, %d. %B"
+msgstr "%a., %-d. %B"
 
 #. Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
 #: src/gui/utility.rs:168
@@ -2028,3 +2028,12 @@ msgstr "Mit HLS kann das Bild bei YouTube-Videos blockig werden"
 #: src/gui/video_page.rs
 msgid "Quality"
 msgstr "Qualität"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Also used for video titles and dates, applied after a restart"
+msgstr "Gilt auch für Videotitel und Datumsangaben, wirkt nach einem Neustart"
+
+msgid "System Language"
+msgstr "Systemsprache"

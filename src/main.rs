@@ -71,6 +71,14 @@ fn init_folders() {
 }
 
 fn init_internationalization() -> Result<(), Box<dyn std::error::Error>> {
+    // A language chosen in the preferences overrides the one of the system.
+    let language = gtk::gio::Settings::new(BASE_ID).string("language");
+    if !language.is_empty() {
+        // Safety: Single-threaded (at this point).
+        unsafe {
+            std::env::set_var("LANGUAGE", language.as_str());
+        }
+    }
     // Safety: Single-threaded (at this point).
     unsafe {
         gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
