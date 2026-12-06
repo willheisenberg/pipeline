@@ -1936,8 +1936,8 @@ msgid "Show Comments"
 msgstr "Kommentare anzeigen"
 
 #: data/resources/ui/preferences_dialog.blp
-msgid "Comments are only loaded when requested below a video"
-msgstr "Kommentare werden erst geladen, wenn sie unter einem Video angefordert werden"
+msgid "Adds a button to the video page, comments are only loaded when it is pressed"
+msgstr "Fügt der Videoseite einen Knopf hinzu, Kommentare werden erst beim Drücken geladen"
 
 #: src/gui/comments_section.rs
 msgid "Comments"
@@ -1996,3 +1996,7 @@ msgstr "Antworten konnten nicht geladen werden"
 #: src/gui/comments_section.rs
 msgid "More Replies"
 msgstr "Weitere Antworten"
+
+#: data/resources/ui/video_page.blp
+msgid "Switch Between Description and Comments"
+msgstr "Zwischen Beschreibung und Kommentaren wechseln"
