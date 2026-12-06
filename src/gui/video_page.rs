@@ -284,6 +284,8 @@ pub mod imp {
         billboard: TemplateChild<clapper_gtk::Billboard>,
         #[template_child]
         paned: TemplateChild<gtk::Paned>,
+        #[template_child]
+        comments_toggle: TemplateChild<gtk::ToggleButton>,
 
         #[property(get, set)]
         fullscreened: Cell<bool>,
@@ -311,6 +313,7 @@ pub mod imp {
                 video: Default::default(),
                 billboard: Default::default(),
                 paned: Default::default(),
+                comments_toggle: Default::default(),
                 fullscreened: Default::default(),
                 state: Default::default(),
                 position: Default::default(),
@@ -331,6 +334,8 @@ pub mod imp {
         #[allow(clippy::assigning_clones)]
         fn set_video(&self, video: Option<Video>) {
             *self.video.borrow_mut() = video.clone();
+            // Every video starts with its description.
+            self.comments_toggle.set_active(false);
 
             if let Some(video) = video {
                 let obj = self.obj();
@@ -645,6 +650,15 @@ pub mod imp {
                 .bind("show-comments", &*obj, "show-comments")
                 .get()
                 .build();
+            obj.connect_show_comments_notify(clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move |o| {
+                    if !o.show_comments() {
+                        imp.comments_toggle.set_active(false);
+                    }
+                }
+            ));
 
             // Set up player settings
             settings.bind("player-volume", &player, "volume").build();

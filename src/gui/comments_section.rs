@@ -442,6 +442,13 @@ pub mod imp {
             obj.append(&self.more_button);
 
             obj.reset();
+
+            // Load the comments as soon as they are shown.
+            obj.connect_visible_notify(|obj| {
+                if obj.is_visible() && obj.imp().load_button.is_visible() {
+                    obj.load();
+                }
+            });
         }
     }
 

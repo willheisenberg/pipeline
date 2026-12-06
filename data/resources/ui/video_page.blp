@@ -331,6 +331,20 @@ template $TFVideoPage: Adw.Bin {
                 halign: end;
                 spacing: 6;
 
+                Gtk.ToggleButton comments_toggle {
+                  styles [
+                    "pill",
+                  ]
+
+                  tooltip-text: _("Switch Between Description and Comments");
+                  visible: bind template.show-comments;
+
+                  Adw.ButtonContent {
+                    icon-name: "chat-message-new-symbolic";
+                    label: _("Comments");
+                  }
+                }
+
                 Gtk.Button {
                   styles [
                     "pill",
@@ -397,9 +411,10 @@ template $TFVideoPage: Adw.Bin {
               }
             }
 
-            Gtk.Box {
+            Gtk.Box description_card {
               orientation: vertical;
               spacing: 5;
+              visible: bind comments_toggle.active inverted;
 
               styles [
                 "card",
@@ -512,8 +527,7 @@ template $TFVideoPage: Adw.Bin {
             $TFCommentsSection comments {
               video: bind template.video;
               client: bind template.client;
-              margin-top: 12;
-              visible: bind template.show-comments;
+              visible: bind comments_toggle.active;
             }
           }
         }
