@@ -281,6 +281,7 @@ pub mod imp {
     use gtk::Shortcut;
     use gtk::ShortcutController;
     use gtk::ShortcutTrigger;
+    use gtk::gio;
     use gtk::glib;
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
@@ -312,8 +313,6 @@ pub mod imp {
 
         #[template_child]
         billboard: TemplateChild<clapper_gtk::Billboard>,
-        #[template_child]
-        quality_button: TemplateChild<gtk::MenuButton>,
 
         #[property(get, set)]
         fullscreened: Cell<bool>,
@@ -338,7 +337,6 @@ pub mod imp {
                 clapper: Default::default(),
                 video: Default::default(),
                 billboard: Default::default(),
-                quality_button: Default::default(),
                 fullscreened: Default::default(),
                 state: Default::default(),
                 position: Default::default(),
@@ -444,6 +442,61 @@ pub mod imp {
         }
 
         #[template_callback]
+        /// Add the video quality choices to the "Video" submenu of the player's extra menu.
+        ///
+        /// Clapper has no API for that, but its menu is a plain `GMenu` that can be extended.
+        fn add_quality_to_player_menu(&self) {
+            fn find_extra_menu(widget: &gtk::Widget) -> Option<clapper_gtk::ExtraMenuButton> {
+                if let Some(button) = widget.downcast_ref::<clapper_gtk::ExtraMenuButton>() {
+                    return Some(button.clone());
+                }
+                let mut child = widget.first_child();
+                while let Some(c) = child {
+                    if let Some(found) = find_extra_menu(&c) {
+                        return Some(found);
+                    }
+                    child = c.next_sibling();
+                }
+                None
+            }
+
+            let video_menu = find_extra_menu(self.clapper.upcast_ref())
+                .and_then(|b| b.first_child())
+                .and_then(|c| c.downcast::<gtk::MenuButton>().ok())
+                .and_then(|b| b.popover())
+                .and_then(|p| p.downcast::<gtk::PopoverMenu>().ok())
+                .and_then(|p| p.menu_model())
+                .and_then(|m| m.item_link(0, gio::MENU_LINK_SECTION))
+                .and_then(|section| {
+                    (0..section.n_items())
+                        .find_map(|i| section.item_link(i, gio::MENU_LINK_SUBMENU))
+                })
+                .and_then(|m| m.downcast::<gio::Menu>().ok());
+            let Some(video_menu) = video_menu else {
+                log::warn!("Could not find the video menu of the player");
+                return;
+            };
+
+            let quality_menu = gio::Menu::new();
+            for (label, value) in [
+                (gettextrs::gettext("Automatic"), "auto"),
+                ("2160p".to_owned(), "2160"),
+                ("1440p".to_owned(), "1440"),
+                ("1080p".to_owned(), "1080"),
+                ("720p".to_owned(), "720"),
+                ("480p".to_owned(), "480"),
+                ("360p".to_owned(), "360"),
+            ] {
+                let item = gio::MenuItem::new(Some(&label), None);
+                item.set_action_and_target_value(
+                    Some("quality.player-video-quality"),
+                    Some(&value.to_variant()),
+                );
+                quality_menu.append_item(&item);
+            }
+            video_menu.insert_section(0, Some(&gettextrs::gettext("Quality")), &quality_menu);
+        }
+
         fn toggle_fullscreen(&self) {
             let obj = self.obj();
             obj.set_fullscreened(!obj.fullscreened());
@@ -691,8 +744,7 @@ pub mod imp {
                 let quality_actions = SimpleActionGroup::new();
                 quality_actions.add_action(&settings.create_action("player-video-quality"));
                 obj.insert_action_group("quality", Some(&quality_actions));
-            } else {
-                self.quality_button.set_visible(false);
+                self.add_quality_to_player_menu();
             }
 
             player.connect_state_notify(clone!(

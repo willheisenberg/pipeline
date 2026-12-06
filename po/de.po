@@ -1921,11 +1921,11 @@ msgstr "Probier auch {}!"
 #~ msgid "Overwritten by environmental variable."
 #~ msgstr "Überschrieben von Umgebungsvariable."
 
-#: data/resources/ui/preferences_dialog.blp data/resources/ui/video_page.blp
+#: data/resources/ui/preferences_dialog.blp src/gui/video_page.rs
 msgid "Video Quality"
 msgstr "Videoqualität"
 
-#: data/resources/ui/preferences_dialog.blp data/resources/ui/video_page.blp
+#: data/resources/ui/preferences_dialog.blp src/gui/video_page.rs
 msgid "Automatic"
 msgstr "Automatisch"
 
@@ -1944,3 +1944,7 @@ msgstr "DASH (empfohlen)"
 #: data/resources/ui/preferences_dialog.blp
 msgid "HLS may show a blocky picture with YouTube videos"
 msgstr "Mit HLS kann das Bild bei YouTube-Videos blockig werden"
+
+#: src/gui/video_page.rs
+msgid "Quality"
+msgstr "Qualität"
