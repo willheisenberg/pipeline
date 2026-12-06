@@ -452,7 +452,6 @@ pub mod imp {
             }
         }
 
-        #[template_callback]
         /// Add the video quality choices to the "Video" submenu of the player's extra menu.
         ///
         /// Clapper has no API for that, but its menu is a plain `GMenu` that can be extended.
@@ -508,6 +507,7 @@ pub mod imp {
             video_menu.insert_section(0, Some(&gettextrs::gettext("Quality")), &quality_menu);
         }
 
+        #[template_callback]
         fn toggle_fullscreen(&self) {
             let obj = self.obj();
             obj.set_fullscreened(!obj.fullscreened());
