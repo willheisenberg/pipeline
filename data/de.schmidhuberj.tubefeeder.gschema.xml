@@ -99,6 +99,14 @@
       <default>false</default>
       <summary>Whether to play with the external player by default.</summary>
     </key>
+    <key name="video-pane-position" type="i">
+      <default>-1</default>
+      <summary>Height of the video player on the video page, -1 to determine it automatically.</summary>
+    </key>
+    <key name="show-comments" type="b">
+      <default>true</default>
+      <summary>Whether to show the comments section below videos.</summary>
+    </key>
     <key name="show-splash" type="b">
       <default>true</default>
         <!-- Translators: "Splash" as in the splash text from Minecraft: https://minecraft.wiki/w/Splash. -->

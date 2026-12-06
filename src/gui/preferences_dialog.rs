@@ -138,6 +138,8 @@ pub mod imp {
         #[template_child]
         switch_reload_on_startup: TemplateChild<SwitchRow>,
         #[template_child]
+        switch_show_comments: TemplateChild<SwitchRow>,
+        #[template_child]
         switch_watch_history_enabled: TemplateChild<SwitchRow>,
         #[template_child]
         btn_clear_watch_history: TemplateChild<ButtonRow>,
@@ -188,6 +190,10 @@ pub mod imp {
                     &self.switch_reload_on_startup.get(),
                     "active",
                 )
+                .flags(SettingsBindFlags::DEFAULT)
+                .build();
+            self.settings
+                .bind("show-comments", &self.switch_show_comments.get(), "active")
                 .flags(SettingsBindFlags::DEFAULT)
                 .build();
             self.settings
@@ -830,6 +836,7 @@ pub mod imp {
                 combo_download_format: Default::default(),
                 entry_custom_download_format: Default::default(),
                 switch_reload_on_startup: Default::default(),
+                switch_show_comments: Default::default(),
                 switch_watch_history_enabled: Default::default(),
                 switch_cairo: Default::default(),
                 btn_clear_watch_history: Default::default(),

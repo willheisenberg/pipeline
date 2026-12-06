@@ -282,6 +282,8 @@ pub mod imp {
 
         #[template_child]
         billboard: TemplateChild<clapper_gtk::Billboard>,
+        #[template_child]
+        paned: TemplateChild<gtk::Paned>,
 
         #[property(get, set)]
         fullscreened: Cell<bool>,
@@ -292,6 +294,8 @@ pub mod imp {
 
         #[property(get, set)]
         external: Cell<bool>,
+        #[property(get, set)]
+        show_comments: Cell<bool>,
 
         #[property(get, set)]
         client: RefCell<Client>,
@@ -306,6 +310,7 @@ pub mod imp {
                 clapper: Default::default(),
                 video: Default::default(),
                 billboard: Default::default(),
+                paned: Default::default(),
                 fullscreened: Default::default(),
                 state: Default::default(),
                 position: Default::default(),
@@ -313,6 +318,7 @@ pub mod imp {
                 show_sidebar_visible: Default::default(),
                 primary_menu_visible: Default::default(),
                 external: Default::default(),
+                show_comments: Default::default(),
                 client: Default::default(),
                 watch: Default::default(),
                 settings: gtk::gio::Settings::new(BASE_ID),
@@ -617,6 +623,15 @@ pub mod imp {
                         settings.set_uint("player-adaptive-start-bitrate", p.adaptive_bandwidth());
                 }
             ));
+
+            // Remember the size of the player chosen by dragging the divider.
+            settings
+                .bind("video-pane-position", &self.paned.get(), "position")
+                .build();
+            settings
+                .bind("show-comments", &*obj, "show-comments")
+                .get()
+                .build();
 
             // Set up player settings
             settings.bind("player-volume", &player, "volume").build();

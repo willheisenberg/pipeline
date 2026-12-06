@@ -1576,6 +1576,7 @@ pub mod imp {
         fn class_init(klass: &mut Self::Class) {
             VideoItem::ensure_type();
             VideoPage::ensure_type();
+            crate::gui::comments_section::CommentsSection::ensure_type();
             ChannelItem::ensure_type();
             VideoList::ensure_type();
             FiniteVideoList::ensure_type();

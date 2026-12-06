@@ -288,3 +288,14 @@ impl Utility {
         .expect("Failed to spawn tokio")
     }
 }
+
+impl Utility {
+    /// Escape `text` for use as Pango markup and turn the URLs in it into links.
+    pub fn format_text_with_links(text: &str) -> String {
+        // Links are only detected after whitespace.
+        Self::format_description(Some(&format!(" {text}")))
+            .unwrap_or_default()
+            .trim_start()
+            .to_owned()
+    }
+}

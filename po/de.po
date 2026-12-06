@@ -1920,3 +1920,69 @@ msgstr "Probier auch {}!"
 
 #~ msgid "Overwritten by environmental variable."
 #~ msgstr "Überschrieben von Umgebungsvariable."
+
+#: data/resources/ui/preferences_dialog.blp
+msgid "Show Comments"
+msgstr "Kommentare anzeigen"
+
+#: data/resources/ui/preferences_dialog.blp
+msgid "Comments are only loaded when requested below a video"
+msgstr "Kommentare werden erst geladen, wenn sie unter einem Video angefordert werden"
+
+#: src/gui/comments_section.rs
+msgid "Comments"
+msgstr "Kommentare"
+
+#: src/gui/comments_section.rs
+msgid "Top"
+msgstr "Beliebt"
+
+#: src/gui/comments_section.rs
+msgid "Newest"
+msgstr "Neueste"
+
+#: src/gui/comments_section.rs
+msgid "Load More Comments"
+msgstr "Weitere Kommentare laden"
+
+#: src/gui/comments_section.rs
+msgid "Comments are not available for this video"
+msgstr "Für dieses Video sind keine Kommentare verfügbar"
+
+#: src/gui/comments_section.rs
+msgid "Failed to load comments"
+msgstr "Kommentare konnten nicht geladen werden"
+
+#: src/gui/comments_section.rs
+msgid "No comments"
+msgstr "Keine Kommentare"
+
+#: src/gui/comments_section.rs
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: src/gui/comments_section.rs
+msgid "Uploader"
+msgstr "Uploader"
+
+#: src/gui/comments_section.rs
+msgid "Pinned"
+msgstr "Angepinnt"
+
+#: src/gui/comments_section.rs
+msgid "Liked by the uploader"
+msgstr "Vom Uploader mit Herz markiert"
+
+#: src/gui/comments_section.rs
+msgid "{} Reply"
+msgid_plural "{} Replies"
+msgstr[0] "{} Antwort"
+msgstr[1] "{} Antworten"
+
+#: src/gui/comments_section.rs
+msgid "Failed to load replies"
+msgstr "Antworten konnten nicht geladen werden"
+
+#: src/gui/comments_section.rs
+msgid "More Replies"
+msgstr "Weitere Antworten"

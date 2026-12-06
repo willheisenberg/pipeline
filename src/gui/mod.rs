@@ -1,6 +1,7 @@
 mod bottom_bar;
 mod channel_item;
 mod channel_page;
+mod comments_section;
 mod error_dialog;
 mod export_dialog;
 mod filter_dialog;

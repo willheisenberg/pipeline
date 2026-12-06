@@ -597,6 +597,43 @@ impl Client {
         Ok(())
     }
 
+    /// Fetch the first page of comments to a video.
+    pub async fn comments(
+        &self,
+        video_id: &VideoId,
+        order: pcore::CommentOrder,
+    ) -> Result<pcore::CommentPage, pcore::Error> {
+        self.await_setup_finished().await;
+        let internal = self.imp().internal.clone();
+        let video_id = video_id.clone();
+        tspawn!(async move {
+            let internal = internal.lock().await;
+            let comments = internal.comments(&video_id, order);
+            drop(internal);
+            comments.await
+        })
+        .await
+        .expect("Failed to spawn tokio")
+    }
+
+    /// Fetch further comments, i.e. the next page of comments or the replies to a comment.
+    pub async fn comments_continuation(
+        &self,
+        continuation: &pcore::CommentContinuation,
+    ) -> Result<pcore::CommentPage, pcore::Error> {
+        self.await_setup_finished().await;
+        let internal = self.imp().internal.clone();
+        let continuation = continuation.clone();
+        tspawn!(async move {
+            let internal = internal.lock().await;
+            let comments = internal.comments_continuation(&continuation);
+            drop(internal);
+            comments.await
+        })
+        .await
+        .expect("Failed to spawn tokio")
+    }
+
     pub async fn populate_channel_information(
         &self,
         channel_id: &ChannelId,

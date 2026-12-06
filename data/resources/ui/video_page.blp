@@ -138,17 +138,26 @@ template $TFVideoPage: Adw.Bin {
       title-widget: Adw.WindowTitle main_title {};
     }
 
-    Gtk.Box {
+    // The divider between the player and the video information can be dragged to resize them.
+    Gtk.Paned paned {
+      orientation: vertical;
+      vexpand: true;
+      wide-handle: true;
+      resize-start-child: true;
+      shrink-start-child: true;
+      resize-end-child: true;
+      shrink-end-child: false;
+
+      start-child: Gtk.Box {
       orientation: vertical;
       valign: fill;
-      vexpand: bind template.fullscreened;
       // The player for playing internally.
       ClapperGtk.Video clapper {
         focusable: true;
         auto-inhibit: true;
         visible: bind template.external inverted;
         valign: fill;
-        vexpand: bind template.fullscreened;
+        vexpand: true;
 
         [fading-overlay]
         ClapperGtk.TitleHeader {
@@ -201,7 +210,9 @@ template $TFVideoPage: Adw.Bin {
         }
       }
 
-      ScrolledWindow scrolled_window {
+      };
+
+      end-child: ScrolledWindow scrolled_window {
         hscrollbar-policy: never;
         valign: fill;
         vexpand: true;
@@ -497,9 +508,16 @@ template $TFVideoPage: Adw.Bin {
                 xalign: 0.0;
               }
             }
+
+            $TFCommentsSection comments {
+              video: bind template.video;
+              client: bind template.client;
+              margin-top: 12;
+              visible: bind template.show-comments;
+            }
           }
         }
-      }
+      };
     }
   }
 }
