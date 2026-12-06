@@ -320,6 +320,16 @@ template $TFVideoPage: Adw.Bin {
                 halign: end;
                 spacing: 6;
 
+                Gtk.MenuButton quality_button {
+                  styles [
+                    "pill",
+                  ]
+
+                  icon-name: "video-display-symbolic";
+                  tooltip-text: _("Video Quality");
+                  menu-model: quality_menu;
+                }
+
                 Gtk.Button {
                   styles [
                     "pill",
@@ -500,6 +510,52 @@ template $TFVideoPage: Adw.Bin {
           }
         }
       }
+    }
+  }
+}
+
+menu quality_menu {
+  section {
+    item {
+      label: _("Automatic");
+      action: "quality.player-video-quality";
+      target: "auto";
+    }
+
+    item {
+      label: "2160p";
+      action: "quality.player-video-quality";
+      target: "2160";
+    }
+
+    item {
+      label: "1440p";
+      action: "quality.player-video-quality";
+      target: "1440";
+    }
+
+    item {
+      label: "1080p";
+      action: "quality.player-video-quality";
+      target: "1080";
+    }
+
+    item {
+      label: "720p";
+      action: "quality.player-video-quality";
+      target: "720";
+    }
+
+    item {
+      label: "480p";
+      action: "quality.player-video-quality";
+      target: "480";
+    }
+
+    item {
+      label: "360p";
+      action: "quality.player-video-quality";
+      target: "360";
     }
   }
 }

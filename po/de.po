@@ -1920,3 +1920,27 @@ msgstr "Probier auch {}!"
 
 #~ msgid "Overwritten by environmental variable."
 #~ msgstr "Überschrieben von Umgebungsvariable."
+
+#: data/resources/ui/preferences_dialog.blp data/resources/ui/video_page.blp
+msgid "Video Quality"
+msgstr "Videoqualität"
+
+#: data/resources/ui/preferences_dialog.blp data/resources/ui/video_page.blp
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: data/resources/ui/preferences_dialog.blp
+msgid "A fixed quality does not adapt to the bandwidth"
+msgstr "Eine feste Qualität passt sich nicht an die Bandbreite an"
+
+#: data/resources/ui/preferences_dialog.blp
+msgid "Streaming Format"
+msgstr "Streaming-Format"
+
+#: data/resources/ui/preferences_dialog.blp
+msgid "DASH (Recommended)"
+msgstr "DASH (empfohlen)"
+
+#: data/resources/ui/preferences_dialog.blp
+msgid "HLS may show a blocky picture with YouTube videos"
+msgstr "Mit HLS kann das Bild bei YouTube-Videos blockig werden"
