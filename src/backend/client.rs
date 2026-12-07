@@ -711,6 +711,78 @@ impl Client {
         )
     }
 
+    /// The videos of a tab of a channel page (videos, shorts or livestreams), unfiltered.
+    pub async fn channel_tab_videos(
+        &self,
+        channel_id: &ChannelId,
+        tab: pcore::ChannelTab,
+    ) -> VideoFetcherStream {
+        self.await_setup_finished().await;
+        VideoFetcherStream::new(
+            self.internal().await.channel_tab_videos(channel_id, tab),
+            self,
+            &FilterStore::default(),
+        )
+    }
+
+    /// The videos of a playlist in playlist order, unfiltered.
+    pub async fn playlist_videos(
+        &self,
+        playlist_id: &pcore::PlaylistId,
+        channel_id: &ChannelId,
+    ) -> VideoFetcherStream {
+        self.await_setup_finished().await;
+        VideoFetcherStream::new(
+            self.internal().await.playlist_videos(playlist_id, channel_id),
+            self,
+            &FilterStore::default(),
+        )
+    }
+
+    pub async fn channel_playlists(
+        &self,
+        channel_id: &ChannelId,
+    ) -> Result<Vec<pcore::Playlist>, pcore::Error> {
+        self.await_setup_finished().await;
+        let internal = self.imp().internal.clone();
+        let channel_id = channel_id.clone();
+        tspawn!(async move {
+            let internal = internal.lock().await;
+            let playlists = internal.channel_playlists(&channel_id);
+            drop(internal);
+            playlists.await
+        })
+        .await
+        .expect("Failed to spawn tokio")
+    }
+
+    pub async fn channel_about(
+        &self,
+        channel_id: &ChannelId,
+    ) -> Result<pcore::ChannelAbout, pcore::Error> {
+        self.await_setup_finished().await;
+        let internal = self.imp().internal.clone();
+        let channel_id = channel_id.clone();
+        tspawn!(async move {
+            let internal = internal.lock().await;
+            let about = internal.channel_about(&channel_id);
+            drop(internal);
+            about.await
+        })
+        .await
+        .expect("Failed to spawn tokio")
+    }
+
+    /// Fetch an image, e.g. a playlist thumbnail, using the cache.
+    pub async fn image_for_url(&self, url: Url) -> Option<Pixbuf> {
+        let cache = self.imp().cache.borrow().clone();
+        cache
+            .as_ref()
+            .expect("Cache to be set up")
+            .get_or_fetch(url, |u| async { self.pixbuf_for_url(u).await })
+            .await
+    }
+
     pub async fn search(&self, query: &str) -> SearchStream {
         self.await_setup_finished().await;
         SearchStream::new(self.internal().await.search(query), self)

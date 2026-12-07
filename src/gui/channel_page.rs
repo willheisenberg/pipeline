@@ -1,4 +1,4 @@
-use glib::{Object, clone, object::Cast};
+use glib::{Object, clone, object::Cast, subclass::types::ObjectSubclassIsExt};
 // Forward all signals from the video list.
 use gtk::prelude::WidgetExt;
 
@@ -18,6 +18,13 @@ gtk::glib::wrapper! {
 
 const LOAD_COUNT: usize = 10;
 
+/// Names of the tabs in the view stack.
+const TAB_VIDEOS: &str = "videos";
+const TAB_SHORTS: &str = "shorts";
+const TAB_LIVE: &str = "live";
+const TAB_PLAYLISTS: &str = "playlists";
+const TAB_ABOUT: &str = "about";
+
 impl ChannelPage {
     pub fn new(channel: &Channel, client: &Client) -> Self {
         Object::builder::<Self>()
@@ -27,33 +34,33 @@ impl ChannelPage {
     }
 
     pub fn reload(&self) {
-        if let Some(channel) = self.channel() {
-            let client = self.client();
-            // Load additional data
-            gspawn!(clone!(
-                #[weak]
-                client,
-                #[weak]
-                channel,
-                #[weak(rename_to = s)]
-                self,
-                async move {
-                    let result = client.populate_channel_information(&channel.id()).await;
-                    if let Err(e) = result {
-                        log::error!("Failed to populate channel information: {e}");
-                        s.window().display_error(
-                            gettextrs::gettext("Failed to load channel data"),
-                            Box::new(e),
-                        );
-                    }
+        let Some(channel) = self.channel() else {
+            return;
+        };
+        self.imp().reset_tabs(&channel);
 
-                    // Load videos
-                    let videos = client.videos_for_channels(&[channel.id()], false).await;
-                    videos.load_more(LOAD_COUNT);
-                    s.set_model(videos);
+        let client = self.client();
+        // Load additional data
+        gspawn!(clone!(
+            #[weak]
+            client,
+            #[weak]
+            channel,
+            #[weak(rename_to = s)]
+            self,
+            async move {
+                let result = client.populate_channel_information(&channel.id()).await;
+                if let Err(e) = result {
+                    log::error!("Failed to populate channel information: {e}");
+                    s.window().display_error(
+                        gettextrs::gettext("Failed to load channel data"),
+                        Box::new(e),
+                    );
                 }
-            ));
-        }
+            }
+        ));
+
+        self.imp().load_visible_tab();
     }
 
     fn window(&self) -> Window {
@@ -64,8 +71,10 @@ impl ChannelPage {
 pub mod imp {
     use std::cell::Cell;
     use std::cell::RefCell;
+    use std::collections::HashSet;
 
     use adw::MultiLayoutView;
+    use adw::prelude::*;
     use adw::subclass::bin::BinImpl;
     use gdk::gio::SimpleAction;
     use gdk::gio::SimpleActionGroup;
@@ -77,15 +86,16 @@ pub mod imp {
     use gtk::CompositeTemplate;
     use gtk::Label;
     use gtk::glib;
-    use gtk::prelude::*;
     use gtk::subclass::prelude::*;
     use std::sync::LazyLock;
 
+    use super::{LOAD_COUNT, TAB_ABOUT, TAB_LIVE, TAB_PLAYLISTS, TAB_SHORTS, TAB_VIDEOS};
     use crate::backend::Channel;
     use crate::backend::Client;
     use crate::backend::PlayType;
     use crate::backend::Video;
     use crate::backend::VideoFetcherStream;
+    use crate::gspawn;
     use crate::gui::utility::Utility;
     use crate::gui::video_list::VideoList;
 
@@ -103,7 +113,27 @@ pub mod imp {
         multi_layout_view: TemplateChild<MultiLayoutView>,
 
         #[template_child]
+        tab_stack: TemplateChild<adw::ViewStack>,
+        #[template_child]
         video_list: TemplateChild<VideoList>,
+        #[template_child]
+        video_list_shorts: TemplateChild<VideoList>,
+        #[template_child]
+        video_list_live: TemplateChild<VideoList>,
+        #[template_child]
+        video_list_playlist: TemplateChild<VideoList>,
+        #[template_child]
+        playlists_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        playlists_state: TemplateChild<gtk::Stack>,
+        #[template_child]
+        playlists_box: TemplateChild<gtk::FlowBox>,
+        #[template_child]
+        playlist_title: TemplateChild<Label>,
+        #[template_child]
+        about_stats: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        about_links: TemplateChild<gtk::ListBox>,
 
         #[property(get, set = Self::set_channel, nullable)]
         channel: RefCell<Option<Channel>>,
@@ -117,9 +147,22 @@ pub mod imp {
 
         #[property(get, set)]
         model: RefCell<VideoFetcherStream>,
+        #[property(get, set)]
+        shorts_model: RefCell<VideoFetcherStream>,
+        #[property(get, set)]
+        live_model: RefCell<VideoFetcherStream>,
+        #[property(get, set)]
+        playlist_model: RefCell<VideoFetcherStream>,
 
         #[property(get, set)]
         client: RefCell<Client>,
+
+        /// Tabs whose content was already requested since the last reload.
+        loaded_tabs: RefCell<HashSet<&'static str>>,
+        /// Playlists in the order of the children of `playlists_box`.
+        playlists: RefCell<Vec<pcore::Playlist>>,
+        /// Incremented on each reload to ignore results of requests from before.
+        generation: Cell<u64>,
     }
 
     impl ChannelPage {
@@ -140,27 +183,327 @@ pub mod imp {
             self.obj().reload();
         }
 
+        /// Forget the content of all tabs, e.g. when reloading.
+        pub(super) fn reset_tabs(&self, channel: &Channel) {
+            let obj = self.obj();
+            self.generation.set(self.generation.get() + 1);
+            self.loaded_tabs.borrow_mut().clear();
+
+            obj.set_model(VideoFetcherStream::default());
+            obj.set_shorts_model(VideoFetcherStream::default());
+            obj.set_live_model(VideoFetcherStream::default());
+            obj.set_playlist_model(VideoFetcherStream::default());
+
+            self.playlists.borrow_mut().clear();
+            self.playlists_box.remove_all();
+            self.playlists_stack.set_visible_child_name("list");
+            self.playlists_state.set_visible_child_name("loading");
+
+            self.about_stats.remove_all();
+            self.about_stats.set_visible(false);
+            self.about_links.remove_all();
+            self.about_links.set_visible(false);
+
+            // Only YouTube channels have these tabs.
+            let is_youtube = channel.platform() == "youtube";
+            for name in [TAB_SHORTS, TAB_LIVE, TAB_PLAYLISTS] {
+                if let Some(child) = self.tab_stack.child_by_name(name) {
+                    self.tab_stack.page(&child).set_visible(is_youtube);
+                }
+            }
+            if !is_youtube
+                && self
+                    .tab_stack
+                    .visible_child_name()
+                    .is_some_and(|n| n != TAB_VIDEOS && n != TAB_ABOUT)
+            {
+                self.tab_stack.set_visible_child_name(TAB_VIDEOS);
+            }
+        }
+
+        /// Load the content of the visible tab if it was not loaded yet.
+        pub(super) fn load_visible_tab(&self) {
+            let Some(name) = self.tab_stack.visible_child_name() else {
+                return;
+            };
+            let tab: &'static str = match name.as_str() {
+                TAB_VIDEOS => TAB_VIDEOS,
+                TAB_SHORTS => TAB_SHORTS,
+                TAB_LIVE => TAB_LIVE,
+                TAB_PLAYLISTS => TAB_PLAYLISTS,
+                TAB_ABOUT => TAB_ABOUT,
+                _ => return,
+            };
+            if !self.loaded_tabs.borrow_mut().insert(tab) {
+                return;
+            }
+            let Some(channel) = self.obj().channel() else {
+                return;
+            };
+            match tab {
+                TAB_VIDEOS => self.load_videos(channel, pcore::ChannelTab::Videos),
+                TAB_SHORTS => self.load_videos(channel, pcore::ChannelTab::Shorts),
+                TAB_LIVE => self.load_videos(channel, pcore::ChannelTab::Live),
+                TAB_PLAYLISTS => self.load_playlists(channel),
+                _ => self.load_about(channel),
+            }
+        }
+
+        fn load_videos(&self, channel: Channel, tab: pcore::ChannelTab) {
+            let obj = self.obj();
+            let generation = self.generation.get();
+            gspawn!(clone!(
+                #[weak]
+                obj,
+                async move {
+                    let videos = obj.client().channel_tab_videos(&channel.id(), tab).await;
+                    if obj.imp().generation.get() != generation {
+                        return;
+                    }
+                    videos.load_more(LOAD_COUNT);
+                    match tab {
+                        pcore::ChannelTab::Videos => obj.set_model(videos),
+                        pcore::ChannelTab::Shorts => obj.set_shorts_model(videos),
+                        pcore::ChannelTab::Live => obj.set_live_model(videos),
+                    }
+                }
+            ));
+        }
+
+        fn load_playlists(&self, channel: Channel) {
+            let obj = self.obj();
+            let generation = self.generation.get();
+            gspawn!(clone!(
+                #[weak]
+                obj,
+                async move {
+                    let result = obj.client().channel_playlists(&channel.id()).await;
+                    let imp = obj.imp();
+                    if imp.generation.get() != generation {
+                        return;
+                    }
+                    let playlists = match result {
+                        Ok(playlists) => playlists,
+                        Err(e) => {
+                            log::error!("Failed to load playlists: {e}");
+                            imp.playlists_state.set_visible_child_name("empty");
+                            obj.window().display_error(
+                                gettextrs::gettext("Failed to load playlists"),
+                                Box::new(e),
+                            );
+                            return;
+                        }
+                    };
+                    imp.playlists_state.set_visible_child_name(if playlists.is_empty() {
+                        "empty"
+                    } else {
+                        "list"
+                    });
+                    for playlist in &playlists {
+                        imp.playlists_box.append(&imp.playlist_card(playlist));
+                    }
+                    *imp.playlists.borrow_mut() = playlists;
+                }
+            ));
+        }
+
+        /// A card showing the thumbnail, name and video count of a playlist.
+        fn playlist_card(&self, playlist: &pcore::Playlist) -> gtk::Widget {
+            let picture = gtk::Picture::builder()
+                .content_fit(gtk::ContentFit::Cover)
+                .height_request(135)
+                .width_request(240)
+                .build();
+            picture.add_css_class("card");
+
+            let overlay = gtk::Overlay::builder().child(&picture).build();
+            if let Some(count) = playlist.video_count {
+                let label = Label::new(Some(
+                    &gettextrs::ngettext("{} video", "{} videos", count as u32)
+                        .replace("{}", &count.to_string()),
+                ));
+                label.set_halign(gtk::Align::End);
+                label.set_valign(gtk::Align::End);
+                label.set_margin_end(6);
+                label.set_margin_bottom(6);
+                label.add_css_class("osd");
+                label.add_css_class("caption");
+                overlay.add_overlay(&label);
+            }
+
+            let title = Label::builder()
+                .label(&playlist.name)
+                .wrap(true)
+                .wrap_mode(gtk::pango::WrapMode::WordChar)
+                .lines(2)
+                .ellipsize(gtk::pango::EllipsizeMode::End)
+                .xalign(0.0)
+                .build();
+            title.add_css_class("heading");
+
+            let card = gtk::Box::builder()
+                .orientation(gtk::Orientation::Vertical)
+                .spacing(6)
+                .build();
+            card.append(&overlay);
+            card.append(&title);
+            card.set_tooltip_text(Some(&playlist.name));
+
+            if let Some(url) = playlist.thumbnail.clone() {
+                let client = self.obj().client();
+                gspawn!(clone!(
+                    #[weak]
+                    picture,
+                    async move {
+                        if let Some(pixbuf) = client.image_for_url(url).await {
+                            picture.set_paintable(Some(&gdk::Texture::for_pixbuf(&pixbuf)));
+                        }
+                    }
+                ));
+            }
+
+            card.upcast()
+        }
+
+        fn open_playlist(&self, playlist: &pcore::Playlist) {
+            let obj = self.obj();
+            let Some(channel) = obj.channel() else {
+                return;
+            };
+            self.playlist_title.set_label(&playlist.name);
+            obj.set_playlist_model(VideoFetcherStream::default());
+            self.playlists_stack.set_visible_child_name("videos");
+
+            let playlist_id = playlist.id.clone();
+            let generation = self.generation.get();
+            gspawn!(clone!(
+                #[weak]
+                obj,
+                async move {
+                    let videos = obj
+                        .client()
+                        .playlist_videos(&playlist_id, &channel.id())
+                        .await;
+                    if obj.imp().generation.get() != generation {
+                        return;
+                    }
+                    videos.load_more(LOAD_COUNT);
+                    obj.set_playlist_model(videos);
+                }
+            ));
+        }
+
+        fn load_about(&self, channel: Channel) {
+            let obj = self.obj();
+            let generation = self.generation.get();
+            gspawn!(clone!(
+                #[weak]
+                obj,
+                async move {
+                    let result = obj.client().channel_about(&channel.id()).await;
+                    let imp = obj.imp();
+                    if imp.generation.get() != generation {
+                        return;
+                    }
+                    match result {
+                        Ok(about) => imp.show_about(&about),
+                        // The description is still shown; it is part of the channel information.
+                        Err(e) => log::warn!("Failed to load channel about information: {e}"),
+                    }
+                }
+            ));
+        }
+
+        fn show_about(&self, about: &pcore::ChannelAbout) {
+            let stat_row = |title: String, value: String| {
+                let row = adw::ActionRow::builder().title(title).subtitle(value).build();
+                row.add_css_class("property");
+                row.set_subtitle_selectable(true);
+                row
+            };
+
+            if let Some(count) = about.video_count {
+                self.about_stats
+                    .append(&stat_row(gettextrs::gettext("Videos"), format_number(count)));
+            }
+            if let Some(count) = about.view_count {
+                self.about_stats
+                    .append(&stat_row(gettextrs::gettext("Views"), format_number(count)));
+            }
+            if let Some(created) = about.created {
+                let date = created
+                    .and_hms_opt(12, 0, 0)
+                    .map(|d| d.and_utc())
+                    .map(|d| Utility::format_date_long(&d))
+                    .unwrap_or_default();
+                self.about_stats
+                    .append(&stat_row(gettextrs::gettext("Joined"), date));
+            }
+            if let Some(country) = &about.country {
+                self.about_stats
+                    .append(&stat_row(gettextrs::gettext("Country"), country.clone()));
+            }
+            self.about_stats
+                .set_visible(self.about_stats.first_child().is_some());
+
+            for (title, url) in &about.links {
+                let row = adw::ActionRow::builder()
+                    .title(glib::markup_escape_text(title))
+                    .subtitle(glib::markup_escape_text(url))
+                    .activatable(true)
+                    .tooltip_text(url)
+                    .build();
+                row.add_suffix(&gtk::Image::from_icon_name("adw-external-link-symbolic"));
+                let url = url.clone();
+                row.connect_activated(move |row| {
+                    let launcher = gtk::UriLauncher::new(&url);
+                    let window = row.root().and_downcast::<gtk::Window>();
+                    launcher.launch(window.as_ref(), gdk::gio::Cancellable::NONE, |result| {
+                        if let Err(e) = result {
+                            log::error!("Failed to open link: {e}");
+                        }
+                    });
+                });
+                self.about_links.append(&row);
+            }
+            self.about_links.set_visible(!about.links.is_empty());
+        }
+
         fn setup(&self) {
             let obj = self.obj();
 
-            // Forward all signals from the video list.
-            for signal in Self::signals() {
-                let name = signal.name();
-                self.video_list.connect_local(
-                    name,
-                    false,
-                    clone!(
-                        #[weak]
-                        obj,
-                        #[upgrade_or_default]
-                        move |vals| {
-                            // Argument 0 is the video list; strip that out.
-                            obj.emit_by_name_with_values(name, &vals[1..]);
-                            None
-                        }
-                    ),
-                );
+            // Forward all signals from the video lists.
+            let lists = [
+                self.video_list.get(),
+                self.video_list_shorts.get(),
+                self.video_list_live.get(),
+                self.video_list_playlist.get(),
+            ];
+            for list in lists {
+                for signal in Self::signals() {
+                    let name = signal.name();
+                    list.connect_local(
+                        name,
+                        false,
+                        clone!(
+                            #[weak]
+                            obj,
+                            #[upgrade_or_default]
+                            move |vals| {
+                                // Argument 0 is the video list; strip that out.
+                                obj.emit_by_name_with_values(name, &vals[1..]);
+                                None
+                            }
+                        ),
+                    );
+                }
             }
+
+            self.tab_stack.connect_visible_child_name_notify(clone!(
+                #[weak]
+                obj,
+                move |_| obj.imp().load_visible_tab()
+            ));
         }
 
         fn add_actions(&self) {
@@ -180,11 +523,31 @@ pub mod imp {
         }
     }
 
+    /// Format a number with thousands separators of the current locale, e.g. `1.234.567`.
+    fn format_number(n: u64) -> String {
+        // Translators: The separator between groups of thousands in large numbers.
+        let separator = gettextrs::pgettext("thousands separator", ",");
+        let digits = n.to_string();
+        let mut result = String::new();
+        for (i, c) in digits.chars().enumerate() {
+            if i > 0 && (digits.len() - i) % 3 == 0 {
+                result.push_str(&separator);
+            }
+            result.push(c);
+        }
+        result
+    }
+
     #[gtk::template_callbacks]
     impl ChannelPage {
         #[template_callback(function)]
         fn refresh_button_visible_child_name(loading: bool) -> &'static str {
             if loading { "spinner" } else { "button" }
+        }
+
+        #[template_callback(function)]
+        fn has_text(text: Option<&str>) -> bool {
+            text.is_some_and(|t| !t.trim().is_empty())
         }
 
         #[template_callback]
@@ -196,6 +559,23 @@ pub mod imp {
                 self.button_subscribe.add_css_class("suggested-action");
                 gettextrs::gettext("Subscribe")
             }
+        }
+
+        #[template_callback]
+        fn playlist_activated(&self, child: &gtk::FlowBoxChild) {
+            let playlist = self
+                .playlists
+                .borrow()
+                .get(child.index() as usize)
+                .cloned();
+            if let Some(playlist) = playlist {
+                self.open_playlist(&playlist);
+            }
+        }
+
+        #[template_callback]
+        fn show_playlist_list(&self) {
+            self.playlists_stack.set_visible_child_name("list");
         }
     }
 

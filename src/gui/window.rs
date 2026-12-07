@@ -617,7 +617,6 @@ pub mod imp {
             let obj = self.obj();
 
             let channel_page = ChannelPage::new(&channel, &obj.client());
-            channel_page.reload();
             let page = NavigationPage::new(&channel_page, &channel.name());
             self.main_navigation_pre_push();
             self.main_navigation.push(&page);

@@ -1925,9 +1925,6 @@ msgstr "Probier auch {}!"
 #~ msgid "Settings"
 #~ msgstr "Einstellungen"
 
-#~ msgid "About"
-#~ msgstr "Über"
-
 #~ msgid "Overwritten by environmental variable."
 #~ msgstr "Überschrieben von Umgebungsvariable."
 
@@ -2037,3 +2034,59 @@ msgstr "Gilt auch für Videotitel und Datumsangaben, wirkt nach einem Neustart"
 
 msgid "System Language"
 msgstr "Systemsprache"
+
+msgid "Videos"
+msgstr "Videos"
+
+msgid "Shorts"
+msgstr "Shorts"
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Playlists"
+msgstr "Playlists"
+
+msgid "About"
+msgstr "Über"
+
+msgid "No Shorts"
+msgstr "Keine Shorts"
+
+msgid "No Livestreams"
+msgstr "Keine Livestreams"
+
+msgid "Loading Playlists"
+msgstr "Playlists werden geladen"
+
+msgid "No Playlists"
+msgstr "Keine Playlists"
+
+msgid "Back to Playlists"
+msgstr "Zurück zu den Playlists"
+
+msgid "Failed to load playlists"
+msgstr "Playlists konnten nicht geladen werden"
+
+msgid "{} video"
+msgid_plural "{} videos"
+msgstr[0] "{} Video"
+msgstr[1] "{} Videos"
+
+msgid "Views"
+msgstr "Aufrufe"
+
+msgid "Joined"
+msgstr "Beigetreten"
+
+msgid "Country"
+msgstr "Land"
+
+#. Translators: formatting of a full date with the name of the month, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+msgid "%B %-d, %Y"
+msgstr "%-d. %B %Y"
+
+#. Translators: The separator between groups of thousands in large numbers.
+msgctxt "thousands separator"
+msgid ","
+msgstr "."

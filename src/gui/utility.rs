@@ -149,6 +149,10 @@ impl Utility {
     }
 
     pub fn format_date_human(time: &chrono::DateTime<Utc>) -> String {
+        // The UNIX epoch marks an unknown date, e.g. of shorts.
+        if time.timestamp() == 0 {
+            return String::new();
+        }
         let time = time.with_timezone(&Local);
         let date = time.date_naive();
         let today = Utc::now().date_naive();
@@ -167,6 +171,14 @@ impl Utility {
             // Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
             date.format(&gettextrs::gettext("%Y-%m-%d")).to_string()
         }
+    }
+
+    /// A date with day, month name and year, e.g. "March 21, 2008".
+    pub fn format_date_long(time: &chrono::DateTime<Utc>) -> String {
+        // Translators: formatting of a full date with the name of the month, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
+        time.date_naive()
+            .format_localized(&gettextrs::gettext("%B %-d, %Y"), time_locale())
+            .to_string()
     }
 
     pub fn format_duration_human(d: TimeDelta) -> String {

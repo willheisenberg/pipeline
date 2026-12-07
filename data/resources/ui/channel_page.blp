@@ -190,49 +190,292 @@ template $TFChannelPage: Adw.Bin {
             }
           }
 
-          Gtk.Expander {
-            label: _("Description");
+          Adw.InlineViewSwitcher tab_switcher {
+            stack: tab_stack;
+            display-mode: labels;
+            halign: start;
             margin-start: 12;
             margin-end: 12;
-
-            child: Label label_description {
-              use-markup: true;
-              label: bind $format_description(template.channel as <$TFChannel>.description as <string>) as <string>;
-              selectable: true;
-              wrap: true;
-              wrap-mode: word_char;
-              halign: start;
-              margin-top: 6;
-              margin-start: 6;
-              justify: left;
-              valign: start;
-              xalign: 0.0;
-            };
+            margin-bottom: 6;
           }
         }
       }
 
-      Adw.StatusPage {
-        visible: bind $and(
-          template.model as <$TFVideoFetcherStream>.loading,
-          template.model as <$TFVideoFetcherStream>.is-empty
-          ) as <bool>;
-        hexpand: true;
+      Adw.ViewStack tab_stack {
         vexpand: true;
-        title: _("Loading Videos");
-        icon-name: "view-refresh-symbolic";
-      }
 
-      $TFVideoList video_list {
-        visible: bind $not(
-          $and(
-            template.model as <$TFVideoFetcherStream>.loading,
-            template.model as <$TFVideoFetcherStream>.is-empty
-            ) as <bool>
-        ) as <bool>;
-        model: bind template.model;
-        client: bind template.client;
-        compact: bind template.compact;
+        Adw.ViewStackPage {
+          name: "videos";
+          title: _("Videos");
+
+          child: Gtk.Box {
+            orientation: vertical;
+
+            Adw.StatusPage {
+              visible: bind $and(
+                template.model as <$TFVideoFetcherStream>.loading,
+                template.model as <$TFVideoFetcherStream>.is-empty
+                ) as <bool>;
+              vexpand: true;
+              title: _("Loading Videos");
+              icon-name: "view-refresh-symbolic";
+            }
+
+            Adw.StatusPage {
+              visible: bind $and(
+                template.model as <$TFVideoFetcherStream>.finished,
+                template.model as <$TFVideoFetcherStream>.is-empty
+                ) as <bool>;
+              vexpand: true;
+              title: _("No Videos");
+              icon-name: "video-x-generic-symbolic";
+            }
+
+            $TFVideoList video_list {
+              vexpand: true;
+              visible: bind $not(template.model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+              model: bind template.model;
+              client: bind template.client;
+              compact: bind template.compact;
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "shorts";
+          title: _("Shorts");
+
+          child: Gtk.Box {
+            orientation: vertical;
+
+            Adw.StatusPage {
+              visible: bind $and(
+                template.shorts-model as <$TFVideoFetcherStream>.loading,
+                template.shorts-model as <$TFVideoFetcherStream>.is-empty
+                ) as <bool>;
+              vexpand: true;
+              title: _("Loading Videos");
+              icon-name: "view-refresh-symbolic";
+            }
+
+            Adw.StatusPage {
+              visible: bind $and(
+                template.shorts-model as <$TFVideoFetcherStream>.finished,
+                template.shorts-model as <$TFVideoFetcherStream>.is-empty
+                ) as <bool>;
+              vexpand: true;
+              title: _("No Shorts");
+              icon-name: "video-x-generic-symbolic";
+            }
+
+            $TFVideoList video_list_shorts {
+              vexpand: true;
+              visible: bind $not(template.shorts-model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+              model: bind template.shorts-model;
+              client: bind template.client;
+              compact: bind template.compact;
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "live";
+          title: _("Live");
+
+          child: Gtk.Box {
+            orientation: vertical;
+
+            Adw.StatusPage {
+              visible: bind $and(
+                template.live-model as <$TFVideoFetcherStream>.loading,
+                template.live-model as <$TFVideoFetcherStream>.is-empty
+                ) as <bool>;
+              vexpand: true;
+              title: _("Loading Videos");
+              icon-name: "view-refresh-symbolic";
+            }
+
+            Adw.StatusPage {
+              visible: bind $and(
+                template.live-model as <$TFVideoFetcherStream>.finished,
+                template.live-model as <$TFVideoFetcherStream>.is-empty
+                ) as <bool>;
+              vexpand: true;
+              title: _("No Livestreams");
+              icon-name: "video-x-generic-symbolic";
+            }
+
+            $TFVideoList video_list_live {
+              vexpand: true;
+              visible: bind $not(template.live-model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+              model: bind template.live-model;
+              client: bind template.client;
+              compact: bind template.compact;
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "playlists";
+          title: _("Playlists");
+
+          child: Gtk.Stack playlists_stack {
+            transition-type: slide_left_right;
+
+            Gtk.StackPage {
+              name: "list";
+
+              child: Gtk.Stack playlists_state {
+                Gtk.StackPage {
+                  name: "loading";
+
+                  child: Adw.StatusPage {
+                    title: _("Loading Playlists");
+                    icon-name: "view-refresh-symbolic";
+                  };
+                }
+
+                Gtk.StackPage {
+                  name: "empty";
+
+                  child: Adw.StatusPage {
+                    title: _("No Playlists");
+                    icon-name: "view-list-symbolic";
+                  };
+                }
+
+                Gtk.StackPage {
+                  name: "list";
+
+                  child: Gtk.ScrolledWindow {
+                    hscrollbar-policy: never;
+
+                    child: Gtk.FlowBox playlists_box {
+                      valign: start;
+                      homogeneous: true;
+                      min-children-per-line: 1;
+                      max-children-per-line: 6;
+                      selection-mode: none;
+                      activate-on-single-click: true;
+                      column-spacing: 12;
+                      row-spacing: 12;
+                      margin-start: 12;
+                      margin-end: 12;
+                      margin-top: 6;
+                      margin-bottom: 12;
+                      child-activated => $playlist_activated() swapped;
+                    };
+                  };
+                }
+              };
+            }
+
+            Gtk.StackPage {
+              name: "videos";
+
+              child: Gtk.Box {
+                orientation: vertical;
+                spacing: 6;
+
+                Gtk.Box {
+                  spacing: 6;
+                  margin-start: 12;
+                  margin-end: 12;
+
+                  Gtk.Button {
+                    icon-name: "go-previous-symbolic";
+                    tooltip-text: _("Back to Playlists");
+                    clicked => $show_playlist_list() swapped;
+
+                    styles [
+                      "flat",
+                    ]
+                  }
+
+                  Gtk.Label playlist_title {
+                    ellipsize: end;
+                    xalign: 0.0;
+
+                    styles [
+                      "heading",
+                    ]
+                  }
+                }
+
+                Adw.StatusPage {
+                  visible: bind $and(
+                    template.playlist-model as <$TFVideoFetcherStream>.loading,
+                    template.playlist-model as <$TFVideoFetcherStream>.is-empty
+                    ) as <bool>;
+                  vexpand: true;
+                  title: _("Loading Videos");
+                  icon-name: "view-refresh-symbolic";
+                }
+
+                $TFVideoList video_list_playlist {
+                  vexpand: true;
+                  visible: bind $not(template.playlist-model as <$TFVideoFetcherStream>.is-empty) as <bool>;
+                  model: bind template.playlist-model;
+                  client: bind template.client;
+                  compact: bind template.compact;
+                }
+              };
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "about";
+          title: _("About");
+
+          child: Gtk.ScrolledWindow {
+            hscrollbar-policy: never;
+
+            child: Adw.Clamp {
+              maximum-size: 800;
+              margin-start: 12;
+              margin-end: 12;
+              margin-top: 6;
+              margin-bottom: 12;
+
+              child: Gtk.Box {
+                orientation: vertical;
+                spacing: 18;
+
+                Label label_description {
+                  use-markup: true;
+                  label: bind $format_description(template.channel as <$TFChannel>.description as <string>) as <string>;
+                  visible: bind $has_text(template.channel as <$TFChannel>.description as <string>) as <bool>;
+                  selectable: true;
+                  wrap: true;
+                  wrap-mode: word_char;
+                  halign: start;
+                  justify: left;
+                  valign: start;
+                  xalign: 0.0;
+                }
+
+                Gtk.ListBox about_stats {
+                  selection-mode: none;
+                  visible: false;
+
+                  styles [
+                    "boxed-list",
+                  ]
+                }
+
+                Gtk.ListBox about_links {
+                  selection-mode: none;
+                  visible: false;
+
+                  styles [
+                    "boxed-list",
+                  ]
+                }
+              };
+            };
+          };
+        }
       }
     }
   }
