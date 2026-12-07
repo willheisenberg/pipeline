@@ -733,7 +733,9 @@ impl Client {
     ) -> VideoFetcherStream {
         self.await_setup_finished().await;
         VideoFetcherStream::new(
-            self.internal().await.playlist_videos(playlist_id, channel_id),
+            self.internal()
+                .await
+                .playlist_videos(playlist_id, channel_id),
             self,
             &FilterStore::default(),
         )

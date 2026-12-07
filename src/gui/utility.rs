@@ -166,7 +166,8 @@ impl Utility {
             gettextrs::gettext("Yesterday")
         } else if today.year() == date.year() {
             // Translators: formatting of dates without year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
-            date.format_localized(&gettextrs::gettext("%a, %d. %B"), time_locale()).to_string()
+            date.format_localized(&gettextrs::gettext("%a, %d. %B"), time_locale())
+                .to_string()
         } else {
             // Translators: formatting of dates with year in a human-readable fashion, see https://docs.rs/chrono/latest/chrono/format/strftime/index.html#specifiers
             date.format(&gettextrs::gettext("%Y-%m-%d")).to_string()

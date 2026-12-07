@@ -294,11 +294,12 @@ pub mod imp {
                             return;
                         }
                     };
-                    imp.playlists_state.set_visible_child_name(if playlists.is_empty() {
-                        "empty"
-                    } else {
-                        "list"
-                    });
+                    imp.playlists_state
+                        .set_visible_child_name(if playlists.is_empty() {
+                            "empty"
+                        } else {
+                            "list"
+                        });
                     for playlist in &playlists {
                         imp.playlists_box.append(&imp.playlist_card(playlist));
                     }
@@ -416,15 +417,21 @@ pub mod imp {
 
         fn show_about(&self, about: &pcore::ChannelAbout) {
             let stat_row = |title: String, value: String| {
-                let row = adw::ActionRow::builder().title(title).subtitle(value).build();
+                let row = adw::ActionRow::builder()
+                    .title(title)
+                    .subtitle(value)
+                    .use_markup(false)
+                    .build();
                 row.add_css_class("property");
                 row.set_subtitle_selectable(true);
                 row
             };
 
             if let Some(count) = about.video_count {
-                self.about_stats
-                    .append(&stat_row(gettextrs::gettext("Videos"), format_number(count)));
+                self.about_stats.append(&stat_row(
+                    gettextrs::gettext("Videos"),
+                    format_number(count),
+                ));
             }
             if let Some(count) = about.view_count {
                 self.about_stats
@@ -448,11 +455,20 @@ pub mod imp {
 
             for (title, url) in &about.links {
                 let row = adw::ActionRow::builder()
-                    .title(glib::markup_escape_text(title))
-                    .subtitle(glib::markup_escape_text(url))
-                    .activatable(true)
-                    .tooltip_text(url)
+                    .title(title)
+                    .subtitle(url)
+                    .use_markup(false)
                     .build();
+                self.about_links.append(&row);
+                // Only open web links, never local files or other URI handlers.
+                let is_web_link = url::Url::parse(url)
+                    .is_ok_and(|u| u.scheme() == "http" || u.scheme() == "https");
+                if !is_web_link {
+                    row.set_subtitle_selectable(true);
+                    continue;
+                }
+                row.set_activatable(true);
+                row.set_tooltip_text(Some(url));
                 row.add_suffix(&gtk::Image::from_icon_name("adw-external-link-symbolic"));
                 let url = url.clone();
                 row.connect_activated(move |row| {
@@ -464,7 +480,6 @@ pub mod imp {
                         }
                     });
                 });
-                self.about_links.append(&row);
             }
             self.about_links.set_visible(!about.links.is_empty());
         }
@@ -563,11 +578,7 @@ pub mod imp {
 
         #[template_callback]
         fn playlist_activated(&self, child: &gtk::FlowBoxChild) {
-            let playlist = self
-                .playlists
-                .borrow()
-                .get(child.index() as usize)
-                .cloned();
+            let playlist = self.playlists.borrow().get(child.index() as usize).cloned();
             if let Some(playlist) = playlist {
                 self.open_playlist(&playlist);
             }
