@@ -775,6 +775,45 @@ impl Client {
         .expect("Failed to spawn tokio")
     }
 
+    pub async fn channel_posts(
+        &self,
+        channel_id: &ChannelId,
+    ) -> Result<pcore::PostPage, pcore::Error> {
+        self.await_setup_finished().await;
+        let internal = self.imp().internal.clone();
+        let channel_id = channel_id.clone();
+        tspawn!(async move {
+            let internal = internal.lock().await;
+            let posts = internal.channel_posts(&channel_id);
+            drop(internal);
+            posts.await
+        })
+        .await
+        .expect("Failed to spawn tokio")
+    }
+
+    pub async fn channel_posts_continuation(
+        &self,
+        continuation: &pcore::PostContinuation,
+    ) -> Result<pcore::PostPage, pcore::Error> {
+        self.await_setup_finished().await;
+        let internal = self.imp().internal.clone();
+        let continuation = continuation.clone();
+        tspawn!(async move {
+            let internal = internal.lock().await;
+            let posts = internal.channel_posts_continuation(&continuation);
+            drop(internal);
+            posts.await
+        })
+        .await
+        .expect("Failed to spawn tokio")
+    }
+
+    /// The [Video] for a video from the backend, e.g. one attached to a post.
+    pub fn video_from_core(&self, video: pcore::Video) -> Video {
+        self.construct_video(video)
+    }
+
     /// Fetch an image, e.g. a playlist thumbnail, using the cache.
     pub async fn image_for_url(&self, url: Url) -> Option<Pixbuf> {
         let cache = self.imp().cache.borrow().clone();

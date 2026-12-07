@@ -200,7 +200,7 @@ impl Utility {
     }
 
     #[template_callback(function)]
-    fn format_description(text: Option<&str>) -> Option<String> {
+    pub(crate) fn format_description(text: Option<&str>) -> Option<String> {
         use regex::Regex;
         use std::sync::LazyLock;
         // Regex from https://stackoverflow.com/questions/1798912/replace-any-urls-within-a-string-of-text-to-clickable-links-with-php/1798941#1798941.

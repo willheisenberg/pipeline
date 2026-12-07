@@ -23,6 +23,7 @@ const TAB_VIDEOS: &str = "videos";
 const TAB_SHORTS: &str = "shorts";
 const TAB_LIVE: &str = "live";
 const TAB_PLAYLISTS: &str = "playlists";
+const TAB_POSTS: &str = "posts";
 const TAB_ABOUT: &str = "about";
 
 impl ChannelPage {
@@ -89,7 +90,9 @@ pub mod imp {
     use gtk::subclass::prelude::*;
     use std::sync::LazyLock;
 
-    use super::{LOAD_COUNT, TAB_ABOUT, TAB_LIVE, TAB_PLAYLISTS, TAB_SHORTS, TAB_VIDEOS};
+    use super::{
+        LOAD_COUNT, TAB_ABOUT, TAB_LIVE, TAB_PLAYLISTS, TAB_POSTS, TAB_SHORTS, TAB_VIDEOS,
+    };
     use crate::backend::Channel;
     use crate::backend::Client;
     use crate::backend::PlayType;
@@ -134,6 +137,12 @@ pub mod imp {
         about_stats: TemplateChild<gtk::ListBox>,
         #[template_child]
         about_links: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        posts_state: TemplateChild<gtk::Stack>,
+        #[template_child]
+        posts_box: TemplateChild<gtk::Box>,
+        #[template_child]
+        posts_spinner: TemplateChild<adw::Spinner>,
 
         #[property(get, set = Self::set_channel, nullable)]
         channel: RefCell<Option<Channel>>,
@@ -163,6 +172,9 @@ pub mod imp {
         playlists: RefCell<Vec<pcore::Playlist>>,
         /// Incremented on each reload to ignore results of requests from before.
         generation: Cell<u64>,
+        /// Token to load further posts, [None] if all are loaded.
+        posts_next: RefCell<Option<pcore::PostContinuation>>,
+        posts_loading: Cell<bool>,
     }
 
     impl ChannelPage {
@@ -204,9 +216,17 @@ pub mod imp {
             self.about_links.remove_all();
             self.about_links.set_visible(false);
 
+            while let Some(child) = self.posts_box.first_child() {
+                self.posts_box.remove(&child);
+            }
+            self.posts_next.replace(None);
+            self.posts_loading.set(false);
+            self.posts_spinner.set_visible(false);
+            self.posts_state.set_visible_child_name("loading");
+
             // Only YouTube channels have these tabs.
             let is_youtube = channel.platform() == "youtube";
-            for name in [TAB_SHORTS, TAB_LIVE, TAB_PLAYLISTS] {
+            for name in [TAB_SHORTS, TAB_LIVE, TAB_PLAYLISTS, TAB_POSTS] {
                 if let Some(child) = self.tab_stack.child_by_name(name) {
                     self.tab_stack.page(&child).set_visible(is_youtube);
                 }
@@ -231,6 +251,7 @@ pub mod imp {
                 TAB_SHORTS => TAB_SHORTS,
                 TAB_LIVE => TAB_LIVE,
                 TAB_PLAYLISTS => TAB_PLAYLISTS,
+                TAB_POSTS => TAB_POSTS,
                 TAB_ABOUT => TAB_ABOUT,
                 _ => return,
             };
@@ -245,6 +266,7 @@ pub mod imp {
                 TAB_SHORTS => self.load_videos(channel, pcore::ChannelTab::Shorts),
                 TAB_LIVE => self.load_videos(channel, pcore::ChannelTab::Live),
                 TAB_PLAYLISTS => self.load_playlists(channel),
+                TAB_POSTS => self.load_posts(channel, None),
                 _ => self.load_about(channel),
             }
         }
@@ -390,6 +412,216 @@ pub mod imp {
                     }
                     videos.load_more(LOAD_COUNT);
                     obj.set_playlist_model(videos);
+                }
+            ));
+        }
+
+        /// Load the first page of posts, or the next one if `continuation` is given.
+        fn load_posts(&self, channel: Channel, continuation: Option<pcore::PostContinuation>) {
+            if self.posts_loading.replace(true) {
+                return;
+            }
+            let obj = self.obj();
+            let generation = self.generation.get();
+            if continuation.is_some() {
+                self.posts_spinner.set_visible(true);
+            }
+            gspawn!(clone!(
+                #[weak]
+                obj,
+                async move {
+                    let client = obj.client();
+                    let result = match &continuation {
+                        Some(c) => client.channel_posts_continuation(c).await,
+                        None => client.channel_posts(&channel.id()).await,
+                    };
+                    let imp = obj.imp();
+                    if imp.generation.get() != generation {
+                        return;
+                    }
+                    imp.posts_loading.set(false);
+                    imp.posts_spinner.set_visible(false);
+                    let page = match result {
+                        Ok(page) => page,
+                        Err(e) => {
+                            log::error!("Failed to load posts: {e}");
+                            if continuation.is_none() {
+                                imp.posts_state.set_visible_child_name("empty");
+                            }
+                            obj.window().display_error(
+                                gettextrs::gettext("Failed to load posts"),
+                                Box::new(e),
+                            );
+                            return;
+                        }
+                    };
+                    for post in page.posts {
+                        imp.posts_box.append(&imp.post_card(post));
+                    }
+                    imp.posts_state.set_visible_child_name(
+                        if imp.posts_box.first_child().is_some() {
+                            "list"
+                        } else {
+                            "empty"
+                        },
+                    );
+                    imp.posts_next.replace(page.next);
+                }
+            ));
+        }
+
+        /// A card showing a post with its date, likes, text and attachments.
+        fn post_card(&self, post: pcore::Post) -> gtk::Widget {
+            let card = gtk::Box::builder()
+                .orientation(gtk::Orientation::Vertical)
+                .spacing(8)
+                .build();
+            card.add_css_class("card");
+            let inner = gtk::Box::builder()
+                .orientation(gtk::Orientation::Vertical)
+                .spacing(8)
+                .margin_top(12)
+                .margin_bottom(12)
+                .margin_start(12)
+                .margin_end(12)
+                .build();
+            card.append(&inner);
+
+            let mut info = post
+                .published
+                .map(|d| Utility::format_date_human(&d))
+                .filter(|d| !d.is_empty())
+                .unwrap_or_else(|| post.published_text.clone());
+            if let Some(likes) = post.likes {
+                info.push_str(" · 👍 ");
+                info.push_str(&format_number(likes));
+            }
+            let info_label = Label::builder().label(info).xalign(0.0).build();
+            info_label.add_css_class("dimmed");
+            info_label.add_css_class("caption");
+            inner.append(&info_label);
+
+            if !post.text.trim().is_empty() {
+                // Links are only recognized after whitespace.
+                let markup = Utility::format_description(Some(&format!(" {}", post.text)))
+                    .unwrap_or_default();
+                let text = Label::builder()
+                    .label(markup.strip_prefix(' ').unwrap_or(&markup))
+                    .use_markup(true)
+                    .wrap(true)
+                    .wrap_mode(gtk::pango::WrapMode::WordChar)
+                    .selectable(true)
+                    .xalign(0.0)
+                    .build();
+                inner.append(&text);
+            }
+
+            if !post.images.is_empty() {
+                let single = post.images.len() == 1;
+                let images = gtk::FlowBox::builder()
+                    .selection_mode(gtk::SelectionMode::None)
+                    .homogeneous(true)
+                    .max_children_per_line(if single { 1 } else { 2 })
+                    .column_spacing(6)
+                    .row_spacing(6)
+                    .build();
+                for url in post.images {
+                    let picture = gtk::Picture::builder()
+                        .content_fit(gtk::ContentFit::Contain)
+                        .height_request(if single { 300 } else { 200 })
+                        .build();
+                    images.append(&picture);
+                    self.load_picture(&picture, url);
+                }
+                inner.append(&images);
+            }
+
+            if let Some(video) = post.video {
+                inner.append(&self.post_video(video));
+            }
+
+            if let Some(poll) = post.poll {
+                let list = gtk::ListBox::builder()
+                    .selection_mode(gtk::SelectionMode::None)
+                    .build();
+                list.add_css_class("boxed-list");
+                for choice in poll.choices {
+                    list.append(
+                        &adw::ActionRow::builder()
+                            .title(choice)
+                            .use_markup(false)
+                            .build(),
+                    );
+                }
+                inner.append(&list);
+                if let Some(votes) = poll.votes {
+                    let label = Label::builder()
+                        .label(
+                            gettextrs::ngettext("{} vote", "{} votes", votes as u32)
+                                .replace("{}", &format_number(votes)),
+                        )
+                        .xalign(0.0)
+                        .build();
+                    label.add_css_class("dimmed");
+                    label.add_css_class("caption");
+                    inner.append(&label);
+                }
+            }
+
+            card.upcast()
+        }
+
+        /// A button with thumbnail and title of a video attached to a post, which plays it.
+        fn post_video(&self, video: pcore::Video) -> gtk::Widget {
+            let thumbnail_url = video.thumbnail.clone();
+            let title = video.title.clone();
+            let video = self.obj().client().video_from_core(video);
+
+            let picture = gtk::Picture::builder()
+                .content_fit(gtk::ContentFit::Cover)
+                .width_request(160)
+                .height_request(90)
+                .build();
+            picture.add_css_class("card");
+            if let Some(url) = thumbnail_url {
+                self.load_picture(&picture, url);
+            }
+            let label = Label::builder()
+                .label(title)
+                .wrap(true)
+                .wrap_mode(gtk::pango::WrapMode::WordChar)
+                .lines(3)
+                .ellipsize(gtk::pango::EllipsizeMode::End)
+                .xalign(0.0)
+                .hexpand(true)
+                .build();
+            label.add_css_class("heading");
+            let content = gtk::Box::builder().spacing(12).build();
+            content.append(&picture);
+            content.append(&label);
+
+            let button = Button::builder().child(&content).build();
+            button.add_css_class("flat");
+            let obj = self.obj();
+            button.connect_clicked(clone!(
+                #[weak]
+                obj,
+                move |_| {
+                    obj.emit_by_name::<()>("play-video", &[&video, &PlayType::Default]);
+                }
+            ));
+            button.upcast()
+        }
+
+        fn load_picture(&self, picture: &gtk::Picture, url: url::Url) {
+            let client = self.obj().client();
+            gspawn!(clone!(
+                #[weak]
+                picture,
+                async move {
+                    if let Some(pixbuf) = client.image_for_url(url).await {
+                        picture.set_paintable(Some(&gdk::Texture::for_pixbuf(&pixbuf)));
+                    }
                 }
             ));
         }
@@ -581,6 +813,17 @@ pub mod imp {
             let playlist = self.playlists.borrow().get(child.index() as usize).cloned();
             if let Some(playlist) = playlist {
                 self.open_playlist(&playlist);
+            }
+        }
+
+        #[template_callback]
+        fn posts_edge_reached(&self, position: gtk::PositionType) {
+            if position != gtk::PositionType::Bottom {
+                return;
+            }
+            let next = self.posts_next.borrow().clone();
+            if let (Some(next), Some(channel)) = (next, self.obj().channel()) {
+                self.load_posts(channel, Some(next));
             }
         }
 

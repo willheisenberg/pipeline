@@ -425,6 +425,63 @@ template $TFChannelPage: Adw.Bin {
         }
 
         Adw.ViewStackPage {
+          name: "posts";
+          title: _("Posts");
+
+          child: Gtk.Stack posts_state {
+            Gtk.StackPage {
+              name: "loading";
+
+              child: Adw.StatusPage {
+                title: _("Loading Posts");
+                icon-name: "view-refresh-symbolic";
+              };
+            }
+
+            Gtk.StackPage {
+              name: "empty";
+
+              child: Adw.StatusPage {
+                title: _("No Posts");
+                icon-name: "chat-message-new-symbolic";
+              };
+            }
+
+            Gtk.StackPage {
+              name: "list";
+
+              child: Gtk.ScrolledWindow {
+                hscrollbar-policy: never;
+                edge-reached => $posts_edge_reached() swapped;
+
+                child: Adw.Clamp {
+                  maximum-size: 700;
+                  margin-start: 12;
+                  margin-end: 12;
+                  margin-top: 6;
+                  margin-bottom: 12;
+
+                  child: Gtk.Box {
+                    orientation: vertical;
+                    spacing: 12;
+
+                    Gtk.Box posts_box {
+                      orientation: vertical;
+                      spacing: 12;
+                    }
+
+                    Adw.Spinner posts_spinner {
+                      visible: false;
+                      halign: center;
+                    }
+                  };
+                };
+              };
+            }
+          };
+        }
+
+        Adw.ViewStackPage {
           name: "about";
           title: _("About");
 

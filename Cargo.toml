@@ -43,13 +43,13 @@ serde_json = "1.0"
 rusqlite = { version = "0.41.0", features = ["url", "chrono", "backup"] }
 rusqlite_migration = "2.7"
 
-pcore = { package = "pipeline-core", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "2b53b8327feb451e93a62e0e9f02bcf2a6bb8815" }
-papi = { package = "pipeline-api", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "2b53b8327feb451e93a62e0e9f02bcf2a6bb8815" }
-ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "2b53b8327feb451e93a62e0e9f02bcf2a6bb8815" }
-prustypipe = { package = "pipeline-provider-rustypipe", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "2b53b8327feb451e93a62e0e9f02bcf2a6bb8815" }
-pytdlp = { package = "pipeline-provider-yt-dlp", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "2b53b8327feb451e93a62e0e9f02bcf2a6bb8815" }
-pyoutuberss = { package = "pipeline-provider-youtube-rss", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "2b53b8327feb451e93a62e0e9f02bcf2a6bb8815" }
-ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "2b53b8327feb451e93a62e0e9f02bcf2a6bb8815" }
+pcore = { package = "pipeline-core", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "78d8c53aadf1ef9603b661e57328ee166ce2cb9c" }
+papi = { package = "pipeline-api", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "78d8c53aadf1ef9603b661e57328ee166ce2cb9c" }
+ppiped = { package = "pipeline-provider-piped", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "78d8c53aadf1ef9603b661e57328ee166ce2cb9c" }
+prustypipe = { package = "pipeline-provider-rustypipe", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "78d8c53aadf1ef9603b661e57328ee166ce2cb9c" }
+pytdlp = { package = "pipeline-provider-yt-dlp", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "78d8c53aadf1ef9603b661e57328ee166ce2cb9c" }
+pyoutuberss = { package = "pipeline-provider-youtube-rss", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "78d8c53aadf1ef9603b661e57328ee166ce2cb9c" }
+ppeertube = { package = "pipeline-provider-peertube", git = "https://gitlab.com/willheisenberg/pipeline-backend.git", rev = "78d8c53aadf1ef9603b661e57328ee166ce2cb9c" }
 
 # Uncomment for local development versions of the dependencies.
 # [patch."https://gitlab.com/schmiddi-on-mobile/pipeline-backend.git"]
