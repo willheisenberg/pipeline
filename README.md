@@ -11,6 +11,24 @@
  </p>
 </div>
 <br>
+
+> [!NOTE]
+> **This is an unofficial fork of [Pipeline](https://gitlab.com/schmiddi-on-mobile/pipeline)**, maintained for personal use.
+> It is not affiliated with or supported by the original developers – please do not report issues of this fork upstream.
+>
+> The changes in this fork were developed with the help of AI tools (Claude), which is why they are not submitted upstream:
+> Pipeline does not accept AI-generated contributions.
+>
+> **Additions compared to upstream:**
+> - Channel tabs: Videos, Shorts, Live, Playlists, Posts (with images, videos and polls) and About
+> - Comments below videos, switchable with the description
+> - Optional DeArrow titles and thumbnails
+> - Video quality and streaming format options, quality selection in the player menu
+> - Language setting for the interface, video titles and dates
+> - Fixes for current YouTube layouts (via a [RustyPipe fork](https://github.com/willheisenberg/rustypipe) and a [backend fork](https://github.com/willheisenberg/pipeline-backend))
+>
+> There is no Flathub release of this fork; build it from source with the Flatpak manifest in `build-aux/`.
+
 Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through different websites. Its adaptive design allows you to enjoy content on any screen size.
 
 ![Screenshot of the video page](/data/screenshots/video.png)

@@ -2009,7 +2009,7 @@ checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
 [[package]]
 name = "piped-openapi-sdk"
 version = "1.0.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "reqwest",
  "serde",
@@ -2022,7 +2022,7 @@ dependencies = [
 [[package]]
 name = "pipeline-api"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "futures",
  "log",
@@ -2032,7 +2032,7 @@ dependencies = [
 [[package]]
 name = "pipeline-core"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2044,7 +2044,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-peertube"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2058,7 +2058,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-piped"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2076,7 +2076,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-rustypipe"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "async-stream",
  "chrono",
@@ -2094,7 +2094,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-youtube-rss"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "async-stream",
  "bytes",
@@ -2111,7 +2111,7 @@ dependencies = [
 [[package]]
 name = "pipeline-provider-yt-dlp"
 version = "0.1.0"
-source = "git+https://gitlab.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
+source = "git+https://github.com/willheisenberg/pipeline-backend.git?rev=78d8c53aadf1ef9603b661e57328ee166ce2cb9c#78d8c53aadf1ef9603b661e57328ee166ce2cb9c"
 dependencies = [
  "async-stream",
  "chrono",
