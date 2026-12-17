@@ -846,6 +846,22 @@ impl Client {
         Ok(())
     }
 
+    /// Fetch a video only known by its id, e.g. one opened via a `pipeline://` link.
+    pub async fn video_for_id(&self, video_id: &VideoId) -> Result<Video, pcore::Error> {
+        self.await_setup_finished().await;
+        let internal = self.imp().internal.clone();
+        let video_id = video_id.clone();
+        let core_video = tspawn!(async move {
+            let internal = internal.lock().await;
+            let info = internal.video_information(&video_id);
+            drop(internal);
+            info.await
+        })
+        .await
+        .expect("Failed to spawn tokio")?;
+        Ok(self.construct_video(core_video))
+    }
+
     /// Fetch the first page of comments to a video.
     pub async fn comments(
         &self,

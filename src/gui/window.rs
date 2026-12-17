@@ -183,6 +183,34 @@ impl Window {
     pub fn show_toast(&self, toast: Toast) {
         self.imp().toast_overlay.add_toast(toast);
     }
+
+    /// Open a video from a link handed to Pipeline from outside, e.g. a
+    /// `pipeline://https://www.youtube.com/watch?v=...` link from the browser.
+    pub fn open_link(&self, link: &str) {
+        let Some(video_id) = crate::backend::deeplink::video_id_from_link(link) else {
+            log::warn!("Ignoring link that is not a YouTube video: {link}");
+            self.show_toast(Toast::new(&gettextrs::gettext("Link is not a supported video")));
+            return;
+        };
+        log::info!("Opening video {} from link {link}", video_id.id);
+
+        let ctx = gtk::glib::MainContext::default();
+        ctx.spawn_local(gtk::glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            async move {
+                match window.client().video_for_id(&video_id).await {
+                    Ok(video) => window
+                        .imp()
+                        .play_video(video, crate::backend::PlayType::Default),
+                    Err(e) => window.display_error(
+                        gettextrs::gettext("Failed to open video"),
+                        Box::new(e),
+                    ),
+                }
+            }
+        ));
+    }
 }
 
 pub mod imp {
@@ -455,7 +483,7 @@ pub mod imp {
         }
 
         #[template_callback]
-        fn play_video(&self, video: Video, play_type: PlayType) {
+        pub(super) fn play_video(&self, video: Video, play_type: PlayType) {
             let obj = self.obj();
 
             let play_is_default = play_type == PlayType::Default;

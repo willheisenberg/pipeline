@@ -5,6 +5,7 @@ use gdk::{
 };
 use glib::object::IsA;
 use gtk::{CssProvider, prelude::GtkWindowExt, prelude::RootExt};
+use gtk::prelude::{Cast, FileExt, GtkApplicationExt};
 use std::sync::LazyLock;
 
 mod config;
@@ -159,12 +160,27 @@ fn main() {
     let app = gtk::Application::builder()
         .application_id(APP_ID)
         .resource_base_path(RESOURCES_PATH)
+        .flags(gtk::gio::ApplicationFlags::HANDLES_OPEN)
         .build();
-    app.connect_activate(build_ui);
+    app.connect_activate(|app| {
+        build_ui(app);
+    });
+    // Links opened from outside, e.g. `pipeline://https://www.youtube.com/watch?v=...`
+    // from the "YT → Pipeline" browser extension.
+    app.connect_open(|app, files, _hint| {
+        let window = app
+            .active_window()
+            .and_then(|w| w.downcast::<crate::gui::window::Window>().ok())
+            .unwrap_or_else(|| build_ui(app));
+        window.present();
+        for file in files {
+            window.open_link(&file.uri());
+        }
+    });
     app.run();
 }
 
-fn build_ui(app: &gtk::Application) {
+fn build_ui(app: &gtk::Application) -> crate::gui::window::Window {
     init_resources();
     init_folders();
     init_css();
@@ -177,4 +193,5 @@ fn build_ui(app: &gtk::Application) {
     window.set_icon_name(Some(APP_ID));
 
     window.present();
+    window
 }
