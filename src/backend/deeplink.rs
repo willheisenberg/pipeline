@@ -21,20 +21,21 @@ pub fn video_id_from_link(link: &str) -> Option<VideoId> {
         }
     }
 
-    let normalized = if let Some(rest) = inner
-        .strip_prefix("https:/")
-        .filter(|r| !r.starts_with('/'))
-    {
-        // Browsers or desktop environments may collapse `https://` to `https:/`.
-        format!("https://{rest}")
-    } else if let Some(rest) = inner.strip_prefix("http:/").filter(|r| !r.starts_with('/')) {
-        format!("http://{rest}")
-    } else if !inner.contains("://") {
-        // `pipeline://www.youtube.com/watch?v=...` without inner scheme.
-        format!("https://{inner}")
-    } else {
-        inner.to_owned()
-    };
+    // The inner scheme may arrive mangled: Flatpak's file forwarding turns
+    // `pipeline://https://host/...` into `pipeline://https//host/...`, and
+    // some environments collapse `https://` to `https:/`. As only YouTube
+    // links are accepted, drop whatever is left of the inner scheme and
+    // parse the rest as `https://host/...`.
+    let mut rest = inner;
+    for scheme in ["https", "http"] {
+        if let Some(r) = rest.strip_prefix(scheme) {
+            if r.starts_with(':') || r.starts_with('/') {
+                rest = r.trim_start_matches(':');
+                break;
+            }
+        }
+    }
+    let normalized = format!("https://{}", rest.trim_start_matches('/'));
 
     youtube_video_id(&normalized).map(youtube_video_id_to_core)
 }
@@ -111,6 +112,19 @@ mod tests {
         );
         assert_eq!(
             id("pipeline://www.youtube.com/watch?v=dQw4w9WgXcQ"),
+            Some("dQw4w9WgXcQ".into())
+        );
+    }
+
+    #[test]
+    fn flatpak_file_forwarding() {
+        // What actually arrives in the Flatpak after `xdg-open pipeline://https://...`.
+        assert_eq!(
+            id("pipeline://https//www.youtube.com/watch?v=dQw4w9WgXcQ"),
+            Some("dQw4w9WgXcQ".into())
+        );
+        assert_eq!(
+            id("pipeline://http//youtu.be/dQw4w9WgXcQ"),
             Some("dQw4w9WgXcQ".into())
         );
     }
